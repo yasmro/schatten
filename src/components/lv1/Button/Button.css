@@ -55,6 +55,14 @@
     cursor: pointer;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    /* Every variant reserves the same 1px border, so a bordered variant
+     * (secondary) and a borderless one render at the same width for the same
+     * label. A variant that shows the border sets only `border-color`. The
+     * size modifiers take this 1px back out of their padding, so the border
+     * sits inside the box (like an inside stroke) and the borderless variants
+     * keep their pre-border size. The fill paints under the transparent
+     * border (`background-clip: border-box`). */
+    border: 1px solid transparent;
     transition:
       color var(--motion-feedback, 200ms),
       background-color var(--motion-feedback, 200ms),
@@ -103,7 +111,7 @@
   .st-btn--secondary {
     background-color: transparent;
     color: var(--color-foreground);
-    border: 1px solid var(--color-border-strong);
+    border-color: var(--color-border-strong);
   }
   .st-btn--secondary:not(:disabled):hover {
     background-color: var(--color-surface-hover);
@@ -207,6 +215,8 @@
    *   - `font-weight: inherit` — pre-sweep link was 400, base sets 700
    *   - `line-height: inherit` — base's `1` collides with paragraph 1.5
    *                              and breaks the inline line-box
+   *   - `border: 0`            — the base's transparent 1px border would
+   *                              shift the link off the surrounding text
    *   - `white-space: nowrap`  — already the base value; kept here as
    *                              defence in depth so a future relaxation of
    *                              the base rule doesn't reintroduce a
@@ -223,6 +233,7 @@
     font-size: inherit;
     font-weight: inherit;
     line-height: inherit;
+    border: 0;
     white-space: nowrap;
     height: auto;
     padding: 0;
@@ -243,20 +254,21 @@
   /* ===== size ===== */
   /* Non-link sizes (height + padding + base font-size). The same modifier
    * applies to link too, but the .st-btn--link rule above clears height /
-   * padding so only the font-size from these rules ends up effective. */
+   * padding so only the font-size from these rules ends up effective.
+   * Each padding is the design value minus the base's 1px border. */
   .st-btn--sm {
     height: 2rem;
-    padding: 0 0.75rem;
+    padding: 0 calc(0.75rem - 1px);
     font-size: 0.75rem;
   }
   .st-btn--md {
     height: 2.5rem;
-    padding: 0.5rem 1.25rem;
+    padding: calc(0.5rem - 1px) calc(1.25rem - 1px);
     font-size: 0.875rem;
   }
   .st-btn--lg {
     height: 3rem;
-    padding: 0 2rem;
+    padding: 0 calc(2rem - 1px);
     font-size: 1rem;
   }
 

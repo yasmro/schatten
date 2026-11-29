@@ -395,6 +395,21 @@
         "title": "keeps the tertiary label colour on hover"
       },
       {
+        "file": "src/components/lv1/Button/Button.browser.test.tsx",
+        "group": "width",
+        "title": "renders every variant at the same width for the same label at sm"
+      },
+      {
+        "file": "src/components/lv1/Button/Button.browser.test.tsx",
+        "group": "width",
+        "title": "renders every variant at the same width for the same label at md"
+      },
+      {
+        "file": "src/components/lv1/Button/Button.browser.test.tsx",
+        "group": "width",
+        "title": "renders every variant at the same width for the same label at lg"
+      },
+      {
         "file": "src/components/lv1/Button/Button.test.tsx",
         "group": "",
         "title": "renders with default props"

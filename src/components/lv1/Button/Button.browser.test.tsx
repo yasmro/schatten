@@ -37,6 +37,34 @@ async function labelColorBeforeAndAfterHover(variant: Variant) {
   return { rest, hovered: getComputedStyle(button).color }
 }
 
+type Size = 'sm' | 'md' | 'lg'
+
+// Every variant with a box. `link` is inline text, so its width follows the
+// text alone.
+const BOXED_VARIANTS = ['primary', 'secondary', 'tertiary', 'inverted', 'destructive'] as const
+
+// A bordered variant (secondary) must not come out wider than the borderless
+// ones for the same label. It did, by its 1px border on each side.
+function expectSameWidthAt(size: Size) {
+  const { getAllByRole } = render(
+    <div>
+      {BOXED_VARIANTS.map((variant) => (
+        <Button key={variant} variant={variant} size={size}>
+          Save
+        </Button>
+      ))}
+    </div>,
+  )
+  const widths = Object.fromEntries(
+    getAllByRole('button').map((button, i) => [
+      BOXED_VARIANTS[i],
+      button.getBoundingClientRect().width,
+    ]),
+  )
+  const expected = Object.fromEntries(BOXED_VARIANTS.map((variant) => [variant, widths.primary]))
+  expect(widths).toEqual(expected)
+}
+
 // Titles are written out per variant, not with it.each — see
 // Switch.browser.test.tsx for why.
 describe('Button', () => {
@@ -59,6 +87,20 @@ describe('Button', () => {
     it('keeps the tertiary label colour on hover', async () => {
       const { rest, hovered } = await labelColorBeforeAndAfterHover('tertiary')
       expect(hovered).toBe(rest)
+    })
+  })
+
+  describe('width', () => {
+    it('renders every variant at the same width for the same label at sm', () => {
+      expectSameWidthAt('sm')
+    })
+
+    it('renders every variant at the same width for the same label at md', () => {
+      expectSameWidthAt('md')
+    })
+
+    it('renders every variant at the same width for the same label at lg', () => {
+      expectSameWidthAt('lg')
     })
   })
 })

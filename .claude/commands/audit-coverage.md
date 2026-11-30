@@ -60,7 +60,7 @@ No arguments.
      remind the user that baseline capture must be **manual** (see
      [vrt-spec-guideline](../rules/vrt-spec-guideline.md) "Re-baselining").
    - **No `__snapshots__/` baseline** → suggest
-     `pnpm test:vrt -- --grep "{Name}"` to generate `__snapshots__/*.png`
+     `pnpm test:vrt --grep "{Name}"` to generate `__snapshots__/*.png`
      once, with the "blind update is forbidden" caveat applied.
    - **Barrel export drift** → point at the missing line in
      `src/components/lv1/index.ts` (`export { ... } from './{Name}'`).

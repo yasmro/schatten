@@ -157,12 +157,8 @@ async function main(argv) {
   const port = await findFreePort()
   const name = `schatten-vrt-${process.pid}`
 
-  // Pull progress goes to stderr, which stays visible.
-  const started = spawnSync('docker', dockerRunArgs({ image, version, port, name }), {
-    stdio: ['ignore', 'ignore', 'inherit'],
-  })
-  if (started.status !== 0) process.exit(started.status ?? 1)
-
+  // Registered before `docker run`: a run that fails to start — a port taken
+  // between findFreePort and the bind — still leaves a Created container.
   let removed = false
   const removeContainer = () => {
     if (removed) return
@@ -176,6 +172,12 @@ async function main(argv) {
       process.exit(130)
     })
   }
+
+  // Pull progress goes to stderr, which stays visible.
+  const started = spawnSync('docker', dockerRunArgs({ image, version, port, name }), {
+    stdio: ['ignore', 'ignore', 'inherit'],
+  })
+  if (started.status !== 0) process.exit(started.status ?? 1)
 
   try {
     await waitForServer(port, name)

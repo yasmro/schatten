@@ -1,17 +1,21 @@
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
 import { describe, expect, it } from 'vitest'
+import playwrightConfig from '../../playwright.config'
 import {
   classify,
   comparePngs,
   compareSets,
   countByClass,
+  DEFAULT_LARGE_RATIO,
   failsCheck,
   renderHtml,
   renderMarkdown,
   snapshotKey,
+  THRESHOLD,
 } from '../compare-vrt-baselines.mjs'
 
 // Unit tests for the helpers behind `pnpm vrt:compare`. The class a pair
@@ -189,6 +193,25 @@ describe('reports', () => {
   })
 })
 
+const FIXTURES = join(dirname(fileURLToPath(import.meta.url)), 'fixtures', 'compare-vrt-baselines')
+
+describe('agreement with playwright.config.ts', () => {
+  // The classes and `--check` stand in for the VRT gate, so they must use the
+  // gate's numbers. Lowering the threshold in the config without updating the
+  // script would make `--check` and the classes disagree with the gate.
+  const screenshot = playwrightConfig.expect?.toHaveScreenshot ?? {}
+
+  it('uses the per-pixel tolerance the VRT gate applies', () => {
+    // 0.2 is Playwright's default, used while the config sets none.
+    expect(screenshot.threshold ?? 0.2).toBe(THRESHOLD)
+  })
+
+  it('calls large exactly what the VRT gate fails', () => {
+    expect(screenshot.maxDiffPixelRatio).toBe(DEFAULT_LARGE_RATIO)
+    expect(screenshot.maxDiffPixels).toBeUndefined()
+  })
+})
+
 describe('agreement with Playwright', () => {
   // The classes and `--check` claim to decide what `toHaveScreenshot` would.
   // That holds only while our pixelmatch counts like the copy Playwright
@@ -207,8 +230,10 @@ describe('agreement with Playwright', () => {
     )
     const compare = require(join(core, 'lib/coreBundle.js')).utils.getComparator('image/png')
 
-    const light = readFileSync('src/components/lv1/Separator/__snapshots__/horizontal-light.png')
-    const dark = readFileSync('src/components/lv1/Separator/__snapshots__/horizontal-dark.png')
+    // A copy of the Separator `horizontal` baselines as of #659, kept here so
+    // re-baselining the component cannot change what this test exercises.
+    const light = readFileSync(join(FIXTURES, 'separator-light.png'))
+    const dark = readFileSync(join(FIXTURES, 'separator-dark.png'))
     const playwright = compare(dark, light, { threshold: 0.2, maxDiffPixels: 0 })
     const counted = Number(/(\d+) pixels/.exec(playwright.errorMessage)?.[1])
 

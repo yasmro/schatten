@@ -20,6 +20,11 @@ updates:
         patterns: ["@types/*"]
       tailwind:
         patterns: ["tailwindcss", "@tailwindcss/*"]
+      # @playwright/test decides which Chromium renders every VRT screenshot, so
+      # a bump can move every baseline at once. It gets a PR of its own instead
+      # of riding in dev-minor-patch (api-stability.md, #633).
+      playwright:
+        patterns: ["@playwright/test"]
       prod-minor-patch:
         dependency-type: "production"
         update-types: ["minor", "patch"]

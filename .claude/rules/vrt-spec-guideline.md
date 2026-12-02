@@ -575,7 +575,7 @@ pnpm test:vrt
 pnpm test:vrt:update
 
 # Run specific component
-pnpm test:vrt -- --grep "Button"
+pnpm test:vrt --grep "Button"
 ```
 
 > **Before trusting a local VRT pass, confirm no *other* worktree is

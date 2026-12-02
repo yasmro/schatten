@@ -263,6 +263,7 @@ for the canonical list and rationale. This step pivots on those bumps:
 | `tailwindcss` / `@tailwindcss/vite` | **Storybook/dev path only since #317** — the dist build is Tailwind-free, so a Tailwind bump can no longer move the manifest or `dist/schatten.css`. It still renders every story the component VRT screenshots (stories use Tailwind utilities as layout scaffolding), so a bump can drift component/docs VRT baselines. | `pnpm build:storybook` (builder health) + `pnpm test:vrt`, triage per [vrt-spec-guideline §Bulk re-baseline](../../rules/vrt-spec-guideline.md#re-baselining-updating-snapshots) |
 | `lightningcss` | Compiles `dist/schatten.css` + every `dist/css/<component>.css` (#317). Its output feeds the `CSSApiDist.vrt.spec.ts` baselines **and** is the source `generate-manifest.mjs` parses — a bump can shift both with zero source diff. Exact-pinned; `scripts/__tests__/build-css.test.ts` smoke-pins the output shape first. | `pnpm test --run scripts/__tests__/build-css.test.ts && pnpm build && pnpm check:manifest && pnpm test:vrt:dist` |
 | `vite` | Vite builds the Storybook the VRT specs screenshot against **and** is the Vitest runtime. A major bump can shift font / antialiasing / sub-pixel rendering across the **whole** suite, drifting every `*.png` baseline at once (not one parity story — all of them). It is pinned exact in `package.json`. A Vitest major can also force a Vite major via peer (`vite >= 6` for Vitest 4 — see [#254](https://github.com/yasmro/schatten/issues/254)), so check `vite` whenever `vitest` bumps too. | `pnpm build:storybook` (builder health) + full `pnpm test:vrt`, then triage per [vrt-spec-guideline §Bulk re-baseline](../../rules/vrt-spec-guideline.md#re-baselining-updating-snapshots) |
+| `@playwright/test` | Sets the Chromium every VRT screenshot is rendered by — the one `playwright install` fetches on the CI runner, and the Docker image tag after #633. A bump can shift font rasterization / antialiasing across the **whole** suite with zero source diff. Pinned exact; Dependabot opens it alone (`playwright` group). | full `pnpm test:vrt`; for a suite-wide drift, re-capture with `--update-snapshots=all` and sort the pairs with `pnpm vrt:compare` before reviewing them (#633 §3.3) |
 | `@storybook/addon-a11y` | Not a visual-contract dependency — it guards the a11y tooling. Two of its behaviours are load-bearing and no test exercises the addon itself: (1) its automatic per-render axe run stops only on `test: 'off'` or `globals.a11y.manual`, and when it runs it races the Playwright axe scan (#346); (2) its panel hides the scan button on `test: 'off'`, which is why the repo uses manual mode. A bump that changes either moves silently. See [storybook-guideline §a11y](../../rules/storybook-guideline.md#a11y-addon-a11y). | `pnpm test --run src/docs/StorybookA11y.drift.test.ts` (our config), then re-read the two addon conditions and open the Accessibility panel once (addon behaviour) |
 
 > **Type-surface detection for any `@radix-ui/*` bump (since #156).** The
@@ -295,11 +296,12 @@ node -e "
     'vite':          ['dependencies', 'peerDependencies', 'devDependencies'],
     'vitest':        ['dependencies', 'peerDependencies', 'devDependencies'],
     '@storybook/addon-a11y': ['dependencies', 'peerDependencies', 'devDependencies'],
+    '@playwright/test': ['dependencies', 'peerDependencies', 'devDependencies'],
   };
   const findRadix = (deps) =>
     Object.entries(deps || {}).filter(([k]) => k.startsWith('@radix-ui/'));
 
-  for (const family of ['lucide-react', 'tailwindcss', 'lightningcss', 'vite', 'vitest', '@storybook/addon-a11y']) {
+  for (const family of ['lucide-react', 'tailwindcss', 'lightningcss', 'vite', 'vitest', '@storybook/addon-a11y', '@playwright/test']) {
     for (const slot of families[family]) {
       const a = (last[slot] || {})[family];
       const b = (head[slot] || {})[family];
@@ -358,6 +360,13 @@ pnpm build && pnpm check:manifest
 #   full VRT and triage diffs category-by-category (NEVER a blanket
 #   test:vrt:update) per vrt-spec-guideline §Bulk re-baseline.
 pnpm build:storybook && pnpm test:vrt
+
+# If @playwright/test bumped:
+#   It sets the Chromium every screenshot is rendered by, so a bump can drift
+#   EVERY *.png baseline at once, like vite. Run the full VRT; if most specs
+#   fail, re-capture with --update-snapshots=all and sort the pairs with
+#   vrt:compare before looking at them (#633 §3.3), never a blanket update.
+pnpm test:vrt
 
 # If @storybook/addon-a11y bumped:
 #   Our config is pinned by a unit test; the addon's behaviour is not. Re-read

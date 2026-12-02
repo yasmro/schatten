@@ -186,7 +186,7 @@ commit するのが原則。手順:
    unit test の方が堅牢で VRT は不要(`vrt-spec-guideline` の "docs story の VRT"
    節)。不要なら spec を置かない。
 2. **要るなら baseline をローカル生成して commit する。** このリポの VRT は
-   macOS runner。生成前に **既存 spec を 1 本 `pnpm test:vrt -- --grep <既存>`
+   macOS runner。生成前に **既存 spec を 1 本 `pnpm test:vrt --grep <既存>`
    で committed baseline に対して pass させ、local↔CI のレンダリング一致を実証**
    してから、対象 spec のみ `npx playwright test <path> --update-snapshots` で
    生成 → **生成 PNG を目視確認** → commit。`lsof -ti:6006` で他 worktree の

@@ -27,6 +27,7 @@ coverage/
 test-results/
 playwright-report/
 .review-shots/
+.vrt-compare/
 
 # Misc
 *.local

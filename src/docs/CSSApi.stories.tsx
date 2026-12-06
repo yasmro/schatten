@@ -111,7 +111,8 @@ const ChromeStyles = () => (
       color: var(--color-foreground-muted);
     }
     .cssapi-doc__attr-name {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
+      font-variant-ligatures: none;
       font-size: 0.75rem;
     }
     .cssapi-doc__code {
@@ -140,7 +141,8 @@ const ChromeStyles = () => (
     .cssapi-doc__col-wide   { width: 18rem; }
     .cssapi-doc__col-form   { width: 20rem; }
     .cssapi-doc__label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
+      font-variant-ligatures: none;
       font-size: 0.75rem;
       color: var(--color-foreground-muted);
     }

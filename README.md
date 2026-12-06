@@ -750,8 +750,9 @@ Both forms are supported and stable.
 ### Fonts
 
 Schatten's brand font stacks ship as the **live defaults** of
-`--font-sans` (`"Hanken Grotesk", "LINE Seed JP", …`) and `--font-serif`
-(`"EB Garamond", "Noto Serif JP", …`), but the package does **not** bundle
+`--font-sans` (`"Hanken Grotesk", "LINE Seed JP", …`), `--font-serif`
+(`"EB Garamond", "Noto Serif JP", …`) and `--font-mono`
+(`"Fira Code", "M PLUS 1 Code", …`), but the package does **not** bundle
 any font files. The contract is **load-to-activate**: load the faces
 yourself and every component picks them up automatically; don't load them
 and normal `font-family` matching falls through to the system stack at the
@@ -773,6 +774,23 @@ end of each variable — nothing breaks either way.
 `--font-serif` is consumed by `<Text family="serif">`; if you use it, also
 load EB Garamond + Noto Serif JP (weights 400/500/600/700 — the heading
 roles use semibold/bold).
+
+`--font-mono` is used by `<code>`, `<kbd>`, `<samp>` and `<pre>`. To get the
+brand mono, load Fira Code + M PLUS 1 Code (weights 400/500/600/700):
+
+```html
+<!-- e.g. Google Fonts — mono (code). Both faces are variable, so 400–700
+     covers every weight the tokens use. -->
+<link
+  href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..700&family=M+PLUS+1+Code:wght@400..700&display=swap"
+  rel="stylesheet"
+/>
+```
+
+Fira Code is 0.6em wide and CJK glyphs are 1em, so mixed Japanese and Latin
+text lines up at 3:5, not 1:2. Fira Code also joins pairs such as `=>` into
+one glyph; add `font-variant-ligatures: none` to your code styles if you
+don't want that.
 
 To swap in your own brand font — or to keep the system stack even with
 the brand faces present — declare an unlayered override (Schatten's

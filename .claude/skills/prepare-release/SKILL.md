@@ -264,6 +264,7 @@ for the canonical list and rationale. This step pivots on those bumps:
 | `lightningcss` | Compiles `dist/schatten.css` + every `dist/css/<component>.css` (#317). Its output feeds the `CSSApiDist.vrt.spec.ts` baselines **and** is the source `generate-manifest.mjs` parses — a bump can shift both with zero source diff. Exact-pinned; `scripts/__tests__/build-css.test.ts` smoke-pins the output shape first. | `pnpm test --run scripts/__tests__/build-css.test.ts && pnpm build && pnpm check:manifest && pnpm test:vrt:dist` |
 | `vite` | Vite builds the Storybook the VRT specs screenshot against **and** is the Vitest runtime. A major bump can shift font / antialiasing / sub-pixel rendering across the **whole** suite, drifting every `*.png` baseline at once (not one parity story — all of them). It is pinned exact in `package.json`. A Vitest major can also force a Vite major via peer (`vite >= 6` for Vitest 4 — see [#254](https://github.com/yasmro/schatten/issues/254)), so check `vite` whenever `vitest` bumps too. | `pnpm build:storybook` (builder health) + full `pnpm test:vrt`, then triage per [vrt-spec-guideline §Bulk re-baseline](../../rules/vrt-spec-guideline.md#re-baselining-updating-snapshots) |
 | `@playwright/test` | Sets the Chromium every VRT screenshot is rendered by — the one `playwright install` fetches on the CI runner, and the Docker image tag after #633. A bump can shift font rasterization / antialiasing across the **whole** suite with zero source diff. Pinned exact; Dependabot opens it alone (`playwright` group). | full `pnpm test:vrt`; for a suite-wide drift, re-capture with `--update-snapshots=all` and sort the pairs with `pnpm vrt:compare` before reviewing them (#633 §3.3) |
+| `@fontsource/*` | The font files Storybook and the dist `setContent` pages draw every VRT screenshot with ([`brandFonts.css`](../../../src/docs/__fixtures__/brandFonts.css), #644). A bump can change glyph outlines or metrics and move every baseline with text, with zero source diff. Not shipped to consumers. Pinned exact; Dependabot opens them alone (`fontsource` group). | full `pnpm test:vrt` + `pnpm test:vrt:dist`; triage per [vrt-spec-guideline §Bulk re-baseline](../../rules/vrt-spec-guideline.md#re-baselining-updating-snapshots) |
 | `@storybook/addon-a11y` | Not a visual-contract dependency — it guards the a11y tooling. Two of its behaviours are load-bearing and no test exercises the addon itself: (1) its automatic per-render axe run stops only on `test: 'off'` or `globals.a11y.manual`, and when it runs it races the Playwright axe scan (#346); (2) its panel hides the scan button on `test: 'off'`, which is why the repo uses manual mode. A bump that changes either moves silently. See [storybook-guideline §a11y](../../rules/storybook-guideline.md#a11y-addon-a11y). | `pnpm test --run src/docs/StorybookA11y.drift.test.ts` (our config), then re-read the two addon conditions and open the Accessibility panel once (addon behaviour) |
 
 > **Type-surface detection for any `@radix-ui/*` bump (since #156).** The
@@ -308,6 +309,21 @@ node -e "
       if (a && b && a !== b) console.log(\`BUMP \${family} \${slot}: \${a} → \${b}\`);
       if (!a && b)           console.log(\`ADDED \${family} \${slot}: \${b}\`);
       if (a && !b)           console.log(\`REMOVED \${family} \${slot}: \${a}\`);
+    }
+  }
+  // @fontsource/* is a prefix family like @radix-ui/* (#644).
+  const findFontsource = (deps) =>
+    Object.entries(deps || {}).filter(([k]) => k.startsWith('@fontsource/'));
+  for (const slot of families.radix) {
+    const aMap = Object.fromEntries(findFontsource(last[slot]));
+    const bMap = Object.fromEntries(findFontsource(head[slot]));
+    for (const k of new Set([...Object.keys(aMap), ...Object.keys(bMap)])) {
+      if (aMap[k] && bMap[k] && aMap[k] !== bMap[k])
+        console.log(\`BUMP \${k} \${slot}: \${aMap[k]} → \${bMap[k]}\`);
+      if (!aMap[k] && bMap[k])
+        console.log(\`ADDED \${k} \${slot}: \${bMap[k]}\`);
+      if (aMap[k] && !bMap[k])
+        console.log(\`REMOVED \${k} \${slot}: \${aMap[k]}\`);
     }
   }
   for (const slot of families.radix) {
@@ -367,6 +383,12 @@ pnpm build:storybook && pnpm test:vrt
 #   fail, re-capture with --update-snapshots=all and sort the pairs with
 #   vrt:compare before looking at them (#633 §3.3), never a blanket update.
 pnpm test:vrt
+
+# If an @fontsource/* package bumped (or was added):
+#   The font files every VRT screenshot is drawn with (brandFonts.css, #644),
+#   so a bump can move every baseline with text. Run both suites and triage
+#   per vrt-spec-guideline §Bulk re-baseline, never a blanket update.
+pnpm test:vrt && pnpm test:vrt:dist
 
 # If @storybook/addon-a11y bumped:
 #   Our config is pinned by a unit test; the addon's behaviour is not. Re-read

@@ -69,6 +69,24 @@ importers:
       '@changesets/cli':
         specifier: ^3.0.3
         version: 3.0.3
+      '@fontsource/eb-garamond':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/fira-code':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/hanken-grotesk':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource/line-seed-jp':
+        specifier: 5.3.3
+        version: 5.3.3
+      '@fontsource/m-plus-1-code':
+        specifier: 5.3.2
+        version: 5.3.2
+      '@fontsource/noto-serif-jp':
+        specifier: 5.3.2
+        version: 5.3.2
       '@playwright/test':
         specifier: 1.65.1
         version: 1.65.1
@@ -661,6 +679,24 @@ packages:
 
   '@floating-ui/utils@0.2.12':
     resolution: {integrity: sha512-HpCo8tmWzLVad5s2d19EhAz5zqrrQ6s69qd6moPMQvkOuSwDT1YgRfWSVuc4ennqrgv3OHppiOGMQ7oC13yIww==}
+
+  '@fontsource/eb-garamond@5.3.1':
+    resolution: {integrity: sha512-rKimc2/mIGE1pYiEr9AlORAUh53rpw1xFcbE98BDNnFo8b8J6mofOwxO+fdtTxmCQEX2Kj6JI5vRCMAhLZjdog==}
+
+  '@fontsource/fira-code@5.3.1':
+    resolution: {integrity: sha512-8wNl/W7XnXCLCK7NP53+Va3MMfiyrynTX9Zqx08U3GRYmVpZgXM5lCFdFM/9cfsHJ/b8tIpSVzKnch502O7cBQ==}
+
+  '@fontsource/hanken-grotesk@5.3.1':
+    resolution: {integrity: sha512-y52alRCQgLPrl7ugQZd7COvLfp4oSzgKJtKE/7Gry3gGQa2dsK1yrsHPGQvI3n2aFS83AZSg/kLyhfg/TTZyhQ==}
+
+  '@fontsource/line-seed-jp@5.3.3':
+    resolution: {integrity: sha512-OivTLcqGk27Pmr51bG1mKn+Iig/SzjgJKTaH3yV7QbG29VKIwq0wFNdOGEOOuJAWH1DajwHmgcG5kOWrwlXZ6g==}
+
+  '@fontsource/m-plus-1-code@5.3.2':
+    resolution: {integrity: sha512-q6N2KnhBuRvCUeSb5eNM2yLLgrJDXK1ctZVXG0po6gcMcXyii1kCeRAlU9bn3CiDelpGxn4vIKSbB4U0M9OSbw==}
+
+  '@fontsource/noto-serif-jp@5.3.2':
+    resolution: {integrity: sha512-vlykINRu2R4UgPfbf/Mh5KtgV+QWsAy6C0hMnLweIJdBAk05N5kim/MWG25R4TJRMbIDW03wQ+kKl/OyiX2L4Q==}
 
   '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0':
     resolution: {integrity: sha512-qvsTEwEFefhdirGOPnu9Wp6ChfIwy2dBCRuETU3uE+4cC+PFoxMSiiEhxk4lOluA34eARHA0OxqsEUYDqRMgeQ==}
@@ -3810,6 +3846,18 @@ snapshots:
       react-dom: 19.2.8(react@19.2.8)
 
   '@floating-ui/utils@0.2.12': {}
+
+  '@fontsource/eb-garamond@5.3.1': {}
+
+  '@fontsource/fira-code@5.3.1': {}
+
+  '@fontsource/hanken-grotesk@5.3.1': {}
+
+  '@fontsource/line-seed-jp@5.3.3': {}
+
+  '@fontsource/m-plus-1-code@5.3.2': {}
+
+  '@fontsource/noto-serif-jp@5.3.2': {}
 
   '@joshwooding/vite-plugin-react-docgen-typescript@0.7.0(typescript@5.9.3)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:

@@ -1,0 +1,62 @@
+/*
+ * Brand fonts for Storybook and the VRT, served from `@fontsource` packages
+ * instead of Google Fonts (#644).
+ *
+ * The files come from `node_modules`, so every render uses the same font
+ * data, and a font only changes in a PR that bumps a package. Google Fonts
+ * once served Noto Serif JP glyphs that differed for a single capture (#633).
+ *
+ * Loaded by `.storybook/preview.tsx`, and read line by line by
+ * `CSSApiDist.vrt.spec.ts` for its `setContent` pages, so keep one plain
+ * `@import` per line. Consumers still load their fonts themselves (README
+ * "Fonts"); nothing here ships.
+ *
+ * Weights are the ones the tokens use (`--font-normal` … `--font-bold`).
+ * LINE Seed JP has no 500 / 600, so those resolve to 400 / 700.
+ */
+
+/* sans — Hanken Grotesk + LINE Seed JP */
+@import "@fontsource/hanken-grotesk/400.css";
+@import "@fontsource/hanken-grotesk/500.css";
+@import "@fontsource/hanken-grotesk/600.css";
+@import "@fontsource/hanken-grotesk/700.css";
+@import "@fontsource/hanken-grotesk/400-italic.css";
+@import "@fontsource/hanken-grotesk/500-italic.css";
+@import "@fontsource/hanken-grotesk/600-italic.css";
+@import "@fontsource/hanken-grotesk/700-italic.css";
+@import "@fontsource/line-seed-jp/400.css";
+@import "@fontsource/line-seed-jp/700.css";
+
+/* serif — EB Garamond + Noto Serif JP */
+@import "@fontsource/eb-garamond/400.css";
+@import "@fontsource/eb-garamond/500.css";
+@import "@fontsource/eb-garamond/600.css";
+@import "@fontsource/eb-garamond/700.css";
+@import "@fontsource/eb-garamond/400-italic.css";
+@import "@fontsource/noto-serif-jp/400.css";
+@import "@fontsource/noto-serif-jp/500.css";
+@import "@fontsource/noto-serif-jp/600.css";
+@import "@fontsource/noto-serif-jp/700.css";
+
+/* mono — Fira Code + M PLUS 1 Code */
+@import "@fontsource/fira-code/400.css";
+@import "@fontsource/fira-code/500.css";
+@import "@fontsource/fira-code/600.css";
+@import "@fontsource/fira-code/700.css";
+@import "@fontsource/m-plus-1-code/400.css";
+@import "@fontsource/m-plus-1-code/500.css";
+@import "@fontsource/m-plus-1-code/600.css";
+@import "@fontsource/m-plus-1-code/700.css";
+
+/*
+ * Fira Code draws `=>` / `!=` and similar pairs as one glyph. The docs show
+ * code to copy, so every character keeps its own glyph. Storybook only: the
+ * published `--font-mono` leaves ligatures to the consumer.
+ */
+code,
+kbd,
+samp,
+pre,
+.font-mono {
+  font-variant-ligatures: none;
+}

@@ -50,7 +50,7 @@ const BRAND_FONTS_CSS = resolve('src/docs/__fixtures__/brandFonts.css')
 const FONT_ORIGIN = 'http://brand-fonts.invalid'
 
 function readBrandFontsCss(): string {
-  return readFileSync(BRAND_FONTS_CSS, 'utf8').replace(
+  const css = readFileSync(BRAND_FONTS_CSS, 'utf8').replace(
     /^@import "(@fontsource\/[^/]+)\/([^"]+)";$/gm,
     (_, pkg: string, file: string) =>
       readFileSync(resolve('node_modules', pkg, file), 'utf8').replaceAll(
@@ -58,6 +58,42 @@ function readBrandFontsCss(): string {
         `url(${FONT_ORIGIN}/${pkg}/files/`,
       ),
   )
+  // An `@import` the pattern above did not inline would stay in the page and
+  // fail to load without an error, so the text would fall back to the OS fonts.
+  const leftover = css.match(/^\s*@import\b.*$/m)
+  if (leftover) {
+    throw new Error(
+      `brandFonts.css: could not inline \`${leftover[0].trim()}\`. Write each font as \`@import "@fontsource/<package>/<file>.css";\` on its own line.`,
+    )
+  }
+  return css
+}
+
+/**
+ * One family per brand stack, with a character from the subset it must
+ * cover. `document.fonts.load()` rejects when a file fails to load and
+ * returns no faces when none matches, so either way the test fails instead
+ * of capturing the OS fallback.
+ */
+const BRAND_FONT_PROBES = [
+  { font: '400 16px "Hanken Grotesk"', text: 'a' },
+  { font: '400 16px "LINE Seed JP"', text: 'あ' },
+  { font: '400 16px "EB Garamond"', text: 'a' },
+  { font: '400 16px "Noto Serif JP"', text: 'あ' },
+  { font: '400 16px "Fira Code"', text: 'a' },
+  { font: '400 16px "M PLUS 1 Code"', text: 'あ' },
+]
+
+async function expectBrandFontsLoaded(page: import('@playwright/test').Page) {
+  const missing = await page.evaluate(async (probes) => {
+    const results = await Promise.all(
+      probes.map(async ({ font, text }) =>
+        (await document.fonts.load(font, text)).length > 0 ? null : font,
+      ),
+    )
+    return results.filter((font) => font !== null)
+  }, BRAND_FONT_PROBES)
+  expect(missing, 'brand fonts that did not load').toEqual([])
 }
 
 const brandFontsCss = readBrandFontsCss()
@@ -117,11 +153,12 @@ function buildHtml(theme: 'light' | 'dark', cssBlocks: string[], body: string): 
 const themes = ['light', 'dark'] as const
 
 /**
- * Wait for the brand fonts, then pause animations + transitions so
+ * Check that the brand fonts load, wait for them, then pause animations + transitions so
  * portal-mounted Tooltip / Dialog / Toast / Spinner / Select keyframes
  * settle deterministically. Same snippet as `CSSApi.vrt.spec.ts`.
  */
 async function pauseAnimations(page: import('@playwright/test').Page) {
+  await expectBrandFontsLoaded(page)
   await page.evaluate(() => document.fonts.ready)
   await page.addStyleTag({
     content: `

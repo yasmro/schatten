@@ -8,8 +8,11 @@
  *
  * Loaded by `.storybook/preview.tsx`, and read line by line by
  * `CSSApiDist.vrt.spec.ts` for its `setContent` pages, so keep one plain
- * `@import` per line. Consumers still load their fonts themselves (README
- * "Fonts"); nothing here ships.
+ * `@import "<package>/<file>.css";` per line — the spec throws on any other
+ * form. Put nothing but fonts here: the dist pages must look the way a
+ * consumer of the dist CSS sees them, so docs-only styles go in
+ * `.storybook/docs-code.css`. Consumers still load their fonts themselves
+ * (README "Fonts"); nothing here ships.
  *
  * Weights are the ones the tokens use (`--font-normal` … `--font-bold`).
  * LINE Seed JP has no 500 / 600, so those resolve to 400 / 700.
@@ -47,16 +50,3 @@
 @import "@fontsource/m-plus-1-code/500.css";
 @import "@fontsource/m-plus-1-code/600.css";
 @import "@fontsource/m-plus-1-code/700.css";
-
-/*
- * Fira Code draws `=>` / `!=` and similar pairs as one glyph. The docs show
- * code to copy, so every character keeps its own glyph. Storybook only: the
- * published `--font-mono` leaves ligatures to the consumer.
- */
-code,
-kbd,
-samp,
-pre,
-.font-mono {
-  font-variant-ligatures: none;
-}

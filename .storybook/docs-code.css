@@ -1,0 +1,16 @@
+/*
+ * Fira Code draws `=>` / `!=` and similar pairs as one glyph. The docs show
+ * code to copy, so every character keeps its own glyph (#644).
+ *
+ * Storybook only, and kept out of `brandFonts.css` on purpose:
+ * `CSSApiDist.vrt.spec.ts` inlines that file into its pages, which must show
+ * what a consumer of the dist CSS sees — and the published `--font-mono`
+ * leaves ligatures to the consumer.
+ */
+code,
+kbd,
+samp,
+pre,
+.font-mono {
+  font-variant-ligatures: none;
+}

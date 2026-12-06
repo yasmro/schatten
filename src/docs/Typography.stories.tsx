@@ -150,7 +150,8 @@ export const Typography: Story = {
             Monospace for code and technical content. Consumers must load Fira Code + M PLUS 1 Code
             themselves (e.g. Google Fonts); otherwise it falls back to the system mono stack. Load
             weights <code>400 / 500 / 600 / 700</code>. Fira Code is 0.6em wide and CJK glyphs are
-            1em, so a half-width to full-width ratio is 3:5, not 1:2. Fira Code joins pairs such as{' '}
+            1em; after the cap-height compensation below they render at about 0.61em and 0.96em, so
+            a full-width glyph is about 1.57 half-widths, not 2. Fira Code joins pairs such as{' '}
             <code>=&gt;</code> into one glyph; these docs turn that off with{' '}
             <code>font-variant-ligatures: none</code>.
           </p>

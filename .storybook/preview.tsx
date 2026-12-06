@@ -3,6 +3,8 @@ import { useEffect } from 'react'
 
 // Brand fonts from `@fontsource`, not Google Fonts — see brandFonts.css (#644).
 import '../src/docs/__fixtures__/brandFonts.css'
+// Docs code keeps one glyph per character — see docs-code.css (#644).
+import './docs-code.css'
 // Import Tailwind + design tokens + themes
 import '../src/styles/globals.css'
 

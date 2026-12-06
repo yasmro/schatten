@@ -787,10 +787,17 @@ brand mono, load Fira Code + M PLUS 1 Code (weights 400/500/600/700):
 />
 ```
 
-Fira Code is 0.6em wide and CJK glyphs are 1em, so mixed Japanese and Latin
-text lines up at 3:5, not 1:2. Fira Code also joins pairs such as `=>` into
-one glyph; add `font-variant-ligatures: none` to your code styles if you
-don't want that.
+Fira Code is 0.6em wide and CJK glyphs are 1em. The body reset
+(`font-size-adjust: cap-height 0.7`, see "JP/EN size compensation" in the
+Typography docs) then scales each face to the same cap height, so they render
+at about 0.61em and 0.96em: a full-width glyph is about 1.57 half-widths, not
+2, and mixed Japanese and Latin lines do not line up in columns. With
+`--st-font-size-adjust: none` the ratio is 3:5. Fira Code also joins pairs
+such as `=>` into one glyph; add `font-variant-ligatures: none` to your code
+styles if you don't want that.
+
+The stack also picks up a Fira Code installed on the reader's own machine,
+even if your app loads no fonts.
 
 To swap in your own brand font — or to keep the system stack even with
 the brand faces present — declare an unlayered override (Schatten's

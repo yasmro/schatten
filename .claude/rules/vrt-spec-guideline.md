@@ -816,32 +816,32 @@ The category-by-category triage is what saved #277 from shipping the
 preflight bug ─ the new baselines for `dist-schatten-css-*` would
 have looked "almost right" without that triage. Don't shortcut it.
 
-### Mono text is pinned to Menlo under automation (#581)
+### Fonts come from `@fontsource`, not the OS or Google Fonts (#644)
 
-`--font-mono` reads `ui-monospace, SFMono-Regular, "SF Mono", Menlo, …`.
-Chromium treats `ui-monospace` as an ordinary family name and finds nothing, so
-the stack moves on: to SF Mono where Apple's optional SF Mono package
-(`com.apple.pkg.SFMonoFonts`) is installed, and to Menlo everywhere else on
-macOS. The baselines match Menlo. SF Mono's line box is taller at small sizes,
-so on a Mac with the package every row of mono text pushed a local render off
-its baseline: 24 failures, including +21px on `CSS API / reference`. The cause
-is that package, not the macOS version.
+Every brand face — sans, serif and mono — is loaded from an `@fontsource`
+package listed in
+[`brandFonts.css`](../../src/docs/__fixtures__/brandFonts.css).
+`.storybook/preview.tsx` imports it, and `CSSApiDist.vrt.spec.ts` inlines it
+into its `setContent` pages and serves the files from `node_modules` through
+`page.route`. A new spec that renders outside both paths must load it the same
+way, or its text falls back to the OS fonts.
 
-[`vrtFontPin.ts`](../../src/docs/__fixtures__/vrtFontPin.ts) defines a face named
-`ui-monospace` that points at Menlo, so the first name in the stack matches. It
-applies only under automation: `.storybook/preview.tsx` adds it when
-`navigator.webdriver` is set, which covers `pnpm review:shots` as well as VRT,
-and `CSSApiDist.vrt.spec.ts` adds it to its `setContent` page. The public token
-and what people see in Storybook don't change. A new spec that renders outside
-both paths must add `vrtFontPinCss` itself.
+Two failures led here. Before #644, `--font-mono` named only OS fonts
+(`ui-monospace, SFMono-Regular, "SF Mono", Menlo, …`), and Chromium resolved it
+to SF Mono on a Mac with Apple's optional SF Mono package and to Menlo
+elsewhere: 24 local failures, +21px on `CSS API / reference` (#581). Then,
+while Storybook still loaded Google Fonts, one capture got different Noto
+Serif JP glyphs from the same commit (#633). With the files in `node_modules`,
+the font data only changes in a PR that bumps a package — which is why
+`@fontsource` has its own Dependabot group and a row in
+[api-stability.md §Visual-contract-affecting dependencies](api-stability.md#visual-contract-affecting-dependencies).
 
-It works in Chromium only, which is the only browser that takes screenshots.
-WebKit reads `ui-monospace` as a keyword and ignores the face, and the Playwright
-WebKit project runs interaction specs only.
+Each mono stack names a CJK face (`"Fira Code", "M PLUS 1 Code", …`), as sans
+and serif do. A Latin-only stack would send Japanese text to the OS fonts
+again.
 
 If a local run drifts on text rows only, check which font actually rendered
-(CDP `CSS.getPlatformFontsForNode` on an element using the **whole** stack, since
-`ui-monospace` alone reports a fallback) before suspecting your change.
+(CDP `CSS.getPlatformFontsForNode`) before suspecting your change.
 
 ## Snapshot Naming
 

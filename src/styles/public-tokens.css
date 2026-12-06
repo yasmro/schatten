@@ -27,8 +27,8 @@
  * (unlayered beats layered), so these rows exist to mark the variable as
  * public, not to define its value. The exceptions are load-bearing REAL
  * definitions with no unlayered counterpart:
- *   - `--font-sans` / `--font-serif` carry the brand stacks (mirroring the
- *     Storybook-only `@theme` registration in
+ *   - `--font-sans` / `--font-serif` / `--font-mono` (mono since #644) carry
+ *     the brand stacks (mirroring the Storybook-only `@theme` registration in
  *     `src/themes/default/fonts.css`) and are the LIVE dist defaults —
  *     load-to-activate: a consumer who loads the faces gets the brand
  *     rendering, one who doesn't falls through to the system fallback at
@@ -61,7 +61,7 @@
   :host {
     --font-sans: "Hanken Grotesk", "LINE Seed JP", var(--font-sans-fallback);
     --font-serif: "EB Garamond", "Noto Serif JP", var(--font-serif-fallback);
-    --font-mono: var(--font-mono-fallback);
+    --font-mono: "Fira Code", "M PLUS 1 Code", var(--font-mono-fallback);
     --text-xs: 0.75rem;
     --text-sm: 0.875rem;
     --text-base: 1rem;

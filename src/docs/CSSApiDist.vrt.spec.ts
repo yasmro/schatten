@@ -6,7 +6,6 @@ import { expect, test } from '@playwright/test'
 // `*.css` side-effect imports that the lv1 React layer brings in.
 // See `cssApiSamples.html.ts` header for the full rationale.
 import { dialogFooterHtml, fixtureChromeCss, vanillaHtml } from './__fixtures__/cssApiSamples.html'
-import { vrtFontPinCss } from './__fixtures__/vrtFontPin'
 
 /*
  * Dist-artifact VRT for the framework-agnostic CSS surface.
@@ -41,6 +40,73 @@ const DIST_TOKENS = [
 ]
 const DIST_DEFAULT_THEME = resolve('dist/themes/default/index.css')
 
+/*
+ * The brand fonts Storybook loads (`brandFonts.css`, #644), served to the
+ * `setContent` pages from `node_modules`. A `setContent` page has no URL to
+ * resolve the packages' relative `./files/…` against, so each `@import` is
+ * inlined and its URLs point at a made-up origin that `page.route` answers.
+ */
+const BRAND_FONTS_CSS = resolve('src/docs/__fixtures__/brandFonts.css')
+const FONT_ORIGIN = 'http://brand-fonts.invalid'
+
+function readBrandFontsCss(): string {
+  const css = readFileSync(BRAND_FONTS_CSS, 'utf8').replace(
+    /^@import "(@fontsource\/[^/]+)\/([^"]+)";$/gm,
+    (_, pkg: string, file: string) =>
+      readFileSync(resolve('node_modules', pkg, file), 'utf8').replaceAll(
+        'url(./files/',
+        `url(${FONT_ORIGIN}/${pkg}/files/`,
+      ),
+  )
+  // An `@import` the pattern above did not inline would stay in the page and
+  // fail to load without an error, so the text would fall back to the OS fonts.
+  const leftover = css.match(/^\s*@import\b.*$/m)
+  if (leftover) {
+    throw new Error(
+      `brandFonts.css: could not inline \`${leftover[0].trim()}\`. Write each font as \`@import "@fontsource/<package>/<file>.css";\` on its own line.`,
+    )
+  }
+  return css
+}
+
+/**
+ * One family per brand stack, with a character from the subset it must
+ * cover. `document.fonts.load()` rejects when a file fails to load and
+ * returns no faces when none matches, so either way the test fails instead
+ * of capturing the OS fallback.
+ */
+const BRAND_FONT_PROBES = [
+  { font: '400 16px "Hanken Grotesk"', text: 'a' },
+  { font: '400 16px "LINE Seed JP"', text: 'あ' },
+  { font: '400 16px "EB Garamond"', text: 'a' },
+  { font: '400 16px "Noto Serif JP"', text: 'あ' },
+  { font: '400 16px "Fira Code"', text: 'a' },
+  { font: '400 16px "M PLUS 1 Code"', text: 'あ' },
+]
+
+async function expectBrandFontsLoaded(page: import('@playwright/test').Page) {
+  const missing = await page.evaluate(async (probes) => {
+    const results = await Promise.all(
+      probes.map(async ({ font, text }) =>
+        (await document.fonts.load(font, text)).length > 0 ? null : font,
+      ),
+    )
+    return results.filter((font) => font !== null)
+  }, BRAND_FONT_PROBES)
+  expect(missing, 'brand fonts that did not load').toEqual([])
+}
+
+const brandFontsCss = readBrandFontsCss()
+
+test.beforeEach(async ({ page }) => {
+  await page.route(`${FONT_ORIGIN}/**`, (route) =>
+    route.fulfill({
+      path: resolve('node_modules', new URL(route.request().url()).pathname.slice(1)),
+      headers: { 'Access-Control-Allow-Origin': '*' },
+    }),
+  )
+})
+
 /**
  * Read a CSS file from disk. Throws a friendly error if the dist file
  * is missing — usually means `pnpm build` was skipped before running
@@ -65,7 +131,8 @@ function readCss(absPath: string): string {
  *
  * The fixture chrome `<style>` is included so the layout grid renders
  * identically to the parity-comparison story; it has the
- * `.cssapi-fixture__*` prefix and never collides with `.st-*`.
+ * `.cssapi-fixture__*` prefix and never collides with `.st-*`. The brand
+ * fonts make the page render text the way Storybook does.
  */
 function buildHtml(theme: 'light' | 'dark', cssBlocks: string[], body: string): string {
   return `<!DOCTYPE html>
@@ -75,7 +142,7 @@ function buildHtml(theme: 'light' | 'dark', cssBlocks: string[], body: string): 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <style>${cssBlocks.join('\n')}</style>
     <style>${fixtureChromeCss}</style>
-    <style>${vrtFontPinCss}</style>
+    <style>${brandFontsCss}</style>
   </head>
   <body>
     <div class="cssapi-fixture">${body}</div>
@@ -86,11 +153,13 @@ function buildHtml(theme: 'light' | 'dark', cssBlocks: string[], body: string): 
 const themes = ['light', 'dark'] as const
 
 /**
- * Pause animations + transitions so portal-mounted Tooltip / Dialog /
- * Toast / Spinner / Select keyframes settle deterministically. Same
- * snippet as `CSSApi.vrt.spec.ts`.
+ * Check that the brand fonts load, wait for them, then pause animations + transitions so
+ * portal-mounted Tooltip / Dialog / Toast / Spinner / Select keyframes
+ * settle deterministically. Same snippet as `CSSApi.vrt.spec.ts`.
  */
 async function pauseAnimations(page: import('@playwright/test').Page) {
+  await expectBrandFontsLoaded(page)
+  await page.evaluate(() => document.fonts.ready)
   await page.addStyleTag({
     content: `
       *, *::before, *::after {

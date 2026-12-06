@@ -1,16 +1,12 @@
 import type { Preview } from '@storybook/react-vite'
 import { useEffect } from 'react'
 
-import { vrtFontPinCss } from '../src/docs/__fixtures__/vrtFontPin'
+// Brand fonts from `@fontsource`, not Google Fonts — see brandFonts.css (#644).
+import '../src/docs/__fixtures__/brandFonts.css'
+// Docs code keeps one glyph per character — see docs-code.css (#644).
+import './docs-code.css'
 // Import Tailwind + design tokens + themes
 import '../src/styles/globals.css'
-
-// Automation only — see vrtFontPin.ts. Human viewers keep their system font.
-if (navigator.webdriver) {
-  const style = document.createElement('style')
-  style.textContent = vrtFontPinCss
-  document.head.append(style)
-}
 
 // `STORYBOOK_CHANNEL` is injected by `.github/workflows/deploy-storybook.yml`:
 // the `develop` build (published at /schatten/next/) sets it to `next`, the

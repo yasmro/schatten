@@ -112,9 +112,9 @@ Schatten の品質とは次の2つがそろっていることを言う。
 | 3・4・5 | `vrt` のジョブは必須チェックではないので、スクリーンショットや操作テストが失敗しても PR をマージできる | #633 で必須チェックに入れると決めた。VRT を Docker の中のブラウザで撮るように移した後に入れる |
 | 6 | `manifest` のジョブは必須チェックではないので、公開 API の変化に気づかないままマージできる | 必須チェックに入れる。メンテナーが repo の ruleset で設定する |
 | 6 | `changeset` のジョブは必須チェックではないので、changeset のない PR をマージできる | 必須チェックにしない。changeset が要らない PR もあるので、要るかどうかはレビューで判断する |
-| 7 | Special のテーマが、許された CSS 変数だけを上書きしているかを確かめていない。`scripts/check-theme-allowlist.mjs` は中身のない仮置きで、CI からも呼ばれていない | レビューで確かめている（[theme-architecture §Allowlist](../.claude/rules/theme-architecture.md#allowlist-mechanism-design--not-yet-enforced)） |
+| 7 | Special のテーマが、許された CSS 変数だけを上書きしているかを確かめていない。`scripts/check-theme-allowlist.mjs` は中身のない仮置きで、CI からも呼ばれていない | レビューで確かめている（[theme-architecture §Allowlist](../.claude/rules/theme-architecture.md#allowlist-mechanism-design--not-yet-enforced)）。実装は #664 |
 | — | スキルのうち `add-vrt-spec`・`refinement-issue`・`refinement-version` には、手順や雛形を確かめるテストがない。ルールの文書が変わっても、スキルの記述が古いまま残る | なし |
-| — | AI がスキルとルールに従って作ったコンポーネントが、どれだけ品質を満たすかを測る仕組みがない。今の仕組みは、作られたものを個別に確かめるだけである | なし |
+| — | AI がスキルとルールに従って作ったコンポーネントが、どれだけ品質を満たすかを測る仕組みがない。今の仕組みは、作られたものを個別に確かめるだけである | 使い捨てのクローンで実際に解かせて測る（#665） |
 | 6 | `peerDependencies` は React 18 と 19 を受け入れると宣言しているが、CI は React 19 でしか動かしていない | なし |
 | — | ルールの文書に書いた外部ライブラリの動きを、確かめる仕組みがない。#346 から #638 まで、Storybook の a11y パネルが使えないことに気づけなかった | 版上げのときに読み直す手順を、prepare-release のスキルに足した（#639） |
 

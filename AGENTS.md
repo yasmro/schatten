@@ -97,11 +97,12 @@ pnpm audit:coverage    # Audit lv1 companion-file coverage (test / VRT / .css / 
 | [CLAUDE.md](CLAUDE.md) | Claude Code-specific tech stack and rule index. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Human contributor on-ramp — setup, branch / PR conventions, quality gates, changesets. |
 | [README.md](README.md) | Public-facing overview, installation, and usage. |
+| [docs/quality-definition.md](docs/quality-definition.md) | What Schatten guarantees as quality, which check verifies each aspect, when each check runs (edit / commit / PR / release), which CI jobs block a merge, and the known gaps. |
 | [.claude/rules/component-architecture.md](.claude/rules/component-architecture.md) | Component-level design choices — lv1 / lv2 folders, compound vs flat, `asChild` default-off for new lv1s + hard exclusions, unified context consumption, one-way dependency direction, what goes in each lv1's `.css`, a11y contract (role + accessible name + keyboard + `aria-*`). |
 | [.claude/rules/lv2-composition-guideline.md](.claude/rules/lv2-composition-guideline.md) | lv2 rules — promotion criterion (G1–G4 / D1–D3), API shape, Field context, React-only CSS contract, companion set, export path. |
 | [.claude/rules/component-api-conventions.md](.claude/rules/component-api-conventions.md) | Public prop API shape — Role-based (Button) vs Tone × Shape (Badge/Callout/Toast) patterns, common props, `asChild` criteria. |
 | [.claude/rules/storybook-guideline.md](.claude/rules/storybook-guideline.md) | Storybook conventions — Playground story, `argTypes`, grouping. |
-| [.claude/rules/state-token-guideline.md](.claude/rules/state-token-guideline.md) | 3-layer token system, 4-token shape, `destructive` vs `error`. |
+| [.claude/rules/state-token-guideline.md](.claude/rules/state-token-guideline.md) | 3-layer token system, 5-token shape, `destructive` vs `error`. |
 | [.claude/rules/theme-architecture.md](.claude/rules/theme-architecture.md) | Mode × Special two-axis theme model, cascade rule, token allowlist. |
 | [.claude/rules/field-context-guideline.md](.claude/rules/field-context-guideline.md) | `FieldContext` patterns for form components. |
 | [.claude/rules/vrt-spec-guideline.md](.claude/rules/vrt-spec-guideline.md) | Playwright VRT spec template and snapshot naming. |

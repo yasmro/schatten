@@ -237,14 +237,14 @@ The latter has specificity `(0,3,0)` and beats both `.dark` alone and the
 plain Special selector, giving a deterministic dark-mode-specific value
 without disturbing the light-mode case.
 
-## Allowlist mechanism (design — implementation in v0.7.0)
+## Allowlist mechanism (design — not yet enforced)
 
 A Special declares *which tokens it is allowed to override*. Tokens
 outside the allowlist are owned by Mode. The allowlist is a contract —
 it makes the partition between axes explicit and testable.
 
 ```ts
-// Design sketch — actual API lands in v0.7.0
+// Design sketch — not implemented yet
 export const springEarlySeasonTheme = {
   name: 'season--spring-early', // matches the data-theme value
   allowedTokens: ['--color-theme-*'],
@@ -262,9 +262,14 @@ What the allowlist will enable, once implemented:
   Storybook (Foundation → Theme Audit), so designers can see "this colour
   came from `season--spring-early`".
 
-Until v0.7.0 ships the enforcement, **treat the allowlist as a hand-checked
-convention**: when authoring a new Special, write the tokens it touches at
-the top of the CSS file as a comment, and only touch those.
+**Not enforced today — the allowlist is a hand-checked convention.** The
+v0.7.0 target passed without the lint landing:
+[`scripts/check-theme-allowlist.mjs`](../../scripts/check-theme-allowlist.mjs)
+is a stub that only prints a warning, and CI does not call it. Reviewers
+check the allowlist by hand, and
+[docs/quality-definition.md §5](../../docs/quality-definition.md#5-わかっている穴)
+lists it as a known gap. When authoring a new Special, write the tokens it
+touches at the top of the CSS file as a comment, and only touch those.
 
 ## DOM application
 

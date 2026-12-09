@@ -13,7 +13,7 @@
 > `.claude/rules/` の採用基準を満たさない。[brand-concept.md](brand-concept.md) と
 > 同じく `docs/` に置く。
 >
-> 記述は develop の `ab6e475`（v1.2.0 の後）時点。
+> 記述は develop の `1391fe07e`（v1.2.0 の後）時点。
 
 ---
 
@@ -27,6 +27,8 @@ Schatten の品質とは次の2つがそろっていることを言う。
 観点は7つあり、2つの層に分かれる。コンポーネントごとに確かめる「コンポーネントの品質」（観点 1〜5）と、ライブラリ全体で一度に確かめる「ライブラリの品質」（観点 6・7）である。
 
 また、OK かどうかは3つの段階で判断する。「必要なテストケースの用意」「全テストケースの成功」「目視によるレビュー」の3つで、機械が確かめるのは2つ目までである。3つ目は人が判断する。
+
+確かめる仕組みは、次の方針で作る。決まった手順で確認できることは、文書に指示として書くだけにせず、スクリプトにする。文書の指示は、人も AI も読み飛ばすからである。freee のデザインシステムも、同じ理由でルールをスキルの外に置き、確認をスクリプトにしている（[freee Developers Hub](https://developers.freee.co.jp/entry/design-system-claude-code-skills)）。
 
 ---
 
@@ -71,6 +73,19 @@ Schatten の品質とは次の2つがそろっていることを言う。
 
 たとえば Select の観点 4 は、操作テストが1件あるので段階 1 を満たし、CI で成功しているので段階 2 も満たす。しかし、開く・選ぶ・キーボードで動かす・閉じる、のどこまでを確かめれば十分かは、機械では判断できない。これは、段階ごとに確かめる人が違うことの例になっている。
 
+### 機械が確かめるタイミング
+
+段階 1 と 2 は、次の4つのタイミングで確かめる。同じ穴を、早いタイミングでは警告として、遅いタイミングではマージを止める失敗として、重ねて見つける。
+
+| タイミング | 仕組み | 確かめること | 失敗したとき |
+|---|---|---|---|
+| 編集時 | Claude Code のフック（`.claude/settings.json`） | lv1 / lv2 の付属ファイルと、export の漏れ | 警告だけ。作業は止まらない |
+| コミット時 | lefthook の pre-commit | ステージしたファイルの Biome と、型チェック | コミットできない。`--no-verify` で外せる |
+| PR 時 | CI（`ci.yml`・`vrt.yml`） | §1・§2 の表の「確かめる仕組み」のすべて | 必須チェックの6つはマージできない。`vrt`・`manifest`・`changeset` はマージできる |
+| リリース時 | prepare-release のスキル | 品質チェックの一式と、見た目に関わる依存の版上げ | 人が手で動かす。結果を見てリリースするかを決める |
+
+フックとコマンドの中身は [CLAUDE.md](../CLAUDE.md#claude-code-hooks) に、コマンドごとの一覧は [CONTRIBUTING.md](../CONTRIBUTING.md#quality-gates) にある。push 時に動く仕組みはない。
+
 段階 3 を判断する材料として、Storybook の Tests タブが、開いているコンポーネントのテストの名前を観点ごとに並べて見せる（#641）。タブが示すのは段階 1 までで、テストが成功しているか（段階 2）は CI を見る。
 
 ## 4. 例外は、決まった場所に理由を書く
@@ -94,8 +109,12 @@ Schatten の品質とは次の2つがそろっていることを言う。
 |---|---|---|
 | 1 | 必須ケースのうち、種類ごとのもの（フォーム部品の制御・非制御など）は、テストがあるかを機械で調べていない | テストの名前を並べて人が見る（#641） |
 | 3 | VRT は 1% までの差を許すので、小さな要素の変化を見逃す | story の作り方で補う（[vrt-spec-guideline §Sub-threshold drift](../.claude/rules/vrt-spec-guideline.md#sub-threshold-drift--a-stale-baseline-trap)）。根本の対応は #237 |
-| 3・5・6 | `vrt`・`manifest`・`changeset` のジョブは必須チェックではないので、失敗しても PR をマージできる。見た目の変化や、公開 API の変化に changeset がないことを、レビューで見落とすと、そのまま develop に入る | なし |
-| 7 | Special のテーマが、許された CSS 変数だけを上書きしているかを確かめていない。`scripts/check-theme-allowlist.mjs` は中身のない仮置きで、CI からも呼ばれていない | レビューで確かめている（[theme-architecture §Allowlist](../.claude/rules/theme-architecture.md#allowlist-mechanism-design--implementation-in-v070)） |
+| 3・4・5 | `vrt` のジョブは必須チェックではないので、スクリーンショットや操作テストが失敗しても PR をマージできる | #633 で必須チェックに入れると決めた。VRT を Docker の中のブラウザで撮るように移した後に入れる |
+| 6 | `manifest` のジョブは必須チェックではないので、公開 API の変化に気づかないままマージできる | 必須チェックに入れる。メンテナーが repo の ruleset で設定する |
+| 6 | `changeset` のジョブは必須チェックではないので、changeset のない PR をマージできる | 必須チェックにしない。changeset が要らない PR もあるので、要るかどうかはレビューで判断する |
+| 7 | Special のテーマが、許された CSS 変数だけを上書きしているかを確かめていない。`scripts/check-theme-allowlist.mjs` は中身のない仮置きで、CI からも呼ばれていない | レビューで確かめている（[theme-architecture §Allowlist](../.claude/rules/theme-architecture.md#allowlist-mechanism-design--not-yet-enforced)） |
+| — | スキルのうち `add-vrt-spec`・`refinement-issue`・`refinement-version` には、手順や雛形を確かめるテストがない。ルールの文書が変わっても、スキルの記述が古いまま残る | なし |
+| — | AI がスキルとルールに従って作ったコンポーネントが、どれだけ品質を満たすかを測る仕組みがない。今の仕組みは、作られたものを個別に確かめるだけである | なし |
 | 6 | `peerDependencies` は React 18 と 19 を受け入れると宣言しているが、CI は React 19 でしか動かしていない | なし |
 | — | ルールの文書に書いた外部ライブラリの動きを、確かめる仕組みがない。#346 から #638 まで、Storybook の a11y パネルが使えないことに気づけなかった | 版上げのときに読み直す手順を、prepare-release のスキルに足した（#639） |
 

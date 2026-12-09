@@ -135,7 +135,7 @@ export const SemanticTokens: Story = {
           >
             <div className="w-40 shrink-0 flex items-center justify-center py-2 bg-background">
               <div
-                className="h-12 w-28 rounded-lg bg-surface"
+                className={`h-12 w-28 rounded-lg bg-surface${s.name === 'popover' ? ' border border-border-strong' : ''}`}
                 style={{ boxShadow: `var(--shadow-${s.name})` }}
                 aria-hidden="true"
               />

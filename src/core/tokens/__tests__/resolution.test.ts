@@ -738,7 +738,6 @@ describe('non-interactive state WCAG contrast (#531)', () => {
 describe('semantic shadow / radius / motion resolution', () => {
   const SHADOW = {
     'shadow-card': 'shadow-sm',
-    'shadow-popover': 'shadow-md',
     'shadow-modal': 'shadow-lg',
     'shadow-toast': 'shadow-md',
   } as const
@@ -758,6 +757,12 @@ describe('semantic shadow / radius / motion resolution', () => {
       expect(resolveToPrimitive(`--${token}`, spacingScope)).toBe(primitive)
     })
   }
+
+  // #626: the popover tier carries no shadow. The token stays (consumers can
+  // override it); its value is the literal `none`, so it is its own leaf.
+  it('--shadow-popover is none, not a primitive alias', () => {
+    expect(spacingScope.get('--shadow-popover')).toBe('none')
+  })
 
   for (const [token, primitive] of Object.entries(MOTION)) {
     it(`--${token} resolves to --${primitive}`, () => {

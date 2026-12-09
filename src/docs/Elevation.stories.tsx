@@ -38,9 +38,9 @@ const PRIMITIVE_SHADOWS = [
 const SEMANTIC_SHADOWS = [
   {
     name: 'popover',
-    alias: 'md',
+    alias: 'none',
     status: 'applied',
-    usedBy: 'Tooltip / Select content',
+    usedBy: 'Popover / Select / Menu / Tooltip (none)',
   },
   { name: 'modal', alias: 'lg', status: 'applied', usedBy: 'Dialog' },
   { name: 'toast', alias: 'md', status: 'applied', usedBy: 'Toast' },
@@ -121,7 +121,8 @@ export const SemanticTokens: Story = {
       <PageTitle>Semantic tokens</PageTitle>
       <Lead>
         Components reference these intent-named tokens, not the raw scale. Each is a
-        value-preserving alias over a primitive step — the table reads as{' '}
+        value-preserving alias over a primitive step (except <code>--shadow-popover</code>, which is{' '}
+        <code>none</code>) — the table reads as{' '}
         <strong>purpose → which primitive → which component uses it</strong>. Tokens marked{' '}
         <em>defined only</em> exist for forward use but are not wired to any surface yet.
       </Lead>
@@ -141,7 +142,9 @@ export const SemanticTokens: Story = {
             </div>
             <div className="flex-1">
               <p className="text-sm font-medium text-foreground font-mono">--shadow-{s.name}</p>
-              <p className="text-xs text-foreground-muted font-mono">= --shadow-{s.alias}</p>
+              <p className="text-xs text-foreground-muted font-mono">
+                {s.alias === 'none' ? '= none' : `= --shadow-${s.alias}`}
+              </p>
               <p className="text-xs text-foreground-muted mt-1">{s.usedBy}</p>
             </div>
             <div className="w-28 shrink-0">
@@ -182,7 +185,7 @@ export const UsageGuide: Story = {
         <GuideRow
           surface="Tooltip / Popover"
           token="--shadow-popover"
-          note="Transient floating content layered just above the page."
+          note="Transient floating content. No shadow (value none): a border and a surface step separate it from the page (brand-concept §3.4). Override the token to bring a shadow back."
         />
         <GuideRow
           surface="Toast"
@@ -210,6 +213,7 @@ export const UsageGuide: Story = {
         black is applied in both modes, so a shadow reads as softer against a dark surface than
         against a light one. Toggle the Storybook theme to compare — the muted dark appearance is
         intended, not a missing token. (Re-tuning depth per mode is a possible future refinement.)
+        The popover tier has no shadow in either mode.
       </Note>
     </div>
   ),

@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-2Gtz-A80.js";e();

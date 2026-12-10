@@ -53,9 +53,12 @@
   /* Shadows — semantic (用途別 elevation). Value-preserving aliases mapping
      each surface to its current primitive: modal keeps Dialog's lg, toast
      keeps Toast's md (the initial #145 proposal of xl/lg was a visual change
-     and was dropped). Re-tuning elevation depth is a future designer spike. */
+     and was dropped). Re-tuning elevation depth is a future designer spike.
+     --shadow-popover is the exception: it is 'none' (#626) — the popover
+     tier is separated by a border and a surface step, not a shadow
+     (brand-concept §3.4). The name stays so consumers can override it. */
   --shadow-card: var(--shadow-sm);
-  --shadow-popover: var(--shadow-md); /* tooltip / select content */
+  --shadow-popover: none; /* popover / select / dropdown menu / combobox / tooltip / date picker panel */
   --shadow-modal: var(--shadow-lg); /* dialog */
   --shadow-toast: var(--shadow-md); /* toast */
 }

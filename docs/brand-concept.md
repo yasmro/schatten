@@ -211,6 +211,11 @@ BEM / CVA）。**表層**は和の美学語彙でできている（朱・墨・�
 **トークン運用の規律であって、ブランドの表明ではない**。
 名前と役割が合わない consumer にトークンを当てない、という一般則の適用例。
 
+この考え方に沿って、popover 層（Popover・Select・DropdownMenu・Combobox・Tooltip）のパネルは
+影を持たない（`--shadow-popover: none`、[decision log](decisions/2026-12-popover-no-shadow.md)）。
+層は枠線と面の階調で示す。
+Card・Dialog・Toast の影も強めない（[decision log](decisions/2026-12-overlay-shadow-scale.md)）。
+
 ---
 
 ## 4. 未決

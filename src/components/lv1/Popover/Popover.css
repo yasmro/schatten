@@ -74,11 +74,7 @@
     border-radius: 0;
     background-color: var(--color-background);
     color: var(--color-foreground);
-    box-shadow: var(
-      --shadow-popover,
-      0 4px 6px -1px rgb(0 0 0 / 0.1),
-      0 2px 4px -2px rgb(0 0 0 / 0.1)
-    );
+    box-shadow: var(--shadow-popover, none);
   }
 
   /* Radix moves focus to the panel on open (tabIndex=-1). That programmatic

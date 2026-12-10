@@ -14,6 +14,7 @@
     },
     "./schatten.css": "./dist/schatten.css",
     "./schatten.manifest.json": "./dist/schatten.manifest.json",
+    "./DESIGN.md": "./DESIGN.md",
     "./css/*": "./dist/css/*.css",
     "./core/tokens": "./dist/core/tokens/index.css",
     "./themes/default": "./dist/themes/default/index.css",
@@ -56,7 +57,8 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "DESIGN.md"
   ],
   "sideEffects": [
     "*.css",
@@ -75,10 +77,12 @@
     "build:copy-css": "node scripts/copy-css-assets.mjs",
     "build:manifest": "node scripts/generate-manifest.mjs",
     "update:manifest": "node scripts/generate-manifest.mjs --commit",
+    "update:design-md": "node scripts/generate-design-md.mjs",
     "check:manifest": "node scripts/check-manifest-diff.mjs",
     "update:test-catalog": "node scripts/generate-test-catalog.mjs",
     "check:test-catalog": "node scripts/generate-test-catalog.mjs --check",
     "check:manifest:export": "node scripts/check-manifest-export.mjs",
+    "check:design-md": "node scripts/generate-design-md.mjs --check",
     "sync:readme": "node scripts/sync-readme-components.mjs",
     "check:readme": "node scripts/sync-readme-components.mjs --check",
     "check:harness": "node scripts/check-harness-sync.mjs",
@@ -107,6 +111,7 @@
     "lint": "biome ci .",
     "lint:fix": "biome check --write .",
     "lint:pkg": "publint",
+    "lint:design-md": "designmd lint DESIGN.md",
     "size": "size-limit",
     "size:why": "size-limit --why",
     "check:theme-allowlist": "node scripts/check-theme-allowlist.mjs",
@@ -144,6 +149,7 @@
     "@fontsource/line-seed-jp": "5.3.3",
     "@fontsource/m-plus-1-code": "5.3.2",
     "@fontsource/noto-serif-jp": "5.3.2",
+    "@google/design.md": "^0.5.0",
     "@playwright/test": "1.65.1",
     "@size-limit/preset-small-lib": "^14.3.0",
     "@storybook/addon-a11y": "10.6.9",

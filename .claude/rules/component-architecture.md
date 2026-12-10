@@ -80,7 +80,9 @@ consumer composes) and **flat** (one component the consumer uses directly).
 ```
 
 Used by: `Select`, `Tooltip`, `Popover`, `DropdownMenu`, `Tabs`, `Radio`
-(`RadioGroup` + `Radio`) — each over a multi-part Radix primitive — and
+(`RadioGroup` + `Radio`) — each over a multi-part Radix primitive —
+`Combobox`, whose part names mirror `Select` over a Radix Popover and a
+self-built listbox, and
 `Card` / `Table`, which mirror a multi-part **native** structure
 (`<table>` / `<thead>` / `<tr>` / `<td>`; a card's header / content / footer
 regions) instead of a Radix one. `Dialog` is **not** compound — see the
@@ -528,6 +530,10 @@ fallback — that policy only holds if the contract below holds.
      neither of the above gives the right semantic. Current explicit
      uses: [DateCalendar](../../src/components/lv1/DateCalendar/CalendarView.tsx)
      (`role="grid"` + `role="gridcell"`, self-implemented, no Radix primitive),
+     [Combobox](../../src/components/lv1/Combobox/Combobox.tsx)
+     (`role="combobox"` on the trigger button, like the Radix Select
+     trigger, plus a self-built `role="listbox"` / `role="option"` /
+     `role="group"` / `role="status"` inside the Radix Popover panel),
      [Spinner](../../src/components/lv1/Spinner/Spinner.tsx)
      (`role="status"`),
      [Separator](../../src/components/lv1/Separator/Separator.tsx)

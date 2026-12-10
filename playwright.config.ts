@@ -27,13 +27,14 @@ export default defineConfig({
     },
   },
   // WebKit is local-only for now (#567): the macOS CI runner is scarce (#582) and
-  // the VRT runtime is under review (#583). Only DateCalendar's interaction spec
-  // runs here, because focus handling is where Safari differs. No screenshots.
+  // the VRT runtime is under review (#583). Only the interaction specs of the
+  // calendars, the date pickers and Combobox run here, because focus handling is
+  // where Safari differs. No screenshots.
   projects: process.env.PW_WEBKIT
     ? [
         {
           name: 'webkit',
-          testMatch: '**/{DateCalendar,DatePicker}.interaction.vrt.spec.ts',
+          testMatch: '**/{Combobox,DateCalendar,DatePicker}.interaction.vrt.spec.ts',
           use: { browserName: 'webkit' },
         },
       ]

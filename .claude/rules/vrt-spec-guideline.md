@@ -98,6 +98,28 @@ Storybook converts story export names to kebab-case:
 The story ID prefix follows the Storybook title:
 - `title: 'Components/lv1/Button'` → `components-lv1-button`
 
+## Test titles — the Tests tab reads them
+
+The Storybook **Tests** tab ([storybook-guideline](storybook-guideline.md#tests-tab--the-test-catalog))
+sorts Playwright tests by their **title**, not by what they do:
+
+| Title shape | Counted as |
+|---|---|
+| `<Prefix> / <story> / <light\|dark>` | a screenshot of `<story>` in that theme |
+| `<Prefix> / <story> / <light\|dark> / a11y` | an axe scan of `<story>` in that theme |
+| anything else | a browser interaction test |
+
+The template above already produces the first two shapes. Two rules follow:
+
+- Keep `<story>` equal to the story id suffix the spec loads, so the tab can
+  match the screenshot to the story being viewed.
+- **Do not end an interaction test's title with `/ light` or `/ dark`.** It
+  would be counted as a screenshot. Name the behaviour instead
+  (`Toast / close button dismisses on real click`).
+
+After adding, renaming, or removing a test, run `pnpm update:test-catalog` and
+commit the result — CI's `check:test-catalog` fails otherwise.
+
 ## Required Wait Logic
 
 Always include these waits for CI reliability:
@@ -398,10 +420,15 @@ What is **not** a legitimate skip reason:
   catches that unit tests don't.
 - Silence (no skip comment) — silent skip is what this rule prevents.
 
-When the lefthook pre-commit hook or a future CI lint catches an orphaned
-story (defined as: a `*.stories.tsx` export that is neither in the spec's
-`stories` array nor mentioned in a skip comment), treat the warning as
-blocking — fix the roster, do not bypass.
+**Machine-checked (#640).** `pnpm audit:coverage` — and the required CI
+`audit` job — has a `vrt.roster` column that fails a component with an
+orphaned story: a `*.stories.tsx` export whose id is neither a quoted string
+on a non-comment line of its `*.vrt.spec.ts` (the `stories` array, a
+`storyUrl('<id>')` call) nor named in a `// '<id>' — reason` comment.
+Playground is exempt by the rule above. Fix the roster or write the reason;
+do not bypass. The skip comment must use the story **id** (`'promise-demo'`
+for `export const PromiseDemo`), not the display name — a comment naming
+`'promise'` did not count, which is how #640 found one.
 
 ## Parity stories — when to write one, when to skip
 
@@ -548,7 +575,7 @@ pnpm test:vrt
 pnpm test:vrt:update
 
 # Run specific component
-pnpm test:vrt -- --grep "Button"
+pnpm test:vrt --grep "Button"
 ```
 
 > **Before trusting a local VRT pass, confirm no *other* worktree is
@@ -693,9 +720,9 @@ would make every font/antialiasing nudge a failure):
   of a 12px icon in one story is four chances to exceed 1%; four separate
   stories is four independent sub-threshold hiding places.
 - **Where the contract is a colour/ratio rather than a shape, assert it
-  outside VRT.** A token-level unit test (`resolution.test.ts`) or a CSS-source
-  assertion (`Switch.test.tsx` §"CSS colour contract") catches what a
-  screenshot structurally cannot. VRT proves "it still looks like this"; it is
+  outside VRT.** A token-level unit test (`resolution.test.ts`) or an
+  assertion on computed colours in a real browser (`Switch.browser.test.tsx`,
+  #650) catches what a screenshot structurally cannot. VRT proves "it still looks like this"; it is
   a poor instrument for "this is legible."
 
 Rule of thumb: **the smaller the element carrying the meaning, the less VRT
@@ -789,32 +816,32 @@ The category-by-category triage is what saved #277 from shipping the
 preflight bug ─ the new baselines for `dist-schatten-css-*` would
 have looked "almost right" without that triage. Don't shortcut it.
 
-### Mono text is pinned to Menlo under automation (#581)
+### Fonts come from `@fontsource`, not the OS or Google Fonts (#644)
 
-`--font-mono` reads `ui-monospace, SFMono-Regular, "SF Mono", Menlo, …`.
-Chromium treats `ui-monospace` as an ordinary family name and finds nothing, so
-the stack moves on: to SF Mono where Apple's optional SF Mono package
-(`com.apple.pkg.SFMonoFonts`) is installed, and to Menlo everywhere else on
-macOS. The baselines match Menlo. SF Mono's line box is taller at small sizes,
-so on a Mac with the package every row of mono text pushed a local render off
-its baseline: 24 failures, including +21px on `CSS API / reference`. The cause
-is that package, not the macOS version.
+Every brand face — sans, serif and mono — is loaded from an `@fontsource`
+package listed in
+[`brandFonts.css`](../../src/docs/__fixtures__/brandFonts.css).
+`.storybook/preview.tsx` imports it, and `CSSApiDist.vrt.spec.ts` inlines it
+into its `setContent` pages and serves the files from `node_modules` through
+`page.route`. A new spec that renders outside both paths must load it the same
+way, or its text falls back to the OS fonts.
 
-[`vrtFontPin.ts`](../../src/docs/__fixtures__/vrtFontPin.ts) defines a face named
-`ui-monospace` that points at Menlo, so the first name in the stack matches. It
-applies only under automation: `.storybook/preview.tsx` adds it when
-`navigator.webdriver` is set, which covers `pnpm review:shots` as well as VRT,
-and `CSSApiDist.vrt.spec.ts` adds it to its `setContent` page. The public token
-and what people see in Storybook don't change. A new spec that renders outside
-both paths must add `vrtFontPinCss` itself.
+Two failures led here. Before #644, `--font-mono` named only OS fonts
+(`ui-monospace, SFMono-Regular, "SF Mono", Menlo, …`), and Chromium resolved it
+to SF Mono on a Mac with Apple's optional SF Mono package and to Menlo
+elsewhere: 24 local failures, +21px on `CSS API / reference` (#581). Then,
+while Storybook still loaded Google Fonts, one capture got different Noto
+Serif JP glyphs from the same commit (#633). With the files in `node_modules`,
+the font data only changes in a PR that bumps a package — which is why
+`@fontsource` has its own Dependabot group and a row in
+[api-stability.md §Visual-contract-affecting dependencies](api-stability.md#visual-contract-affecting-dependencies).
 
-It works in Chromium only, which is the only browser that takes screenshots.
-WebKit reads `ui-monospace` as a keyword and ignores the face, and the Playwright
-WebKit project runs interaction specs only.
+Each mono stack names a CJK face (`"Fira Code", "M PLUS 1 Code", …`), as sans
+and serif do. A Latin-only stack would send Japanese text to the OS fonts
+again.
 
 If a local run drifts on text rows only, check which font actually rendered
-(CDP `CSS.getPlatformFontsForNode` on an element using the **whole** stack, since
-`ui-monospace` alone reports a fallback) before suspecting your change.
+(CDP `CSS.getPlatformFontsForNode`) before suspecting your change.
 
 ## Snapshot Naming
 

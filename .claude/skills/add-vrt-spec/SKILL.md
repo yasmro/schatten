@@ -138,12 +138,17 @@ Use the templates below, filling in `{Name}` / `{name-kebab}` / `stories`.
 Once the spec is generated, **the skill stops here**. Tell the user:
 
 > The spec is generated; there are no baseline images yet.
-> Run `pnpm test:vrt -- --grep "{Name}"` → eyeball the generated
+> Run `pnpm test:vrt --grep "{Name}"` → eyeball the generated
 > `__snapshots__/*.png` → if they look right, commit them.
 > See "Brand-new snapshots" in vrt-spec-guideline.md for details.
 
 The skill must not run `pnpm test:vrt:update` (it would create unverified
 baselines).
+
+It **does** run `pnpm update:test-catalog` and includes the regenerated
+`src/docs/__generated__/test-catalog.json` in the change: the new spec's test
+titles must appear there, or CI's `check:test-catalog` fails. This lists test
+titles only — it captures no baseline.
 
 ## Templates
 

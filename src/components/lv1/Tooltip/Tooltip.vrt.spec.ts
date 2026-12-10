@@ -6,7 +6,13 @@ const STORY_ID_PREFIX = 'components-lv1-tooltip'
 // Tooltip stories that pin `open` (see Tooltip.stories.tsx — Sides / LongContent / RichContent).
 // Tooltip Content portals out of `#storybook-root` into `document.body`, so
 // these tests screenshot the full page rather than the root locator.
-const stories = ['sides', 'long-content', 'rich-content'] as const
+const stories = [
+  'sides',
+  'long-content',
+  'rich-content',
+  // 'with-icon-button' — closed until hovered; the open content is covered by 'sides'
+  // 'with-disabled-button' — closed until hovered; the open content is covered by 'sides'
+] as const
 
 const themes = ['light', 'dark'] as const
 
@@ -94,4 +100,20 @@ test('Tooltip / shows on keyboard focus', async ({ page }) => {
   // Radix only opens on focus-visible focus.
   await page.keyboard.press('Tab')
   await expect(page.getByRole('tooltip')).toBeVisible()
+})
+
+/**
+ * Reduced motion (#630). The `prefers-reduced-motion: reduce` rule must win
+ * over the open / closed rules, which carry `[data-state]`; a bare class
+ * selector loses to them on specificity and the animation keeps running.
+ * jsdom loads no stylesheet and the screenshots pause animations, so only a
+ * real browser can see this.
+ */
+test('Tooltip / reduced motion turns off the open animation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(storyUrl('playground', 'light'))
+  await page.waitForLoadState('networkidle')
+
+  await page.getByRole('button', { name: 'Hover me' }).hover()
+  await expect(page.locator('.st-tooltip__content')).toHaveCSS('animation-name', 'none')
 })

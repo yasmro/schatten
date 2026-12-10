@@ -20,6 +20,15 @@ updates:
         patterns: ["@types/*"]
       tailwind:
         patterns: ["tailwindcss", "@tailwindcss/*"]
+      # @playwright/test decides which Chromium renders every VRT screenshot, so
+      # a bump can move every baseline at once. It gets a PR of its own instead
+      # of riding in dev-minor-patch (api-stability.md, #633).
+      playwright:
+        patterns: ["@playwright/test"]
+      # The @fontsource packages are the font files every VRT screenshot is
+      # drawn with, so a bump can move every baseline with text (#644).
+      fontsource:
+        patterns: ["@fontsource/*"]
       prod-minor-patch:
         dependency-type: "production"
         update-types: ["minor", "patch"]

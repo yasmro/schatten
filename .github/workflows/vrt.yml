@@ -3,15 +3,29 @@ name: VRT
 on:
   pull_request:
     branches: [main, develop]
+  # Captures every baseline with the browser in the Playwright Docker image
+  # (scripts/vrt-docker.mjs) and uploads them as the `vrt-snapshots` artifact
+  # (#633). Used to check that a local Docker capture matches CI before a full
+  # re-baseline, and to re-capture after a Playwright bump.
+  workflow_dispatch:
+    inputs:
+      update-snapshots:
+        description: Which snapshots to rewrite (playwright test --update-snapshots)
+        type: choice
+        options: [all, changed, missing]
+        default: all
 
 # Cancel a superseded VRT run when new commits land on the same PR — otherwise
-# the obsolete runs keep sitting in the scarce macos-latest runner queue.
+# the obsolete runs keep sitting in the scarce macos-latest runner queue. The
+# event is part of the key, so a manual snapshot run never cancels the PR run
+# on the same branch, or the other way round.
 concurrency:
-  group: vrt-${{ github.ref }}
+  group: vrt-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   vrt:
+    if: github.event_name == 'pull_request'
     runs-on: macos-latest
     # Healthy runs finish in ~8 min. A render-time crash (e.g. an empty
     # #storybook-root) makes every test burn its full timeout × retries and
@@ -134,3 +148,50 @@ jobs:
                 comment_id: existing.id,
               });
             }
+
+  snapshots:
+    if: github.event_name == 'workflow_dispatch'
+    # The runner #583 chose: arm64, the same architecture as the maintainer's
+    # Mac, so a local Docker capture and this one match byte for byte apart
+    # from 1/255 jitter on a few PNGs.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 30
+    # Read-only token: the job runs code fetched at run time (the Playwright
+    # image and `npx playwright run-server`) and only uploads an artifact.
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: pnpm/action-setup@v6
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # CSSApiDist.vrt.spec.ts reads dist/ directly (see the vrt job).
+      - run: pnpm build
+
+      # No `playwright install`: the browser runs in the Playwright image.
+      - name: Capture snapshots
+        run: node scripts/vrt-docker.mjs --grep-invert a11y --update-snapshots="$UPDATE_SNAPSHOTS"
+        env:
+          UPDATE_SNAPSHOTS: ${{ inputs.update-snapshots }}
+
+      # Uploaded even when a test fails, so the captured PNGs can still be
+      # compared (`pnpm vrt:compare --against <dir>`).
+      - name: Collect snapshots
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/vrt-snapshots"
+          find src -path '*/__snapshots__/*.png' -exec cp --parents {} "$RUNNER_TEMP/vrt-snapshots/" \;
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: vrt-snapshots
+          path: ${{ runner.temp }}/vrt-snapshots/
+          retention-days: 7

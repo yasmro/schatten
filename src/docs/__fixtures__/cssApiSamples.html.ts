@@ -67,7 +67,8 @@ export const fixtureChromeCss = `
     background-color: var(--color-surface);
   }
   .cssapi-fixture__sample-label {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
     font-size: 0.7rem;
     color: var(--color-foreground-muted);
   }

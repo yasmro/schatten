@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.2/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.6/schema.json",
   "assist": {
     "actions": {
       "source": {
@@ -63,7 +63,8 @@
       "!storybook-static",
       "!test-results",
       "!pnpm-lock.yaml",
-      "!src/__generated__/schatten.manifest.json"
+      "!src/__generated__/schatten.manifest.json",
+      "!src/docs/__generated__/test-catalog.json"
     ]
   },
   "overrides": [

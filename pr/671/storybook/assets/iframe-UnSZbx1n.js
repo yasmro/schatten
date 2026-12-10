@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-DuE46-S_.js";e();

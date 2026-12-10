@@ -114,7 +114,7 @@ defined in [docs/quality-definition.md](docs/quality-definition.md).
 | `pnpm check:manifest:export` | The shipped manifest resolves through the `exports` map and carries its surface keys (run after `pnpm build`). |
 | `pnpm check:registrar` | Every public CSS variable the dist CSS uses is declared in the registrar ([`public-tokens.css`](src/styles/public-tokens.css)). |
 | `pnpm check:esm-only` | The `exports` map has no `require` / `default` condition and no `main`, and the build emits no CJS. |
-| `pnpm check:body-reset` | The `body` reset is declared identically in the dist entry and the Storybook entry. |
+| `pnpm check:body-reset` | The JP/EN `font-size-adjust` compensation on `body` is declared identically in the dist reset and the Storybook entry. |
 | `pnpm check:harness` | The vanilla-HTML harness has a sample for every lv1, and none for a removed one. |
 | `pnpm check:issue-templates` | The issue-form and PR templates under `.github/` have the keys GitHub requires. |
 | `pnpm check:test-catalog` | The test catalog behind the Storybook **Tests** tab matches the tests on disk. Run `pnpm update:test-catalog` after adding, renaming, or removing a test. |

@@ -259,8 +259,9 @@ What the allowlist will enable, once implemented:
   writes a token that's not in its `allowedTokens`. Prevents accidental
   bleed from a seasonal palette into surfaces/foregrounds.
 - **Audit output**: surface the effective token-by-token attribution in
-  Storybook (Foundation → Theme Audit), so designers can see "this colour
-  came from `season--spring-early`".
+  Storybook (Theming → Theme Audit), so designers can see "this colour
+  came from `season--spring-early`". The Theme Audit story exists today
+  (8 Specials × 2 Modes); the per-token attribution does not.
 
 **Not enforced today — the allowlist is a hand-checked convention.** The
 v0.7.0 target passed without the lint landing:
@@ -406,11 +407,12 @@ keep it that way when adding new Specials.
 Each Special must remain readable under both Modes. With 8 Specials × 2
 Modes = 16 combinations (today), exhaustive visual review is necessary
 because a hue that contrasts well in light mode can collapse against a
-dark surface (or vice versa). The 16-pattern Storybook audit story ships
-in **v0.7.0**; until then, sanity-check new Specials manually by toggling
-the Storybook theme global on the relevant Color / Foundation stories.
+dark surface (or vice versa). The 16-pattern audit story is
+[`Theming/Theme Audit`](../../src/docs/foundations/ThemeAudit.stories.tsx):
+it renders every Special in both Modes side by side. A new Special must be
+added there and checked in both columns.
 
-## Adding a new Special theme (today's process — pre-v0.7.0)
+## Adding a new Special theme (today's process — allowlist not yet enforced)
 
 1. **Pick a `data-theme` value** following the `<theme>` or
    `<theme>--<subtheme>` convention. Examples:
@@ -431,10 +433,10 @@ the Storybook theme global on the relevant Color / Foundation stories.
    change foreground or surface is mis-categorised: it's a Mode, not a
    Special.
 4. **Never override `info-*`** — it's pinned to blue across all themes.
-5. **Verify both Modes visually** — open the Color / Foundation stories,
-   toggle dark mode, check that text on `theme`-colored surfaces still meets
-   contrast. The "Filled Treatments (a11y audit)" section in
-   `Foundation/Color` is the right place to spot-check.
+5. **Verify both Modes visually** — open `Theming/Theme Audit` and check
+   the new Special's light and dark cells: text on `theme`-colored surfaces
+   must still meet contrast. The "Filled Treatments (a11y audit)" section
+   in `Tokens/Color` is the place to spot-check single tokens.
 6. **Add a changeset** — `minor` if the Special ships as a user-facing
    option, `patch` if it's internal-only.
 
@@ -442,8 +444,9 @@ the Storybook theme global on the relevant Color / Foundation stories.
 
 Today, Specials are internal-only (`yasmro` palettes). A public API for
 consumer-authored Specials is a future possibility, not a current
-commitment. If it ships, two constraints the v0.7.0 allowlist mechanism
-already prepares for:
+commitment. If it ships, it needs two constraints that the allowlist
+mechanism is designed for (the lint itself is not implemented yet —
+[#664](https://github.com/yasmro/schatten/issues/664)):
 
 - **Sandboxing**: a consumer Special must not be able to override
   Mode-owned tokens or `info-*`. The allowlist + lint enforces this
@@ -457,17 +460,16 @@ already prepares for:
 
 The public API and packaging story are out of scope for this rule.
 
-## v0.7.0 migration plan
+## Remaining work toward the full Mode × Special model
 
-Two follow-up changes still close the gap to the full Mode × Special
-model. Both depend on the `data-theme` / `--color-theme-*` rename that
-shipped in v0.6.x and ride on the canonical names this rule already
-prescribes:
+The plan was first scheduled for v0.7.0. One of its two changes has
+shipped; the other is still open. Both ride on the `data-theme` /
+`--color-theme-*` names that shipped in v0.6.x.
 
-| # | Change | Files affected |
+| # | Change | Status |
 |---|---|---|
-| 1 | Allowlist enforcement — build-time lint that fails when a Special writes a token outside its `allowedTokens` | new lint rule + per-Special manifest files |
-| 2 | 16-pattern Storybook audit story (8 Specials × 2 Modes) | new `Foundation/ThemeAudit` story |
+| 1 | Allowlist enforcement — build-time lint that fails when a Special writes a token outside its `allowedTokens` | Not implemented — [#664](https://github.com/yasmro/schatten/issues/664) |
+| 2 | 16-pattern Storybook audit story (8 Specials × 2 Modes) | Shipped — `Theming/Theme Audit` |
 
 ## Quick reference
 

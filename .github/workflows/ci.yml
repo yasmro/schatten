@@ -167,8 +167,10 @@ jobs:
     # Skipped on the develop→main release PR for the same reason as
     # `changeset`: `changeset version` consumes every changeset, so the
     # diff-needs-changeset heuristic in scripts/check-manifest-diff.mjs
-    # produces a misleading error. Dependabot bumps cannot meaningfully
-    # change the CSS surface either.
+    # produces a misleading error. Dependabot PRs are skipped as well. Note
+    # that a `lightningcss` bump CAN change the manifest
+    # with no source change, though — that case is re-checked before release
+    # by the prepare-release skill (docs/quality-definition.md §5).
     if: |
       github.event_name == 'pull_request' &&
       github.base_ref != 'main' &&

@@ -13,7 +13,7 @@
 > `.claude/rules/` の採用基準を満たさない。[brand-concept.md](brand-concept.md) と
 > 同じく `docs/` に置く。
 >
-> 記述は develop の `ab6e475`（v1.2.0 の後）時点。
+> 記述は develop の `1391fe07e`（v1.2.0 の後）時点。
 
 ---
 
@@ -28,13 +28,15 @@ Schatten の品質とは次の2つがそろっていることを言う。
 
 また、OK かどうかは3つの段階で判断する。「必要なテストケースの用意」「全テストケースの成功」「目視によるレビュー」の3つで、機械が確かめるのは2つ目までである。3つ目は人が判断する。
 
+確かめる仕組みは、次の方針で作る。決まった手順で確認できることは、文書に指示として書くだけにせず、スクリプトにする。文書の指示は、人も AI も読み飛ばすからである。freee のデザインシステムも、同じ理由でルールをスキルの外に置き、確認をスクリプトにしている（[freee Developers Hub](https://developers.freee.co.jp/entry/design-system-claude-code-skills)）。
+
 ---
 
 ## 1. コンポーネントの品質（観点 1〜5）
 
 コンポーネント1つずつについて、次の5つを保証する。
 
-「CI 失敗時の挙動」の列は、確かめるテストやチェックが失敗したときに PR がどうなるかを表す。develop には GitHub の ruleset（`protect-default`）で6つの必須チェック（`lint`・`typecheck`・`test`・`size`・`a11y`・`audit`）が指定されていて、このどれかが失敗した PR はマージできない。それ以外のジョブ（`vrt`・`manifest`・`changeset`）は、失敗しても PR をマージできる。
+「CI 失敗時の挙動」の列は、確かめるテストやチェックが失敗したときに PR がどうなるかを表す。develop には GitHub の ruleset（`protect-default`）で7つの必須チェック（`lint`・`typecheck`・`test`・`size`・`a11y`・`audit`・`manifest`）が指定されていて、このどれかが失敗した PR はマージできない。それ以外のジョブ（`vrt`・`changeset`）は、失敗しても PR をマージできる。`manifest` は main 向けの PR と Dependabot の PR ではスキップされ、スキップは成功として扱われる。
 
 | # | 観点 | 保証すること | 確かめる仕組み | CI 失敗時の挙動 | 決めている文書 |
 |---|---|---|---|---|---|
@@ -54,7 +56,7 @@ Schatten の品質とは次の2つがそろっていることを言う。
 
 | # | 観点 | 保証すること | 確かめる仕組み | CI 失敗時の挙動 | 決めている文書 |
 |---|---|---|---|---|---|
-| 6 | 公開 API | props の型、`.st-*` のクラス、CSS 変数、モジュールの形式、サイズが、予告なく変わらない | 型チェック、Radix の型の境界テスト、公開する CSS 変数の登録（`check:registrar`）、ESM だけであることの確認、size-limit、manifest の差分（`check:manifest`）、changeset | 型チェック・境界テスト・CSS 変数の登録・ESM の確認・サイズは、マージできない（`typecheck`・`test`・`lint`・`size`）。manifest の差分と changeset は、ジョブは失敗するが、マージはできる | [api-stability](../.claude/rules/api-stability.md) |
+| 6 | 公開 API | props の型、`.st-*` のクラス、CSS 変数、モジュールの形式、サイズが、予告なく変わらない | 型チェック、Radix の型の境界テスト、公開する CSS 変数の登録（`check:registrar`）、ESM だけであることの確認、size-limit、manifest の差分（`check:manifest`）、changeset | 型チェック・境界テスト・CSS 変数の登録・ESM の確認・サイズ・manifest の差分は、マージできない（`typecheck`・`test`・`lint`・`size`・`manifest`）。changeset は、ジョブは失敗するが、マージはできる | [api-stability](../.claude/rules/api-stability.md) |
 | 7 | テーマと状態の色 | トークンが意図した値を指し、状態に合わせて色が変わっても文字が読める | `resolution.test.ts`（トークンが指す値と、状態の文字色のコントラスト）、`solid-contrast.test.ts`（塗りの上の文字のコントラスト、すべての季節で）、`state-color-inheritance.test.ts`（子要素の色が親の状態に従うか） | マージできない（`test`） | [theme-architecture](../.claude/rules/theme-architecture.md)、[state-token-guideline](../.claude/rules/state-token-guideline.md)、[css-api §State-driven color](../.claude/rules/css-api.md#state-driven-color-lives-on-the-block-sub-elements-inherit-currentcolor) |
 
 コンポーネントの PR でも、この2つの観点のテストが失敗することがある。たとえば、新しいクラスを足せば観点 6 の manifest が変わり、子要素の色を固定すれば観点 7 の `state-color-inheritance.test.ts` が失敗する。層を分けるのは、確かめる場所が違うからで、コンポーネントの PR で気にしなくてよいという意味ではない。
@@ -70,6 +72,19 @@ Schatten の品質とは次の2つがそろっていることを言う。
 | 3. 目視によるレビュー | 必要なケースを、テストがきちんと確かめている | 人。レビュー |
 
 たとえば Select の観点 4 は、操作テストが1件あるので段階 1 を満たし、CI で成功しているので段階 2 も満たす。しかし、開く・選ぶ・キーボードで動かす・閉じる、のどこまでを確かめれば十分かは、機械では判断できない。これは、段階ごとに確かめる人が違うことの例になっている。
+
+### 機械が確かめるタイミング
+
+段階 1 と 2 は、次の4つのタイミングで確かめる。同じ穴を、早いタイミングでは警告として、遅いタイミングではマージを止める失敗として、重ねて見つける。
+
+| タイミング | 仕組み | 確かめること | 失敗したとき |
+|---|---|---|---|
+| 編集時 | Claude Code のフック（`.claude/settings.json`） | lv1 / lv2 の付属ファイルと、export の漏れ | 警告だけ。作業は止まらない |
+| コミット時 | lefthook の pre-commit | ステージしたファイルの Biome と、型チェック | コミットできない。`--no-verify` で外せる |
+| PR 時 | CI（`ci.yml`・`vrt.yml`） | §1・§2 の表の「確かめる仕組み」のすべて | 必須チェックの7つはマージできない。`vrt`・`changeset` はマージできる |
+| リリース時 | prepare-release のスキル | 品質チェックの一式と、見た目に関わる依存の版上げ | 人が手で動かす。結果を見てリリースするかを決める |
+
+フックとコマンドの中身は [CLAUDE.md](../CLAUDE.md#claude-code-hooks) に、コマンドごとの一覧は [CONTRIBUTING.md](../CONTRIBUTING.md#quality-gates) にある。push 時に動く仕組みはない。
 
 段階 3 を判断する材料として、Storybook の Tests タブが、開いているコンポーネントのテストの名前を観点ごとに並べて見せる（#641）。タブが示すのは段階 1 までで、テストが成功しているか（段階 2）は CI を見る。
 
@@ -94,8 +109,12 @@ Schatten の品質とは次の2つがそろっていることを言う。
 |---|---|---|
 | 1 | 必須ケースのうち、種類ごとのもの（フォーム部品の制御・非制御など）は、テストがあるかを機械で調べていない | テストの名前を並べて人が見る（#641） |
 | 3 | VRT は 1% までの差を許すので、小さな要素の変化を見逃す | story の作り方で補う（[vrt-spec-guideline §Sub-threshold drift](../.claude/rules/vrt-spec-guideline.md#sub-threshold-drift--a-stale-baseline-trap)）。根本の対応は #237 |
-| 3・5・6 | `vrt`・`manifest`・`changeset` のジョブは必須チェックではないので、失敗しても PR をマージできる。見た目の変化や、公開 API の変化に changeset がないことを、レビューで見落とすと、そのまま develop に入る | なし |
-| 7 | Special のテーマが、許された CSS 変数だけを上書きしているかを確かめていない。`scripts/check-theme-allowlist.mjs` は中身のない仮置きで、CI からも呼ばれていない | レビューで確かめている（[theme-architecture §Allowlist](../.claude/rules/theme-architecture.md#allowlist-mechanism-design--implementation-in-v070)） |
+| 3・4・5 | `vrt` のジョブは必須チェックではないので、スクリーンショットや操作テストが失敗しても PR をマージできる | #633 で必須チェックに入れると決めた。VRT を Docker の中のブラウザで撮るように移した後に入れる |
+| 6 | `changeset` のジョブは必須チェックではないので、changeset のない PR をマージできる | 必須チェックにしない。changeset が要らない PR もあるので、要るかどうかはレビューで判断する |
+| 6 | `manifest` のジョブは Dependabot の PR ではスキップされる。しかし `lightningcss` の版上げは、ソースを変えずに manifest を変えうる（[api-stability §Visual-contract-affecting dependencies](../.claude/rules/api-stability.md#visual-contract-affecting-dependencies)） | リリース前に prepare-release のスキルが `lightningcss` の版上げを見つけ、`pnpm check:manifest` を動かす。PR の時点で確かめる案は #667 |
+| 7 | Special のテーマが、許された CSS 変数だけを上書きしているかを確かめていない。`scripts/check-theme-allowlist.mjs` は中身のない仮置きで、CI からも呼ばれていない | レビューで確かめている（[theme-architecture §Allowlist](../.claude/rules/theme-architecture.md#allowlist-mechanism-design--not-yet-enforced)）。実装は #664 |
+| — | スキルのうち `add-vrt-spec`・`refinement-issue`・`refinement-version` には、手順や雛形を確かめるテストがない。ルールの文書が変わっても、スキルの記述が古いまま残る | テストを足す（#666） |
+| — | AI がスキルとルールに従って作ったコンポーネントが、どれだけ品質を満たすかを測る仕組みがない。今の仕組みは、作られたものを個別に確かめるだけである | 使い捨てのクローンで実際に解かせて測る（#665） |
 | 6 | `peerDependencies` は React 18 と 19 を受け入れると宣言しているが、CI は React 19 でしか動かしていない | なし |
 | — | ルールの文書に書いた外部ライブラリの動きを、確かめる仕組みがない。#346 から #638 まで、Storybook の a11y パネルが使えないことに気づけなかった | 版上げのときに読み直す手順を、prepare-release のスキルに足した（#639） |
 

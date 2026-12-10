@@ -168,6 +168,7 @@ export const WELCOME_COMPONENT_SLUGS = [
   'components-lv1-input',
   'components-lv1-textarea',
   'components-lv1-select',
+  'components-lv1-combobox',
   'components-lv1-checkbox',
   'components-lv1-radio',
   'components-lv1-switch',

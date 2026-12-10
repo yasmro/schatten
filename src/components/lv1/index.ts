@@ -18,6 +18,30 @@ export {
 } from './Card'
 export { Checkbox, type CheckboxProps } from './Checkbox'
 export {
+  Combobox,
+  ComboboxContent,
+  type ComboboxContentProps,
+  ComboboxEmpty,
+  type ComboboxEmptyProps,
+  ComboboxGroup,
+  type ComboboxGroupProps,
+  ComboboxInput,
+  type ComboboxInputProps,
+  ComboboxItem,
+  type ComboboxItemProps,
+  ComboboxLabel,
+  type ComboboxLabelProps,
+  ComboboxList,
+  type ComboboxListProps,
+  type ComboboxProps,
+  ComboboxSeparator,
+  type ComboboxSeparatorProps,
+  ComboboxTrigger,
+  type ComboboxTriggerProps,
+  ComboboxValue,
+  type ComboboxValueProps,
+} from './Combobox'
+export {
   DateCalendar,
   type DateCalendarLabels,
   type DateCalendarLocale,

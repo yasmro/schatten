@@ -1104,7 +1104,7 @@ Component CSS times every transition and animation through the semantic
   | Intent | Token | Value |
   |---|---|---|
   | A **modal** surface opens / closes (Dialog, a future Sheet) | `--motion-overlay-enter` / `-exit` | 200ms / 150ms |
-  | **Any other** surface opens / closes (Popover, Select, Tooltip, DropdownMenu, a future Combobox) | `--motion-popover-enter` / `-exit` | 150ms / 100ms |
+  | **Any other** surface opens / closes (Popover, Select, Combobox, Tooltip, DropdownMenu) | `--motion-popover-enter` / `-exit` | 150ms / 100ms |
   | The enter / exit curve, with either tier | `--motion-ease-enter` / `-exit` | `cubic-bezier(0.22, 1, 0.36, 1)` / `ease-in` |
   | Hover, color or state change, Switch thumb, Tabs indicator | `--motion-feedback` | 200ms |
 

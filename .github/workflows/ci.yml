@@ -42,6 +42,17 @@ jobs:
       - name: Vanilla harness coverage drift
         run: pnpm check:harness
 
+      # DESIGN.md (Google's DESIGN.md format, for consumers' AI agents) is
+      # generated from the token CSS + docs/design-md/body.md and committed,
+      # because it ships at the package root. A token or prose change without
+      # `pnpm update:design-md` fails here. The format linter then rejects an
+      # invalid file (it exits 1 on errors only; warnings pass). No build
+      # dependency.
+      - name: DESIGN.md drift
+        run: pnpm check:design-md
+      - name: DESIGN.md format lint
+        run: pnpm lint:design-md
+
       # Catches drift between `.claude/rules/css-api.md` §`@layer order` and
       # `src/styles/entry.css` — exactly the kind of doc-vs-implementation
       # mismatch that hid the preflight-priority bug fixed in #277. Runs in

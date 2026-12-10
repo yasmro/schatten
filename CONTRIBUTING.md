@@ -121,6 +121,8 @@ defined in [docs/quality-definition.md](docs/quality-definition.md).
 | `pnpm check:layer-order` | The `@layer` declaration in the dist matches [css-api.md](.claude/rules/css-api.md). |
 | `pnpm check:doc-links` | Relative links & heading anchors in the prose docs resolve. |
 | `pnpm check:readme` | README's component list and support matrix match the lv1 / lv2 directories on disk. |
+| `pnpm check:design-md` | `DESIGN.md` matches what the token CSS and [`docs/design-md/body.md`](docs/design-md/body.md) generate. Run `pnpm update:design-md` after changing either. |
+| `pnpm lint:design-md` | `DESIGN.md` passes the [DESIGN.md format](https://github.com/google-labs-code/design.md) linter (errors fail; warnings pass). |
 | `pnpm audit:coverage` | Every lv1 has its required companion files. |
 
 `pnpm lint:fix` auto-fixes the formatter-safe subset — review its diff before

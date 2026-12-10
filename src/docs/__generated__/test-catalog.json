@@ -1166,6 +1166,26 @@
       },
       {
         "file": "src/components/lv1/Checkbox/Checkbox.test.tsx",
+        "group": "indicator mark",
+        "title": "renders the minus mark for controlled checked=\\\"indeterminate\\\""
+      },
+      {
+        "file": "src/components/lv1/Checkbox/Checkbox.test.tsx",
+        "group": "indicator mark",
+        "title": "renders the minus mark for defaultChecked=\\\"indeterminate\\\""
+      },
+      {
+        "file": "src/components/lv1/Checkbox/Checkbox.test.tsx",
+        "group": "indicator mark",
+        "title": "switches to the check mark when an uncontrolled indeterminate checkbox is clicked"
+      },
+      {
+        "file": "src/components/lv1/Checkbox/Checkbox.test.tsx",
+        "group": "indicator mark",
+        "title": "follows a form reset back to defaultChecked=\\\"indeterminate\\\""
+      },
+      {
+        "file": "src/components/lv1/Checkbox/Checkbox.test.tsx",
         "group": "indicator visibility",
         "title": "renders the indicator as a child of .st-checkbox (CSS hides when unchecked)"
       },

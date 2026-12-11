@@ -509,9 +509,7 @@ export const Overview: Story = {
             <Accordion type="single" collapsible defaultValue="one" className="w-44 scale-90">
               <AccordionItem value="one">
                 <AccordionTrigger>Shipping</AccordionTrigger>
-                <AccordionContent className="text-xs text-foreground-muted">
-                  Ships in two days.
-                </AccordionContent>
+                <AccordionContent>Ships in two days.</AccordionContent>
               </AccordionItem>
               <AccordionItem value="two">
                 <AccordionTrigger>Returns</AccordionTrigger>

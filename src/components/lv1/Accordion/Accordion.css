@@ -127,11 +127,13 @@
 
   /* ===== content ===== *
    * `overflow: hidden` clips the children while the height animates. */
+  /* The answer sits one ink tier below the question (foreground-muted), so the
+   * hierarchy reads from tone rather than from size or weight alone. */
   .st-accordion__content {
     overflow: hidden;
     font-size: 0.875rem;
     line-height: 1.25rem;
-    color: var(--color-foreground);
+    color: var(--color-foreground-muted);
   }
   .st-accordion__content[data-state="open"] {
     animation: accordion-content-open var(--motion-popover-enter, 150ms)

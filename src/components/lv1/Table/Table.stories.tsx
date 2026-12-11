@@ -86,7 +86,29 @@ function DemoTable(args: React.ComponentProps<typeof Table>) {
  */
 export const Playground: Story = {
   args: { size: 'md', striped: false, bordered: false, hoverable: false },
-  render: (args) => <DemoTable {...args} />,
+  render: (args) => (
+    <div className="w-[520px]">
+      <Table {...args}>
+        <TableCaption>Team members</TableCaption>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Name</TableHead>
+            <TableHead>Email</TableHead>
+            <TableHead align="end">Role</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {PEOPLE.map((p) => (
+            <TableRow key={p.email}>
+              <TableCell>{p.name}</TableCell>
+              <TableCell>{p.email}</TableCell>
+              <TableCell align="end">{p.role}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  ),
 }
 
 /**

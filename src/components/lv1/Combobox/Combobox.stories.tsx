@@ -133,7 +133,17 @@ export const Playground: Story = {
       <ComboboxTrigger {...args}>
         <ComboboxValue placeholder="Select a fruit" />
       </ComboboxTrigger>
-      <Panel />
+      <ComboboxContent>
+        <ComboboxInput placeholder="Search fruit" />
+        <ComboboxList>
+          {FRUITS.map((fruit) => (
+            <ComboboxItem key={fruit} value={fruit.toLowerCase()}>
+              {fruit}
+            </ComboboxItem>
+          ))}
+        </ComboboxList>
+        <ComboboxEmpty>No results</ComboboxEmpty>
+      </ComboboxContent>
     </Combobox>
   ),
 }

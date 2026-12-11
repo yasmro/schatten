@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{p as t}from"./iframe-CuY1Rd6k.js";function n(e,t,n){let[i,a]=(0,r.useState)(t),o=e===void 0?i:e;return[o,(0,r.useCallback)(t=>{Object.is(t,o)||(e===void 0&&a(t),n?.(t))},[e,n,o])]}var r;function i(){return(i=e((()=>{r=t()})))()}export{n,i as t};

@@ -41,33 +41,6 @@ const meta: Meta<typeof Accordion> = {
 export default meta
 type Story = StoryObj<typeof Accordion>
 
-const faq = [
-  {
-    value: 'shipping',
-    question: 'How long does shipping take?',
-    answer: 'Orders ship within two business days and arrive in three to five days.',
-  },
-  {
-    value: 'returns',
-    question: 'Can I return an item?',
-    answer: 'You can return any unused item within 30 days for a full refund.',
-  },
-  {
-    value: 'support',
-    question: 'How do I contact support?',
-    answer: 'Write to us from the Help page. We reply within one business day.',
-  },
-]
-
-function FaqItems() {
-  return faq.map((item) => (
-    <AccordionItem key={item.value} value={item.value}>
-      <AccordionTrigger>{item.question}</AccordionTrigger>
-      <AccordionContent>{item.answer}</AccordionContent>
-    </AccordionItem>
-  ))
-}
-
 export const Playground: Story = {
   name: 'Playground',
   args: {
@@ -77,7 +50,24 @@ export const Playground: Story = {
   },
   render: (args) => (
     <Accordion {...args} style={{ width: 400 }}>
-      <FaqItems />
+      <AccordionItem value="shipping">
+        <AccordionTrigger>How long does shipping take?</AccordionTrigger>
+        <AccordionContent>
+          Orders ship within two business days and arrive in three to five days.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="returns">
+        <AccordionTrigger>Can I return an item?</AccordionTrigger>
+        <AccordionContent>
+          You can return any unused item within 30 days for a full refund.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="support">
+        <AccordionTrigger>How do I contact support?</AccordionTrigger>
+        <AccordionContent>
+          Write to us from the Help page. We reply within one business day.
+        </AccordionContent>
+      </AccordionItem>
     </Accordion>
   ),
 }
@@ -90,7 +80,24 @@ export const Default: Story = {
   name: 'Default',
   render: () => (
     <Accordion type="single" collapsible defaultValue="shipping" style={{ width: 400 }}>
-      <FaqItems />
+      <AccordionItem value="shipping">
+        <AccordionTrigger>How long does shipping take?</AccordionTrigger>
+        <AccordionContent>
+          Orders ship within two business days and arrive in three to five days.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="returns">
+        <AccordionTrigger>Can I return an item?</AccordionTrigger>
+        <AccordionContent>
+          You can return any unused item within 30 days for a full refund.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="support">
+        <AccordionTrigger>How do I contact support?</AccordionTrigger>
+        <AccordionContent>
+          Write to us from the Help page. We reply within one business day.
+        </AccordionContent>
+      </AccordionItem>
     </Accordion>
   ),
 }
@@ -103,7 +110,24 @@ export const Multiple: Story = {
   name: 'Multiple',
   render: () => (
     <Accordion type="multiple" defaultValue={['shipping', 'support']} style={{ width: 400 }}>
-      <FaqItems />
+      <AccordionItem value="shipping">
+        <AccordionTrigger>How long does shipping take?</AccordionTrigger>
+        <AccordionContent>
+          Orders ship within two business days and arrive in three to five days.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="returns">
+        <AccordionTrigger>Can I return an item?</AccordionTrigger>
+        <AccordionContent>
+          You can return any unused item within 30 days for a full refund.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="support">
+        <AccordionTrigger>How do I contact support?</AccordionTrigger>
+        <AccordionContent>
+          Write to us from the Help page. We reply within one business day.
+        </AccordionContent>
+      </AccordionItem>
     </Accordion>
   ),
 }

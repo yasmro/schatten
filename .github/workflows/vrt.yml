@@ -3,6 +3,13 @@ name: VRT
 on:
   pull_request:
     branches: [main, develop]
+    # `edited` fires when a stacked PR's base is changed to develop / main.
+    # Without it no event starts the job after the retarget, and the PR could
+    # merge with VRT never run (#342). It also fires on title / body edits;
+    # those re-run the whole job on purpose. A job-level `if` that skipped
+    # them would cancel the running job (concurrency below) and leave a
+    # skipped check, which a required check counts as passed.
+    types: [opened, synchronize, reopened, edited]
   # Captures every baseline with the browser in the Playwright Docker image
   # (scripts/vrt-docker.mjs) and uploads them as the `vrt-snapshots` artifact
   # (#633). Used to check that a local Docker capture matches CI before a full
@@ -15,8 +22,8 @@ on:
         options: [all, changed, missing]
         default: all
 
-# Cancel a superseded VRT run when new commits land on the same PR — otherwise
-# the obsolete runs keep sitting in the scarce macos-latest runner queue. The
+# Cancel a superseded VRT run when new commits land on the same PR, so the
+# obsolete runs do not keep occupying runners. The
 # event is part of the key, so a manual snapshot run never cancels the PR run
 # on the same branch, or the other way round.
 concurrency:
@@ -26,7 +33,9 @@ concurrency:
 jobs:
   vrt:
     if: github.event_name == 'pull_request'
-    runs-on: macos-latest
+    # Same runner and image as the `snapshots` job below: the baselines were
+    # captured with the browser in the Playwright Docker image on arm64 (#633).
+    runs-on: ubuntu-24.04-arm
     # Healthy runs finish in ~8 min. A render-time crash (e.g. an empty
     # #storybook-root) makes every test burn its full timeout × retries and
     # can otherwise occupy the runner for 2h+ — fail fast instead.
@@ -43,8 +52,6 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm exec playwright install chromium
-
       # CSSApiDist.vrt.spec.ts reads `dist/schatten.css` and the
       # per-component `dist/css/*.css` subpaths directly via
       # `readFileSync`, so the dist must be built before VRT runs.
@@ -54,9 +61,10 @@ jobs:
       # stale-dist false-positive. See #277.
       - run: pnpm build
 
-      # `test:vrt` excludes the `… / a11y` tests (via `--grep-invert a11y` in
-      # the script) — they run in the dedicated `a11y` job on ubuntu (see
-      # ci.yml). The scarce macos runner stays pixel-only.
+      # `test:vrt` runs the browser in the Playwright Docker image
+      # (scripts/vrt-docker.mjs), so there is no `playwright install` step. It
+      # excludes the `… / a11y` tests (`--grep-invert a11y` in the script);
+      # those run in the `a11y` job in ci.yml, without Docker.
       - run: pnpm test:vrt
         id: vrt
 
@@ -151,9 +159,9 @@ jobs:
 
   snapshots:
     if: github.event_name == 'workflow_dispatch'
-    # The runner #583 chose: arm64, the same architecture as the maintainer's
-    # Mac, so a local Docker capture and this one match byte for byte apart
-    # from 1/255 jitter on a few PNGs.
+    # The runner #583 chose (and the `vrt` job's): arm64, the same architecture
+    # as the maintainer's Mac, so a local Docker capture and this one match byte
+    # for byte apart from 1/255 jitter on a few PNGs.
     runs-on: ubuntu-24.04-arm
     timeout-minutes: 30
     # Read-only token: the job runs code fetched at run time (the Playwright

@@ -69,8 +69,9 @@ Before adding or modifying components, read the guideline files under [`.claude/
 pnpm dev               # Start Storybook on :6006
 pnpm build             # Build JS + CSS into dist/
 pnpm test              # Run Vitest
-pnpm test:vrt          # Run Playwright VRT
-pnpm test:vrt:update   # Update VRT snapshots
+pnpm test:vrt          # Run Playwright VRT (needs Docker: the browser runs in the Playwright image)
+pnpm test:vrt:update   # Update VRT snapshots (needs Docker)
+pnpm test:vrt:native   # Run the VRT specs without Docker — screenshots won't match the baselines; for interaction tests only
 pnpm test:tz           # DateCalendar date math under four time zones
 pnpm test:webkit       # DateCalendar interaction spec on WebKit (local only)
 pnpm lint              # Biome CI checks

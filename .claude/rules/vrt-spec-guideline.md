@@ -210,16 +210,18 @@ test(`Button / ${story} / ${theme} / a11y`, async ({ page }) => {
 ### Running
 
 ```bash
-pnpm test:a11y    # playwright test --grep a11y          → a11y only
-pnpm test:vrt     # playwright test --grep-invert a11y    → screenshots only
+pnpm test:a11y    # playwright test --grep a11y                        → a11y only
+pnpm test:vrt     # vrt-docker.mjs → playwright test --grep-invert a11y → screenshots only
 ```
 
 The two scripts are mutually exclusive by `--grep` / `--grep-invert a11y`,
 so a local `pnpm test:vrt` never drags in the a11y suite (and vice versa).
-CI splits them across runners: the macos `vrt` job runs `pnpm test:vrt`
-(pixels), and a dedicated **ubuntu** `a11y` job runs `pnpm test:a11y`. axe's
-contrast / role checks derive from CSS, not from macos font / sub-pixel
-rendering, so the scarce macos runner stays pixel-only.
+CI splits them into two jobs: the `vrt` job (vrt.yml, `ubuntu-24.04-arm`)
+runs `pnpm test:vrt` with the browser in the Playwright Docker image, and the
+`a11y` job (ci.yml, ubuntu) runs `pnpm test:a11y` with a natively installed
+Chromium. axe's contrast / role checks derive from CSS, not from font /
+sub-pixel rendering, so the a11y job needs neither Docker nor the pinned
+image.
 
 > **Phase 2 (blocking, #346).** The Phase 1 backlog is cleared — the
 > systemic color-contrast violations on state tokens (#344, fixed by the
@@ -567,6 +569,15 @@ decision tree references the same classification.
 
 ## Running VRT Tests
 
+**Screenshots need Docker** (Docker Desktop, OrbStack, colima, …). Since #633
+the baselines are captured by the Chromium inside the official Playwright
+image (`mcr.microsoft.com/playwright:v<version>-noble`, the version of the
+installed `@playwright/test`), not by the host OS. `pnpm test:vrt` runs
+[`scripts/vrt-docker.mjs`](../../scripts/vrt-docker.mjs), which starts
+`playwright run-server` in a container and runs `playwright test` on the host
+against it. Storybook and the test runner stay on the host; only the browser
+is in the container, so a Mac and the CI runner render the same pixels.
+
 ```bash
 # Run all VRT tests
 pnpm test:vrt
@@ -574,9 +585,17 @@ pnpm test:vrt
 # Update snapshots
 pnpm test:vrt:update
 
-# Run specific component
+# Run specific component (a bare `--` is also accepted and dropped)
 pnpm test:vrt --grep "Button"
+
+# Without Docker — the host OS renders, so screenshots will NOT match the
+# baselines. Use it for interaction tests only, never to compare pixels.
+pnpm test:vrt:native --grep "Button"
 ```
+
+`vrt-docker.mjs` picks a free port for `run-server` and removes the container
+when the run ends, so two worktrees can run it at the same time. The first run
+pulls the image and `npx -y playwright@<version>`, so it needs network access.
 
 > **Before trusting a local VRT pass, confirm no *other* worktree is
 > serving Storybook on port 6006.** `playwright.config.ts` sets
@@ -631,8 +650,11 @@ export default {
 ```
 
 ```bash
-npx playwright test --config playwright.isolated.config.ts src/components/lv1/Switch/
+node scripts/vrt-docker.mjs --config playwright.isolated.config.ts src/components/lv1/Switch/
 ```
+
+`vrt-docker.mjs` passes `--config` through, and the container's browser
+reaches any host port, so the private port needs no other change.
 
 `reuseExistingServer: false` is the load-bearing line — it makes the
 contamination structurally impossible rather than merely unlikely.
@@ -843,6 +865,42 @@ again.
 If a local run drifts on text rows only, check which font actually rendered
 (CDP `CSS.getPlatformFontsForNode`) before suspecting your change.
 
+### Re-capturing everything — moving the environment or bumping Playwright (#633)
+
+A change to the rendering environment — a new Playwright version (and with it
+the image's Chromium), a new image, a new CI runner — can shift every
+baseline at once. Re-capture the whole suite with the steps #633 used, on a
+dedicated branch, and do not merge any other PR that touches `__snapshots__/`
+until it lands:
+
+1. **Capture locally**, every PNG:
+   `node scripts/vrt-docker.mjs --grep-invert a11y --update-snapshots=all`.
+   Use `all`, not the default `changed`: `changed` leaves a PNG whose
+   difference is under `maxDiffPixelRatio` as it was, so it keeps the old
+   environment's render (see [Sub-threshold drift](#sub-threshold-drift--a-stale-baseline-trap)).
+2. **Capture on CI**: `gh workflow run vrt.yml --ref <branch> -f update-snapshots=all`,
+   then download the `vrt-snapshots` artifact.
+3. **Compare local with CI**: `pnpm vrt:compare --against <artifact dir>`.
+   Every PNG must have zero differing pixels at the default threshold 0.2.
+   At threshold 0, one to three PNGs can differ by 1/255 between any two
+   captures, so 0.2 is the bar. If a PNG differs at 0.2, re-capture just that
+   one locally (`--grep "<test title>"`) and compare again; a difference that
+   stays points at an image-version mismatch. Do not go on while one remains.
+4. **Compare old with new**: `pnpm vrt:compare --base <base commit>` writes a
+   table and a side-by-side page to `.vrt-compare/`. Look at **every** PNG
+   whose size changed and every PNG whose difference exceeds the threshold,
+   and skim the rest per component. Whatever the class, check native inputs
+   and scrollbars, text that falls back to `system-ui`, the height of long
+   pages (`CSS API / reference`), clipped portals (DatePicker's panel), and
+   the stories shot with animations paused.
+5. **Check the count**: `git status` must show modified PNGs only, no added or
+   deleted ones. A PNG with no text can come out pixel-identical across
+   environments and stay unmodified; that is expected.
+6. **Run CI three times on the same commit** and require all three to pass.
+
+A Playwright bump arrives as its own Dependabot group (`playwright`) for this
+reason: never mix it with other updates.
+
 ## Snapshot Naming
 
 Snapshots are named `{story}-{theme}.png`:
@@ -853,6 +911,10 @@ Snapshots are named `{story}-{theme}.png`:
 
 ## CI Considerations
 
+- The `vrt` job runs on `ubuntu-24.04-arm`, the same architecture as an
+  Apple-silicon Mac, with the browser in the Playwright Docker image. A local
+  `pnpm test:vrt` on an arm64 Mac matches it; on an x64 machine the PNGs
+  differ in bytes but pass at the default threshold (#583)
 - Timeout is set to 10s to handle slower CI environments
 - Use `networkidle` wait state for consistent font loading
 - Always test both light and dark themes

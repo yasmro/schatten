@@ -5,9 +5,10 @@ export default defineConfig({
   testMatch: '**/*.vrt.spec.ts',
   snapshotPathTemplate: '{snapshotDir}/{testFileDir}/__snapshots__/{arg}{ext}',
   fullyParallel: true,
-  // Playwright defaults `workers` to 50% of cores. On the 3-vCPU macos CI
-  // runner that floors to 1, serialising every VRT screenshot (~9 min for
-  // 313 shots) and making `fullyParallel` a no-op. '100%' uses all cores.
+  // Playwright defaults `workers` to 50% of cores. On a small CI runner that
+  // can floor to 1, serialising every VRT screenshot (it did on the 3-vCPU
+  // macOS runner, ~9 min for 313 shots) and making `fullyParallel` a no-op.
+  // '100%' uses all cores.
   // This does NOT risk pixel flakiness: each test waits for `networkidle`
   // + a settled DOM before capturing, so the render is deterministic
   // regardless of worker count — parallelism changes speed, not pixels.
@@ -26,8 +27,8 @@ export default defineConfig({
       maxDiffPixelRatio: 0.01,
     },
   },
-  // WebKit is local-only for now (#567): the macOS CI runner is scarce (#582) and
-  // the VRT runtime is under review (#583). Only the interaction specs of the
+  // WebKit is local-only (#567): CI runs Chromium only, in the Playwright Docker
+  // image (#633), and WebKit is not wired into it. Only the interaction specs of the
   // calendars, the date pickers and Combobox run here, because focus handling is
   // where Safari differs. No screenshots.
   projects: process.env.PW_WEBKIT

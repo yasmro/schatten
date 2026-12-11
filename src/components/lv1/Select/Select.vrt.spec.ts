@@ -11,6 +11,7 @@ const triggerStories = [
   'disabled-with-error',
   'long-text',
   'disabled-items',
+  // 'required-in-form' — a page for the interaction spec; no distinct visual state
   // 'with-groups' — closed until opened; the open groups are covered by 'open-content'
   // 'many-items' — closed until opened; scrolling a long list is not a static visual
 ] as const
@@ -151,4 +152,32 @@ test('Select / reduced motion turns off the open animation', async ({ page }) =>
 
   await page.getByRole('combobox', { name: 'Medium select' }).click()
   await expect(page.locator('.st-select__content')).toHaveCSS('animation-name', 'none')
+})
+
+/**
+ * A required select left empty. Radix renders a hidden `<select>` for the form
+ * value; when it fails validation the browser has to send the user somewhere
+ * they can see (the same question as Combobox, #673).
+ */
+test('Select / a required select left empty stops the submit and focuses the trigger', async ({
+  page,
+}) => {
+  await page.goto(storyUrl('required-in-form', 'light'))
+  await page.waitForLoadState('networkidle')
+
+  await page.getByRole('button', { name: 'Submit' }).click()
+
+  await expect(page.getByRole('status', { name: 'Submit count' })).toHaveText('submitted: 0')
+  await expect(page.getByRole('combobox', { name: 'Fruit' })).toBeFocused()
+})
+
+test('Select / the form submits once a required select has a value', async ({ page }) => {
+  await page.goto(storyUrl('required-in-form', 'light'))
+  await page.waitForLoadState('networkidle')
+
+  await page.getByRole('combobox', { name: 'Fruit' }).click()
+  await page.getByRole('option', { name: 'Apple' }).click()
+  await page.getByRole('button', { name: 'Submit' }).click()
+
+  await expect(page.getByRole('status', { name: 'Submit count' })).toHaveText('submitted: 1')
 })

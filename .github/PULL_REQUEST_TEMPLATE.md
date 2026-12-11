@@ -25,6 +25,7 @@ closes #
 - [ ] `pnpm typecheck` passes
 - [ ] `pnpm test --run` passes
 - [ ] `pnpm test:vrt` passes (baselines committed for any new spec)
+- [ ] If baselines were updated with `pnpm test:vrt:update`, the PR description says what changed and why it is intended
 - [ ] a11y contract satisfied — `pnpm test:a11y` green (for component changes)
 - [ ] New lv1 ships its full companion set (stories / test / VRT / class-API CSS / index re-export)
 - [ ] Changeset added — or the `no-changeset` label applied for internal-only work

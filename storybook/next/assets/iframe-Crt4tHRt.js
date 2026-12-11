@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-Bgm_Hnnx.js";e();

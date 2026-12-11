@@ -60,7 +60,7 @@ Before adding or modifying components, read the guideline files under [`.claude/
 - [`testing-guideline.md`](.claude/rules/testing-guideline.md) — Unit test conventions: required cases per component type (form / compound / action / display), BDD naming, typed factories, what NOT to test.
 - [`lint-rules-guideline.md`](.claude/rules/lint-rules-guideline.md) — Biome rules added on top of `recommended` (`useExhaustiveDependencies`, `noUnusedImports/Variables`, `useImportType/ExportType`, `noNonNullAssertion`, `noConsole`) and the rationale for each.
 - [`api-stability.md`](.claude/rules/api-stability.md) — Public API stability contract effective from v1.0.0: what counts as public API (React props, CSS classes, CSS variables, CVA output), breaking-change policy, and CHANGELOG prefix conventions.
-- [`css-api.md`](.claude/rules/css-api.md) — Framework-agnostic CSS class API: prefix `st-`, BEM convention (`.st-{block}` / `--{modifier}` / `__{element}`), state expressed as attributes (`[aria-invalid]` / `[aria-busy]` / `[data-state]` / …), `@layer` order (`theme, base, reset, tokens, components, utilities` — `theme` = the hand-written public-variable registrar, `base` = the vendored preflight, then schatten's 4 layers; doc ⇄ entry.css consistency is CI-enforced by `pnpm check:layer-order`), dark / seasonal cascade with `:where(.dark)`, and the "no color-only signal" rule.
+- [`css-api.md`](.claude/rules/css-api.md) — Framework-agnostic CSS class API: prefix `st-`, BEM convention (`.st-{block}` / `--{modifier}` / `__{element}`), state expressed as attributes (`[aria-invalid]` / `[aria-busy]` / `[data-state]` / …), `@layer` order (`theme, base, reset, tokens, components, utilities` — `theme` = the hand-written public-variable registrar, `base` = the vendored preflight, then schatten's 4 layers; doc ⇄ entry.css consistency is CI-enforced by `pnpm check:layer-order`), dark / seasonal cascade with `:where(.dark)`, the "no color-only signal" rule, and motion (`--motion-*` tokens only, with the value repeated as the fallback; `overlay` tier for modal surfaces, `popover` tier for the rest; open surfaces fade; reduced-motion rules keyed on `[data-state]` so they win the cascade).
 - [`component-testid-guideline.md`](.claude/rules/component-testid-guideline.md) — `data-testid` flows through `...rest` (no `testId` prop); Schatten never auto-emits testids; how to reach Portal-rendered content.
 
 ## Main commands
@@ -69,8 +69,9 @@ Before adding or modifying components, read the guideline files under [`.claude/
 pnpm dev               # Start Storybook on :6006
 pnpm build             # Build JS + CSS into dist/
 pnpm test              # Run Vitest
-pnpm test:vrt          # Run Playwright VRT
-pnpm test:vrt:update   # Update VRT snapshots
+pnpm test:vrt          # Run Playwright VRT (needs Docker: the browser runs in the Playwright image)
+pnpm test:vrt:update   # Update VRT snapshots (needs Docker)
+pnpm test:vrt:native   # Run the VRT specs without Docker — screenshots won't match the baselines; for interaction tests only
 pnpm test:tz           # DateCalendar date math under four time zones
 pnpm test:webkit       # DateCalendar interaction spec on WebKit (local only)
 pnpm lint              # Biome CI checks
@@ -97,18 +98,19 @@ pnpm audit:coverage    # Audit lv1 companion-file coverage (test / VRT / .css / 
 | [CLAUDE.md](CLAUDE.md) | Claude Code-specific tech stack and rule index. |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Human contributor on-ramp — setup, branch / PR conventions, quality gates, changesets. |
 | [README.md](README.md) | Public-facing overview, installation, and usage. |
+| [docs/quality-definition.md](docs/quality-definition.md) | What Schatten guarantees as quality, which check verifies each aspect, when each check runs (edit / commit / PR / release), which CI jobs block a merge, and the known gaps. |
 | [.claude/rules/component-architecture.md](.claude/rules/component-architecture.md) | Component-level design choices — lv1 / lv2 folders, compound vs flat, `asChild` default-off for new lv1s + hard exclusions, unified context consumption, one-way dependency direction, what goes in each lv1's `.css`, a11y contract (role + accessible name + keyboard + `aria-*`). |
 | [.claude/rules/lv2-composition-guideline.md](.claude/rules/lv2-composition-guideline.md) | lv2 rules — promotion criterion (G1–G4 / D1–D3), API shape, Field context, React-only CSS contract, companion set, export path. |
 | [.claude/rules/component-api-conventions.md](.claude/rules/component-api-conventions.md) | Public prop API shape — Role-based (Button) vs Tone × Shape (Badge/Callout/Toast) patterns, common props, `asChild` criteria. |
 | [.claude/rules/storybook-guideline.md](.claude/rules/storybook-guideline.md) | Storybook conventions — Playground story, `argTypes`, grouping. |
-| [.claude/rules/state-token-guideline.md](.claude/rules/state-token-guideline.md) | 3-layer token system, 4-token shape, `destructive` vs `error`. |
+| [.claude/rules/state-token-guideline.md](.claude/rules/state-token-guideline.md) | 3-layer token system, 5-token shape, `destructive` vs `error`. |
 | [.claude/rules/theme-architecture.md](.claude/rules/theme-architecture.md) | Mode × Special two-axis theme model, cascade rule, token allowlist. |
 | [.claude/rules/field-context-guideline.md](.claude/rules/field-context-guideline.md) | `FieldContext` patterns for form components. |
 | [.claude/rules/vrt-spec-guideline.md](.claude/rules/vrt-spec-guideline.md) | Playwright VRT spec template and snapshot naming. |
 | [.claude/rules/testing-guideline.md](.claude/rules/testing-guideline.md) | Unit test conventions — required cases per component type, BDD naming, typed factories. |
 | [.claude/rules/lint-rules-guideline.md](.claude/rules/lint-rules-guideline.md) | Biome rules added on top of `recommended` and the rationale for each. |
 | [.claude/rules/api-stability.md](.claude/rules/api-stability.md) | Public API stability contract (effective v1.0.0) — what is public, breaking-change policy, CHANGELOG conventions. |
-| [.claude/rules/css-api.md](.claude/rules/css-api.md) | Framework-agnostic CSS class API — `st-` prefix, BEM, attribute-driven state, `@layer` order (`theme, base, reset, tokens, components, utilities`; `pnpm check:layer-order` enforces doc ⇄ entry.css), dark / seasonal cascade. |
+| [.claude/rules/css-api.md](.claude/rules/css-api.md) | Framework-agnostic CSS class API — `st-` prefix, BEM, attribute-driven state, `@layer` order (`theme, base, reset, tokens, components, utilities`; `pnpm check:layer-order` enforces doc ⇄ entry.css), dark / seasonal cascade, motion tokens. |
 | [src/docs/__fixtures__/](src/docs/__fixtures__) | Shared vanilla HTML markup consumed by both a Storybook story and a Playwright `page.setContent()` spec. Split into `.html.ts` (string-only SSOT, Babel-safe) and `.tsx` (React companions). See [vrt-spec-guideline.md §"Shared markup fixtures"](.claude/rules/vrt-spec-guideline.md). |
 | [.claude/rules/component-testid-guideline.md](.claude/rules/component-testid-guideline.md) | `data-testid` pass-through policy, Portal content handling, no-auto-testid rule. |
 | [.claude/skills/add-lv1-component/](.claude/skills/add-lv1-component) | Claude Code skill that scaffolds a new lv1 — `templates/` doubles as the reference 7-file shape (variants / tsx / css / stories / test / vrt / index) for any AI tool. |

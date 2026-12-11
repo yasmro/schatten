@@ -4,6 +4,12 @@ import { describe, expect, it, vi } from 'vitest'
 import { Field } from '../Field/Field'
 import { Checkbox } from './Checkbox'
 
+// The indicator always holds one mark; tell the two apart by the path each draws.
+function indicatorMark(checkbox: HTMLElement) {
+  const d = checkbox.querySelector('.st-checkbox__indicator path')?.getAttribute('d')
+  return d === 'M3 8H13' ? 'minus' : 'check'
+}
+
 describe('Checkbox', () => {
   it('renders an unchecked checkbox by default', () => {
     render(<Checkbox aria-label="Accept" />)
@@ -103,6 +109,53 @@ describe('Checkbox', () => {
     })
   })
 
+  describe('indicator mark', () => {
+    it('renders the minus mark for controlled checked="indeterminate"', () => {
+      render(<Checkbox aria-label="cb" checked="indeterminate" onCheckedChange={() => {}} />)
+      expect(indicatorMark(screen.getByRole('checkbox'))).toBe('minus')
+    })
+
+    it('renders the minus mark for defaultChecked="indeterminate"', () => {
+      render(<Checkbox aria-label="cb" defaultChecked="indeterminate" />)
+      const checkbox = screen.getByRole('checkbox')
+      expect(checkbox).toHaveAttribute('data-state', 'indeterminate')
+      expect(indicatorMark(checkbox)).toBe('minus')
+    })
+
+    it('switches to the check mark when an uncontrolled indeterminate checkbox is clicked', async () => {
+      const onCheckedChange = vi.fn()
+      const user = userEvent.setup()
+      render(
+        <Checkbox
+          aria-label="cb"
+          defaultChecked="indeterminate"
+          onCheckedChange={onCheckedChange}
+        />,
+      )
+      const checkbox = screen.getByRole('checkbox')
+      await user.click(checkbox)
+      expect(onCheckedChange).toHaveBeenCalledWith(true)
+      expect(checkbox).toHaveAttribute('data-state', 'checked')
+      expect(indicatorMark(checkbox)).toBe('check')
+    })
+
+    it('follows a form reset back to defaultChecked="indeterminate"', async () => {
+      const user = userEvent.setup()
+      render(
+        <form>
+          <Checkbox aria-label="cb" defaultChecked="indeterminate" />
+          <button type="reset">Reset</button>
+        </form>,
+      )
+      const checkbox = screen.getByRole('checkbox')
+      await user.click(checkbox)
+      expect(indicatorMark(checkbox)).toBe('check')
+      await user.click(screen.getByRole('button', { name: 'Reset' }))
+      expect(checkbox).toHaveAttribute('data-state', 'indeterminate')
+      expect(indicatorMark(checkbox)).toBe('minus')
+    })
+  })
+
   describe('indicator visibility', () => {
     it('renders the indicator as a child of .st-checkbox (CSS hides when unchecked)', () => {
       render(<Checkbox aria-label="cb" defaultChecked />)
@@ -160,6 +213,40 @@ describe('Checkbox', () => {
       )
       const describedBy = screen.getByRole('checkbox').getAttribute('aria-describedby')
       expect(describedBy).toContain('-description')
+    })
+
+    it('takes its own disabled and isError inside a Field', () => {
+      render(
+        <Field label="Terms">
+          <Checkbox aria-label="cb" disabled isError />
+        </Field>,
+      )
+      const checkbox = screen.getByRole('checkbox')
+      expect(checkbox).toBeDisabled()
+      expect(checkbox).toHaveAttribute('aria-invalid', 'true')
+    })
+
+    it('keeps the Field disabled and isError when its own are false', () => {
+      render(
+        <Field label="Terms" error="Required" disabled>
+          <Checkbox aria-label="cb" disabled={false} isError={false} />
+        </Field>,
+      )
+      const checkbox = screen.getByRole('checkbox')
+      expect(checkbox).toBeDisabled()
+      expect(checkbox).toHaveAttribute('aria-invalid', 'true')
+    })
+
+    it('adds its own aria-describedby after the Field ids', () => {
+      render(
+        <>
+          <p id="extra">Version 3</p>
+          <Field label="Terms" description="Help text">
+            <Checkbox aria-label="cb" aria-describedby="extra" />
+          </Field>
+        </>,
+      )
+      expect(screen.getByRole('checkbox')).toHaveAccessibleDescription('Help text Version 3')
     })
 
     it('does NOT inherit id from Field (Checkbox has its own label)', () => {

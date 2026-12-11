@@ -67,7 +67,8 @@ export const fixtureChromeCss = `
     background-color: var(--color-surface);
   }
   .cssapi-fixture__sample-label {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
     font-size: 0.7rem;
     color: var(--color-foreground-muted);
   }
@@ -374,6 +375,46 @@ export const vanillaHtml = `
   </button>
 </section>
 
+<section class="cssapi-fixture__sample" data-component="combobox">
+  <span class="cssapi-fixture__sample-label">Combobox — .st-combobox__content (static, no portal)</span>
+  <button type="button" class="st-combobox__trigger st-combobox__trigger--md" role="combobox"
+          aria-label="Fruit" aria-haspopup="dialog" aria-expanded="true" data-state="open">
+    <span class="st-combobox__value">Apple</span>
+    <svg class="st-combobox__icon" viewBox="0 0 24 24" fill="none"
+         stroke="currentColor" stroke-width="2" stroke-linecap="round"
+         stroke-linejoin="round" aria-hidden="true">
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  </button>
+  <!-- data-state is omitted on the panel so the enter animation cannot freeze
+       the static dist render mid-motion. -->
+  <div class="st-combobox__content" role="dialog" aria-label="Fruit" style="position: static;">
+    <div class="st-combobox__search">
+      <svg class="st-combobox__search-icon" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+      </svg>
+      <input class="st-combobox__input" type="search" placeholder="Search" aria-label="Search" />
+    </div>
+    <div class="st-combobox__list" role="listbox" aria-label="Fruit">
+      <div class="st-combobox__item" role="option" aria-selected="true" data-state="checked">
+        <span class="st-combobox__item-indicator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 6 9 17l-5-5" />
+          </svg>
+        </span>
+        <span class="st-combobox__item-text">Apple</span>
+      </div>
+      <div class="st-combobox__item" role="option" aria-selected="false" data-highlighted="">
+        <span class="st-combobox__item-indicator"></span>
+        <span class="st-combobox__item-text">Banana</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="cssapi-fixture__sample" data-component="toast">
   <span class="cssapi-fixture__sample-label">Toast — .st-toast (static, no portal)</span>
   <div class="st-toast st-toast--success st-toast--subtle" role="status" aria-live="polite">
@@ -484,6 +525,57 @@ export const vanillaHtml = `
             style="transform: translateX(4px); width: 102px; opacity: 1;"></span>
     </div>
     <div class="st-tabs__content" role="tabpanel">Manage your account details and email.</div>
+  </div>
+</section>
+
+<section class="cssapi-fixture__sample" data-component="accordion">
+  <span class="cssapi-fixture__sample-label">Accordion — .st-accordion__* (static, no JS)</span>
+  <!-- The panel's data-state is deliberately omitted: [data-state="open"]
+       runs a height keyframe that reads Radix's
+       --radix-accordion-content-height, which no JS sets here, so a paused
+       frame would freeze it at height 0. Without the attribute the panel
+       shows its resolved open size. The item and trigger keep data-state —
+       the chevron turn is a transition, not a keyframe. -->
+  <div class="st-accordion">
+    <div class="st-accordion__item" data-state="open">
+      <h3 class="st-accordion__header">
+        <button class="st-accordion__trigger" type="button" id="cssapi-accordion-trigger-1"
+                aria-expanded="true" aria-controls="cssapi-accordion-panel-1" data-state="open">
+          How long does shipping take?
+          <svg class="st-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </h3>
+      <div class="st-accordion__content" role="region" id="cssapi-accordion-panel-1"
+           aria-labelledby="cssapi-accordion-trigger-1">
+        <div class="st-accordion__content-inner">Orders ship within two business days.</div>
+      </div>
+    </div>
+    <div class="st-accordion__item" data-state="closed">
+      <h3 class="st-accordion__header">
+        <button class="st-accordion__trigger" type="button" aria-expanded="false" data-state="closed">
+          Can I return an item?
+          <svg class="st-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </h3>
+    </div>
+    <div class="st-accordion__item" data-state="closed" data-disabled="">
+      <h3 class="st-accordion__header">
+        <button class="st-accordion__trigger" type="button" aria-expanded="false" data-state="closed"
+                data-disabled="" disabled>
+          How do I contact support?
+          <svg class="st-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </h3>
+    </div>
   </div>
 </section>
 

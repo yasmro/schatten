@@ -1,6 +1,7 @@
 import * as CheckboxPrimitive from '@radix-ui/react-checkbox'
-import { type ComponentPropsWithoutRef, forwardRef, type ReactNode, useId } from 'react'
+import { type ComponentPropsWithoutRef, forwardRef, type ReactNode, useId, useState } from 'react'
 import { useFieldContext } from '../../../contexts/field'
+import { mergeIds } from '../../../lib/merge-ids'
 import { cn } from '../../../lib/utils'
 import { type CheckboxVariants, checkboxVariants } from '../../../variants/checkbox'
 import './Checkbox.css'
@@ -13,11 +14,15 @@ export interface CheckboxProps
   extends Omit<ComponentPropsWithoutRef<'button'>, 'defaultChecked'>,
     CheckboxVariants {
   /**
-   * Controlled checked state. `'indeterminate'` renders the mixed (minus) mark.
+   * Controlled checked state. `'indeterminate'` renders the mixed (minus) mark;
+   * `true` renders the check mark.
    */
   checked?: boolean | 'indeterminate'
   /**
-   * Initial checked state (uncontrolled).
+   * Initial checked state (uncontrolled). The mark follows the current state,
+   * so `'indeterminate'` renders the minus mark until the user toggles it, and
+   * then the check mark.
+   * @default false
    */
   defaultChecked?: boolean | 'indeterminate'
   /**
@@ -73,6 +78,9 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
       disabled: disabledProp,
       'aria-describedby': ariaDescribedByProp,
       'aria-labelledby': ariaLabelledByProp,
+      checked,
+      defaultChecked,
+      onCheckedChange,
       ...props
     },
     ref,
@@ -80,9 +88,22 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
     const field = useFieldContext()
     const autoId = useId()
 
-    const isError = field?.isError ?? isErrorProp
-    const disabled = field?.disabled ?? disabledProp
-    const ariaDescribedBy = field?.describedBy ?? ariaDescribedByProp
+    // Radix owns the state, but the mark is chosen here, so an uncontrolled
+    // Checkbox mirrors the state Radix reports through onCheckedChange (#668).
+    // Radix also reports a form reset that way, so the mirror follows it too.
+    const [uncontrolledChecked, setUncontrolledChecked] = useState(defaultChecked ?? false)
+    const isControlled = checked !== undefined
+    const currentChecked = isControlled ? checked : uncontrolledChecked
+    const handleCheckedChange = (next: boolean | 'indeterminate') => {
+      if (!isControlled) setUncontrolledChecked(next)
+      onCheckedChange?.(next)
+    }
+
+    // The Field adds its isError / disabled / description to the control's own
+    // and never drops them (#615).
+    const isError = field?.isError || isErrorProp
+    const disabled = field?.disabled || disabledProp
+    const ariaDescribedBy = mergeIds(field?.describedBy, ariaDescribedByProp)
     // With no own `label` (and no explicit naming), the Field-rendered label
     // names this control via aria-labelledby. See field-context-guideline.
     const ariaLabelledBy =
@@ -107,6 +128,9 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
           aria-describedby={ariaDescribedBy}
           aria-labelledby={ariaLabelledBy}
           disabled={disabled}
+          checked={checked}
+          defaultChecked={defaultChecked}
+          onCheckedChange={handleCheckedChange}
           {...props}
         >
           {/* `forceMount` keeps the indicator in the DOM at all times.
@@ -114,7 +138,7 @@ export const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
            * `.st-checkbox[data-state="unchecked"] .st-checkbox__indicator
            * { display: none }` in Checkbox.css. */}
           <CheckboxPrimitive.Indicator className="st-checkbox__indicator" forceMount>
-            {props.checked === 'indeterminate' ? <MinusIcon /> : <CheckIcon />}
+            {currentChecked === 'indeterminate' ? <MinusIcon /> : <CheckIcon />}
           </CheckboxPrimitive.Indicator>
         </CheckboxPrimitive.Root>
         {label && (

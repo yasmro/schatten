@@ -1,11 +1,26 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CircleCheck, Inbox, Search } from 'lucide-react'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '../components/lv1/Accordion'
 import { Avatar } from '../components/lv1/Avatar'
 import { Badge } from '../components/lv1/Badge'
 import { Button } from '../components/lv1/Button'
 import { Callout } from '../components/lv1/Callout'
 import { Card, CardDescription, CardHeader, CardTitle } from '../components/lv1/Card'
 import { Checkbox } from '../components/lv1/Checkbox'
+import {
+  Combobox,
+  ComboboxContent,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxList,
+  ComboboxTrigger,
+  ComboboxValue,
+} from '../components/lv1/Combobox'
 import { Field } from '../components/lv1/Field'
 import { FieldSet } from '../components/lv1/FieldSet'
 import { Icon } from '../components/lv1/Icon'
@@ -485,6 +500,23 @@ export const Overview: Story = {
               </TabsContent>
             </Tabs>
           </ComponentCard>
+
+          <ComponentCard
+            name="Accordion"
+            description="Opens and closes stacked sections."
+            storyPath="components-lv1-accordion"
+          >
+            <Accordion type="single" collapsible defaultValue="one" className="w-44 scale-90">
+              <AccordionItem value="one">
+                <AccordionTrigger>Shipping</AccordionTrigger>
+                <AccordionContent>Ships in two days.</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="two">
+                <AccordionTrigger>Returns</AccordionTrigger>
+                <AccordionContent>Within 30 days.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+          </ComponentCard>
         </div>
       </div>
 
@@ -543,6 +575,25 @@ export const Overview: Story = {
                 <SelectItem value="banana">Banana</SelectItem>
               </SelectContent>
             </Select>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Combobox"
+            description="Picks one option, narrowed by a search field."
+            storyPath="components-lv1-combobox"
+          >
+            <Combobox defaultValue="japan">
+              <ComboboxTrigger aria-label="Country" className="w-40">
+                <ComboboxValue placeholder="Select a country" />
+              </ComboboxTrigger>
+              <ComboboxContent>
+                <ComboboxInput placeholder="Search country" />
+                <ComboboxList>
+                  <ComboboxItem value="japan">Japan</ComboboxItem>
+                  <ComboboxItem value="germany">Germany</ComboboxItem>
+                </ComboboxList>
+              </ComboboxContent>
+            </Combobox>
           </ComponentCard>
 
           <ComponentCard

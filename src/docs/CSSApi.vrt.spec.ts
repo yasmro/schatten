@@ -79,7 +79,14 @@ for (const { story, themes } of matrix) {
       // of 18 sections). Use full-page capture per
       // .claude/rules/vrt-spec-guideline.md §"Components rendered
       // into a Portal" Strategy 1.
-      await expect(page).toHaveScreenshot(`${story}-${theme}.png`, { fullPage: true })
+      //
+      // toHaveScreenshot shoots until two frames in a row match, and a page
+      // this tall can take longer than the default 5s when the browser runs
+      // in Docker (#633): #583 measured it on 2 of 6 CI jobs.
+      await expect(page).toHaveScreenshot(`${story}-${theme}.png`, {
+        fullPage: true,
+        timeout: 20_000,
+      })
     })
   }
 }

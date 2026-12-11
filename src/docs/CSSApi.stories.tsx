@@ -1,5 +1,5 @@
 // Component CSS for vanilla examples — loaded for the side-effect.
-// All 26 lv1 components are listed explicitly. Tooltip and Select
+// All 28 lv1 components are listed explicitly. Tooltip and Select
 // were missing from this list pre-#313 and rendered correctly by
 // accident (Field transitively imports Tooltip; Select.css happened
 // to be in adjacent story chunks at dev time). In the Storybook
@@ -7,12 +7,14 @@
 // story doesn't reach, and the omissions surface as un-styled
 // vanilla markup — same regression class as the `.st-toast__icon`
 // 300×150 fallback caught on PR #313's preview deployment.
+import '../components/lv1/Accordion/Accordion.css'
 import '../components/lv1/Avatar/Avatar.css'
 import '../components/lv1/Badge/Badge.css'
 import '../components/lv1/Button/Button.css'
 import '../components/lv1/Callout/Callout.css'
 import '../components/lv1/Card/Card.css'
 import '../components/lv1/Checkbox/Checkbox.css'
+import '../components/lv1/Combobox/Combobox.css'
 import '../components/lv1/DateCalendar/DateCalendar.css'
 import '../components/lv1/Dialog/Dialog.css'
 import '../components/lv1/DropdownMenu/DropdownMenu.css'
@@ -111,7 +113,8 @@ const ChromeStyles = () => (
       color: var(--color-foreground-muted);
     }
     .cssapi-doc__attr-name {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
+      font-variant-ligatures: none;
       font-size: 0.75rem;
     }
     .cssapi-doc__code {
@@ -140,7 +143,8 @@ const ChromeStyles = () => (
     .cssapi-doc__col-wide   { width: 18rem; }
     .cssapi-doc__col-form   { width: 20rem; }
     .cssapi-doc__label {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-family: var(--font-mono);
+      font-variant-ligatures: none;
       font-size: 0.75rem;
       color: var(--color-foreground-muted);
     }
@@ -212,7 +216,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 26 lv1 components)',
+  name: 'Reference (all 28 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -1541,12 +1545,11 @@ export const Reference: Story = {
 <!-- State attributes (set by Radix in the React path; vanilla HTML
      consumers do NOT get the enter / exit animation) -->
 <!-- [data-state="open"|"closed"]  on overlay AND content — drives the
-                                    fade-in / zoom-in / fade-out / zoom-out
-                                    keyframes -->
+                                    fade-in / fade-out keyframes -->
 
-<!-- Consumer-overridable timing (@theme-registered, shared scale) -->
-<!-- open  uses --st-duration-slow   default 200ms -->
-<!-- close uses --st-duration-base   default 150ms -->`}</CodeBlock>
+<!-- Consumer-overridable timing (public motion tokens, overlay tier) -->
+<!-- open  uses --motion-overlay-enter + --motion-ease-enter   default 200ms -->
+<!-- close uses --motion-overlay-exit  + --motion-ease-exit    default 150ms -->`}</CodeBlock>
         </Section>
 
         <Section
@@ -1590,13 +1593,9 @@ export const Reference: Story = {
                   Email
                 </label>
               </div>
-              <label
-                htmlFor="cssapi-field-email"
-                id="cssapi-field-email-desc"
-                className="st-field__description"
-              >
+              <div id="cssapi-field-email-desc" className="st-field__description">
                 We never share your email
-              </label>
+              </div>
               <div className="st-input-wrapper st-input-wrapper--md">
                 <input
                   id="cssapi-field-email"
@@ -1632,9 +1631,9 @@ export const Reference: Story = {
   <div class="st-field__label-row">
     <label for="email" class="st-field__label">Email</label>
   </div>
-  <label for="email" id="email-desc" class="st-field__description">
+  <div id="email-desc" class="st-field__description">
     We never share your email
-  </label>
+  </div>
   <div class="st-input-wrapper st-input-wrapper--md">
     <input id="email" type="email" class="st-input"
            aria-describedby="email-desc">
@@ -1665,8 +1664,8 @@ export const Reference: Story = {
 <!-- .st-field__label           the <label htmlFor> for the input    -->
 <!-- .st-field__required-marker the * span next to the label         -->
 <!-- .st-field__info            tooltip info icon (Lucide Info)      -->
-<!-- .st-field__description     <label htmlFor> rendered as clickable
-                                description (clicks focus the input) -->
+<!-- .st-field__description     description <div>, linked by
+                                aria-describedby (not a <label>) -->
 <!-- .st-field__error           error <p> below the input            -->`}</CodeBlock>
         </Section>
 
@@ -1792,6 +1791,35 @@ export const Reference: Story = {
 <!-- bare .st-card has no fill / shadow — degrades to the plain look -->
 
 <!-- Sub-elements: __header / __title / __description / __content / __footer -->`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="combobox"
+          title="Combobox — .st-combobox"
+          intro="Single-select dropdown with a search field inside the panel. The class API covers the static shape only: filtering, the highlighted option and positioning need JS. Compound block with no root element. The trigger has a --sm / --md / --lg size axis and the same state hooks as Select: [aria-invalid], :disabled, [data-state]. Options use [aria-selected], [data-highlighted] and [data-disabled]."
+        >
+          <CodeBlock>{`<button class="st-combobox__trigger st-combobox__trigger--md" role="combobox"
+        aria-label="Fruit" aria-expanded="true" aria-haspopup="dialog">
+  <span class="st-combobox__value">Apple</span>
+  <svg class="st-combobox__icon" aria-hidden="true">…</svg>
+</button>
+<div class="st-combobox__content" role="dialog" aria-label="Fruit">
+  <div class="st-combobox__search">
+    <svg class="st-combobox__search-icon" aria-hidden="true">…</svg>
+    <input class="st-combobox__input" type="search" aria-label="Search" />
+  </div>
+  <div class="st-combobox__list" role="listbox" aria-label="Fruit">
+    <div class="st-combobox__item" role="option" aria-selected="true">
+      <span class="st-combobox__item-indicator">…</span>
+      <span class="st-combobox__item-text">Apple</span>
+    </div>
+  </div>
+  <div class="st-combobox__empty" role="status"></div>
+</div>
+
+<!-- Sub-elements: __value / __icon / __search / __search-icon / __input / __list /
+     __empty / __group / __label / __item-indicator / __item-text / __separator /
+     __native-input -->`}</CodeBlock>
         </Section>
 
         <Section
@@ -2005,6 +2033,114 @@ export const Reference: Story = {
 
 <!-- Sub-elements: __list / __trigger / __trigger-icon / __indicator / __content -->
 <!-- Note: keyboard nav, selection, and the indicator animation need JS (Radix). -->`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="accordion"
+          title="Accordion — .st-accordion__*"
+          intro="Stacked sections, each opened by a heading button (interactive; Radix-driven). The markup below is the static shape — opening, closing, arrow-key focus movement and the height animation need JS. The open item, trigger and panel carry [data-state='open']; a disabled trigger is a native :disabled button. The panel's height animation reads Radix's --radix-accordion-content-height, so leave data-state off the panel in static markup."
+          attributes={[
+            {
+              name: '<h1>–<h6> wrapping the trigger',
+              meaning: 'Puts each trigger in the page outline; pick the level that fits the page',
+              required: 'always (vanilla)',
+            },
+            {
+              name: 'aria-expanded / aria-controls',
+              meaning: 'Open state of the trigger and the panel it controls',
+              required: 'always (vanilla)',
+            },
+            {
+              name: 'role="region" + aria-labelledby',
+              meaning: 'The panel, named by its trigger',
+              required: 'always (vanilla)',
+            },
+            {
+              name: 'data-state="open" | "closed"',
+              meaning: 'Turns the chevron and drives the panel animation',
+              required: 'runtime',
+            },
+          ]}
+        >
+          <div className="st-accordion">
+            <div className="st-accordion__item" data-state="open">
+              <h3 className="st-accordion__header">
+                <button
+                  type="button"
+                  className="st-accordion__trigger"
+                  id="cssapi-doc-accordion-trigger"
+                  aria-expanded="true"
+                  aria-controls="cssapi-doc-accordion-panel"
+                  data-state="open"
+                >
+                  How long does shipping take?
+                  <svg
+                    className="st-accordion__chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </h3>
+              {/* A named <section> is a region, the role Radix puts on the panel. */}
+              <section
+                className="st-accordion__content"
+                id="cssapi-doc-accordion-panel"
+                aria-labelledby="cssapi-doc-accordion-trigger"
+              >
+                <div className="st-accordion__content-inner">
+                  Orders ship within two business days.
+                </div>
+              </section>
+            </div>
+            <div className="st-accordion__item" data-state="closed">
+              <h3 className="st-accordion__header">
+                <button
+                  type="button"
+                  className="st-accordion__trigger"
+                  aria-expanded="false"
+                  data-state="closed"
+                >
+                  Can I return an item?
+                  <svg
+                    className="st-accordion__chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </h3>
+            </div>
+          </div>
+          <CodeBlock>{`<div class="st-accordion">
+  <div class="st-accordion__item" data-state="open">
+    <h3 class="st-accordion__header">
+      <button class="st-accordion__trigger" id="t1" aria-expanded="true"
+              aria-controls="p1" data-state="open">
+        How long does shipping take?
+        <svg class="st-accordion__chevron" aria-hidden="true">…</svg>
+      </button>
+    </h3>
+    <div class="st-accordion__content" role="region" id="p1" aria-labelledby="t1">
+      <div class="st-accordion__content-inner">…</div>
+    </div>
+  </div>
+</div>
+
+<!-- Sub-elements: __item / __header / __trigger / __chevron / __content / __content-inner -->
+<!-- Note: opening, closing and the height animation need JS (Radix). -->`}</CodeBlock>
         </Section>
 
         <Section

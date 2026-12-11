@@ -1,7 +1,16 @@
 import * as SelectPrimitive from '@radix-ui/react-select'
 import { Check, ChevronDown, ChevronUp } from 'lucide-react'
-import { type ComponentPropsWithoutRef, forwardRef, type ReactNode, useId } from 'react'
+import {
+  type ComponentPropsWithoutRef,
+  forwardRef,
+  type ReactNode,
+  useEffect,
+  useId,
+  useRef,
+} from 'react'
 import { useFieldContext } from '../../../contexts/field'
+import { mergeIds } from '../../../lib/merge-ids'
+import { mergeRefs } from '../../../lib/merge-refs'
 import { cn } from '../../../lib/utils'
 import { type SelectTriggerVariants, selectTriggerVariants } from '../../../variants/select'
 import './Select.css'
@@ -127,13 +136,38 @@ const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
     const autoId = useId()
 
     const id = field?.id ?? idProp ?? autoId
-    const isError = field?.isError ?? isErrorProp
-    const disabled = field?.disabled ?? disabledProp
-    const ariaDescribedBy = field?.describedBy ?? ariaDescribedByProp
+    // The Field adds its isError / disabled / description to the control's own
+    // and never drops them (#615).
+    const isError = field?.isError || isErrorProp
+    const disabled = field?.disabled || disabledProp
+    const ariaDescribedBy = mergeIds(field?.describedBy, ariaDescribedByProp)
+
+    // Radix renders a hidden `<select>` for the form value, next to the
+    // trigger. When a `required` select is empty on submit, the browser
+    // focuses that hidden element, which is aria-hidden and out of the tab
+    // order. Send focus to the trigger instead (#673).
+    const triggerRef = useRef<HTMLButtonElement>(null)
+    useEffect(() => {
+      const trigger = triggerRef.current
+      const form = trigger?.form
+      if (!trigger || !form) return
+      const redirect = (event: FocusEvent) => {
+        const target = event.target
+        if (
+          target instanceof HTMLSelectElement &&
+          target.getAttribute('aria-hidden') === 'true' &&
+          target.parentElement === trigger.parentElement
+        ) {
+          trigger.focus()
+        }
+      }
+      form.addEventListener('focusin', redirect)
+      return () => form.removeEventListener('focusin', redirect)
+    }, [])
 
     return (
       <SelectPrimitive.Trigger
-        ref={ref}
+        ref={mergeRefs(ref, triggerRef)}
         id={id}
         disabled={disabled}
         className={cn(selectTriggerVariants({ size }), className)}

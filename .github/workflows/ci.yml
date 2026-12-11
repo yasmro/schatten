@@ -42,6 +42,17 @@ jobs:
       - name: Vanilla harness coverage drift
         run: pnpm check:harness
 
+      # DESIGN.md (Google's DESIGN.md format, for consumers' AI agents) is
+      # generated from the token CSS + docs/design-md/body.md and committed,
+      # because it ships at the package root. A token or prose change without
+      # `pnpm update:design-md` fails here. The format linter then rejects an
+      # invalid file (it exits 1 on errors only; warnings pass). No build
+      # dependency.
+      - name: DESIGN.md drift
+        run: pnpm check:design-md
+      - name: DESIGN.md format lint
+        run: pnpm lint:design-md
+
       # Catches drift between `.claude/rules/css-api.md` §`@layer order` and
       # `src/styles/entry.css` — exactly the kind of doc-vs-implementation
       # mismatch that hid the preflight-priority bug fixed in #277. Runs in
@@ -117,6 +128,20 @@ jobs:
       - name: Unit tests
         run: pnpm vitest run
 
+      # Unit tests that need a real browser — computed styles and real pointer
+      # input, which jsdom cannot show (#650). Runs in this required job so a
+      # failure blocks the merge like any other unit test.
+      - run: pnpm exec playwright install chromium
+
+      - name: Unit tests in a real browser
+        run: pnpm test:browser
+
+      # The Storybook "Tests" tab reads a committed catalog of test titles
+      # (#641). Lists tests without running them — no browser is needed for
+      # `playwright test --list`. Fix a failure with `pnpm update:test-catalog`.
+      - name: Test catalog is up to date
+        run: pnpm check:test-catalog
+
       # Node reads TZ at startup, so the date math needs one process per zone.
       - name: Date math across time zones
         run: pnpm test:tz
@@ -153,8 +178,10 @@ jobs:
     # Skipped on the develop→main release PR for the same reason as
     # `changeset`: `changeset version` consumes every changeset, so the
     # diff-needs-changeset heuristic in scripts/check-manifest-diff.mjs
-    # produces a misleading error. Dependabot bumps cannot meaningfully
-    # change the CSS surface either.
+    # produces a misleading error. Dependabot PRs are skipped as well. Note
+    # that a `lightningcss` bump CAN change the manifest
+    # with no source change, though — that case is re-checked before release
+    # by the prepare-release skill (docs/quality-definition.md §5).
     if: |
       github.event_name == 'pull_request' &&
       github.base_ref != 'main' &&
@@ -277,9 +304,9 @@ jobs:
     # `aria-hidden-focus` disables on open Radix poppers (Select /
     # DropdownMenu / Popover — see vrt-spec-guideline.md §a11y assertions).
     # So the gate now propagates the
-    # Playwright exit code (a new violation fails the PR). Adding `a11y` to
-    # develop's required checks is a repo-settings change (ruleset), tracked in
-    # #346, not in this workflow.
+    # Playwright exit code (a new violation fails the PR). `a11y` is one of
+    # develop's required checks (repo ruleset `protect-default`, a settings
+    # change outside this workflow), so a failure blocks the merge.
     steps:
       - uses: actions/checkout@v7
 
@@ -296,9 +323,10 @@ jobs:
 
       # No `pnpm build` step: the a11y tests target Storybook (the `pnpm dev`
       # webServer in playwright.config.ts), not dist/ — only CSSApiDist (a VRT
-      # spec, excluded by the `a11y` grep) reads dist directly. axe is run on
-      # ubuntu rather than the scarce macos VRT runner because contrast/role
-      # checks derive from CSS, not from macos font / sub-pixel rendering.
+      # spec, excluded by the `a11y` grep) reads dist directly. axe runs on a
+      # natively installed Chromium, not in the Docker image the `vrt` job uses
+      # (vrt.yml), because contrast/role checks derive from CSS, not from font /
+      # sub-pixel rendering.
       #
       # The axe output is still tee'd into the job summary so a failure's
       # violation list is readable straight from the PR checks (the `audit` job

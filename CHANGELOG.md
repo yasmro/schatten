@@ -1,5 +1,87 @@
 # @yasmro/schatten
 
+## 1.3.0
+
+### Minor Changes
+
+- [#678](https://github.com/yasmro/schatten/pull/678) [`3e20bdc`](https://github.com/yasmro/schatten/commit/3e20bdc326f2ebbb6c9d2bd062dabc760e964062) Thanks [@yasmro](https://github.com/yasmro)! - Add the lv1 `Accordion` (`Accordion` / `AccordionItem` / `AccordionTrigger` / `AccordionContent`), a compound over `@radix-ui/react-accordion` (added as a dependency). `type="single"` (with optional `collapsible`) and `type="multiple"` are both supported. `AccordionTrigger` renders its heading through `headingLevel` (`1`–`6`, default `3`).
+  
+  CSS API: adds `.st-accordion__item` / `.st-accordion__header` / `.st-accordion__trigger` / `.st-accordion__chevron` / `.st-accordion__content` / `.st-accordion__content-inner`, with open / closed state on `[data-state]`, and the `@yasmro/schatten/css/accordion` subpath.
+
+- [#672](https://github.com/yasmro/schatten/pull/672) [`d07391a`](https://github.com/yasmro/schatten/commit/d07391afb5e83f530540f4d4fe8cb1078cf10388) Thanks [@yasmro](https://github.com/yasmro)! - Add `Combobox`: a single-select dropdown whose options are narrowed by a search field in the panel. Use it instead of `Select` when there are too many options to scan. Matching ignores case and full-width / half-width differences; pass a `filter` function to replace it, or `filter={false}` with `onSearchChange` to search on a server. Built on Radix Popover with no new runtime dependency. Inside a `Field`, the Field's label names the trigger, the panel and the listbox.
+  
+  CSS API: add `.st-combobox__*` (trigger / value / icon / content / search / search-icon / input / list / group / label / item / item-indicator / separator / empty / native-input) and the `css/combobox` subpath.
+
+- [#671](https://github.com/yasmro/schatten/pull/671) [`987e78b`](https://github.com/yasmro/schatten/commit/987e78b384c2e45ba8ae4d99143bf070dd86176a) Thanks [@yasmro](https://github.com/yasmro)! - パッケージに `DESIGN.md` を加えました。Google が公開した DESIGN.md の形式（仕様のバージョン `alpha`）で、Schatten の色・文字・角丸・余白・モーションのトークンと、組み方の決まりを書いたファイルです。Schatten を使うプロジェクトで AI エージェントに読ませ、公開トークンとコンポーネントで UI を組むよう伝えるためのものです。
+  
+  ファイルは `node_modules/@yasmro/schatten/DESIGN.md` にあり、`@yasmro/schatten/DESIGN.md` としても参照できます。トークンの値として載せたのは、既定のテーマのライトとダークだけです。季節テーマは本文で説明しています。
+
+- [#648](https://github.com/yasmro/schatten/pull/648) [`cbf67be`](https://github.com/yasmro/schatten/commit/cbf67be7dfb0f648964d14fb09954ea060796507) Thanks [@yasmro](https://github.com/yasmro)! - `Field` の説明文（`description`）が、コントロールの名前に入らないようにしました。これまでは説明文を `<label>` で描いていたため、`Input`・`Textarea`・`SelectTrigger`・`DatePicker` の名前に説明文がつながり、同じ文が名前と説明で 2 回読み上げられていました。`Field` にラベルがないときは、説明文がそのまま名前になっていました。
+  
+  説明文は `<div>` になり、`aria-describedby` だけでコントロールにつながります。そのため、説明文を押しても入力欄にフォーカスは移りません。`Field` にラベルがなく説明文だけがある場合は、コントロールに `aria-label` で名前を付けてください。
+  
+  素の HTML で `.st-field__description` を使っている場合も、`<label for>` ではなく `<div>` で書いてください。クラス名とスタイルは変わりません。
+
+- [#647](https://github.com/yasmro/schatten/pull/647) [`bb749a5`](https://github.com/yasmro/schatten/commit/bb749a56d695d9d12db0a90f74f44d06a5bb267f) Thanks [@yasmro](https://github.com/yasmro)! - `Field` の中でも、コントロールに直接渡した `disabled`・`isError`・`aria-describedby` が反映されるようにしました。これまでは `Field` の値が優先され、直接渡した値は捨てられていました。たとえば `<Field label="通知"><Switch disabled /></Field>` の `Switch` は、無効になりませんでした。
+  
+  - `disabled` と `isError` は、`Field` とコントロールのどちらかが `true` なら `true` になります。コントロールの `false` で `Field` の `true` を打ち消せないのは、これまでと同じです。
+  - `aria-describedby` は、`Field` の説明とエラーの id のあとに、直接渡した id をつなぎます。
+  
+  対象は `Input`・`Textarea`・`SelectTrigger`・`Checkbox`・`Switch`・`RadioGroup`・`DateCalendar`・`DateRangeCalendar`・`DatePicker`・`DateRangePicker` です。
+
+- [#661](https://github.com/yasmro/schatten/pull/661) [`1391fe0`](https://github.com/yasmro/schatten/commit/1391fe07e53abf1c2ece80752cc7a9f82fd02d46) Thanks [@yasmro](https://github.com/yasmro)! - CSS API: `--font-mono` の先頭に、ブランドの等幅フォント `"Fira Code", "M PLUS 1 Code"` を足しました。変数の名前は変わりません。
+  
+  `--font-sans` と `--font-serif` と同じく、フォントのファイルはパッケージに含めません。Fira Code と M PLUS 1 Code（ウェイト 400 / 500 / 600 / 700）を読み込むと、`<code>`・`<kbd>`・`<samp>`・`<pre>` がこのフォントで描かれます。読み込まない場合は、これまでと同じ OS の等幅フォントで描かれます。ただし、見る人の OS に Fira Code が入っていれば、読み込まなくてもこのフォントで描かれます。
+  
+  Google Fonts から読み込む場合は、次の 1 行を `<head>` に足してください。
+  
+  ```html
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400..700&family=M+PLUS+1+Code:wght@400..700&display=swap" rel="stylesheet" />
+  ```
+  
+  Fira Code の半角は 0.6em、和文の全角は 1em の幅です。さらに、本文のリセットの `font-size-adjust: cap-height 0.7` が、2 つのフォントのキャップハイトをそろえます。そのため、描かれる幅は半角が約 0.61em、全角が約 0.96em になります。全角 1 文字は半角約 1.57 文字分で、2 文字分にはなりません。日本語と英数字を混ぜた行は、桁がそろいません。`--st-font-size-adjust: none` にすると、比は 3:5 になります。また、Fira Code は `=>` などの文字の組を 1 つの記号で描きます。これを避けたい場合は、コードの要素に `font-variant-ligatures: none` を指定してください。
+  
+  これまでの OS の等幅フォントのままにしたい場合は、次のように上書きしてください。
+  
+  ```css
+  :root { --font-mono: var(--font-mono-fallback); }
+  ```
+
+- [#654](https://github.com/yasmro/schatten/pull/654) [`154350d`](https://github.com/yasmro/schatten/commit/154350d67589514817d85d247df010ceed255687) Thanks [@yasmro](https://github.com/yasmro)! - CSS API: motion の用途トークンを 9 個追加しました。コンポーネントの開閉と hover などの時間は、すべてこのトークンで決まります。
+  
+  | トークン | 値 | 用途 |
+  |---|---|---|
+  | `--motion-overlay-enter` / `--motion-overlay-exit` | 200ms / 150ms | モーダル（Dialog）の開閉 |
+  | `--motion-popover-enter` / `--motion-popover-exit` | 150ms / 100ms | モーダル以外の開閉（Popover・Select・Tooltip・DropdownMenu） |
+  | `--motion-ease-enter` / `--motion-ease-exit` | `cubic-bezier(0.22, 1, 0.36, 1)` / `ease-in` | 開閉の曲線 |
+  | `--motion-feedback` | 200ms | hover・色や状態の変化 |
+  | `--st-ease-smooth-out` / `--st-ease-in` | 上の曲線の元の値 | `--motion-ease-*` の下の層 |
+  
+  既存の `--motion-quick` / `--motion-base` / `--motion-expressive` と `--st-duration-*` は、名前も値も変わりません。
+  
+  見た目の変更:
+  
+  - **Dialog・Popover・Select の開閉が、フェードだけになります。** Dialog と Select の縮小、Popover の開く向きへの 8px のスライドをやめました。時間は変わりませんが、立ち上がりの速い曲線になるので、開いた面が読める状態に早く着きます。
+  - **時間が変わる箇所が 3 つあります。** Badge の色の変化（150ms → 200ms）、Button の読み込み表示の切り替え（300ms → 200ms）、Tabs の下線の不透明度（150ms → 200ms）です。
+  - **`prefers-reduced-motion: reduce` のとき、開閉のアニメーションが止まるようになりました。** Dialog・Popover・Tooltip にはこれまでも対策のルールがありましたが、セレクタの詳細度が足りず、アニメーションが止まっていませんでした。Select と DropdownMenu にも対策を足しました。Switch のつまみは、スライドせずに切り替わります。
+  - **keyframes の名前が変わりました。** Dialog は `dialog-overlay-fade-in` / `dialog-content-zoom-in` などを `dialog-fade-in` / `dialog-fade-out` にまとめ、Popover の向きごとのスライド（`popover-slide-in-from-top` など 8 個）は削除しました。keyframes の名前は公開 API ではありませんが、名前を指定してアニメーションを上書きしていた場合、その上書きは効かなくなります。
+  
+  単体配布の CSS（`@yasmro/schatten/css/<slug>`）はトークンを含まないので、各ルールはトークンと同じ値を既定値として書き添えています（`var(--motion-feedback, 200ms)`）。トークンを上書きしない限り、単体配布の CSS でも同じ時間で動きます。
+
+- [#662](https://github.com/yasmro/schatten/pull/662) [`20e661f`](https://github.com/yasmro/schatten/commit/20e661f07999c34bd1ed136cf45aa9bf97cc32e6) Thanks [@yasmro](https://github.com/yasmro)! - CSS API: the value of `--shadow-popover` is now `none`, so the popover tier — `Popover`, `Select`, `DropdownMenu`, `Tooltip` and the `DatePicker` / `DateRangePicker` panel — no longer draws a shadow. A border and a surface step separate these panels from the page (brand concept §3.4). The token name is unchanged: set `--shadow-popover` on `:root` to bring a shadow back. The per-component CSS falls back to `none`, not to the old shadow.
+
+### Patch Changes
+
+- [#658](https://github.com/yasmro/schatten/pull/658) [`dc16873`](https://github.com/yasmro/schatten/commit/dc16873b05a63fcc4a05771e934711db3c786291) Thanks [@yasmro](https://github.com/yasmro)! - `Button` の `secondary` が、同じラベルのほかの variant より 2px 広く表示されていた不具合を直しました。`secondary` だけに 1px の枠線があり、その分だけ幅が広がっていました。いまは `.st-btn` のすべての variant が透明な 1px の枠線を持ち、`secondary` は枠線の色だけを変えます。サイズの横の余白はその 1px を差し引いた値にしたため、`primary` / `tertiary` / `inverted` / `destructive` の大きさと文字の位置は変わりません。`secondary` は 2px 狭くなり、ほかの variant と同じ幅になります。`link` は枠線を持ちません。
+  
+  あわせて、preflight を読み込まずに `@yasmro/schatten/css/button` だけを使う場合に、`secondary` 以外の variant にブラウザ既定の灰色の立体枠が出ていた問題も直りました。`.st-btn` が枠線を自分で指定するようになったためです。
+  
+  `.st-btn` の横の余白を独自の CSS で上書きしている場合は、`secondary` 以外の variant が 2px 広くなります。透明な枠線の分が、上書きした余白に足されるためです。
+
+- [#669](https://github.com/yasmro/schatten/pull/669) [`960f2a3`](https://github.com/yasmro/schatten/commit/960f2a3d444011d62ea232a4822a63f844c25225) Thanks [@yasmro](https://github.com/yasmro)! - `Checkbox` を `defaultChecked="indeterminate"`（非制御）でレンダリングしたとき、チェックマークではなくマイナスの記号を表示するようにした。記号は `checked` prop ではなく現在の状態から選ぶので、クリックやフォームのリセットで状態が変わると記号も変わる。
+
+- [#680](https://github.com/yasmro/schatten/pull/680) [`247890c`](https://github.com/yasmro/schatten/commit/247890ca91e90060bb36962c4721a00bfca9b08f) Thanks [@yasmro](https://github.com/yasmro)! - `required` の `Select` を空のまま送信して検証に失敗したとき、フォーカスが画面に見えない隠し要素に留まっていたのを、トリガーに移すようにしました。`Combobox` にも同じ修正を入れています。`Combobox` は未リリースのため、変更として出るのは `Select` だけです。
+
 ## 1.2.0
 
 ### Minor Changes

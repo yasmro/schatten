@@ -223,6 +223,20 @@ export const PlaygroundStory: Story = {
   args: {
     position: 'bottom-center',
   },
+  parameters: {
+    docs: {
+      source: {
+        // The story renders a demo page (a button matrix), so the generated
+        // snippet would show the demo helper, not how to use Toast.
+        language: 'tsx',
+        code: `<Button onClick={() => toast({ variant: 'success', appearance: 'subtle', title: 'Saved', description: 'Your changes have been saved.' })}>
+  Fire
+</Button>
+
+<Toaster position="bottom-center" />`,
+      },
+    },
+  },
   render: (args) => <Playground position={args.position} />,
 }
 
@@ -396,6 +410,10 @@ export const LongContent: Story = {
  */
 export const LongActionLabel: Story = {
   name: 'Long Action Label',
+  parameters: {
+    // The second toast is solid — the intentional AA solid exception (icon + title carry the meaning). Mirrors Toast.vrt.spec.ts. #344 / #346.
+    a11y: { config: { rules: [{ id: 'color-contrast', enabled: false }] } },
+  },
   render: () => (
     <AutoFireDemo
       inputs={[

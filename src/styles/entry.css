@@ -104,6 +104,10 @@
 /* #44 — Tabs (`.st-tabs__*` class API). Inline (non-portal) compound; authors
  * only its own block rules, so layer placement is not order-sensitive. */
 @import "../components/lv1/Tabs/Tabs.css";
+/* #47 — Accordion (keyframes + `.st-accordion__*` class API). Inline
+ * (non-portal) compound like Tabs; authors only its own block rules, so layer
+ * placement is not order-sensitive. */
+@import "../components/lv1/Accordion/Accordion.css";
 /* #46 — Popover (keyframes + `.st-popover__content` class API). Portal
  * /popover surface like Select / DropdownMenu; authors only its own block
  * rules (no `.st-btn` rules), so layer placement is not order-sensitive. */
@@ -128,6 +132,10 @@
  * shared by DateRangeCalendar; authors only its own block rules, so layer
  * placement is not order-sensitive. */
 @import "../components/lv1/DateCalendar/DateCalendar.css";
+/* Combobox (`.st-combobox*` class API). Radix Popover plus a self-implemented
+ * listbox; authors only its own block rules, so layer placement is not
+ * order-sensitive. */
+@import "../components/lv1/Combobox/Combobox.css";
 /* #125 — EmptyState (`.st-empty-state*` class API, lv2). Its size modifiers
  * override `.st-icon--lg`, and inside `@layer components` source order breaks
  * specificity ties, so an lv2 stylesheet comes after every lv1 it composes

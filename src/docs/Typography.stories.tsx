@@ -138,13 +138,22 @@ export const Typography: Story = {
         </div>
         <div className="py-4">
           <p className="font-mono text-xl text-foreground mb-1">
-            The quick brown fox jumps over the lazy dog.
+            Fira Code — The quick brown fox jumps over the lazy dog.
+          </p>
+          <p className="font-mono text-xl text-foreground-muted mb-1">
+            M PLUS 1 Code — 素早い茶色の狐が怠惰な犬を飛び越える。
           </p>
           <p className="text-xs text-foreground-muted font-mono">
-            --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace
+            --font-mono: "Fira Code", "M PLUS 1 Code", ui-monospace, SFMono-Regular, monospace
           </p>
           <p className="text-xs text-foreground-muted mt-1">
-            Monospace for code and technical content.
+            Monospace for code and technical content. Consumers must load Fira Code + M PLUS 1 Code
+            themselves (e.g. Google Fonts); otherwise it falls back to the system mono stack. Load
+            weights <code>400 / 500 / 600 / 700</code>. Fira Code is 0.6em wide and CJK glyphs are
+            1em; after the cap-height compensation below they render at about 0.61em and 0.96em, so
+            a full-width glyph is about 1.57 half-widths, not 2. Fira Code joins pairs such as{' '}
+            <code>=&gt;</code> into one glyph; these docs turn that off with{' '}
+            <code>font-variant-ligatures: none</code>.
           </p>
         </div>
       </div>

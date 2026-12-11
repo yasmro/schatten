@@ -119,7 +119,7 @@ function scan(): { findings: Finding[]; pinnedAnywhere: Set<string> } {
 
 /*
  * Every sub-element that pins a color inside a stateful component, with the
- * reason it is allowed to. Exactly two reasons are legitimate:
+ * reason it is allowed to. Exactly three reasons are legitimate:
  *
  *   region        — the element never renders inside the stateful block (a
  *                   portal panel, a group label, a tab panel), so the block's
@@ -138,6 +138,13 @@ function scan(): { findings: Finding[]; pinnedAnywhere: Set<string> } {
  * the `:disabled` adornment rules in Input.css / Select.css / DropdownMenu.css.
  */
 const EXEMPT: Record<string, string> = {
+  '.st-accordion__content':
+    'region — the panel is a sibling of the header, never inside the disabled trigger; an open item keeps its content readable while disabled',
+  '.st-combobox__content': 'region — the portal panel itself; not inside the trigger',
+  '.st-combobox__empty': 'region — a panel message, not part of any item',
+  '.st-combobox__input': 'region — the placeholder of the panel search, not part of any item',
+  '.st-combobox__label': 'region — a group label inside the panel, not part of any item',
+  '.st-combobox__search-icon': 'region — the panel search row, not part of any item',
   '.st-dropdown-menu__content':
     'region — the portal panel itself; never rendered inside a disabled item',
   '.st-dropdown-menu__item--destructive':

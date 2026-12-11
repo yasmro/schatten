@@ -1796,6 +1796,14 @@
       },
       {
         "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
+        "title": "Combobox / a required combobox left empty stops the submit and focuses the trigger"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
+        "title": "Combobox / the form submits once a required combobox has a value"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
         "title": "Esc closes the panel only, and focus returns to the trigger"
       },
       {
@@ -1843,6 +1851,10 @@
           },
           {
             "story": "in-dialog",
+            "skip": "documented"
+          },
+          {
+            "story": "required-in-form",
             "skip": "documented"
           }
         ],
@@ -6716,6 +6728,14 @@
       {
         "file": "src/components/lv1/Select/Select.vrt.spec.ts",
         "title": "Select / reduced motion turns off the open animation"
+      },
+      {
+        "file": "src/components/lv1/Select/Select.vrt.spec.ts",
+        "title": "Select / a required select left empty stops the submit and focuses the trigger"
+      },
+      {
+        "file": "src/components/lv1/Select/Select.vrt.spec.ts",
+        "title": "Select / the form submits once a required select has a value"
       }
     ],
     "aspects": {
@@ -6752,6 +6772,10 @@
           },
           {
             "story": "many-items",
+            "skip": "documented"
+          },
+          {
+            "story": "required-in-form",
             "skip": "documented"
           }
         ],

@@ -39,6 +39,12 @@ import { describe, expect, it } from 'vitest'
  *
  * Test and story files are scanned too: they sit in the same directories,
  * and a story that imports a barrel hides the same cycle.
+ *
+ * Out of scope, checked 2026-12-12 (#692): `providers`, `contexts`, `lib` and
+ * `date` import nothing from `components`, so lv1 / lv2 importing them cannot
+ * form a cycle back. The only references are 4 imports in 2 story files under
+ * `providers/ThemeProvider/`, and no file under `components` imports
+ * `providers`. This test therefore scans `components` only.
  */
 
 const here = dirname(fileURLToPath(import.meta.url))

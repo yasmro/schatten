@@ -1,5 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CircleCheck, Inbox, Search } from 'lucide-react'
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '../components/lv1/Accordion'
 import { Avatar } from '../components/lv1/Avatar'
 import { Badge } from '../components/lv1/Badge'
 import { Button } from '../components/lv1/Button'
@@ -493,6 +499,23 @@ export const Overview: Story = {
                 Account settings.
               </TabsContent>
             </Tabs>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Accordion"
+            description="Opens and closes stacked sections."
+            storyPath="components-lv1-accordion"
+          >
+            <Accordion type="single" collapsible defaultValue="one" className="w-44 scale-90">
+              <AccordionItem value="one">
+                <AccordionTrigger>Shipping</AccordionTrigger>
+                <AccordionContent>Ships in two days.</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="two">
+                <AccordionTrigger>Returns</AccordionTrigger>
+                <AccordionContent>Within 30 days.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
           </ComponentCard>
         </div>
       </div>

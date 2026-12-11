@@ -138,6 +138,8 @@ function scan(): { findings: Finding[]; pinnedAnywhere: Set<string> } {
  * the `:disabled` adornment rules in Input.css / Select.css / DropdownMenu.css.
  */
 const EXEMPT: Record<string, string> = {
+  '.st-accordion__content':
+    'region — the panel is a sibling of the header, never inside the disabled trigger; an open item keeps its content readable while disabled',
   '.st-combobox__content': 'region — the portal panel itself; not inside the trigger',
   '.st-combobox__empty': 'region — a panel message, not part of any item',
   '.st-combobox__input': 'region — the placeholder of the panel search, not part of any item',

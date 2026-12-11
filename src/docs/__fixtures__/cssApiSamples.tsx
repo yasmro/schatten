@@ -12,8 +12,8 @@
  * - `ReactSamples` (this file) imports the lv1 React components and
  *   pairs each `data-component` section with a real React render.
  *
- * Coverage policy: every 区 A/B component — plus Tabs (区 D but
- * inline-renderable, so it pairs against its vanilla markup) — appears
+ * Coverage policy: every 区 A/B component — plus Tabs and Accordion (区 D
+ * but inline-renderable, so they pair against their vanilla markup) — appears
  * in `<ReactSamples />` for visible parity comparison. Tooltip /
  * Select / Dialog / Toast / DropdownMenu / Popover (区 C/D per
  * .claude/rules/vrt-spec-guideline.md) are intentionally omitted from
@@ -25,6 +25,10 @@
 
 import { AlertCircle, Info, User } from 'lucide-react'
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Avatar,
   Badge,
   Button,
@@ -299,6 +303,28 @@ export function ReactSamples() {
           <TabsContent value="password">Change your password here.</TabsContent>
           <TabsContent value="team">Invite and manage team members.</TabsContent>
         </Tabs>
+      </section>
+
+      {/* Accordion is 区 D (JS-driven) but renders inline, like Tabs, so it
+          pairs against the vanilla static markup. */}
+      <section className="cssapi-fixture__sample" data-component="accordion">
+        <span className="cssapi-fixture__sample-label">
+          Accordion — .st-accordion__* (inline, JS-driven)
+        </span>
+        <Accordion type="single" collapsible defaultValue="shipping">
+          <AccordionItem value="shipping">
+            <AccordionTrigger>How long does shipping take?</AccordionTrigger>
+            <AccordionContent>Orders ship within two business days.</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="returns">
+            <AccordionTrigger>Can I return an item?</AccordionTrigger>
+            <AccordionContent>You can return any unused item within 30 days.</AccordionContent>
+          </AccordionItem>
+          <AccordionItem value="support" disabled>
+            <AccordionTrigger>How do I contact support?</AccordionTrigger>
+            <AccordionContent>Write to us from the Help page.</AccordionContent>
+          </AccordionItem>
+        </Accordion>
       </section>
 
       {/* Skeleton — decorative, className-driven. The vanilla column pairs via

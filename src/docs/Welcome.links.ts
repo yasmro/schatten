@@ -163,6 +163,7 @@ export const WELCOME_COMPONENT_SLUGS = [
   'components-lv1-skeleton',
   'components-lv1-table',
   'components-lv1-tabs',
+  'components-lv1-accordion',
   'components-lv1-field',
   'components-lv1-fieldset',
   'components-lv1-input',

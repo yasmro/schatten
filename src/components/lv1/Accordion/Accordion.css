@@ -1,0 +1,165 @@
+/*
+ * Accordion — `.st-accordion__*` class API.
+ *
+ * Compound block: `st-accordion` (Radix Accordion.Root, a <div>). The root
+ * carries no rule of its own (an empty rule would be dropped by the minifier
+ * anyway — css-api.md §Empty base rules); the class is the hook consumers
+ * scope overrides on. Sub-elements:
+ *
+ * - `.st-accordion__item`           one section (Radix Item). State:
+ *                                   `[data-state="open" | "closed"]`, `[data-disabled]`.
+ * - `.st-accordion__header`         the heading that wraps the trigger (Radix
+ *                                   Header, rendered as `<h1>`–`<h6>` by
+ *                                   `headingLevel`). Resets heading typography.
+ * - `.st-accordion__trigger`        the button that toggles the item (Radix
+ *                                   Trigger, a native <button>). State:
+ *                                   `[data-state]`, `:disabled`.
+ * - `.st-accordion__chevron`        the trailing `aria-hidden` chevron; turns
+ *                                   180° when its trigger is open.
+ * - `.st-accordion__content`        the panel (Radix Content, `role="region"`).
+ *                                   State: `[data-state]` drives the height
+ *                                   animation, read from Radix's
+ *                                   `--radix-accordion-content-height`.
+ * - `.st-accordion__content-inner`  the padded wrapper inside the panel, so
+ *                                   the panel itself can collapse to zero.
+ *
+ * Single visual style — sections separated by a bottom border, no variant
+ * axis (#47). A boxed style would be an additive `--{variant}` modifier.
+ *
+ * Motion (css-api.md §Motion): the panel is a non-modal surface that opens
+ * and closes, so it takes the popover tier (Enter 150ms / Exit 100ms) and
+ * fades while its height changes. The chevron turn and the hover surface are
+ * state feedback (`--motion-feedback`). Reduced motion turns all of it off.
+ *
+ * State color: the trigger owns the color and its `:disabled` repaint; the
+ * chevron inherits `currentColor`, so it follows every state (css-api.md
+ * §State-driven color).
+ *
+ * Accordion is 区分 D (JS 必須): opening and closing needs Radix. A vanilla
+ * consumer gets the static look only. See: .claude/rules/css-api.md, #47.
+ */
+
+@keyframes accordion-content-open {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-content-close {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@layer components {
+  /* ===== item ===== */
+  .st-accordion__item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  /* ===== header ===== *
+   * The heading element only carries the outline level; its typography comes
+   * from the trigger. Reset explicitly rather than relying on the preflight,
+   * which a per-component CSS subpath consumer may not load. */
+  .st-accordion__header {
+    display: flex;
+    margin: 0;
+    font: inherit;
+  }
+
+  /* ===== trigger ===== */
+  .st-accordion__trigger {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 0.75rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    color: var(--color-foreground);
+    transition: background-color var(--motion-feedback, 200ms);
+  }
+  .st-accordion__trigger:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--color-ring-offset),
+      0 0 0 4px var(--color-ring);
+  }
+  .st-accordion__trigger:disabled {
+    cursor: not-allowed;
+    color: var(--color-foreground-disabled);
+  }
+  /* Hover surface — the same `--color-surface-hover` the tertiary Button and
+   * Tabs use. Disabled triggers can't be used, so they get none.
+   * Placed after the single-pseudo-class rules so specificity ascends. */
+  .st-accordion__trigger:not(:disabled):hover {
+    background-color: var(--color-surface-hover);
+  }
+
+  /* ===== chevron ===== */
+  .st-accordion__chevron {
+    flex-shrink: 0;
+    width: 1rem;
+    height: 1rem;
+    color: currentColor;
+    transition: transform var(--motion-feedback, 200ms);
+  }
+  .st-accordion__trigger[data-state="open"] > .st-accordion__chevron {
+    transform: rotate(180deg);
+  }
+
+  /* ===== content ===== *
+   * `overflow: hidden` clips the children while the height animates. */
+  /* The answer sits one ink tier below the question (foreground-muted), so the
+   * hierarchy reads from tone rather than from size or weight alone. */
+  .st-accordion__content {
+    overflow: hidden;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--color-foreground-muted);
+  }
+  .st-accordion__content[data-state="open"] {
+    animation: accordion-content-open var(--motion-popover-enter, 150ms)
+      var(--motion-ease-enter, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+  .st-accordion__content[data-state="closed"] {
+    animation: accordion-content-close var(--motion-popover-exit, 100ms)
+      var(--motion-ease-exit, ease-in);
+  }
+
+  /* The top padding leaves room for the 4px focus ring of a focusable child
+   * in the first line; the panel's `overflow: hidden` would clip it otherwise.
+   * The inline padding lines the text up with the trigger label. */
+  .st-accordion__content-inner {
+    padding: 0.25rem 0.75rem 1rem;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    /* `[data-state]` matches the specificity of the open / closed rules above;
+     * a bare class loses to them and the animation keeps running (#630). */
+    .st-accordion__content[data-state] {
+      animation: none;
+    }
+    .st-accordion__trigger,
+    .st-accordion__chevron {
+      transition: none;
+    }
+  }
+}

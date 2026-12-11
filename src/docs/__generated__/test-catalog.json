@@ -1,4 +1,208 @@
 {
+  "Accordion": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "",
+        "title": "renders every trigger as a button named by its text"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "",
+        "title": "renders closed items without their content"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "forwarding",
+        "title": "forwards className, ref and data-testid to the root"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "forwarding",
+        "title": "forwards className, ref and data-testid to an item"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "forwarding",
+        "title": "forwards className, ref and data-testid to the trigger button, not the heading"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "forwarding",
+        "title": "forwards className, ref and data-testid to the content panel"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "heading",
+        "title": "wraps the trigger in an h3 by default"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "heading",
+        "title": "renders the heading level given by headingLevel"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "type=\\\"single\\\"",
+        "title": "opens an item and names its region after the trigger"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "type=\\\"single\\\"",
+        "title": "closes the open item when another opens"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "type=\\\"single\\\"",
+        "title": "keeps the open item open on a second press without collapsible"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "type=\\\"single\\\"",
+        "title": "closes the open item and reports \\\"\\\" with collapsible"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "type=\\\"single\\\"",
+        "title": "follows a controlled value and reports the requested one"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "type=\\\"multiple\\\"",
+        "title": "opens items independently"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "type=\\\"multiple\\\"",
+        "title": "reports the open values as an array"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "disabled",
+        "title": "disables every trigger when the root is disabled"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "disabled",
+        "title": "disables only the trigger of a disabled item"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "class API",
+        "title": "emits the canonical st-accordion__* class chain"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "class API",
+        "title": "renders an aria-hidden chevron inside each trigger"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "types",
+        "title": "rejects collapsible and a string[] value outside their type"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Accordion/Accordion.vrt.spec.ts",
+        "story": "default",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.vrt.spec.ts",
+        "story": "multiple",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.vrt.spec.ts",
+        "story": "disabled",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv1/Accordion/Accordion.vrt.spec.ts",
+        "title": "Accordion / clicking a trigger opens and closes its item"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.vrt.spec.ts",
+        "title": "Accordion / opening an item closes the open one (single)"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.vrt.spec.ts",
+        "title": "Accordion / arrow keys move focus between triggers"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.vrt.spec.ts",
+        "title": "Accordion / an opened panel ends at the height of its content"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.vrt.spec.ts",
+        "title": "Accordion / reduced motion turns off the open animation"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": null,
+        "roleTest": null,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": true,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": false,
+        "present": false,
+        "status": "na"
+      }
+    }
+  },
   "Avatar": {
     "level": "lv1",
     "unit": [

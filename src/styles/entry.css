@@ -104,6 +104,10 @@
 /* #44 — Tabs (`.st-tabs__*` class API). Inline (non-portal) compound; authors
  * only its own block rules, so layer placement is not order-sensitive. */
 @import "../components/lv1/Tabs/Tabs.css";
+/* #47 — Accordion (keyframes + `.st-accordion__*` class API). Inline
+ * (non-portal) compound like Tabs; authors only its own block rules, so layer
+ * placement is not order-sensitive. */
+@import "../components/lv1/Accordion/Accordion.css";
 /* #46 — Popover (keyframes + `.st-popover__content` class API). Portal
  * /popover surface like Select / DropdownMenu; authors only its own block
  * rules (no `.st-btn` rules), so layer placement is not order-sensitive. */

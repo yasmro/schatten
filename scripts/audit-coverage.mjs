@@ -74,6 +74,7 @@ const DATA_COMPONENT_RE = /data-component="([^"]+)"/g
 // promote to a `// schatten-classification: B` header comment that
 // gets parsed.
 export const PARITY_EXEMPT = new Set([
+  'Accordion',
   'Avatar',
   'Combobox',
   'DateCalendar',
@@ -201,7 +202,7 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
 //   - no accessible-name-bearing role on the root: `Avatar` `Card` `Icon`
 //     `Separator` `Skeleton` `Field` `Table`
 //   - compound/portal wrapper whose *own* role is not the primary test surface
-//     (named via a part / Field / options instead): `DropdownMenu` `Popover`
+//     (named via a part / Field / options instead): `Accordion` `DropdownMenu` `Popover`
 //     `Select` (combobox named via Field/placeholder; asserted on options) `Tabs`
 //     `Tooltip`
 //
@@ -209,6 +210,7 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
 // ROLE_NAME_CONTRACT (has a role+name-on-self contract) or ROLE_NAME_EXEMPT
 // (does not). CI fails otherwise. Alphabetical, mirroring PARITY_EXEMPT.
 export const ROLE_NAME_EXEMPT = new Set([
+  'Accordion',
   'Avatar',
   'Callout',
   'Card',

@@ -79,8 +79,8 @@ consumer composes) and **flat** (one component the consumer uses directly).
 </Select>
 ```
 
-Used by: `Select`, `Tooltip`, `Popover`, `DropdownMenu`, `Tabs`, `Radio`
-(`RadioGroup` + `Radio`) — each over a multi-part Radix primitive —
+Used by: `Select`, `Tooltip`, `Popover`, `DropdownMenu`, `Tabs`, `Accordion`,
+`Radio` (`RadioGroup` + `Radio`) — each over a multi-part Radix primitive —
 `Combobox`, whose part names mirror `Select` over a Radix Popover and a
 self-built listbox, and
 `Card` / `Table`, which mirror a multi-part **native** structure
@@ -188,7 +188,34 @@ This is also the shape lv2 follows — see
 `Dialog` stays lv1 because it introduces the Radix Dialog primitive itself
 (§1).
 
-`Avatar` and `Dialog` are the only components on these exceptions today.
+### Carved exception — `Accordion` folds Radix's `Header` into its trigger
+
+`Accordion` (#47) is compound and mirrors Radix's parts one-to-one, except
+one: Radix's `Header` is rendered inside `AccordionTrigger` instead of being
+exported. `AccordionTrigger` takes a `headingLevel` (`1`–`6`, default `3`)
+and renders `<Header asChild><h{n}>` around the Radix `Trigger`.
+
+- **`Header` carries no wiring of its own.** It only wraps the trigger in a
+  heading element and mirrors `data-state` / `data-disabled` onto it. Folding
+  it in drops no context, ref or `aria-*` link between the parts — the
+  caution above ("collapsing breaks the wires") does not apply.
+- **The part it replaces is always written the same way.** Every item needs
+  exactly one heading around exactly one trigger, so an exported `Header`
+  would be one more element to write with nothing to vary but the level —
+  which `headingLevel` already covers.
+- **The page outline stays the consumer's.** The heading level is a prop,
+  never a fixed `<h3>` (the same rule as lv2's `headingLevel`,
+  [lv2-composition-guideline.md §4.5](lv2-composition-guideline.md#45-accessibility)).
+- **The withheld surface is recoverable additively.** Exporting an
+  `AccordionHeader` later (for a `className` on the heading itself) is a
+  `minor`.
+
+The rule of thumb: inside a compound, a Radix part **may** be folded into its
+only child part when it carries no wiring, is always written the same way,
+and the one thing it varies can be a prop on the child. Otherwise export it.
+
+`Avatar`, `Dialog` and `Accordion` are the only components on these
+exceptions today.
 
 ### Special case — imperative APIs
 

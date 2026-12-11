@@ -488,6 +488,57 @@ export const vanillaHtml = `
   </div>
 </section>
 
+<section class="cssapi-fixture__sample" data-component="accordion">
+  <span class="cssapi-fixture__sample-label">Accordion — .st-accordion__* (static, no JS)</span>
+  <!-- The panel's data-state is deliberately omitted: [data-state="open"]
+       runs a height keyframe that reads Radix's
+       --radix-accordion-content-height, which no JS sets here, so a paused
+       frame would freeze it at height 0. Without the attribute the panel
+       shows its resolved open size. The item and trigger keep data-state —
+       the chevron turn is a transition, not a keyframe. -->
+  <div class="st-accordion">
+    <div class="st-accordion__item" data-state="open">
+      <h3 class="st-accordion__header">
+        <button class="st-accordion__trigger" type="button" id="cssapi-accordion-trigger-1"
+                aria-expanded="true" aria-controls="cssapi-accordion-panel-1" data-state="open">
+          How long does shipping take?
+          <svg class="st-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </h3>
+      <div class="st-accordion__content" role="region" id="cssapi-accordion-panel-1"
+           aria-labelledby="cssapi-accordion-trigger-1">
+        <div class="st-accordion__content-inner">Orders ship within two business days.</div>
+      </div>
+    </div>
+    <div class="st-accordion__item" data-state="closed">
+      <h3 class="st-accordion__header">
+        <button class="st-accordion__trigger" type="button" aria-expanded="false" data-state="closed">
+          Can I return an item?
+          <svg class="st-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </h3>
+    </div>
+    <div class="st-accordion__item" data-state="closed" data-disabled="">
+      <h3 class="st-accordion__header">
+        <button class="st-accordion__trigger" type="button" aria-expanded="false" data-state="closed"
+                data-disabled="" disabled>
+          How do I contact support?
+          <svg class="st-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      </h3>
+    </div>
+  </div>
+</section>
+
 <section class="cssapi-fixture__sample" data-component="popover">
   <span class="cssapi-fixture__sample-label">Popover — .st-popover__content (static, no portal)</span>
   <!-- data-state is deliberately omitted: the enter animation on

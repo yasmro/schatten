@@ -501,7 +501,7 @@
           These render their visual shell from the class API, but do
           <strong>not</strong> function in vanilla HTML: Dialog / Tooltip / Select /
           DropdownMenu / Popover need a portal + positioning + focus management,
-          Tabs needs panel-switch JS, Toast needs Sonner's portal + live region,
+          Tabs and Accordion need panel-switch JS, Toast needs Sonner's portal + live region,
           and Avatar needs Radix's image→fallback swap. Use the React layer
           (<code>@yasmro/schatten</code>) for these.
         </div>
@@ -557,6 +557,19 @@
                 <button class="st-tabs__trigger" role="tab" type="button" data-state="inactive" aria-selected="false">Password</button>
               </div>
               <div class="st-tabs__content" role="tabpanel">Manage your account details.</div>
+            </div>
+          </div>
+
+          <div class="demo-sample" data-component="accordion">
+            <span class="demo-sample__label">Accordion — .st-accordion__* (static, no JS)</span>
+            <div class="st-accordion">
+              <div class="st-accordion__item" data-state="open">
+                <h3 class="st-accordion__header"><button class="st-accordion__trigger" type="button" id="demo-accordion-trigger" aria-expanded="true" aria-controls="demo-accordion-panel" data-state="open">How long does shipping take?<svg class="st-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></h3>
+                <div class="st-accordion__content" role="region" id="demo-accordion-panel" aria-labelledby="demo-accordion-trigger"><div class="st-accordion__content-inner">Orders ship within two business days.</div></div>
+              </div>
+              <div class="st-accordion__item" data-state="closed">
+                <h3 class="st-accordion__header"><button class="st-accordion__trigger" type="button" aria-expanded="false" data-state="closed">Can I return an item?<svg class="st-accordion__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button></h3>
+              </div>
             </div>
           </div>
 

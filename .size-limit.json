@@ -37,6 +37,12 @@
     "limit": "20 KB",
     "rolldown": false
   },
+  {
+    "name": "css/accordion",
+    "path": "dist/css/accordion.css",
+    "limit": "1.5 KB",
+    "rolldown": false
+  },
   { "name": "css/avatar", "path": "dist/css/avatar.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/badge", "path": "dist/css/badge.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/button", "path": "dist/css/button.css", "limit": "1.5 KB", "rolldown": false },

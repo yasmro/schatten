@@ -7,6 +7,7 @@
 // story doesn't reach, and the omissions surface as un-styled
 // vanilla markup — same regression class as the `.st-toast__icon`
 // 300×150 fallback caught on PR #313's preview deployment.
+import '../components/lv1/Accordion/Accordion.css'
 import '../components/lv1/Avatar/Avatar.css'
 import '../components/lv1/Badge/Badge.css'
 import '../components/lv1/Button/Button.css'
@@ -214,7 +215,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 26 lv1 components)',
+  name: 'Reference (all 27 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -2002,6 +2003,114 @@ export const Reference: Story = {
 
 <!-- Sub-elements: __list / __trigger / __trigger-icon / __indicator / __content -->
 <!-- Note: keyboard nav, selection, and the indicator animation need JS (Radix). -->`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="accordion"
+          title="Accordion — .st-accordion__*"
+          intro="Stacked sections, each opened by a heading button (interactive; Radix-driven). The markup below is the static shape — opening, closing, arrow-key focus movement and the height animation need JS. The open item, trigger and panel carry [data-state='open']; a disabled trigger is a native :disabled button. The panel's height animation reads Radix's --radix-accordion-content-height, so leave data-state off the panel in static markup."
+          attributes={[
+            {
+              name: '<h1>–<h6> wrapping the trigger',
+              meaning: 'Puts each trigger in the page outline; pick the level that fits the page',
+              required: 'always (vanilla)',
+            },
+            {
+              name: 'aria-expanded / aria-controls',
+              meaning: 'Open state of the trigger and the panel it controls',
+              required: 'always (vanilla)',
+            },
+            {
+              name: 'role="region" + aria-labelledby',
+              meaning: 'The panel, named by its trigger',
+              required: 'always (vanilla)',
+            },
+            {
+              name: 'data-state="open" | "closed"',
+              meaning: 'Turns the chevron and drives the panel animation',
+              required: 'runtime',
+            },
+          ]}
+        >
+          <div className="st-accordion">
+            <div className="st-accordion__item" data-state="open">
+              <h3 className="st-accordion__header">
+                <button
+                  type="button"
+                  className="st-accordion__trigger"
+                  id="cssapi-doc-accordion-trigger"
+                  aria-expanded="true"
+                  aria-controls="cssapi-doc-accordion-panel"
+                  data-state="open"
+                >
+                  How long does shipping take?
+                  <svg
+                    className="st-accordion__chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </h3>
+              {/* A named <section> is a region, the role Radix puts on the panel. */}
+              <section
+                className="st-accordion__content"
+                id="cssapi-doc-accordion-panel"
+                aria-labelledby="cssapi-doc-accordion-trigger"
+              >
+                <div className="st-accordion__content-inner">
+                  Orders ship within two business days.
+                </div>
+              </section>
+            </div>
+            <div className="st-accordion__item" data-state="closed">
+              <h3 className="st-accordion__header">
+                <button
+                  type="button"
+                  className="st-accordion__trigger"
+                  aria-expanded="false"
+                  data-state="closed"
+                >
+                  Can I return an item?
+                  <svg
+                    className="st-accordion__chevron"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </button>
+              </h3>
+            </div>
+          </div>
+          <CodeBlock>{`<div class="st-accordion">
+  <div class="st-accordion__item" data-state="open">
+    <h3 class="st-accordion__header">
+      <button class="st-accordion__trigger" id="t1" aria-expanded="true"
+              aria-controls="p1" data-state="open">
+        How long does shipping take?
+        <svg class="st-accordion__chevron" aria-hidden="true">…</svg>
+      </button>
+    </h3>
+    <div class="st-accordion__content" role="region" id="p1" aria-labelledby="t1">
+      <div class="st-accordion__content-inner">…</div>
+    </div>
+  </div>
+</div>
+
+<!-- Sub-elements: __item / __header / __trigger / __chevron / __content / __content-inner -->
+<!-- Note: opening, closing and the height animation need JS (Radix). -->`}</CodeBlock>
         </Section>
 
         <Section

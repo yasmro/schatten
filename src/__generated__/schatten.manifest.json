@@ -1,6 +1,12 @@
 {
   "$schemaVersion": 1,
   "classes": [
+    "st-accordion__chevron",
+    "st-accordion__content",
+    "st-accordion__content-inner",
+    "st-accordion__header",
+    "st-accordion__item",
+    "st-accordion__trigger",
     "st-avatar",
     "st-avatar--lg",
     "st-avatar--md",

@@ -57,6 +57,7 @@ size**, exactly the chain the React layer emits.
 <!-- generated:lv1-support-matrix:start -->
 | Component | React | HTML + CSS only |
 | --- | :-: | :-: |
+| `Accordion` | ✅ | ⚠️ |
 | `Avatar` | ✅ | ⚠️ |
 | `Badge` | ✅ | ✅ |
 | `Button` | ✅ | ✅ |
@@ -893,11 +894,12 @@ import '@yasmro/schatten/css/button'
 
 Available components (one subpath per lv1, plus each lv2 that ships CSS of its own):
 <!-- generated:lv1-components:start -->
-`avatar` · `badge` · `button` · `callout` · `card` · `checkbox` ·
-`datecalendar` · `datepicker` · `dialog` · `dropdownmenu` ·
-`emptystate` · `field` · `fieldset` · `icon` · `input` · `popover` ·
-`radio` · `select` · `separator` · `skeleton` · `spinner` · `switch` ·
-`table` · `tabs` · `text` · `textarea` · `toast` · `tooltip`.
+`accordion` · `avatar` · `badge` · `button` · `callout` · `card` ·
+`checkbox` · `datecalendar` · `datepicker` · `dialog` ·
+`dropdownmenu` · `emptystate` · `field` · `fieldset` · `icon` ·
+`input` · `popover` · `radio` · `select` · `separator` · `skeleton` ·
+`spinner` · `switch` · `table` · `tabs` · `text` · `textarea` ·
+`toast` · `tooltip`.
 <!-- generated:lv1-components:end -->
 
 Tokens must be imported separately — the per-component files reference

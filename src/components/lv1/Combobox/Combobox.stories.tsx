@@ -290,3 +290,37 @@ export const InDialog: Story = {
     )
   },
 }
+
+/**
+ * A `required` combobox in a form, left empty. Submitting shows what the
+ * browser does with the hidden input: it is the control that fails
+ * validation, and it is not focusable. Not in the VRT roster: the page is
+ * only for the interaction spec.
+ */
+export const RequiredInForm: Story = {
+  name: 'Required In Form',
+  render: function RequiredInFormStory() {
+    const [submitted, setSubmitted] = useState(0)
+    return (
+      <form
+        onSubmit={(event) => {
+          event.preventDefault()
+          setSubmitted((count) => count + 1)
+        }}
+      >
+        <Field label="Fruit">
+          <Combobox name="fruit" required>
+            <ComboboxTrigger>
+              <ComboboxValue placeholder="Select a fruit" />
+            </ComboboxTrigger>
+            <Panel />
+          </Combobox>
+        </Field>
+        <Button type="submit">Submit</Button>
+        <p role="status" aria-label="Submit count">
+          submitted: {submitted}
+        </p>
+      </form>
+    )
+  },
+}

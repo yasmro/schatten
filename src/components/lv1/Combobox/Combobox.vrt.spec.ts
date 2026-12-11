@@ -7,6 +7,7 @@ const STORY_ID_PREFIX = 'components-lv1-combobox'
 // 'playground' — Playground / interactive only
 // 'server-search' — visual covered by 'sizes' and 'open-content'; the fetching is behaviour
 // 'in-dialog' — closed until opened; the behaviour inside a Dialog is asserted in Combobox.interaction.vrt.spec.ts
+// 'required-in-form' — a page for the interaction spec; no distinct visual state
 const triggerStories = ['sizes', 'states'] as const
 
 // Portal stories — `defaultOpen` mounts the panel into `document.body`.

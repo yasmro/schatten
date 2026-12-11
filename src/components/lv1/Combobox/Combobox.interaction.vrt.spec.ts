@@ -134,3 +134,27 @@ test.describe('Combobox / inside a Dialog', () => {
     await expect(page.getByRole('option')).toHaveCount(1)
   })
 })
+
+test('Combobox / a required combobox left empty stops the submit and focuses the trigger', async ({
+  page,
+}) => {
+  await open(page, 'required-in-form')
+
+  await page.getByRole('button', { name: 'Submit' }).click()
+
+  // The hidden input fails validation, so the form does not submit.
+  await expect(page.getByRole('status', { name: 'Submit count' })).toHaveText('submitted: 0')
+  // That input is aria-hidden and out of the tab order. The user has to be
+  // sent to the trigger, the control they can see and operate.
+  await expect(page.getByRole('combobox', { name: 'Fruit' })).toBeFocused()
+})
+
+test('Combobox / the form submits once a required combobox has a value', async ({ page }) => {
+  await open(page, 'required-in-form')
+
+  await page.getByRole('combobox', { name: 'Fruit' }).click()
+  await page.getByRole('option', { name: 'Apple' }).click()
+  await page.getByRole('button', { name: 'Submit' }).click()
+
+  await expect(page.getByRole('status', { name: 'Submit count' })).toHaveText('submitted: 1')
+})

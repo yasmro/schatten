@@ -1370,6 +1370,26 @@
       },
       {
         "file": "src/components/lv1/Checkbox/Checkbox.test.tsx",
+        "group": "indicator mark",
+        "title": "renders the minus mark for controlled checked=\\\"indeterminate\\\""
+      },
+      {
+        "file": "src/components/lv1/Checkbox/Checkbox.test.tsx",
+        "group": "indicator mark",
+        "title": "renders the minus mark for defaultChecked=\\\"indeterminate\\\""
+      },
+      {
+        "file": "src/components/lv1/Checkbox/Checkbox.test.tsx",
+        "group": "indicator mark",
+        "title": "switches to the check mark when an uncontrolled indeterminate checkbox is clicked"
+      },
+      {
+        "file": "src/components/lv1/Checkbox/Checkbox.test.tsx",
+        "group": "indicator mark",
+        "title": "follows a form reset back to defaultChecked=\\\"indeterminate\\\""
+      },
+      {
+        "file": "src/components/lv1/Checkbox/Checkbox.test.tsx",
         "group": "indicator visibility",
         "title": "renders the indicator as a child of .st-checkbox (CSS hides when unchecked)"
       },
@@ -1663,6 +1683,383 @@
         "required": true,
         "present": true,
         "status": "prepared"
+      }
+    }
+  },
+  "Combobox": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Combobox/Combobox.browser.test.tsx",
+        "group": "open panel, light",
+        "title": "paints the highlighted item and the disabled item from their tokens"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.browser.test.tsx",
+        "group": "open panel, dark",
+        "title": "paints the highlighted item and the disabled item from their tokens"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.browser.test.tsx",
+        "group": "search field focus",
+        "title": "draws an inset ring in --color-ring while the input has focus"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "trigger",
+        "title": "exposes role combobox with an accessible name"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "trigger",
+        "title": "shows the placeholder while no value is selected"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "trigger",
+        "title": "shows the selected item text while closed"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "trigger",
+        "title": "forwards ref, className and data-testid to the button"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "trigger",
+        "title": "applies a distinct class for each size"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "trigger",
+        "title": "opens with ArrowDown"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "trigger",
+        "title": "sets aria-invalid when isError is true"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "trigger",
+        "title": "does not open when disabled"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "open panel",
+        "title": "renders into a portal, named by the trigger, and focuses the search"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "open panel",
+        "title": "fires onOpenChange"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "open panel",
+        "title": "highlights the selected option first"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "open panel",
+        "title": "marks the selected option"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "selecting",
+        "title": "fires onValueChange and closes on click"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "selecting",
+        "title": "keeps value as the source of truth when controlled"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "selecting",
+        "title": "ignores a disabled option"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "selecting",
+        "title": "selects the highlighted option with Enter"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "selecting",
+        "title": "does not select with the Enter that confirms an IME conversion"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "selecting",
+        "title": "does not select with an IME Enter that Safari sends after compositionend"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "selecting",
+        "title": "does nothing on Enter when no option is enabled"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "selecting",
+        "title": "stops the highlight at the last enabled option"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "selecting",
+        "title": "closes with Tab and returns focus to the trigger"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "filtering",
+        "title": "narrows the options as the user types"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "filtering",
+        "title": "ignores case and character width"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "filtering",
+        "title": "highlights the first match after the search changes"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "filtering",
+        "title": "shows the empty message when nothing matches"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "filtering",
+        "title": "uses a custom filter"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "filtering",
+        "title": "leaves the options alone with filter={false} and reports the search"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "filtering",
+        "title": "matches on textValue when the children render no text"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "filtering",
+        "title": "reads the option text from nested elements"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "filtering",
+        "title": "names a group by its label"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "inside <Field>",
+        "title": "uses the Field id on the trigger"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "inside <Field>",
+        "title": "names the trigger through the Field label"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "inside <Field>",
+        "title": "inherits error, description, disabled and required"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "inside <Field>",
+        "title": "keeps its own isError and disabled when the Field has neither"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "inside <Field>",
+        "title": "adds its own aria-describedby to the Field description"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "inside <Field>",
+        "title": "names the panel and the listbox by the Field label, not the trigger"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "naming the panel without a Field",
+        "title": "copies the trigger aria-label"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "naming the panel without a Field",
+        "title": "reuses the trigger aria-labelledby ids"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "empty results",
+        "title": "keeps the status region mounted and fills it only when nothing matches"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "labels",
+        "title": "shows the selected label when the trigger is named only by a Field"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "labels",
+        "title": "shows the placeholder, not the raw value, before an option with the value renders"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "labels",
+        "title": "keeps the label of a selected option the server search no longer returns"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "labels",
+        "title": "uses the first item and warns when two items share a value"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "in a form",
+        "title": "submits the value under name"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "in a form",
+        "title": "blocks native validation only when required is set on the combobox"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.test.tsx",
+        "group": "in a form",
+        "title": "returns to defaultValue on form reset"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Combobox/Combobox.vrt.spec.ts",
+        "story": "sizes",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.vrt.spec.ts",
+        "story": "states",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.vrt.spec.ts",
+        "story": "open-content",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
+        "title": "Combobox / typing narrows the options and a click selects one"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
+        "title": "Combobox / keyboard opens, moves the highlight and selects"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
+        "title": "Combobox / the search text is cleared when the panel reopens"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
+        "title": "Combobox / Tab and Esc close the panel and return focus to the trigger"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
+        "title": "Combobox / the panel and the listbox take the Field label as their name"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
+        "title": "Combobox / a click on the Field label opens the panel"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
+        "title": "Esc closes the panel only, and focus returns to the trigger"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
+        "title": "the list scrolls with the wheel"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.interaction.vrt.spec.ts",
+        "title": "focus stays in the search field, not pulled back by the focus trap"
+      },
+      {
+        "file": "src/components/lv1/Combobox/Combobox.vrt.spec.ts",
+        "title": "Combobox / reduced motion turns off the open animation"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "combobox",
+        "roleTest": true,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          },
+          {
+            "story": "server-search",
+            "skip": "documented"
+          },
+          {
+            "story": "in-dialog",
+            "skip": "documented"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": true,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": false,
+        "present": false,
+        "status": "na"
       }
     }
   },

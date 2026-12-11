@@ -76,6 +76,7 @@ const DATA_COMPONENT_RE = /data-component="([^"]+)"/g
 export const PARITY_EXEMPT = new Set([
   'Accordion',
   'Avatar',
+  'Combobox',
   'DateCalendar',
   'Dialog',
   'DropdownMenu',
@@ -170,6 +171,7 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
   Badge: 'img',
   Button: 'button',
   Checkbox: 'checkbox',
+  Combobox: 'combobox',
   DateCalendar: 'grid',
   DatePicker: 'textbox',
   Dialog: 'dialog',

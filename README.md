@@ -64,6 +64,7 @@ size**, exactly the chain the React layer emits.
 | `Callout` | ✅ | ✅ |
 | `Card` | ✅ | ✅ |
 | `Checkbox` | ✅ | ✅ |
+| `Combobox` | ✅ | ⚠️ |
 | `DateCalendar` | ✅ | ⚠️ |
 | `Dialog` | ✅ | ⚠️ |
 | `DropdownMenu` | ✅ | ⚠️ |
@@ -895,7 +896,7 @@ import '@yasmro/schatten/css/button'
 Available components (one subpath per lv1, plus each lv2 that ships CSS of its own):
 <!-- generated:lv1-components:start -->
 `accordion` · `avatar` · `badge` · `button` · `callout` · `card` ·
-`checkbox` · `datecalendar` · `datepicker` · `dialog` ·
+`checkbox` · `combobox` · `datecalendar` · `datepicker` · `dialog` ·
 `dropdownmenu` · `emptystate` · `field` · `fieldset` · `icon` ·
 `input` · `popover` · `radio` · `select` · `separator` · `skeleton` ·
 `spinner` · `switch` · `table` · `tabs` · `text` · `textarea` ·

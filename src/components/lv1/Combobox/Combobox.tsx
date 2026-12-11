@@ -82,6 +82,7 @@ interface ComboboxContextValue {
   filter: ((text: string, search: string) => boolean) | false
   labelOf: (value: string) => string | undefined
   registerLabel: (value: string, label: string, owner: string, inPanel: boolean) => () => void
+  triggerRef: RefObject<HTMLButtonElement | null>
   listRef: RefObject<HTMLDivElement | null>
   listId: string
   panelName: PanelName
@@ -211,6 +212,7 @@ const Combobox = ({
   const listRef = useRef<HTMLDivElement>(null)
   const listId = useId()
   const nativeInputRef = useRef<HTMLInputElement>(null)
+  const triggerRef = useRef<HTMLButtonElement>(null)
 
   // Options only exist in the DOM while the panel is open, so their labels are
   // kept here for the trigger. Entries outlive the option: a selected option
@@ -308,6 +310,7 @@ const Combobox = ({
       filter,
       labelOf,
       registerLabel,
+      triggerRef,
       listRef,
       listId,
       panelName,
@@ -354,6 +357,9 @@ const Combobox = ({
           disabled={disabled}
           // `readOnly` would exempt the input from native validation.
           onChange={() => {}}
+          // A form that fails validation focuses the first invalid control. This
+          // one is hidden from assistive technology, so send focus to the trigger.
+          onFocus={() => triggerRef.current?.focus()}
         />
       )}
     </ComboboxContext.Provider>
@@ -467,7 +473,7 @@ const ComboboxTrigger = forwardRef<HTMLButtonElement, ComboboxTriggerProps>(
 
     return (
       <PopoverPrimitive.Trigger
-        ref={ref}
+        ref={mergeRefs(ref, context.triggerRef)}
         id={id}
         role="combobox"
         disabled={disabled}

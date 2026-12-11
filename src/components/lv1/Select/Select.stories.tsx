@@ -1,4 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
+import { Button } from '../Button'
+import { Field } from '../Field'
 import {
   Select,
   SelectContent,
@@ -330,4 +333,40 @@ export const OpenContent: Story = {
       </SelectContent>
     </Select>
   ),
+}
+
+/**
+ * A `required` select in a form, left empty. Submitting shows what the browser
+ * does with the hidden select Radix renders for form values. Not in the VRT
+ * roster: the page is only for the interaction spec.
+ */
+export const RequiredInForm: Story = {
+  name: 'Required In Form',
+  render: function RequiredInFormStory() {
+    const [submitted, setSubmitted] = useState(0)
+    return (
+      <form
+        onSubmit={(event) => {
+          event.preventDefault()
+          setSubmitted((count) => count + 1)
+        }}
+      >
+        <Field label="Fruit">
+          <Select name="fruit" required>
+            <SelectTrigger>
+              <SelectValue placeholder="Select a fruit" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="apple">Apple</SelectItem>
+              <SelectItem value="banana">Banana</SelectItem>
+            </SelectContent>
+          </Select>
+        </Field>
+        <Button type="submit">Submit</Button>
+        <p role="status" aria-label="Submit count">
+          submitted: {submitted}
+        </p>
+      </form>
+    )
+  },
 }

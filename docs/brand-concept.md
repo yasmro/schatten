@@ -200,8 +200,9 @@ Schatten は書道をはじめとする日本の美を、UI のトークンで�
 
 - 由来: わびさび
 - 取ってきたもの: 欧文と和文の 4 書体
-  - serif（EB Garamond・Noto Serif JP）: 手で書いた跡が残る書体。EB Garamond には平ペンの、明朝体の Noto Serif JP には筆の形が残る
-  - sans（Hanken Grotesk・LINE Seed JP）: 癖が少なく、控えめな書体
+  - serif（EB Garamond・Noto Serif JP）: 線の太さに強弱があり、手仕事の名残を感じさせる書体。EB Garamond は、ペンで書いた字形に基づく
+  - sans（Hanken Grotesk・LINE Seed JP）: 装飾が少なく、控えめな書体。わびさびとの関係は、飾らない点に置く
+- 選んだ理由: 「わびさびを感じさせる」は、オーナーの判断である。上の特徴は、その判断を支える見た目の事実であり、書体の由来を述べたものではない
 - 細部: sans も serif も欧文と和文を対にして 1 つのスタックにする（§2.2）
 - 根拠: §1.6
 
@@ -279,6 +280,7 @@ Card・Dialog・Toast の影も強めない（[decision log](decisions/2026-12-o
 - 個々のコンポーネントの意匠論（それは Storybook の役割）
 - 競合 DS との比較
 - 「なぜ DS を作るのか」という動機（それは How it's built 側）
+- オーナーが書道を実践している、とは書かない（書道は「表したかった日本の美の代表」として書く。§4 (a)）
 
 ---
 

@@ -15,6 +15,11 @@ on:
   pull_request:
     branches: [main, develop]
 
+# Least privilege (#683). The job only reads the repository. If pkg.pr.new
+# turns out to need more, widen this and say why.
+permissions:
+  contents: read
+
 jobs:
   publish:
     runs-on: ubuntu-latest

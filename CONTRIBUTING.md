@@ -22,6 +22,8 @@ and get it through the quality gates into a PR.
 Prerequisites: a current **Node.js** LTS and **[pnpm](https://pnpm.io/)** (the
 only supported package manager — the pinned version is in
 [`package.json`](package.json)'s `packageManager` field).
+To run the VRT screenshots you also need **Docker** (see
+[Tests & VRT](#tests--vrt)).
 
 ```sh
 pnpm install
@@ -104,7 +106,7 @@ defined in [docs/quality-definition.md](docs/quality-definition.md).
 | `pnpm lint` | Biome lint + format, and the custom `no-primitive-color` / doc-link / layer-order checks in the `lint` job. |
 | `pnpm typecheck` | `tsc --noEmit` — no type errors. |
 | `pnpm test --run` | Vitest unit suite. |
-| `pnpm test:vrt` | Playwright visual regression (compare only). |
+| `pnpm test:vrt` | Playwright visual regression (compare only). Needs Docker: the browser runs in the Playwright image. `pnpm test:vrt:native` runs without Docker, but its screenshots do not match the baselines. |
 | `pnpm test:a11y` | `@axe-core/playwright` — zero WCAG 2.1 A/AA violations. |
 | `pnpm test:browser` | Unit tests that need a real browser (`*.browser.test.tsx`) — computed styles and real pointer input. Run `pnpm exec playwright install chromium` once. |
 | `pnpm test:tz` | DateCalendar date math under four time zones. |
@@ -142,25 +144,12 @@ discipline** (always run `pnpm test:vrt` and inspect the `*-diff.png` before
 > you** — CI runs `pnpm test:vrt` in compare-only mode and does *not* generate
 > baselines, so a spec with no committed PNG fails CI on the first run.
 
-### `vrt` failed without running any test — re-run it
-
-The `vrt` job runs on GitHub's `macos-latest` runners, which are sometimes
-short on capacity. When no runner picks the job up, GitHub cancels it after
-~15 minutes and the PR shows **`vrt` fail**, the same as a real visual
-regression ([#582](https://github.com/yasmro/schatten/issues/582)). Tell the
-two apart before reading any diff:
-
-| | Runner not acquired | Real VRT failure |
-|---|---|---|
-| Steps in the job log | none | checkout → … → `pnpm test:vrt` (red) |
-| Annotation | `The job was not acquired by Runner of type hosted even after multiple attempts` (often with `Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.`) | Playwright errors |
-| `vrt-diff` artifact / `🔴 VRT Failed` comment | none | present |
-| Fix | **Re-run the job** (`gh run rerun <run-id> --failed`) — no code change needed | Follow the re-baselining procedure |
-
-When it happens, add the run URL to
-[#582](https://github.com/yasmro/schatten/issues/582) so we can see how often
-it recurs; an automatic re-run (or moving VRT off macOS, #87) is decided from
-that count.
+VRT screenshots need **Docker** (Docker Desktop, OrbStack, colima, …).
+`pnpm test:vrt` and `pnpm test:vrt:update` run the browser inside the official
+Playwright image, so a local capture renders the same pixels as the CI `vrt`
+job ([#633](https://github.com/yasmro/schatten/issues/633)). Without Docker,
+`pnpm test:vrt:native` runs the same specs on the host's Chromium — useful for
+interaction tests, but its screenshots will not match the committed baselines.
 
 ## Accessibility
 

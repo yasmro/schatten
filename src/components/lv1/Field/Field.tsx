@@ -28,7 +28,7 @@ export interface FieldProps {
    */
   required?: boolean
   /**
-   * Replaces the `*` with a Badge in the label row when `required` is true
+   * Replaces the `*` with a red (`error`) Badge in the label row when `required` is true
    * (e.g. `"必須"` / `"Required"`). Without it the `*` is shown as before.
    * Visual only: the badge is `aria-hidden`, because the control already
    * announces "required" through `aria-required`.
@@ -139,7 +139,12 @@ export function Field({
               )}
             </label>
             {required && requiredLabel && (
-              <Badge size="sm" className="st-field__required-badge" aria-hidden="true">
+              <Badge
+                variant="error"
+                size="sm"
+                className="st-field__required-badge"
+                aria-hidden="true"
+              >
                 {requiredLabel}
               </Badge>
             )}

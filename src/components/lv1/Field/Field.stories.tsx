@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Badge } from '../Badge/Badge'
 import { Checkbox } from '../Checkbox/Checkbox'
 import { Input } from '../Input/Input'
 import { Radio, RadioGroup } from '../Radio/Radio'
@@ -331,8 +332,18 @@ export const RequiredBadge: Story = {
       <Field label="Full Name" required>
         <Input placeholder="Marker (*), default" />
       </Field>
+      {/* Reference only: the earlier gray (neutral) badge, hand-built. */}
+      <div className="st-field">
+        <div className="st-field__label-row">
+          <span className="st-field__label">氏名 (previous gray version)</span>
+          <Badge size="sm" aria-hidden="true">
+            必須
+          </Badge>
+        </div>
+        <Input placeholder="neutral badge, for comparison" />
+      </div>
       <Field label="氏名" required requiredLabel="必須">
-        <Input placeholder="requiredLabel=必須" />
+        <Input placeholder="requiredLabel=必須 (red)" />
       </Field>
       <Field label="Full Name" required requiredLabel="Required">
         <Input placeholder="requiredLabel=Required" />

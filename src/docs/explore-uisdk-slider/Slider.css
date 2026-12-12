@@ -1,0 +1,150 @@
+/*
+ * Slider (EXPLORATION, built on @ui-sdk/react/slider) — `.st-slider` class API.
+ *
+ * - `.st-slider`            — group root (ui-sdk `data-slot="slider"`)
+ * - `.st-slider__header`    — label + value row
+ * - `.st-slider__label`     — visible name
+ * - `.st-slider__value`     — formatted value (`<output>`)
+ * - `.st-slider__control`   — press target around the track
+ * - `.st-slider__track`     — rail (positioned box)
+ * - `.st-slider__indicator` — filled part
+ * - `.st-slider__thumb`     — draggable thumb (focus lives on the inner input)
+ *
+ * Modifier axes: size sm | md | lg.
+ * State comes from ui-sdk attributes, not classes (css-api.md §state):
+ * `[data-disabled]`, `[data-dragging]`, `[data-orientation]`, plus `[data-invalid]`
+ * on the thumb (aria-invalid is not allowed on ui-sdk's div parts).
+ * Positions are written inline by ui-sdk (`inset-inline`, `width`, `top`).
+ * No new colour or spacing values: tokens only.
+ */
+@layer components {
+  .st-slider {
+    --schatten-slider-track: 0.375rem;
+    --schatten-slider-thumb: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    inline-size: 100%;
+    color: var(--color-foreground);
+    font-size: var(--text-sm, 0.875rem);
+    line-height: 1.25rem;
+  }
+  .st-slider--sm {
+    --schatten-slider-track: 0.25rem;
+    --schatten-slider-thumb: 1rem;
+  }
+  .st-slider--lg {
+    --schatten-slider-track: 0.5rem;
+    --schatten-slider-thumb: 1.5rem;
+    font-size: var(--text-base, 1rem);
+    line-height: 1.5rem;
+  }
+
+  .st-slider__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+  .st-slider__value {
+    margin-inline-start: auto;
+    color: var(--color-foreground-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .st-slider__control {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--schatten-slider-thumb);
+    cursor: pointer;
+  }
+  .st-slider__track {
+    flex: 1;
+    block-size: var(--schatten-slider-track);
+    border-radius: var(--radius-pill, 9999px);
+    background-color: var(--color-border);
+  }
+  .st-slider__indicator {
+    border-radius: inherit;
+    background-color: var(--color-foreground);
+  }
+  .st-slider__thumb {
+    inline-size: var(--schatten-slider-thumb);
+    block-size: var(--schatten-slider-thumb);
+    box-sizing: border-box;
+    border: 2px solid var(--color-foreground);
+    border-radius: var(--radius-pill, 9999px);
+    background-color: var(--color-background);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    transition:
+      border-color var(--motion-feedback, 200ms),
+      background-color var(--motion-feedback, 200ms);
+  }
+  .st-slider__thumb:hover {
+    background-color: var(--color-surface-hover);
+  }
+  /* The range input takes focus, so the ring sits on the thumb. */
+  .st-slider__thumb:has(:focus-visible) {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--color-ring-offset),
+      0 0 0 4px var(--color-ring);
+  }
+  .st-slider__thumb[data-dragging] {
+    cursor: grabbing;
+  }
+
+  /* ===== vertical ===== */
+  .st-slider[data-orientation="vertical"] {
+    inline-size: auto;
+    block-size: 10rem;
+  }
+  .st-slider[data-orientation="vertical"] .st-slider__control {
+    flex: 1;
+    justify-content: center;
+    min-block-size: 0;
+    min-inline-size: var(--schatten-slider-thumb);
+  }
+  .st-slider[data-orientation="vertical"] .st-slider__track {
+    flex: none;
+    block-size: 100%;
+    inline-size: var(--schatten-slider-track);
+  }
+
+  /* ===== error ===== */
+  .st-slider__thumb[data-invalid] {
+    border-color: var(--color-error);
+  }
+  .st-slider__thumb[data-invalid]:has(:focus-visible) {
+    box-shadow:
+      0 0 0 2px var(--color-ring-offset),
+      0 0 0 4px var(--color-error);
+  }
+  .st-slider:not([data-disabled]):has(.st-slider__thumb[data-invalid]) .st-slider__indicator {
+    background-color: var(--color-error);
+  }
+
+  /* ===== disabled — state precedence: default < invalid < disabled ===== */
+  /* The label and value stay at their resting tier: they are plain text, not
+   * a disabled control, so axe holds them to AA (same as Input's affixes). */
+  .st-slider[data-disabled] .st-slider__control {
+    cursor: not-allowed;
+  }
+  .st-slider[data-disabled] .st-slider__track {
+    background-color: var(--color-surface-disabled);
+  }
+  .st-slider[data-disabled] .st-slider__indicator {
+    background-color: var(--color-border-disabled);
+  }
+  .st-slider[data-disabled] .st-slider__thumb {
+    border-color: var(--color-border-disabled);
+    background-color: var(--color-surface-disabled);
+    box-shadow: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .st-slider__thumb {
+      transition: none;
+    }
+  }
+}

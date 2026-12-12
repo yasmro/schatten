@@ -1,0 +1,253 @@
+{
+  "components": {
+    "components-lv1-button": {
+      "id": "components-lv1-button",
+      "path": "./src/components/lv1/Button/Button.stories.tsx",
+      "name": "Button",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "Button",
+        "filePath": "src/components/lv1/Button/Button.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"inverted\" | \"destructive\" | null | undefined"
+            },
+            "description": "Visual style of the button.\n- `primary` — solid fill, main CTA\n- `secondary` — outlined, secondary actions\n- `tertiary` — text only, low-priority actions\n- `inverted` — ghost button intended for saturated surfaces (e.g. on top of a solid Toast or banner)\n- `destructive` — for delete/remove actions (red)\n- `link` — inline text link with button semantics",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/lv1/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/lv1/Button/Button.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the button.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/lv1/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/lv1/Button/Button.tsx"
+              }
+            ]
+          },
+          "asChild": {
+            "name": "asChild",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Delegates props to the child element via Radix Slot.\nNote: `isLoading` is ignored when `asChild` is true.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/lv1/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/lv1/Button/Button.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "LucideIcon"
+            },
+            "description": "Lucide icon component to render alongside the label.\nImport the icon from `lucide-react` and pass it directly — e.g.\n`import { Search } from 'lucide-react'` then `<Button icon={Search} />`.\nPassing the component (not a name string) keeps icon imports\ntree-shakeable in consumer bundles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/lv1/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/lv1/Button/Button.tsx"
+              }
+            ]
+          },
+          "iconPosition": {
+            "name": "iconPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Position of the icon relative to the label text.",
+            "defaultValue": {
+              "value": "'start'"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/lv1/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/lv1/Button/Button.tsx"
+              }
+            ]
+          },
+          "isLoading": {
+            "name": "isLoading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows a loading spinner and disables the button.\nIgnored when `asChild` is true.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/lv1/Button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/lv1/Button/Button.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "Visual style of the button.\n- `primary` — solid fill, main CTA\n- `secondary` — outlined, secondary actions\n- `tertiary` — text only, low-priority actions\n- `inverted` — ghost button intended for saturated surfaces (e.g. on top of a solid Toast or banner)\n- `destructive` — for delete/remove actions (red)\n- `link` — inline text link with button semantics",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"inverted\" | \"destructive\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"inverted\" | \"destructive\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "asChild": {
+          "name": "asChild",
+          "description": "Delegates props to the child element via Radix Slot.\nNote: `isLoading` is ignored when `asChild` is true.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Lucide icon component to render alongside the label.\nImport the icon from `lucide-react` and pass it directly — e.g.\n`import { Search } from 'lucide-react'` then `<Button icon={Search} />`.\nPassing the component (not a name string) keeps icon imports\ntree-shakeable in consumer bundles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LucideIcon"
+          },
+          "table": {
+            "type": {
+              "summary": "LucideIcon"
+            }
+          }
+        },
+        "iconPosition": {
+          "name": "iconPosition",
+          "description": "Position of the icon relative to the label text.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "'start'"
+            }
+          }
+        },
+        "isLoading": {
+          "name": "isLoading",
+          "description": "Shows a loading spinner and disables the button.\nIgnored when `asChild` is true.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

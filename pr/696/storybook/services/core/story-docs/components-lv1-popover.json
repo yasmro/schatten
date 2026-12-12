@@ -1,0 +1,91 @@
+{
+  "components": {
+    "components-lv1-popover": {
+      "id": "components-lv1-popover",
+      "name": "PopoverContent",
+      "path": "./src/components/lv1/Popover/Popover.stories.tsx",
+      "import": "import {\n  Button,\n  Input,\n  Popover,\n  PopoverAnchor,\n  PopoverClose,\n  PopoverContent,\n  PopoverTrigger,\n  Text,\n} from '@yasmro/schatten';",
+      "stories": {
+        "components-lv1-popover--playground": {
+          "id": "components-lv1-popover--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <Popover>\n  <PopoverTrigger>\n    <Button variant=\"secondary\">Open popover</Button>\n  </PopoverTrigger>\n  <PopoverContent side=\"bottom\" align=\"center\">\n    <Text>Place any content inside the panel.</Text>\n  </PopoverContent>\n</Popover>;",
+          "template": [
+            "const Playground = () => <Popover>\n  <PopoverTrigger>\n    <Button variant=\"secondary\">Open popover</Button>\n  </PopoverTrigger>\n  <PopoverContent",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"bottom\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": " align=\"center\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "side",
+                "align",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <Text>Place any content inside the panel.</Text>\n  </PopoverContent>\n</Popover>;"
+          ]
+        },
+        "components-lv1-popover--settings-panel": {
+          "id": "components-lv1-popover--settings-panel",
+          "name": "Settings Panel (VRT)",
+          "snippet": "const SettingsPanel = () => (\n  <Popover defaultOpen>\n    <PopoverTrigger>\n      <Button variant=\"secondary\" icon={Settings}>\n        Settings\n      </Button>\n    </PopoverTrigger>\n    <PopoverContent className=\"w-72\">\n      <div className=\"flex flex-col gap-3\">\n        <Text variant=\"heading\" size=\"sm\">\n          Dimensions\n        </Text>\n        <div className=\"flex flex-col gap-2\">\n          <label className=\"flex items-center justify-between gap-4 text-sm\" htmlFor=\"pop-w\">\n            Width\n            <Input id=\"pop-w\" defaultValue=\"100%\" className=\"w-32\" />\n          </label>\n          <label className=\"flex items-center justify-between gap-4 text-sm\" htmlFor=\"pop-h\">\n            Height\n            <Input id=\"pop-h\" defaultValue=\"auto\" className=\"w-32\" />\n          </label>\n        </div>\n        <div className=\"flex justify-end gap-2\">\n          <PopoverClose>\n            <Button variant=\"tertiary\" size=\"sm\">\n              Cancel\n            </Button>\n          </PopoverClose>\n          <PopoverClose>\n            <Button size=\"sm\">Save</Button>\n          </PopoverClose>\n        </div>\n      </div>\n    </PopoverContent>\n  </Popover>\n);",
+          "template": [
+            "const SettingsPanel = () => (\n  <Popover defaultOpen>\n    <PopoverTrigger>\n      <Button variant=\"secondary\" icon={Settings}>\n        Settings\n      </Button>\n    </PopoverTrigger>\n    <PopoverContent className=\"w-72\">\n      <div className=\"flex flex-col gap-3\">\n        <Text variant=\"heading\" size=\"sm\">\n          Dimensions\n        </Text>\n        <div className=\"flex flex-col gap-2\">\n          <label className=\"flex items-center justify-between gap-4 text-sm\" htmlFor=\"pop-w\">\n            Width\n            <Input id=\"pop-w\" defaultValue=\"100%\" className=\"w-32\" />\n          </label>\n          <label className=\"flex items-center justify-between gap-4 text-sm\" htmlFor=\"pop-h\">\n            Height\n            <Input id=\"pop-h\" defaultValue=\"auto\" className=\"w-32\" />\n          </label>\n        </div>\n        <div className=\"flex justify-end gap-2\">\n          <PopoverClose>\n            <Button variant=\"tertiary\" size=\"sm\">\n              Cancel\n            </Button>\n          </PopoverClose>\n          <PopoverClose>\n            <Button size=\"sm\">Save</Button>\n          </PopoverClose>\n        </div>\n      </div>\n    </PopoverContent>\n  </Popover>\n);"
+          ],
+          "description": "A settings panel with a heading, form controls, and a close action — the\ncanonical \"click to reveal editable content\" use case. Pinned `defaultOpen`\nso VRT can capture the portaled content in one frame."
+        },
+        "components-lv1-popover--info": {
+          "id": "components-lv1-popover--info",
+          "name": "Info (VRT)",
+          "snippet": "const Info = () => (\n  <Popover defaultOpen>\n    <PopoverTrigger>\n      <Button variant=\"tertiary\">About</Button>\n    </PopoverTrigger>\n    <PopoverContent className=\"w-64\">\n      <Text>\n        Popover renders click-triggered content over the page. Press Escape or click outside to\n        dismiss.\n      </Text>\n    </PopoverContent>\n  </Popover>\n);",
+          "template": [
+            "const Info = () => (\n  <Popover defaultOpen>\n    <PopoverTrigger>\n      <Button variant=\"tertiary\">About</Button>\n    </PopoverTrigger>\n    <PopoverContent className=\"w-64\">\n      <Text>\n        Popover renders click-triggered content over the page. Press Escape or click outside to\n        dismiss.\n      </Text>\n    </PopoverContent>\n  </Popover>\n);"
+          ],
+          "description": "Plain informational panel — minimal content, default placement."
+        },
+        "components-lv1-popover--placements": {
+          "id": "components-lv1-popover--placements",
+          "name": "Placements (VRT)",
+          "snippet": "const Placements = () => (\n  <div className=\"flex flex-col items-center gap-32 py-16\">\n    {(['left', 'top', 'bottom', 'right'] as const).map((side) => (\n      <Popover key={side} defaultOpen>\n        <PopoverTrigger>\n          <Button variant=\"secondary\">side: {side}</Button>\n        </PopoverTrigger>\n        {/* Four non-modal popovers open at once: prevent each panel from\n         * grabbing focus on open, otherwise one opening counts as an\n         * \"outside\" event that dismisses the others. */}\n        <PopoverContent side={side} className=\"w-40\" onOpenAutoFocus={(e) => e.preventDefault()}>\n          <Text>Opens on {side}.</Text>\n        </PopoverContent>\n      </Popover>\n    ))}\n  </div>\n);",
+          "template": [
+            "const Placements = () => (\n  <div className=\"flex flex-col items-center gap-32 py-16\">\n    {(['left', 'top', 'bottom', 'right'] as const).map((side) => (\n      <Popover key={side} defaultOpen>\n        <PopoverTrigger>\n          <Button variant=\"secondary\">side: {side}</Button>\n        </PopoverTrigger>\n        {/* Four non-modal popovers open at once: prevent each panel from\n         * grabbing focus on open, otherwise one opening counts as an\n         * \"outside\" event that dismisses the others. */}\n        <PopoverContent side={side} className=\"w-40\" onOpenAutoFocus={(e) => e.preventDefault()}>\n          <Text>Opens on {side}.</Text>\n        </PopoverContent>\n      </Popover>\n    ))}\n  </div>\n);"
+          ],
+          "description": "All four `side` placements, pinned open. Triggers are stacked in a column\nwith generous spacing so each portaled panel opens clear of its neighbours\n(`left` / `right` extend horizontally; `top` / `bottom` diverge vertically)."
+        },
+        "components-lv1-popover--with-anchor": {
+          "id": "components-lv1-popover--with-anchor",
+          "name": "With Anchor",
+          "snippet": "const WithAnchor = () => {\n  const [open, setOpen] = useState(true)\n  return (\n    <div className=\"flex flex-col items-center gap-6 py-8\">\n      <Popover open={open} onOpenChange={setOpen}>\n        <PopoverAnchor>\n          <div className=\"rounded border border-border-strong px-6 py-3 text-sm text-foreground-muted\">\n            Positioning anchor\n          </div>\n        </PopoverAnchor>\n        <PopoverContent side=\"bottom\" className=\"w-56\">\n          <Text>Positioned against the anchor box, not the toggle button.</Text>\n        </PopoverContent>\n      </Popover>\n      <Button variant=\"secondary\" onClick={() => setOpen((o) => !o)}>\n        Toggle (separate button)\n      </Button>\n    </div>\n  )\n};",
+          "template": [
+            "const WithAnchor = () => {\n  const [open, setOpen] = useState(true)\n  return (\n    <div className=\"flex flex-col items-center gap-6 py-8\">\n      <Popover open={open} onOpenChange={setOpen}>\n        <PopoverAnchor>\n          <div className=\"rounded border border-border-strong px-6 py-3 text-sm text-foreground-muted\">\n            Positioning anchor\n          </div>\n        </PopoverAnchor>\n        <PopoverContent side=\"bottom\" className=\"w-56\">\n          <Text>Positioned against the anchor box, not the toggle button.</Text>\n        </PopoverContent>\n      </Popover>\n      <Button variant=\"secondary\" onClick={() => setOpen((o) => !o)}>\n        Toggle (separate button)\n      </Button>\n    </div>\n  )\n};"
+          ],
+          "description": "`PopoverAnchor` decouples the positioning reference from the open trigger:\nthe panel is positioned against the bordered anchor box, while a **separate**\nbutton toggles the controlled `open` state. Note this pattern uses\ncontrolled `open` rather than `PopoverTrigger` — rendering both an explicit\n`PopoverAnchor` and a `PopoverTrigger` gives Radix two competing anchors and\nthe content loses its positioning reference. Interactive (not in the VRT\nroster); the anchor wiring is pinned by the unit test."
+        },
+        "components-lv1-popover--controlled": {
+          "id": "components-lv1-popover--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [open, setOpen] = useState(false)\n  return (\n    <Popover open={open} onOpenChange={setOpen}>\n      <PopoverTrigger>\n        <Button variant=\"secondary\">{open ? 'Close' : 'Open'} popover</Button>\n      </PopoverTrigger>\n      <PopoverContent>\n        <Text>Controlled content.</Text>\n      </PopoverContent>\n    </Popover>\n  )\n};",
+          "template": [
+            "const Controlled = () => {\n  const [open, setOpen] = useState(false)\n  return (\n    <Popover open={open} onOpenChange={setOpen}>\n      <PopoverTrigger>\n        <Button variant=\"secondary\">{open ? 'Close' : 'Open'} popover</Button>\n      </PopoverTrigger>\n      <PopoverContent>\n        <Text>Controlled content.</Text>\n      </PopoverContent>\n    </Popover>\n  )\n};"
+          ],
+          "description": "Controlled open state via `open` / `onOpenChange`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

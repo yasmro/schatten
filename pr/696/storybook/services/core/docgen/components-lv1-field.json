@@ -1,0 +1,445 @@
+{
+  "components": {
+    "components-lv1-field": {
+      "id": "components-lv1-field",
+      "path": "./src/components/lv1/Field/Field.stories.tsx",
+      "name": "Field",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Field",
+        "exportName": "Field",
+        "filePath": "src/components/lv1/Field/Field.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label text for the field. Associated with the input via `htmlFor`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Description text displayed above the input. Linked via `aria-describedby`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          },
+          "tooltip": {
+            "name": "tooltip",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Tooltip content displayed on hover of an info icon next to the label.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Error message displayed below the input. Setting this also implies `isError`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Explicitly set error state.\nIf not provided, derived from `error` prop presence (or inherited from a parent `FieldSet`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show required indicator (`*`) next to the label.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disable the field. Propagates to child components via context.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          },
+          "flexGrow": {
+            "name": "flexGrow",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Flex grow factor for layout within a `FieldSet`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          },
+          "flexShrink": {
+            "name": "flexShrink",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Flex shrink factor for layout within a `FieldSet`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          },
+          "flexBasis": {
+            "name": "flexBasis",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Flex basis for layout within a `FieldSet` (CSS value, e.g. `\"12rem\"`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Field content — typically a single input element (Input / Select / Textarea / Switch / RadioGroup).",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS classes applied to the outer wrapper.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldProps",
+              "fileName": "src/components/lv1/Field/Field.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldProps",
+                "fileName": "src/components/lv1/Field/Field.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Label text for the field. Associated with the input via `htmlFor`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Description text displayed above the input. Linked via `aria-describedby`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "tooltip": {
+          "name": "tooltip",
+          "description": "Tooltip content displayed on hover of an info icon next to the label.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Error message displayed below the input. Setting this also implies `isError`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Explicitly set error state.\nIf not provided, derived from `error` prop presence (or inherited from a parent `FieldSet`).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Show required indicator (`*`) next to the label.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disable the field. Propagates to child components via context.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "flexGrow": {
+          "name": "flexGrow",
+          "description": "Flex grow factor for layout within a `FieldSet`.",
+          "type": {
+            "required": false,
+            "raw": "0 | 1",
+            "name": "enum",
+            "value": [
+              0,
+              1
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1"
+            }
+          }
+        },
+        "flexShrink": {
+          "name": "flexShrink",
+          "description": "Flex shrink factor for layout within a `FieldSet`.",
+          "type": {
+            "required": false,
+            "raw": "0 | 1",
+            "name": "enum",
+            "value": [
+              0,
+              1
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1"
+            }
+          }
+        },
+        "flexBasis": {
+          "name": "flexBasis",
+          "description": "Flex basis for layout within a `FieldSet` (CSS value, e.g. `\"12rem\"`).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Field content — typically a single input element (Input / Select / Textarea / Switch / RadioGroup).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS classes applied to the outer wrapper.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

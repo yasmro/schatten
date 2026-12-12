@@ -1,0 +1,115 @@
+{
+  "components": {
+    "components-lv1-checkbox": {
+      "id": "components-lv1-checkbox",
+      "name": "Checkbox",
+      "path": "./src/components/lv1/Checkbox/Checkbox.stories.tsx",
+      "stories": {
+        "components-lv1-checkbox--parity": {
+          "id": "components-lv1-checkbox--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Checkbox } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <div className=\"flex items-center gap-6\">\n        <Checkbox aria-label=\"cb-sm\" size=\"sm\" />\n        <Checkbox aria-label=\"cb-md\" size=\"md\" />\n        <Checkbox aria-label=\"cb-lg\" size=\"lg\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Checkbox aria-label=\"cb-checked\" defaultChecked />\n        <Checkbox\n          aria-label=\"cb-indeterminate\"\n          checked=\"indeterminate\"\n          onCheckedChange={() => {}}\n        />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Checkbox aria-label=\"cb-error\" isError />\n        <Checkbox aria-label=\"cb-error-checked\" isError defaultChecked />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Checkbox aria-label=\"cb-disabled\" disabled />\n        <Checkbox aria-label=\"cb-disabled-checked\" disabled defaultChecked />\n      </div>\n      <div className=\"flex flex-col items-start gap-3\">\n        <Checkbox label=\"With label (sm)\" size=\"sm\" />\n        <Checkbox label=\"With label (md)\" />\n        <Checkbox label=\"With label (lg)\" size=\"lg\" />\n      </div>\n    </div>\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"flex items-center gap-6\">\n        <VanillaCheckbox id=\"v-cb-sm\" size=\"sm\" />\n        <VanillaCheckbox id=\"v-cb-md\" size=\"md\" />\n        <VanillaCheckbox id=\"v-cb-lg\" size=\"lg\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaCheckbox id=\"v-cb-checked\" size=\"md\" state=\"checked\" />\n        <VanillaCheckbox id=\"v-cb-indeterminate\" size=\"md\" state=\"indeterminate\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaCheckbox id=\"v-cb-error\" size=\"md\" isError />\n        <VanillaCheckbox id=\"v-cb-error-checked\" size=\"md\" state=\"checked\" isError />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaCheckbox id=\"v-cb-disabled\" size=\"md\" disabled />\n        <VanillaCheckbox id=\"v-cb-disabled-checked\" size=\"md\" state=\"checked\" disabled />\n      </div>\n      <div className=\"flex flex-col items-start gap-3\">\n        <VanillaCheckbox id=\"v-cb-label-sm\" size=\"sm\" label=\"With label (sm)\" />\n        <VanillaCheckbox id=\"v-cb-label-md\" size=\"md\" label=\"With label (md)\" />\n        <VanillaCheckbox id=\"v-cb-label-lg\" size=\"lg\" label=\"With label (lg)\" />\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Checkbox } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <div className=\"flex items-center gap-6\">\n        <Checkbox aria-label=\"cb-sm\" size=\"sm\" />\n        <Checkbox aria-label=\"cb-md\" size=\"md\" />\n        <Checkbox aria-label=\"cb-lg\" size=\"lg\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Checkbox aria-label=\"cb-checked\" defaultChecked />\n        <Checkbox\n          aria-label=\"cb-indeterminate\"\n          checked=\"indeterminate\"\n          onCheckedChange={() => {}}\n        />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Checkbox aria-label=\"cb-error\" isError />\n        <Checkbox aria-label=\"cb-error-checked\" isError defaultChecked />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Checkbox aria-label=\"cb-disabled\" disabled />\n        <Checkbox aria-label=\"cb-disabled-checked\" disabled defaultChecked />\n      </div>\n      <div className=\"flex flex-col items-start gap-3\">\n        <Checkbox label=\"With label (sm)\" size=\"sm\" />\n        <Checkbox label=\"With label (md)\" />\n        <Checkbox label=\"With label (lg)\" size=\"lg\" />\n      </div>\n    </div>\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"flex items-center gap-6\">\n        <VanillaCheckbox id=\"v-cb-sm\" size=\"sm\" />\n        <VanillaCheckbox id=\"v-cb-md\" size=\"md\" />\n        <VanillaCheckbox id=\"v-cb-lg\" size=\"lg\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaCheckbox id=\"v-cb-checked\" size=\"md\" state=\"checked\" />\n        <VanillaCheckbox id=\"v-cb-indeterminate\" size=\"md\" state=\"indeterminate\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaCheckbox id=\"v-cb-error\" size=\"md\" isError />\n        <VanillaCheckbox id=\"v-cb-error-checked\" size=\"md\" state=\"checked\" isError />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaCheckbox id=\"v-cb-disabled\" size=\"md\" disabled />\n        <VanillaCheckbox id=\"v-cb-disabled-checked\" size=\"md\" state=\"checked\" disabled />\n      </div>\n      <div className=\"flex flex-col items-start gap-3\">\n        <VanillaCheckbox id=\"v-cb-label-sm\" size=\"sm\" label=\"With label (sm)\" />\n        <VanillaCheckbox id=\"v-cb-label-md\" size=\"md\" label=\"With label (md)\" />\n        <VanillaCheckbox id=\"v-cb-label-lg\" size=\"lg\" label=\"With label (lg)\" />\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-checkbox--playground": {
+          "id": "components-lv1-checkbox--playground",
+          "name": "Playground",
+          "snippet": "import { Checkbox } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Checkbox\n    size=\"md\"\n    label=\"Accept terms and conditions\"\n    defaultChecked={false}\n  />\n);",
+          "template": [
+            "import { Checkbox } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Checkbox",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Accept terms and conditions\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": "\n    defaultChecked={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "defaultChecked"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-lv1-checkbox--sizes": {
+          "id": "components-lv1-checkbox--sizes",
+          "name": "Sizes",
+          "snippet": "import { Checkbox } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Checkbox size=\"sm\" label=\"Small\" defaultChecked />\n    <Checkbox size=\"md\" label=\"Medium\" defaultChecked />\n    <Checkbox size=\"lg\" label=\"Large\" defaultChecked />\n  </div>\n);",
+          "template": [
+            "import { Checkbox } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Checkbox size=\"sm\" label=\"Small\" defaultChecked />\n    <Checkbox size=\"md\" label=\"Medium\" defaultChecked />\n    <Checkbox size=\"lg\" label=\"Large\" defaultChecked />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-checkbox--states": {
+          "id": "components-lv1-checkbox--states",
+          "name": "States",
+          "snippet": "import { Checkbox } from '@yasmro/schatten';\n\nconst States = () => (\n  <div className=\"flex items-center gap-4\">\n    {/* Bare state-matrix checkboxes have no visible label by design —\n     * aria-label keeps the axe `button-name` rule green without changing\n     * a pixel (#345). */}\n    <Checkbox aria-label=\"Unchecked\" />\n    <Checkbox defaultChecked aria-label=\"Checked\" />\n    <Checkbox checked=\"indeterminate\" aria-label=\"Indeterminate\" />\n  </div>\n);",
+          "template": [
+            "import { Checkbox } from '@yasmro/schatten';\n\nconst States = () => (\n  <div className=\"flex items-center gap-4\">\n    {/* Bare state-matrix checkboxes have no visible label by design —\n     * aria-label keeps the axe `button-name` rule green without changing\n     * a pixel (#345). */}\n    <Checkbox aria-label=\"Unchecked\" />\n    <Checkbox defaultChecked aria-label=\"Checked\" />\n    <Checkbox checked=\"indeterminate\" aria-label=\"Indeterminate\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-checkbox--with-labels": {
+          "id": "components-lv1-checkbox--with-labels",
+          "name": "With Labels",
+          "snippet": "import { Checkbox } from '@yasmro/schatten';\n\nconst WithLabels = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Checkbox label=\"Accept terms and conditions\" defaultChecked />\n    <Checkbox label=\"Subscribe to newsletter\" />\n    <Checkbox label=\"Unavailable option\" disabled />\n  </div>\n);",
+          "template": [
+            "import { Checkbox } from '@yasmro/schatten';\n\nconst WithLabels = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Checkbox label=\"Accept terms and conditions\" defaultChecked />\n    <Checkbox label=\"Subscribe to newsletter\" />\n    <Checkbox label=\"Unavailable option\" disabled />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-checkbox--indeterminate": {
+          "id": "components-lv1-checkbox--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "import { Checkbox } from '@yasmro/schatten';\n\nconst Indeterminate = function Render() {\n  const items = ['Apple', 'Banana', 'Cherry']\n  const [selected, setSelected] = useState<string[]>(['Apple'])\n\n  const allChecked = selected.length === items.length\n  const someChecked = selected.length > 0 && !allChecked\n\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <Checkbox\n        label=\"Select all\"\n        checked={allChecked ? true : someChecked ? 'indeterminate' : false}\n        onCheckedChange={(checked) => {\n          setSelected(checked ? [...items] : [])\n        }}\n      />\n      <div className=\"flex flex-col gap-2 ml-6\">\n        {items.map((item) => (\n          <Checkbox\n            key={item}\n            label={item}\n            checked={selected.includes(item)}\n            onCheckedChange={(checked) => {\n              setSelected((prev) => (checked ? [...prev, item] : prev.filter((i) => i !== item)))\n            }}\n          />\n        ))}\n      </div>\n    </div>\n  )\n};",
+          "template": [
+            "import { Checkbox } from '@yasmro/schatten';\n\nconst Indeterminate = function Render() {\n  const items = ['Apple', 'Banana', 'Cherry']\n  const [selected, setSelected] = useState<string[]>(['Apple'])\n\n  const allChecked = selected.length === items.length\n  const someChecked = selected.length > 0 && !allChecked\n\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <Checkbox\n        label=\"Select all\"\n        checked={allChecked ? true : someChecked ? 'indeterminate' : false}\n        onCheckedChange={(checked) => {\n          setSelected(checked ? [...items] : [])\n        }}\n      />\n      <div className=\"flex flex-col gap-2 ml-6\">\n        {items.map((item) => (\n          <Checkbox\n            key={item}\n            label={item}\n            checked={selected.includes(item)}\n            onCheckedChange={(checked) => {\n              setSelected((prev) => (checked ? [...prev, item] : prev.filter((i) => i !== item)))\n            }}\n          />\n        ))}\n      </div>\n    </div>\n  )\n};"
+          ]
+        },
+        "components-lv1-checkbox--error-state": {
+          "id": "components-lv1-checkbox--error-state",
+          "name": "Error",
+          "snippet": "import { Checkbox } from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Checkbox label=\"Unchecked error\" isError />\n    <Checkbox label=\"Checked error\" isError defaultChecked />\n  </div>\n);",
+          "template": [
+            "import { Checkbox } from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Checkbox label=\"Unchecked error\" isError />\n    <Checkbox label=\"Checked error\" isError defaultChecked />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-checkbox--disabled": {
+          "id": "components-lv1-checkbox--disabled",
+          "name": "Disabled",
+          "snippet": "import { Checkbox } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Checkbox label=\"Disabled unchecked\" disabled />\n    <Checkbox label=\"Disabled checked\" disabled defaultChecked />\n    <Checkbox label=\"Disabled indeterminate\" disabled checked=\"indeterminate\" />\n  </div>\n);",
+          "template": [
+            "import { Checkbox } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Checkbox label=\"Disabled unchecked\" disabled />\n    <Checkbox label=\"Disabled checked\" disabled defaultChecked />\n    <Checkbox label=\"Disabled indeterminate\" disabled checked=\"indeterminate\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-checkbox--disabled-with-error": {
+          "id": "components-lv1-checkbox--disabled-with-error",
+          "name": "Disabled with error",
+          "snippet": "import { Checkbox } from '@yasmro/schatten';\n\nconst DisabledWithError = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Checkbox label=\"Disabled + error\" disabled isError />\n    <Checkbox label=\"Disabled + error, checked\" disabled isError defaultChecked />\n  </div>\n);",
+          "template": [
+            "import { Checkbox } from '@yasmro/schatten';\n\nconst DisabledWithError = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Checkbox label=\"Disabled + error\" disabled isError />\n    <Checkbox label=\"Disabled + error, checked\" disabled isError defaultChecked />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

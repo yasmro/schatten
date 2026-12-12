@@ -1,0 +1,104 @@
+{
+  "components": {
+    "components-lv1-table": {
+      "id": "components-lv1-table",
+      "name": "Table",
+      "path": "./src/components/lv1/Table/Table.stories.tsx",
+      "stories": {
+        "components-lv1-table--parity": {
+          "id": "components-lv1-table--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">React</p>\n      <div className=\"w-[320px]\">\n        <Table striped bordered>\n          <TableCaption>Team members</TableCaption>\n          <TableHeader>\n            <TableRow>\n              <TableHead>Name</TableHead>\n              <TableHead align=\"end\">Role</TableHead>\n            </TableRow>\n          </TableHeader>\n          <TableBody>\n            <TableRow>\n              <TableCell>Taro Tanaka</TableCell>\n              <TableCell align=\"end\">Admin</TableCell>\n            </TableRow>\n            <TableRow>\n              <TableCell>Hanako Sato</TableCell>\n              <TableCell align=\"end\">Editor</TableCell>\n            </TableRow>\n          </TableBody>\n        </Table>\n      </div>\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"w-[320px]\">\n        <div className=\"st-table-scroll\">\n          <table className=\"st-table st-table--md st-table--striped st-table--bordered\">\n            <caption className=\"st-table__caption\">Team members</caption>\n            <thead className=\"st-table__header\">\n              <tr className=\"st-table__row\">\n                <th className=\"st-table__head st-table__head--start\">Name</th>\n                <th className=\"st-table__head st-table__head--end\">Role</th>\n              </tr>\n            </thead>\n            <tbody className=\"st-table__body\">\n              <tr className=\"st-table__row\">\n                <td className=\"st-table__cell st-table__cell--start\">Taro Tanaka</td>\n                <td className=\"st-table__cell st-table__cell--end\">Admin</td>\n              </tr>\n              <tr className=\"st-table__row\">\n                <td className=\"st-table__cell st-table__cell--start\">Hanako Sato</td>\n                <td className=\"st-table__cell st-table__cell--end\">Editor</td>\n              </tr>\n            </tbody>\n          </table>\n        </div>\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">React</p>\n      <div className=\"w-[320px]\">\n        <Table striped bordered>\n          <TableCaption>Team members</TableCaption>\n          <TableHeader>\n            <TableRow>\n              <TableHead>Name</TableHead>\n              <TableHead align=\"end\">Role</TableHead>\n            </TableRow>\n          </TableHeader>\n          <TableBody>\n            <TableRow>\n              <TableCell>Taro Tanaka</TableCell>\n              <TableCell align=\"end\">Admin</TableCell>\n            </TableRow>\n            <TableRow>\n              <TableCell>Hanako Sato</TableCell>\n              <TableCell align=\"end\">Editor</TableCell>\n            </TableRow>\n          </TableBody>\n        </Table>\n      </div>\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"w-[320px]\">\n        <div className=\"st-table-scroll\">\n          <table className=\"st-table st-table--md st-table--striped st-table--bordered\">\n            <caption className=\"st-table__caption\">Team members</caption>\n            <thead className=\"st-table__header\">\n              <tr className=\"st-table__row\">\n                <th className=\"st-table__head st-table__head--start\">Name</th>\n                <th className=\"st-table__head st-table__head--end\">Role</th>\n              </tr>\n            </thead>\n            <tbody className=\"st-table__body\">\n              <tr className=\"st-table__row\">\n                <td className=\"st-table__cell st-table__cell--start\">Taro Tanaka</td>\n                <td className=\"st-table__cell st-table__cell--end\">Admin</td>\n              </tr>\n              <tr className=\"st-table__row\">\n                <td className=\"st-table__cell st-table__cell--start\">Hanako Sato</td>\n                <td className=\"st-table__cell st-table__cell--end\">Editor</td>\n              </tr>\n            </tbody>\n          </table>\n        </div>\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-table--playground": {
+          "id": "components-lv1-table--playground",
+          "name": "Playground",
+          "snippet": "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst Playground = () => <div className=\"w-[520px]\">\n  <Table size=\"md\" striped={false} bordered={false} hoverable={false}>\n    <TableCaption>Team members</TableCaption>\n    <TableHeader>\n      <TableRow>\n        <TableHead>Name</TableHead>\n        <TableHead>Email</TableHead>\n        <TableHead align=\"end\">Role</TableHead>\n      </TableRow>\n    </TableHeader>\n    <TableBody>\n      {PEOPLE.map((p) => (\n        <TableRow key={p.email}>\n          <TableCell>{p.name}</TableCell>\n          <TableCell>{p.email}</TableCell>\n          <TableCell align=\"end\">{p.role}</TableCell>\n        </TableRow>\n      ))}\n    </TableBody>\n  </Table>\n</div>;",
+          "template": [
+            "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst Playground = () => <div className=\"w-[520px]\">\n  <Table",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "striped",
+              "text": " striped={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "text": " bordered={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "hoverable",
+              "text": " hoverable={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "striped",
+                "bordered",
+                "hoverable",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <TableCaption>Team members</TableCaption>\n    <TableHeader>\n      <TableRow>\n        <TableHead>Name</TableHead>\n        <TableHead>Email</TableHead>\n        <TableHead align=\"end\">Role</TableHead>\n      </TableRow>\n    </TableHeader>\n    <TableBody>\n      {PEOPLE.map((p) => (\n        <TableRow key={p.email}>\n          <TableCell>{p.name}</TableCell>\n          <TableCell>{p.email}</TableCell>\n          <TableCell align=\"end\">{p.role}</TableCell>\n        </TableRow>\n      ))}\n    </TableBody>\n  </Table>\n</div>;"
+          ],
+          "description": "Interactive single instance — toggle `size` / `striped` / `bordered` /\n`hoverable` in the Controls panel."
+        },
+        "components-lv1-table--treatments": {
+          "id": "components-lv1-table--treatments",
+          "name": "Treatments",
+          "snippet": "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst Treatments = () => (\n  <div className=\"flex flex-col gap-8\">\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Default</p>\n      <DemoTable />\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Striped</p>\n      <DemoTable striped />\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Bordered</p>\n      <DemoTable bordered />\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Striped + Bordered</p>\n      <DemoTable striped bordered />\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst Treatments = () => (\n  <div className=\"flex flex-col gap-8\">\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Default</p>\n      <DemoTable />\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Striped</p>\n      <DemoTable striped />\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Bordered</p>\n      <DemoTable bordered />\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Striped + Bordered</p>\n      <DemoTable striped bordered />\n    </div>\n  </div>\n);"
+          ],
+          "description": "The orthogonal treatments. `striped` and `bordered` are independent booleans,\nso they compose — the fourth table is both at once."
+        },
+        "components-lv1-table--sizes": {
+          "id": "components-lv1-table--sizes",
+          "name": "Sizes",
+          "snippet": "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-8\">\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">sm</p>\n      <DemoTable size=\"sm\" />\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">md</p>\n      <DemoTable size=\"md\" />\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">lg</p>\n      <DemoTable size=\"lg\" />\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-8\">\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">sm</p>\n      <DemoTable size=\"sm\" />\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">md</p>\n      <DemoTable size=\"md\" />\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">lg</p>\n      <DemoTable size=\"lg\" />\n    </div>\n  </div>\n);"
+          ],
+          "description": "Cell density — `sm` / `md` / `lg`."
+        },
+        "components-lv1-table--hoverable": {
+          "id": "components-lv1-table--hoverable",
+          "name": "Hoverable",
+          "snippet": "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst Hoverable = () => <DemoTable hoverable />;",
+          "template": [
+            "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst Hoverable = () => <DemoTable hoverable />;"
+          ],
+          "description": "Hover a body row to see the tint. (Resting state matches the default table;\nthe effect is only visible on pointer hover.)"
+        },
+        "components-lv1-table--selected-row": {
+          "id": "components-lv1-table--selected-row",
+          "name": "Selected Row",
+          "snippet": "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst SelectedRow = () => (\n  <div className=\"w-[520px]\">\n    <Table>\n      <TableCaption>Team members</TableCaption>\n      <TableHeader>\n        <TableRow>\n          <TableHead>Name</TableHead>\n          <TableHead>Email</TableHead>\n          <TableHead align=\"end\">Role</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow>\n          <TableCell>{PEOPLE[0].name}</TableCell>\n          <TableCell>{PEOPLE[0].email}</TableCell>\n          <TableCell align=\"end\">{PEOPLE[0].role}</TableCell>\n        </TableRow>\n        <TableRow selected>\n          <TableCell>{PEOPLE[1].name}</TableCell>\n          <TableCell>{PEOPLE[1].email}</TableCell>\n          <TableCell align=\"end\">{PEOPLE[1].role}</TableCell>\n        </TableRow>\n        <TableRow>\n          <TableCell>{PEOPLE[2].name}</TableCell>\n          <TableCell>{PEOPLE[2].email}</TableCell>\n          <TableCell align=\"end\">{PEOPLE[2].role}</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  </div>\n);",
+          "template": [
+            "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from '@yasmro/schatten';\n\nconst SelectedRow = () => (\n  <div className=\"w-[520px]\">\n    <Table>\n      <TableCaption>Team members</TableCaption>\n      <TableHeader>\n        <TableRow>\n          <TableHead>Name</TableHead>\n          <TableHead>Email</TableHead>\n          <TableHead align=\"end\">Role</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow>\n          <TableCell>{PEOPLE[0].name}</TableCell>\n          <TableCell>{PEOPLE[0].email}</TableCell>\n          <TableCell align=\"end\">{PEOPLE[0].role}</TableCell>\n        </TableRow>\n        <TableRow selected>\n          <TableCell>{PEOPLE[1].name}</TableCell>\n          <TableCell>{PEOPLE[1].email}</TableCell>\n          <TableCell align=\"end\">{PEOPLE[1].role}</TableCell>\n        </TableRow>\n        <TableRow>\n          <TableCell>{PEOPLE[2].name}</TableCell>\n          <TableCell>{PEOPLE[2].email}</TableCell>\n          <TableCell align=\"end\">{PEOPLE[2].role}</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  </div>\n);"
+          ],
+          "description": "`selected` highlights a row via `data-state=\"selected\"` — a theme-tinted\nsurface (a different token from the neutral hover / stripe tint) plus a left\naccent bar, so it stays distinct even on a striped or hoverable table. The\nhighlight fades in (respecting `prefers-reduced-motion`) and picks up a\nSpecial's brand hue."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,141 @@
+{
+  "components": {
+    "components-lv1-field": {
+      "id": "components-lv1-field",
+      "name": "Field",
+      "path": "./src/components/lv1/Field/Field.stories.tsx",
+      "stories": {
+        "components-lv1-field--parity": {
+          "id": "components-lv1-field--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Field, Input } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-6\">\n      <p className=\"text-xs text-foreground-muted\">React</p>\n      <Field label=\"Email\" description=\"We never share your email\">\n        <Input id=\"r1-input\" type=\"email\" defaultValue=\"user@example.com\" />\n      </Field>\n      <Field label=\"Name\" required error=\"Name is required\">\n        <Input id=\"r2-input\" defaultValue=\"\" />\n      </Field>\n    </div>\n    <div className=\"space-y-6\">\n      <p className=\"text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"st-field\">\n        <div className=\"st-field__label-row\">\n          <label htmlFor=\"v1-input\" className=\"st-field__label\">\n            Email\n          </label>\n        </div>\n        <div id=\"v1-description\" className=\"st-field__description\">\n          We never share your email\n        </div>\n        <div className=\"st-input-wrapper st-input-wrapper--md\">\n          <input\n            id=\"v1-input\"\n            type=\"email\"\n            className=\"st-input\"\n            defaultValue=\"user@example.com\"\n            aria-describedby=\"v1-description\"\n          />\n        </div>\n      </div>\n      <div className=\"st-field\" data-error=\"true\">\n        <div className=\"st-field__label-row\">\n          <label htmlFor=\"v2-input\" className=\"st-field__label\">\n            Name\n            <span className=\"st-field__required-marker\">*</span>\n          </label>\n        </div>\n        <div className=\"st-input-wrapper st-input-wrapper--md\">\n          <input\n            id=\"v2-input\"\n            className=\"st-input\"\n            defaultValue=\"\"\n            required\n            aria-invalid=\"true\"\n            aria-describedby=\"v2-error\"\n          />\n        </div>\n        <p id=\"v2-error\" className=\"st-field__error\">\n          Name is required\n        </p>\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Field, Input } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-6\">\n      <p className=\"text-xs text-foreground-muted\">React</p>\n      <Field label=\"Email\" description=\"We never share your email\">\n        <Input id=\"r1-input\" type=\"email\" defaultValue=\"user@example.com\" />\n      </Field>\n      <Field label=\"Name\" required error=\"Name is required\">\n        <Input id=\"r2-input\" defaultValue=\"\" />\n      </Field>\n    </div>\n    <div className=\"space-y-6\">\n      <p className=\"text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"st-field\">\n        <div className=\"st-field__label-row\">\n          <label htmlFor=\"v1-input\" className=\"st-field__label\">\n            Email\n          </label>\n        </div>\n        <div id=\"v1-description\" className=\"st-field__description\">\n          We never share your email\n        </div>\n        <div className=\"st-input-wrapper st-input-wrapper--md\">\n          <input\n            id=\"v1-input\"\n            type=\"email\"\n            className=\"st-input\"\n            defaultValue=\"user@example.com\"\n            aria-describedby=\"v1-description\"\n          />\n        </div>\n      </div>\n      <div className=\"st-field\" data-error=\"true\">\n        <div className=\"st-field__label-row\">\n          <label htmlFor=\"v2-input\" className=\"st-field__label\">\n            Name\n            <span className=\"st-field__required-marker\">*</span>\n          </label>\n        </div>\n        <div className=\"st-input-wrapper st-input-wrapper--md\">\n          <input\n            id=\"v2-input\"\n            className=\"st-input\"\n            defaultValue=\"\"\n            required\n            aria-invalid=\"true\"\n            aria-describedby=\"v2-error\"\n          />\n        </div>\n        <p id=\"v2-error\" className=\"st-field__error\">\n          Name is required\n        </p>\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-field--playground": {
+          "id": "components-lv1-field--playground",
+          "name": "Playground",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst Playground = () => <Field\n  label=\"Email\"\n  description=\"We'll never share your email.\"\n>\n  <Input placeholder=\"you@example.com\" />\n</Field>;",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst Playground = () => <Field",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n  label=\"Email\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n  description=\"We'll never share your email.\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "description",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <Input placeholder=\"you@example.com\" />\n</Field>;"
+          ]
+        },
+        "components-lv1-field--with-input": {
+          "id": "components-lv1-field--with-input",
+          "name": "With Input",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithInput = () => (\n  <div className=\"flex flex-col gap-6 w-80\">\n    <Field label=\"Username\" description=\"Choose a unique username.\">\n      <Input placeholder=\"johndoe\" />\n    </Field>\n    <Field label=\"Email\" required>\n      <Input type=\"email\" placeholder=\"you@example.com\" />\n    </Field>\n  </div>\n);",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithInput = () => (\n  <div className=\"flex flex-col gap-6 w-80\">\n    <Field label=\"Username\" description=\"Choose a unique username.\">\n      <Input placeholder=\"johndoe\" />\n    </Field>\n    <Field label=\"Email\" required>\n      <Input type=\"email\" placeholder=\"you@example.com\" />\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-field--with-textarea": {
+          "id": "components-lv1-field--with-textarea",
+          "name": "With Textarea",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithTextarea = () => (\n  <div className=\"w-80\">\n    <Field label=\"Bio\" description=\"Tell us about yourself.\">\n      <Textarea placeholder=\"Write something...\" />\n    </Field>\n  </div>\n);",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithTextarea = () => (\n  <div className=\"w-80\">\n    <Field label=\"Bio\" description=\"Tell us about yourself.\">\n      <Textarea placeholder=\"Write something...\" />\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-field--with-select": {
+          "id": "components-lv1-field--with-select",
+          "name": "With Select",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithSelect = () => (\n  <div className=\"w-80\">\n    <Field label=\"Country\" description=\"Select your country.\">\n      <Select>\n        <SelectTrigger>\n          <SelectValue placeholder=\"Select a country\" />\n        </SelectTrigger>\n        <SelectContent>\n          <SelectItem value=\"us\">United States</SelectItem>\n          <SelectItem value=\"uk\">United Kingdom</SelectItem>\n          <SelectItem value=\"jp\">Japan</SelectItem>\n        </SelectContent>\n      </Select>\n    </Field>\n  </div>\n);",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithSelect = () => (\n  <div className=\"w-80\">\n    <Field label=\"Country\" description=\"Select your country.\">\n      <Select>\n        <SelectTrigger>\n          <SelectValue placeholder=\"Select a country\" />\n        </SelectTrigger>\n        <SelectContent>\n          <SelectItem value=\"us\">United States</SelectItem>\n          <SelectItem value=\"uk\">United Kingdom</SelectItem>\n          <SelectItem value=\"jp\">Japan</SelectItem>\n        </SelectContent>\n      </Select>\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-field--with-checkbox": {
+          "id": "components-lv1-field--with-checkbox",
+          "name": "With Checkbox",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithCheckbox = () => (\n  <div className=\"w-80\">\n    <Field label=\"Interests\" description=\"Select your interests.\">\n      <div className=\"flex flex-col gap-2\">\n        <Checkbox label=\"Technology\" />\n        <Checkbox label=\"Design\" />\n        <Checkbox label=\"Business\" />\n      </div>\n    </Field>\n  </div>\n);",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithCheckbox = () => (\n  <div className=\"w-80\">\n    <Field label=\"Interests\" description=\"Select your interests.\">\n      <div className=\"flex flex-col gap-2\">\n        <Checkbox label=\"Technology\" />\n        <Checkbox label=\"Design\" />\n        <Checkbox label=\"Business\" />\n      </div>\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-field--with-switch": {
+          "id": "components-lv1-field--with-switch",
+          "name": "With Switch",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithSwitch = () => (\n  <div className=\"w-80\">\n    <Field label=\"Notifications\" description=\"Enable push notifications.\">\n      <Switch />\n    </Field>\n  </div>\n);",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithSwitch = () => (\n  <div className=\"w-80\">\n    <Field label=\"Notifications\" description=\"Enable push notifications.\">\n      <Switch />\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-field--with-radio-group": {
+          "id": "components-lv1-field--with-radio-group",
+          "name": "With RadioGroup",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithRadioGroup = () => (\n  <div className=\"w-80\">\n    <Field label=\"Plan\" description=\"Choose your subscription plan.\">\n      <RadioGroup defaultValue=\"free\">\n        <Radio value=\"free\" label=\"Free\" />\n        <Radio value=\"pro\" label=\"Pro\" />\n        <Radio value=\"enterprise\" label=\"Enterprise\" />\n      </RadioGroup>\n    </Field>\n  </div>\n);",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithRadioGroup = () => (\n  <div className=\"w-80\">\n    <Field label=\"Plan\" description=\"Choose your subscription plan.\">\n      <RadioGroup defaultValue=\"free\">\n        <Radio value=\"free\" label=\"Free\" />\n        <Radio value=\"pro\" label=\"Pro\" />\n        <Radio value=\"enterprise\" label=\"Enterprise\" />\n      </RadioGroup>\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-field--with-tooltip": {
+          "id": "components-lv1-field--with-tooltip",
+          "name": "With Tooltip",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithTooltip = () => (\n  <div className=\"flex flex-col gap-6 w-80\">\n    <Field label=\"Email\" tooltip=\"Used for account recovery and important notifications.\">\n      <Input type=\"email\" placeholder=\"you@example.com\" />\n    </Field>\n    <Field\n      label=\"Password\"\n      description=\"Must be at least 8 characters.\"\n      tooltip=\"Use a mix of letters, numbers, and symbols for better security.\"\n      required\n    >\n      <Input type=\"password\" placeholder=\"Enter password\" />\n    </Field>\n  </div>\n);",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst WithTooltip = () => (\n  <div className=\"flex flex-col gap-6 w-80\">\n    <Field label=\"Email\" tooltip=\"Used for account recovery and important notifications.\">\n      <Input type=\"email\" placeholder=\"you@example.com\" />\n    </Field>\n    <Field\n      label=\"Password\"\n      description=\"Must be at least 8 characters.\"\n      tooltip=\"Use a mix of letters, numbers, and symbols for better security.\"\n      required\n    >\n      <Input type=\"password\" placeholder=\"Enter password\" />\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-field--error-state": {
+          "id": "components-lv1-field--error-state",
+          "name": "Error",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <div className=\"flex flex-col gap-6 w-80\">\n    <Field label=\"Email\" error=\"Please enter a valid email address.\">\n      <Input type=\"email\" defaultValue=\"invalid-email\" />\n    </Field>\n    <Field label=\"Password\" error=\"Password must be at least 8 characters.\" required>\n      <Input type=\"password\" defaultValue=\"123\" />\n    </Field>\n  </div>\n);",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <div className=\"flex flex-col gap-6 w-80\">\n    <Field label=\"Email\" error=\"Please enter a valid email address.\">\n      <Input type=\"email\" defaultValue=\"invalid-email\" />\n    </Field>\n    <Field label=\"Password\" error=\"Password must be at least 8 characters.\" required>\n      <Input type=\"password\" defaultValue=\"123\" />\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-field--disabled": {
+          "id": "components-lv1-field--disabled",
+          "name": "Disabled",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-6 w-80\">\n    <Field label=\"Username\" description=\"This field is disabled.\" disabled>\n      <Input placeholder=\"johndoe\" />\n    </Field>\n    <Field label=\"Notifications\" disabled>\n      <Switch />\n    </Field>\n  </div>\n);",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-6 w-80\">\n    <Field label=\"Username\" description=\"This field is disabled.\" disabled>\n      <Input placeholder=\"johndoe\" />\n    </Field>\n    <Field label=\"Notifications\" disabled>\n      <Switch />\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-field--required": {
+          "id": "components-lv1-field--required",
+          "name": "Required",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst Required = () => (\n  <div className=\"flex flex-col gap-6 w-80\">\n    <Field label=\"Full Name\" required>\n      <Input placeholder=\"John Doe\" />\n    </Field>\n    <Field label=\"Email\" required description=\"Required field.\">\n      <Input type=\"email\" placeholder=\"you@example.com\" />\n    </Field>\n  </div>\n);",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst Required = () => (\n  <div className=\"flex flex-col gap-6 w-80\">\n    <Field label=\"Full Name\" required>\n      <Input placeholder=\"John Doe\" />\n    </Field>\n    <Field label=\"Email\" required description=\"Required field.\">\n      <Input type=\"email\" placeholder=\"you@example.com\" />\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-field--label-usage-patterns": {
+          "id": "components-lv1-field--label-usage-patterns",
+          "name": "Label Usage Patterns",
+          "snippet": "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst LabelUsagePatterns = () => (\n  <div className=\"flex flex-col gap-8 w-96\">\n    <div>\n      <h3 className=\"text-sm font-semibold text-foreground-muted mb-3\">\n        Checkbox Group: Field.label for group, Checkbox.label for options\n      </h3>\n      <Field label=\"Notification settings\" description=\"Select all that apply.\">\n        <div className=\"flex flex-col gap-2\">\n          <Checkbox label=\"Email notifications\" />\n          <Checkbox label=\"Push notifications\" />\n          <Checkbox label=\"SMS notifications\" />\n        </div>\n      </Field>\n    </div>\n\n    <div>\n      <h3 className=\"text-sm font-semibold text-foreground-muted mb-3\">\n        RadioGroup: Field.label for group, Radio.label for options\n      </h3>\n      <Field label=\"Subscription plan\" description=\"Choose one plan.\">\n        <RadioGroup defaultValue=\"free\">\n          <Radio value=\"free\" label=\"Free - Basic features\" />\n          <Radio value=\"pro\" label=\"Pro - Advanced features\" />\n          <Radio value=\"enterprise\" label=\"Enterprise - Custom solutions\" />\n        </RadioGroup>\n      </Field>\n    </div>\n\n    <div>\n      <h3 className=\"text-sm font-semibold text-foreground-muted mb-3\">\n        Switch: Field.label only (single toggle)\n      </h3>\n      <Field label=\"Enable dark mode\" description=\"Apply dark theme to the interface.\">\n        <Switch />\n      </Field>\n    </div>\n\n    <div>\n      <h3 className=\"text-sm font-semibold text-foreground-muted mb-3\">\n        Checkbox: Field.label only (single option)\n      </h3>\n      <Field label=\"Accept the terms\" description=\"Required to continue.\">\n        <Checkbox />\n      </Field>\n    </div>\n\n    <div>\n      <h3 className=\"text-sm font-semibold text-foreground-muted mb-3\">\n        Standalone (without Field): Use component label\n      </h3>\n      <div className=\"flex flex-col gap-2\">\n        <Checkbox label=\"Remember me\" />\n        <Switch label=\"Dark mode\" />\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import {\n  Checkbox,\n  Field,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n  TooltipProvider,\n} from '@yasmro/schatten';\n\nconst LabelUsagePatterns = () => (\n  <div className=\"flex flex-col gap-8 w-96\">\n    <div>\n      <h3 className=\"text-sm font-semibold text-foreground-muted mb-3\">\n        Checkbox Group: Field.label for group, Checkbox.label for options\n      </h3>\n      <Field label=\"Notification settings\" description=\"Select all that apply.\">\n        <div className=\"flex flex-col gap-2\">\n          <Checkbox label=\"Email notifications\" />\n          <Checkbox label=\"Push notifications\" />\n          <Checkbox label=\"SMS notifications\" />\n        </div>\n      </Field>\n    </div>\n\n    <div>\n      <h3 className=\"text-sm font-semibold text-foreground-muted mb-3\">\n        RadioGroup: Field.label for group, Radio.label for options\n      </h3>\n      <Field label=\"Subscription plan\" description=\"Choose one plan.\">\n        <RadioGroup defaultValue=\"free\">\n          <Radio value=\"free\" label=\"Free - Basic features\" />\n          <Radio value=\"pro\" label=\"Pro - Advanced features\" />\n          <Radio value=\"enterprise\" label=\"Enterprise - Custom solutions\" />\n        </RadioGroup>\n      </Field>\n    </div>\n\n    <div>\n      <h3 className=\"text-sm font-semibold text-foreground-muted mb-3\">\n        Switch: Field.label only (single toggle)\n      </h3>\n      <Field label=\"Enable dark mode\" description=\"Apply dark theme to the interface.\">\n        <Switch />\n      </Field>\n    </div>\n\n    <div>\n      <h3 className=\"text-sm font-semibold text-foreground-muted mb-3\">\n        Checkbox: Field.label only (single option)\n      </h3>\n      <Field label=\"Accept the terms\" description=\"Required to continue.\">\n        <Checkbox />\n      </Field>\n    </div>\n\n    <div>\n      <h3 className=\"text-sm font-semibold text-foreground-muted mb-3\">\n        Standalone (without Field): Use component label\n      </h3>\n      <div className=\"flex flex-col gap-2\">\n        <Checkbox label=\"Remember me\" />\n        <Switch label=\"Dark mode\" />\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

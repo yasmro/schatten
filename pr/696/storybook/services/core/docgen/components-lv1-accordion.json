@@ -1,0 +1,239 @@
+{
+  "components": {
+    "components-lv1-accordion": {
+      "id": "components-lv1-accordion",
+      "path": "./src/components/lv1/Accordion/Accordion.stories.tsx",
+      "name": "Accordion",
+      "description": "A vertically stacked set of sections, each opened and closed by its own\nheading button. Compound: compose `AccordionItem` / `AccordionTrigger` /\n`AccordionContent` inside it (component-architecture §2).\n\nAccessibility: each trigger is a native `<button>` inside a heading (level\nset by `AccordionTrigger`'s `headingLevel`), carries `aria-expanded`, and\nnames its panel, which renders as `role=\"region\"`. Radix wires the keyboard\n— Enter / Space toggle, ArrowDown / ArrowUp / Home / End move between\ntriggers. A named region is a landmark, so an accordion with many items\nadds many landmarks; it is meant for content sections (FAQ, settings\ngroups), not for navigation menus.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Accordion",
+        "exportName": "Accordion",
+        "filePath": "src/components/lv1/Accordion/Accordion.tsx",
+        "props": {
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables every item. An item stays disabled when either this or its own\n`disabled` is true.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AccordionBaseProps",
+              "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": true,
+            "type": {
+              "name": "enum",
+              "raw": "\"single\" | \"multiple\"",
+              "value": [
+                {
+                  "value": "\"single\""
+                },
+                {
+                  "value": "\"multiple\""
+                }
+              ]
+            },
+            "description": "How many items can be open at once.\n- `single` — opening an item closes the one that was open\n- `multiple` — items open and close independently",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionSingleProps",
+              "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string | string[] | undefined"
+            },
+            "description": "The open item's value (controlled). `''` when every item is closed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionSingleProps",
+              "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | string[] | undefined"
+            },
+            "description": "The initially open item's value (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionSingleProps",
+              "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "((value: string) => void) | ((value: string[]) => void) | undefined"
+            },
+            "description": "Fired when the open item changes. Receives `''` when the last open item\ncloses (only possible with `collapsible`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AccordionSingleProps",
+              "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "collapsible": {
+            "name": "collapsible",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Lets the open item close when its trigger is pressed again. Without it,\none item always stays open once any has been opened.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AccordionSingleProps",
+              "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypeLiteral",
+                "fileName": "src/components/lv1/Accordion/Accordion.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables every item. An item stays disabled when either this or its own\n`disabled` is true.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "How many items can be open at once.\n- `single` — opening an item closes the one that was open\n- `multiple` — items open and close independently",
+          "type": {
+            "required": true,
+            "raw": "\"single\" | \"multiple\"",
+            "name": "enum",
+            "value": [
+              "single",
+              "multiple"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"single\" | \"multiple\""
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The open item's value (controlled). `''` when every item is closed.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The initially open item's value (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | string[] | undefined"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Fired when the open item changes. Receives `''` when the last open item\ncloses (only possible with `collapsible`).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((value: string) => void) | ((value: string[]) => void) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((value: string) => void) | ((value: string[]) => void) | undefined"
+            }
+          }
+        },
+        "collapsible": {
+          "name": "collapsible",
+          "description": "Lets the open item close when its trigger is pressed again. Without it,\none item always stays open once any has been opened.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

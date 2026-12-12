@@ -1,0 +1,191 @@
+{
+  "components": {
+    "components-lv1-radio": {
+      "id": "components-lv1-radio",
+      "path": "./src/components/lv1/Radio/Radio.stories.tsx",
+      "name": "Radio",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Radio",
+        "exportName": "Radio",
+        "filePath": "src/components/lv1/Radio/Radio.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The value submitted (and reported via `onValueChange`) when this radio is\nselected. Required — it identifies the item within the group.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/lv1/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/lv1/Radio/Radio.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the item required for native form validation. Group-level\nrequiredness normally lives on `RadioGroup` — see field-context-guideline.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/lv1/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/lv1/Radio/Radio.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the radio button. Inherited from the parent `RadioGroup` if not set.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/lv1/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/lv1/Radio/Radio.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Displays the radio in an error state. Inherited from the parent `RadioGroup` if not set.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/lv1/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/lv1/Radio/Radio.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label text displayed next to the radio. Automatically associates via `htmlFor`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "RadioProps",
+              "fileName": "src/components/lv1/Radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioProps",
+                "fileName": "src/components/lv1/Radio/Radio.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The value submitted (and reported via `onValueChange`) when this radio is\nselected. Required — it identifies the item within the group.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Marks the item required for native form validation. Group-level\nrequiredness normally lives on `RadioGroup` — see field-context-guideline.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the radio button. Inherited from the parent `RadioGroup` if not set.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Displays the radio in an error state. Inherited from the parent `RadioGroup` if not set.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label text displayed next to the radio. Automatically associates via `htmlFor`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "components": {
+    "components-lv1-input": {
+      "id": "components-lv1-input",
+      "name": "Input",
+      "path": "./src/components/lv1/Input/Input.stories.tsx",
+      "stories": {
+        "components-lv1-input--parity": {
+          "id": "components-lv1-input--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <Input aria-label=\"in-sm\" size=\"sm\" placeholder=\"Small\" />\n      <Input aria-label=\"in-md\" size=\"md\" placeholder=\"Medium\" />\n      <Input aria-label=\"in-lg\" size=\"lg\" placeholder=\"Large\" />\n      <Input aria-label=\"in-text\" textLeft=\"$\" textRight=\"USD\" placeholder=\"0.00\" />\n      <Input aria-label=\"in-icons\" iconLeft={Search} iconRight={X} placeholder=\"With icons\" />\n      <Input aria-label=\"in-error\" isError placeholder=\"Error\" />\n      <Input aria-label=\"in-disabled\" disabled defaultValue=\"Disabled\" />\n      <Input aria-label=\"in-readonly\" readOnly defaultValue=\"Read-only\" />\n      <Input aria-label=\"in-disabled-error\" disabled isError defaultValue=\"Disabled + error\" />\n      <Input aria-label=\"in-readonly-error\" readOnly isError defaultValue=\"Read-only + error\" />\n      <Input aria-label=\"in-date\" type=\"date\" />\n      <Input aria-label=\"in-mail\" iconLeft={Mail} placeholder=\"Email\" />\n    </div>\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <VanillaInput size=\"sm\" placeholder=\"Small\" />\n      <VanillaInput size=\"md\" placeholder=\"Medium\" />\n      <VanillaInput size=\"lg\" placeholder=\"Large\" />\n      <VanillaInput size=\"md\" textLeft=\"$\" textRight=\"USD\" placeholder=\"0.00\" />\n      <VanillaInput size=\"md\" withIcons placeholder=\"With icons\" />\n      <VanillaInput size=\"md\" isError placeholder=\"Error\" />\n      <VanillaInput size=\"md\" disabled defaultValue=\"Disabled\" />\n      <VanillaInput size=\"md\" readOnly defaultValue=\"Read-only\" />\n      <VanillaInput size=\"md\" disabled isError defaultValue=\"Disabled + error\" />\n      <VanillaInput size=\"md\" readOnly isError defaultValue=\"Read-only + error\" />\n      <VanillaInput size=\"md\" type=\"date\" />\n      {/* Mail icon is rendered as a Lucide SVG on the React side; the\n       * vanilla side uses the SearchIcon helper to demonstrate that any\n       * inline SVG with the `.st-input__icon-left` class gets the\n       * wrapper-derived size. */}\n      <VanillaInput size=\"md\" withIcons placeholder=\"Email\" />\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <Input aria-label=\"in-sm\" size=\"sm\" placeholder=\"Small\" />\n      <Input aria-label=\"in-md\" size=\"md\" placeholder=\"Medium\" />\n      <Input aria-label=\"in-lg\" size=\"lg\" placeholder=\"Large\" />\n      <Input aria-label=\"in-text\" textLeft=\"$\" textRight=\"USD\" placeholder=\"0.00\" />\n      <Input aria-label=\"in-icons\" iconLeft={Search} iconRight={X} placeholder=\"With icons\" />\n      <Input aria-label=\"in-error\" isError placeholder=\"Error\" />\n      <Input aria-label=\"in-disabled\" disabled defaultValue=\"Disabled\" />\n      <Input aria-label=\"in-readonly\" readOnly defaultValue=\"Read-only\" />\n      <Input aria-label=\"in-disabled-error\" disabled isError defaultValue=\"Disabled + error\" />\n      <Input aria-label=\"in-readonly-error\" readOnly isError defaultValue=\"Read-only + error\" />\n      <Input aria-label=\"in-date\" type=\"date\" />\n      <Input aria-label=\"in-mail\" iconLeft={Mail} placeholder=\"Email\" />\n    </div>\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <VanillaInput size=\"sm\" placeholder=\"Small\" />\n      <VanillaInput size=\"md\" placeholder=\"Medium\" />\n      <VanillaInput size=\"lg\" placeholder=\"Large\" />\n      <VanillaInput size=\"md\" textLeft=\"$\" textRight=\"USD\" placeholder=\"0.00\" />\n      <VanillaInput size=\"md\" withIcons placeholder=\"With icons\" />\n      <VanillaInput size=\"md\" isError placeholder=\"Error\" />\n      <VanillaInput size=\"md\" disabled defaultValue=\"Disabled\" />\n      <VanillaInput size=\"md\" readOnly defaultValue=\"Read-only\" />\n      <VanillaInput size=\"md\" disabled isError defaultValue=\"Disabled + error\" />\n      <VanillaInput size=\"md\" readOnly isError defaultValue=\"Read-only + error\" />\n      <VanillaInput size=\"md\" type=\"date\" />\n      {/* Mail icon is rendered as a Lucide SVG on the React side; the\n       * vanilla side uses the SearchIcon helper to demonstrate that any\n       * inline SVG with the `.st-input__icon-left` class gets the\n       * wrapper-derived size. */}\n      <VanillaInput size=\"md\" withIcons placeholder=\"Email\" />\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-input--playground": {
+          "id": "components-lv1-input--playground",
+          "name": "Playground",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst Playground = () => <Input placeholder=\"Enter text...\" size=\"md\" />;",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst Playground = () => <Input",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Enter text...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-lv1-input--sizes": {
+          "id": "components-lv1-input--sizes",
+          "name": "Sizes",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input size=\"sm\" placeholder=\"Small\" />\n    <Input size=\"md\" placeholder=\"Medium\" />\n    <Input size=\"lg\" placeholder=\"Large\" />\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input size=\"sm\" placeholder=\"Small\" />\n    <Input size=\"md\" placeholder=\"Medium\" />\n    <Input size=\"lg\" placeholder=\"Large\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-input--types": {
+          "id": "components-lv1-input--types",
+          "name": "Types",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst Types = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input type=\"text\" placeholder=\"Text\" />\n    <Input type=\"email\" placeholder=\"Email\" />\n    <Input type=\"password\" placeholder=\"Password\" />\n    <Input type=\"number\" placeholder=\"Number\" />\n    <Input type=\"search\" placeholder=\"Search\" />\n    {/* date/datetime-local don't support placeholder, and value-only inputs\n     * have no accessible name — these stories carry aria-label so the axe\n     * `label` rule passes without changing a pixel (#345). */}\n    <Input type=\"date\" aria-label=\"Date\" />\n    <Input type=\"datetime-local\" aria-label=\"Date and time\" />\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst Types = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input type=\"text\" placeholder=\"Text\" />\n    <Input type=\"email\" placeholder=\"Email\" />\n    <Input type=\"password\" placeholder=\"Password\" />\n    <Input type=\"number\" placeholder=\"Number\" />\n    <Input type=\"search\" placeholder=\"Search\" />\n    {/* date/datetime-local don't support placeholder, and value-only inputs\n     * have no accessible name — these stories carry aria-label so the axe\n     * `label` rule passes without changing a pixel (#345). */}\n    <Input type=\"date\" aria-label=\"Date\" />\n    <Input type=\"datetime-local\" aria-label=\"Date and time\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-input--with-text": {
+          "id": "components-lv1-input--with-text",
+          "name": "With Text",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst WithText = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Input textLeft=\"https://\" placeholder=\"example.com\" />\n    <Input textRight=\".com\" placeholder=\"domain\" />\n    <Input textLeft=\"$\" textRight=\"USD\" placeholder=\"0.00\" />\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst WithText = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Input textLeft=\"https://\" placeholder=\"example.com\" />\n    <Input textRight=\".com\" placeholder=\"domain\" />\n    <Input textLeft=\"$\" textRight=\"USD\" placeholder=\"0.00\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-input--with-icons": {
+          "id": "components-lv1-input--with-icons",
+          "name": "With Icons",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst WithIcons = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input iconLeft={Search} placeholder=\"Search...\" />\n    <Input iconLeft={Mail} placeholder=\"Email\" />\n    <Input iconRight={Eye} type=\"password\" placeholder=\"Password\" />\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst WithIcons = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input iconLeft={Search} placeholder=\"Search...\" />\n    <Input iconLeft={Mail} placeholder=\"Email\" />\n    <Input iconRight={Eye} type=\"password\" placeholder=\"Password\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-input--text-overrides-icon": {
+          "id": "components-lv1-input--text-overrides-icon",
+          "name": "Text Priority over Icon",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst TextOverridesIcon = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Input textLeft=\"https://\" iconLeft={Globe} placeholder=\"textLeft wins over iconLeft\" />\n    <Input textRight=\"@gmail.com\" iconRight={Mail} placeholder=\"textRight wins over iconRight\" />\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst TextOverridesIcon = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Input textLeft=\"https://\" iconLeft={Globe} placeholder=\"textLeft wins over iconLeft\" />\n    <Input textRight=\"@gmail.com\" iconRight={Mail} placeholder=\"textRight wins over iconRight\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-input--error-state": {
+          "id": "components-lv1-input--error-state",
+          "name": "Error",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input isError placeholder=\"Error state\" />\n    <Input isError defaultValue=\"Invalid input\" aria-label=\"Invalid input\" />\n    <Input isError iconLeft={CircleAlert} placeholder=\"With icon\" />\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input isError placeholder=\"Error state\" />\n    <Input isError defaultValue=\"Invalid input\" aria-label=\"Invalid input\" />\n    <Input isError iconLeft={CircleAlert} placeholder=\"With icon\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-input--disabled": {
+          "id": "components-lv1-input--disabled",
+          "name": "Disabled",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input disabled placeholder=\"Disabled\" />\n    <Input disabled defaultValue=\"Disabled with value\" aria-label=\"Disabled with value\" />\n    {/* Adornments must recede with the block — an icon / text affix that\n        kept its resting muted tier would read stronger than the disabled\n        value it decorates. */}\n    <Input\n      disabled\n      iconLeft={Search}\n      iconRight={Eye}\n      defaultValue=\"Disabled with icons\"\n      aria-label=\"Disabled with icons\"\n    />\n    <Input\n      disabled\n      textLeft=\"https://\"\n      textRight=\".com\"\n      defaultValue=\"Disabled with text\"\n      aria-label=\"Disabled with text affixes\"\n    />\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input disabled placeholder=\"Disabled\" />\n    <Input disabled defaultValue=\"Disabled with value\" aria-label=\"Disabled with value\" />\n    {/* Adornments must recede with the block — an icon / text affix that\n        kept its resting muted tier would read stronger than the disabled\n        value it decorates. */}\n    <Input\n      disabled\n      iconLeft={Search}\n      iconRight={Eye}\n      defaultValue=\"Disabled with icons\"\n      aria-label=\"Disabled with icons\"\n    />\n    <Input\n      disabled\n      textLeft=\"https://\"\n      textRight=\".com\"\n      defaultValue=\"Disabled with text\"\n      aria-label=\"Disabled with text affixes\"\n    />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-input--disabled-with-error": {
+          "id": "components-lv1-input--disabled-with-error",
+          "name": "Disabled with error",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst DisabledWithError = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input disabled isError placeholder=\"Disabled + error\" />\n    <Input disabled isError defaultValue=\"Disabled + error\" aria-label=\"Disabled with error\" />\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst DisabledWithError = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input disabled isError placeholder=\"Disabled + error\" />\n    <Input disabled isError defaultValue=\"Disabled + error\" aria-label=\"Disabled with error\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-input--read-only": {
+          "id": "components-lv1-input--read-only",
+          "name": "ReadOnly",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst ReadOnly = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input readOnly defaultValue=\"Read-only value\" aria-label=\"Read-only value\" />\n    <Input readOnly iconLeft={Lock} defaultValue=\"With icon\" aria-label=\"With icon\" />\n    <Input readOnly textLeft=\"ID\" defaultValue=\"usr_123456\" aria-label=\"User ID\" />\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst ReadOnly = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input readOnly defaultValue=\"Read-only value\" aria-label=\"Read-only value\" />\n    <Input readOnly iconLeft={Lock} defaultValue=\"With icon\" aria-label=\"With icon\" />\n    <Input readOnly textLeft=\"ID\" defaultValue=\"usr_123456\" aria-label=\"User ID\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-input--disabled-vs-read-only": {
+          "id": "components-lv1-input--disabled-vs-read-only",
+          "name": "Disabled vs ReadOnly",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst DisabledVsReadOnly = () => (\n  <div className=\"flex flex-col gap-3 w-72\">\n    <div className=\"text-xs text-foreground-muted\">Default</div>\n    <Input defaultValue=\"Editable value\" aria-label=\"Editable value\" />\n    <div className=\"text-xs text-foreground-muted mt-2\">ReadOnly (informational)</div>\n    <Input readOnly defaultValue=\"Read-only value\" aria-label=\"Read-only value\" />\n    <div className=\"text-xs text-foreground-muted mt-2\">Disabled (cannot interact)</div>\n    <Input disabled defaultValue=\"Disabled value\" aria-label=\"Disabled value\" />\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst DisabledVsReadOnly = () => (\n  <div className=\"flex flex-col gap-3 w-72\">\n    <div className=\"text-xs text-foreground-muted\">Default</div>\n    <Input defaultValue=\"Editable value\" aria-label=\"Editable value\" />\n    <div className=\"text-xs text-foreground-muted mt-2\">ReadOnly (informational)</div>\n    <Input readOnly defaultValue=\"Read-only value\" aria-label=\"Read-only value\" />\n    <div className=\"text-xs text-foreground-muted mt-2\">Disabled (cannot interact)</div>\n    <Input disabled defaultValue=\"Disabled value\" aria-label=\"Disabled value\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-input--read-only-with-error": {
+          "id": "components-lv1-input--read-only-with-error",
+          "name": "ReadOnly with error",
+          "snippet": "import { Input } from '@yasmro/schatten';\n\nconst ReadOnlyWithError = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input readOnly isError defaultValue=\"ReadOnly + error\" aria-label=\"ReadOnly with error\" />\n  </div>\n);",
+          "template": [
+            "import { Input } from '@yasmro/schatten';\n\nconst ReadOnlyWithError = () => (\n  <div className=\"flex flex-col gap-4 w-72\">\n    <Input readOnly isError defaultValue=\"ReadOnly + error\" aria-label=\"ReadOnly with error\" />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

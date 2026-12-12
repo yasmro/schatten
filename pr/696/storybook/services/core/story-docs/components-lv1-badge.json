@@ -1,0 +1,139 @@
+{
+  "components": {
+    "components-lv1-badge": {
+      "id": "components-lv1-badge",
+      "name": "Badge",
+      "path": "./src/components/lv1/Badge/Badge.stories.tsx",
+      "stories": {
+        "components-lv1-badge--parity": {
+          "id": "components-lv1-badge--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Badge } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      {APPEARANCES.map((appearance) => (\n        <div key={appearance} className=\"flex flex-wrap items-center gap-3\">\n          <span className=\"w-20 text-xs font-mono text-foreground-muted\">{appearance}</span>\n          {VARIANTS.map((variant) => (\n            <Badge key={`${variant}-${appearance}`} variant={variant} appearance={appearance}>\n              {variant}\n            </Badge>\n          ))}\n        </div>\n      ))}\n      <div className=\"flex items-center gap-3 pt-2\">\n        <span className=\"w-20 text-xs font-mono text-foreground-muted\">sizes</span>\n        <Badge size=\"sm\">small</Badge>\n        <Badge size=\"md\">medium</Badge>\n        <Badge size=\"lg\">large</Badge>\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <span className=\"w-20 text-xs font-mono text-foreground-muted\">icon</span>\n        <Badge variant=\"success\" icon={Check}>\n          Done\n        </Badge>\n        <Badge variant=\"success\" icon={Check} aria-label=\"Done\" />\n      </div>\n    </div>\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      {APPEARANCES.map((appearance) => (\n        <div key={appearance} className=\"flex flex-wrap items-center gap-3\">\n          <span className=\"w-20 text-xs font-mono text-foreground-muted\">{appearance}</span>\n          {VARIANTS.map((variant) => (\n            <div\n              key={`${variant}-${appearance}`}\n              className={`st-badge st-badge--${variant} st-badge--${appearance} st-badge--md`}\n            >\n              {variant}\n            </div>\n          ))}\n        </div>\n      ))}\n      <div className=\"flex items-center gap-3 pt-2\">\n        <span className=\"w-20 text-xs font-mono text-foreground-muted\">sizes</span>\n        <div className=\"st-badge st-badge--neutral st-badge--subtle st-badge--sm\">small</div>\n        <div className=\"st-badge st-badge--neutral st-badge--subtle st-badge--md\">medium</div>\n        <div className=\"st-badge st-badge--neutral st-badge--subtle st-badge--lg\">large</div>\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <span className=\"w-20 text-xs font-mono text-foreground-muted\">icon</span>\n        <div className=\"st-badge st-badge--success st-badge--subtle st-badge--md\">\n          <CheckVanilla />\n          Done\n        </div>\n        {/* role=\"img\" mirrors the React `<Badge>` icon-only auto-role: a bare\n            <div> (role generic) can't hold an accessible name, so aria-label\n            would be dropped from the a11y tree without it. */}\n        <div\n          className=\"st-badge st-badge--success st-badge--subtle st-badge--md st-badge--icon-only\"\n          role=\"img\"\n          aria-label=\"Done\"\n        >\n          <CheckVanilla />\n        </div>\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Badge } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      {APPEARANCES.map((appearance) => (\n        <div key={appearance} className=\"flex flex-wrap items-center gap-3\">\n          <span className=\"w-20 text-xs font-mono text-foreground-muted\">{appearance}</span>\n          {VARIANTS.map((variant) => (\n            <Badge key={`${variant}-${appearance}`} variant={variant} appearance={appearance}>\n              {variant}\n            </Badge>\n          ))}\n        </div>\n      ))}\n      <div className=\"flex items-center gap-3 pt-2\">\n        <span className=\"w-20 text-xs font-mono text-foreground-muted\">sizes</span>\n        <Badge size=\"sm\">small</Badge>\n        <Badge size=\"md\">medium</Badge>\n        <Badge size=\"lg\">large</Badge>\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <span className=\"w-20 text-xs font-mono text-foreground-muted\">icon</span>\n        <Badge variant=\"success\" icon={Check}>\n          Done\n        </Badge>\n        <Badge variant=\"success\" icon={Check} aria-label=\"Done\" />\n      </div>\n    </div>\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      {APPEARANCES.map((appearance) => (\n        <div key={appearance} className=\"flex flex-wrap items-center gap-3\">\n          <span className=\"w-20 text-xs font-mono text-foreground-muted\">{appearance}</span>\n          {VARIANTS.map((variant) => (\n            <div\n              key={`${variant}-${appearance}`}\n              className={`st-badge st-badge--${variant} st-badge--${appearance} st-badge--md`}\n            >\n              {variant}\n            </div>\n          ))}\n        </div>\n      ))}\n      <div className=\"flex items-center gap-3 pt-2\">\n        <span className=\"w-20 text-xs font-mono text-foreground-muted\">sizes</span>\n        <div className=\"st-badge st-badge--neutral st-badge--subtle st-badge--sm\">small</div>\n        <div className=\"st-badge st-badge--neutral st-badge--subtle st-badge--md\">medium</div>\n        <div className=\"st-badge st-badge--neutral st-badge--subtle st-badge--lg\">large</div>\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <span className=\"w-20 text-xs font-mono text-foreground-muted\">icon</span>\n        <div className=\"st-badge st-badge--success st-badge--subtle st-badge--md\">\n          <CheckVanilla />\n          Done\n        </div>\n        {/* role=\"img\" mirrors the React `<Badge>` icon-only auto-role: a bare\n            <div> (role generic) can't hold an accessible name, so aria-label\n            would be dropped from the a11y tree without it. */}\n        <div\n          className=\"st-badge st-badge--success st-badge--subtle st-badge--md st-badge--icon-only\"\n          role=\"img\"\n          aria-label=\"Done\"\n        >\n          <CheckVanilla />\n        </div>\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-badge--playground": {
+          "id": "components-lv1-badge--playground",
+          "name": "Playground",
+          "snippet": "import { Badge } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Badge variant=\"neutral\" appearance=\"subtle\" size=\"md\">\n    Badge\n  </Badge>\n);",
+          "template": [
+            "import { Badge } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Badge",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"neutral\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "appearance",
+              "text": " appearance=\"subtle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "appearance",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Badge",
+              "space": "\n    "
+            },
+            "\n  </Badge>\n);"
+          ]
+        },
+        "components-lv1-badge--solid-treatments": {
+          "id": "components-lv1-badge--solid-treatments",
+          "name": "Solid Treatments",
+          "snippet": "import { Badge } from '@yasmro/schatten';\n\nconst SolidTreatments = () => (\n  <div className=\"flex flex-wrap gap-4\">\n    {VARIANTS.map((variant) => (\n      <Badge key={variant} variant={variant} appearance=\"solid\">\n        {variant}\n      </Badge>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Badge } from '@yasmro/schatten';\n\nconst SolidTreatments = () => (\n  <div className=\"flex flex-wrap gap-4\">\n    {VARIANTS.map((variant) => (\n      <Badge key={variant} variant={variant} appearance=\"solid\">\n        {variant}\n      </Badge>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-lv1-badge--subtle-treatments": {
+          "id": "components-lv1-badge--subtle-treatments",
+          "name": "Subtle Treatments",
+          "snippet": "import { Badge } from '@yasmro/schatten';\n\nconst SubtleTreatments = () => (\n  <div className=\"flex flex-wrap gap-4\">\n    {VARIANTS.map((variant) => (\n      <Badge key={variant} variant={variant} appearance=\"subtle\">\n        {variant}\n      </Badge>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Badge } from '@yasmro/schatten';\n\nconst SubtleTreatments = () => (\n  <div className=\"flex flex-wrap gap-4\">\n    {VARIANTS.map((variant) => (\n      <Badge key={variant} variant={variant} appearance=\"subtle\">\n        {variant}\n      </Badge>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-lv1-badge--outline-treatments": {
+          "id": "components-lv1-badge--outline-treatments",
+          "name": "Outline Treatments",
+          "snippet": "import { Badge } from '@yasmro/schatten';\n\nconst OutlineTreatments = () => (\n  <div className=\"flex flex-wrap gap-4\">\n    {VARIANTS.map((variant) => (\n      <Badge key={variant} variant={variant} appearance=\"outline\">\n        {variant}\n      </Badge>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Badge } from '@yasmro/schatten';\n\nconst OutlineTreatments = () => (\n  <div className=\"flex flex-wrap gap-4\">\n    {VARIANTS.map((variant) => (\n      <Badge key={variant} variant={variant} appearance=\"outline\">\n        {variant}\n      </Badge>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-lv1-badge--full-matrix": {
+          "id": "components-lv1-badge--full-matrix",
+          "name": "Full Matrix",
+          "snippet": "import { Badge } from '@yasmro/schatten';\n\nconst FullMatrix = () => (\n  <div className=\"flex flex-col gap-3\">\n    {APPEARANCES.map((appearance) => (\n      <div key={appearance} className=\"flex flex-wrap items-center gap-3\">\n        <span className=\"w-20 text-xs font-mono text-foreground-muted\">{appearance}</span>\n        {VARIANTS.map((variant) => (\n          <Badge key={`${appearance}-${variant}`} variant={variant} appearance={appearance}>\n            {variant}\n          </Badge>\n        ))}\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Badge } from '@yasmro/schatten';\n\nconst FullMatrix = () => (\n  <div className=\"flex flex-col gap-3\">\n    {APPEARANCES.map((appearance) => (\n      <div key={appearance} className=\"flex flex-wrap items-center gap-3\">\n        <span className=\"w-20 text-xs font-mono text-foreground-muted\">{appearance}</span>\n        {VARIANTS.map((variant) => (\n          <Badge key={`${appearance}-${variant}`} variant={variant} appearance={appearance}>\n            {variant}\n          </Badge>\n        ))}\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-lv1-badge--states": {
+          "id": "components-lv1-badge--states",
+          "name": "States",
+          "snippet": "import { Badge } from '@yasmro/schatten';\n\nconst States = () => (\n  <div className=\"flex flex-col gap-4\">\n    <div className=\"flex flex-wrap gap-4\">\n      <Badge variant=\"success\" icon={Check}>\n        Active\n      </Badge>\n      <Badge variant=\"warning\" icon={Clock}>\n        Pending\n      </Badge>\n      <Badge variant=\"error\" icon={X}>\n        Failed\n      </Badge>\n      <Badge variant=\"info\" icon={Sparkles}>\n        Beta\n      </Badge>\n    </div>\n    <div className=\"flex flex-wrap gap-4\">\n      <Badge variant=\"success\" appearance=\"solid\" icon={Check}>\n        Active\n      </Badge>\n      <Badge variant=\"warning\" appearance=\"solid\" icon={Clock}>\n        Pending\n      </Badge>\n      <Badge variant=\"error\" appearance=\"solid\" icon={X}>\n        Failed\n      </Badge>\n      <Badge variant=\"info\" appearance=\"solid\" icon={Sparkles}>\n        Beta\n      </Badge>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Badge } from '@yasmro/schatten';\n\nconst States = () => (\n  <div className=\"flex flex-col gap-4\">\n    <div className=\"flex flex-wrap gap-4\">\n      <Badge variant=\"success\" icon={Check}>\n        Active\n      </Badge>\n      <Badge variant=\"warning\" icon={Clock}>\n        Pending\n      </Badge>\n      <Badge variant=\"error\" icon={X}>\n        Failed\n      </Badge>\n      <Badge variant=\"info\" icon={Sparkles}>\n        Beta\n      </Badge>\n    </div>\n    <div className=\"flex flex-wrap gap-4\">\n      <Badge variant=\"success\" appearance=\"solid\" icon={Check}>\n        Active\n      </Badge>\n      <Badge variant=\"warning\" appearance=\"solid\" icon={Clock}>\n        Pending\n      </Badge>\n      <Badge variant=\"error\" appearance=\"solid\" icon={X}>\n        Failed\n      </Badge>\n      <Badge variant=\"info\" appearance=\"solid\" icon={Sparkles}>\n        Beta\n      </Badge>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-badge--sizes": {
+          "id": "components-lv1-badge--sizes",
+          "name": "Sizes",
+          "snippet": "import { Badge } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex items-center gap-4\">\n    <Badge size=\"sm\">Small</Badge>\n    <Badge size=\"md\">Medium</Badge>\n    <Badge size=\"lg\">Large</Badge>\n  </div>\n);",
+          "template": [
+            "import { Badge } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex items-center gap-4\">\n    <Badge size=\"sm\">Small</Badge>\n    <Badge size=\"md\">Medium</Badge>\n    <Badge size=\"lg\">Large</Badge>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-badge--icons": {
+          "id": "components-lv1-badge--icons",
+          "name": "Icons",
+          "snippet": "import { Badge } from '@yasmro/schatten';\n\nconst Icons = () => (\n  <div className=\"flex flex-wrap gap-4\">\n    <Badge variant=\"success\" icon={Check}>\n      Success\n    </Badge>\n    <Badge variant=\"error\" icon={CircleAlert}>\n      Error\n    </Badge>\n    <Badge variant=\"neutral\" appearance=\"subtle\" icon={Clock}>\n      Pending\n    </Badge>\n    <Badge variant=\"neutral\" appearance=\"outline\" icon={Tag}>\n      Label\n    </Badge>\n  </div>\n);",
+          "template": [
+            "import { Badge } from '@yasmro/schatten';\n\nconst Icons = () => (\n  <div className=\"flex flex-wrap gap-4\">\n    <Badge variant=\"success\" icon={Check}>\n      Success\n    </Badge>\n    <Badge variant=\"error\" icon={CircleAlert}>\n      Error\n    </Badge>\n    <Badge variant=\"neutral\" appearance=\"subtle\" icon={Clock}>\n      Pending\n    </Badge>\n    <Badge variant=\"neutral\" appearance=\"outline\" icon={Tag}>\n      Label\n    </Badge>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-badge--icon-positions": {
+          "id": "components-lv1-badge--icon-positions",
+          "name": "Icon Positions",
+          "snippet": "import { Badge } from '@yasmro/schatten';\n\nconst IconPositions = () => (\n  <div className=\"flex items-center gap-4\">\n    <Badge icon={ArrowLeft}>Start</Badge>\n    <Badge icon={ArrowRight} iconPosition=\"end\">\n      End\n    </Badge>\n  </div>\n);",
+          "template": [
+            "import { Badge } from '@yasmro/schatten';\n\nconst IconPositions = () => (\n  <div className=\"flex items-center gap-4\">\n    <Badge icon={ArrowLeft}>Start</Badge>\n    <Badge icon={ArrowRight} iconPosition=\"end\">\n      End\n    </Badge>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-badge--icon-only": {
+          "id": "components-lv1-badge--icon-only",
+          "name": "Icon Only",
+          "snippet": "import { Badge } from '@yasmro/schatten';\n\nconst IconOnly = () => (\n  <div className=\"flex items-center gap-4\">\n    <Badge icon={Check} size=\"sm\" aria-label=\"Success\" />\n    <Badge icon={Check} aria-label=\"Success\" />\n    <Badge icon={Check} size=\"lg\" aria-label=\"Success\" />\n    <Badge variant=\"error\" icon={X} aria-label=\"Error\" />\n    <Badge variant=\"neutral\" appearance=\"outline\" icon={Star} aria-label=\"Starred\" />\n  </div>\n);",
+          "template": [
+            "import { Badge } from '@yasmro/schatten';\n\nconst IconOnly = () => (\n  <div className=\"flex items-center gap-4\">\n    <Badge icon={Check} size=\"sm\" aria-label=\"Success\" />\n    <Badge icon={Check} aria-label=\"Success\" />\n    <Badge icon={Check} size=\"lg\" aria-label=\"Success\" />\n    <Badge variant=\"error\" icon={X} aria-label=\"Error\" />\n    <Badge variant=\"neutral\" appearance=\"outline\" icon={Star} aria-label=\"Starred\" />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

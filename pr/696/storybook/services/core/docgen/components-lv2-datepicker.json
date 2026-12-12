@@ -1,0 +1,744 @@
+{
+  "components": {
+    "components-lv2-datepicker": {
+      "id": "components-lv2-datepicker",
+      "path": "./src/components/lv2/DatePicker/DatePicker.stories.tsx",
+      "name": "DatePicker",
+      "description": "Date input with a calendar in a popover. Typing `YYYY-MM-DD` and picking a\nday stay in sync; a click on the input opens the panel with focus left there,\nand typing closes it. The calendar button or Alt+ArrowDown opens it with focus\nlands on the selected day, and closing returns it to the button.\n\nReads `Field` like `Input`: the `Field` label names the input through\n`htmlFor`. Outside a `Field`, pass `aria-label`. `ref` and unknown props land\non the root `<div>`; `id` and the `aria-label*` / `aria-describedby` props\nland on the input. Out of pattern, like the other form controls.\n\nWith `granularity=\"minute\"` the input holds `YYYY-MM-DD HH:mm`, and the panel\ngains a date input and a time input above the calendar. Typing a date there\nmoves the calendar to its month. Picking a day moves focus to the time and\nleaves the panel open,\nuntil a click outside or Escape. A day without a time is an unfinished value:\nno time is assumed. Enter in either panel input closes the panel. Times are always\n24-hour, whatever the locale. The error state waits until focus leaves the\npicker or the panel closes.\n\nlv2 — React only. Without React, use `<input type=\"date\">`, or\n`<input type=\"datetime-local\">` for a time.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DatePicker",
+        "exportName": "DatePicker",
+        "filePath": "src/components/lv2/DatePicker/DatePicker.tsx",
+        "props": {
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Submits the selected value under this name. An unfinished or invalid draft\nsubmits an empty value, and fails native form validation.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerBaseProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerBaseProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "DatePickerLabels"
+            },
+            "description": "Overrides for the English default labels.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerBaseProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerBaseProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "inputRef": {
+            "name": "inputRef",
+            "required": false,
+            "type": {
+              "name": "Ref<HTMLInputElement> | undefined"
+            },
+            "description": "Ref to the input, e.g. to focus it after a failed validation. `ref` lands on\nthe root.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerBaseProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerBaseProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                }
+              ]
+            },
+            "description": "Size of the control.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "isDateDisabled": {
+            "name": "isDateDisabled",
+            "required": false,
+            "type": {
+              "name": "(date: `${number}-${number}-${number}`) => boolean"
+            },
+            "description": "Marks individual dates unavailable, always by the date. Applies to the\ncalendar and to typed dates.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "DateCalendarLocale | undefined"
+            },
+            "description": "BCP 47 language tag for the calendar. Typed dates stay `YYYY-MM-DD`\nwhatever the locale.",
+            "defaultValue": {
+              "value": "'en-US'"
+            },
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "weekStartsOn": {
+            "name": "weekStartsOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                }
+              ]
+            },
+            "description": "The first column of the calendar: `0` is Sunday, `1` is Monday.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": false,
+            "type": {
+              "name": "`${number}-${number}-${number}`"
+            },
+            "description": "The date the calendar marks as today, as `YYYY-MM-DD`. Defaults to the\nlocal date.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "placeholder": {
+            "name": "placeholder",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text shown while the input is empty.",
+            "defaultValue": {
+              "value": "'YYYY-MM-DD', or 'YYYY-MM-DD HH:mm' with `granularity=\"minute\"`"
+            },
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Displays the error state. When used inside a `<Field>`, the field's error\nstate takes precedence. An invalid typed date shows the error state on its\nown after blur.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows the value without allowing edits. The calendar button is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "granularity": {
+            "name": "granularity",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"day\" | \"minute\"",
+              "value": [
+                {
+                  "value": "\"day\""
+                },
+                {
+                  "value": "\"minute\""
+                }
+              ]
+            },
+            "description": "What the value holds: a date, `YYYY-MM-DD`.",
+            "defaultValue": {
+              "value": "'day'"
+            },
+            "parent": {
+              "name": "DayGranularity",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DayGranularity",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "\"\" | `${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+            },
+            "description": "The selected value (controlled), in the format of `granularity`. Pass `''`\nfor no selection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerValueProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerValueProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "\"\" | `${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+            },
+            "description": "The initially selected value (uncontrolled), in the format of `granularity`.\nA `<form>` reset restores it.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "DatePickerValueProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerValueProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "((value: \"\" | `${number}-${number}-${number}`) => void) | ((value: \"\" | `${number}-${number}-${number}T${number}:${number}`) => void) | undefined"
+            },
+            "description": "Fired when the value changes. While the input holds an unfinished, invalid\nor unavailable value this is `''`, so the value never lags behind the text.\nWith `granularity=\"minute\"`, that includes a date without a time.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DatePickerValueProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerValueProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "`${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+            },
+            "description": "The earliest selectable value, in the format of `value`: `YYYY-MM-DD`, or\n`YYYY-MM-DDTHH:mm` with `granularity=\"minute\"`. Applies to the calendar and\nto typed values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PickerBoundProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerBoundProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "`${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+            },
+            "description": "The latest selectable value, in the format of `value`: `YYYY-MM-DD`, or\n`YYYY-MM-DDTHH:mm` with `granularity=\"minute\"`. Applies to the calendar and\nto typed values.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PickerBoundProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerBoundProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "name": {
+          "name": "name",
+          "description": "Submits the selected value under this name. An unfinished or invalid draft\nsubmits an empty value, and fails native form validation.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Overrides for the English default labels.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DatePickerLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "DatePickerLabels"
+            }
+          }
+        },
+        "inputRef": {
+          "name": "inputRef",
+          "description": "Ref to the input, e.g. to focus it after a failed validation. `ref` lands on\nthe root.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Ref<HTMLInputElement> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Ref<HTMLInputElement> | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the control.",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\""
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "isDateDisabled": {
+          "name": "isDateDisabled",
+          "description": "Marks individual dates unavailable, always by the date. Applies to the\ncalendar and to typed dates.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: `${number}-${number}-${number}`) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: `${number}-${number}-${number}`) => boolean"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "BCP 47 language tag for the calendar. Typed dates stay `YYYY-MM-DD`\nwhatever the locale.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateCalendarLocale | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DateCalendarLocale | undefined"
+            },
+            "defaultValue": {
+              "summary": "'en-US'"
+            }
+          }
+        },
+        "weekStartsOn": {
+          "name": "weekStartsOn",
+          "description": "The first column of the calendar: `0` is Sunday, `1` is Monday.",
+          "type": {
+            "required": false,
+            "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1 | 2 | 3 | 4 | 5 | 6"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "The date the calendar marks as today, as `YYYY-MM-DD`. Defaults to the\nlocal date.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}-${number}-${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}-${number}-${number}`"
+            }
+          }
+        },
+        "placeholder": {
+          "name": "placeholder",
+          "description": "Text shown while the input is empty.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'YYYY-MM-DD', or 'YYYY-MM-DD HH:mm' with `granularity=\"minute\"`"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Displays the error state. When used inside a `<Field>`, the field's error\nstate takes precedence. An invalid typed date shows the error state on its\nown after blur.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "Shows the value without allowing edits. The calendar button is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "granularity": {
+          "name": "granularity",
+          "description": "What the value holds: a date, `YYYY-MM-DD`.",
+          "type": {
+            "required": false,
+            "raw": "\"day\" | \"minute\"",
+            "name": "enum",
+            "value": [
+              "day",
+              "minute"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"day\" | \"minute\""
+            },
+            "defaultValue": {
+              "summary": "'day'"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The selected value (controlled), in the format of `granularity`. Pass `''`\nfor no selection.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"\" | `${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"\" | `${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The initially selected value (uncontrolled), in the format of `granularity`.\nA `<form>` reset restores it.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"\" | `${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"\" | `${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Fired when the value changes. While the input holds an unfinished, invalid\nor unavailable value this is `''`, so the value never lags behind the text.\nWith `granularity=\"minute\"`, that includes a date without a time.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "((value: \"\" | `${number}-${number}-${number}`) => void) | ((value: \"\" | `${number}-${number}-${number}T${number}:${number}`) => void) | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "((value: \"\" | `${number}-${number}-${number}`) => void) | ((value: \"\" | `${number}-${number}-${number}T${number}:${number}`) => void) | undefined"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The earliest selectable value, in the format of `value`: `YYYY-MM-DD`, or\n`YYYY-MM-DDTHH:mm` with `granularity=\"minute\"`. Applies to the calendar and\nto typed values.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The latest selectable value, in the format of `value`: `YYYY-MM-DD`, or\n`YYYY-MM-DDTHH:mm` with `granularity=\"minute\"`. Applies to the calendar and\nto typed values.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

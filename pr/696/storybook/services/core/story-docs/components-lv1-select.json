@@ -1,0 +1,135 @@
+{
+  "components": {
+    "components-lv1-select": {
+      "id": "components-lv1-select",
+      "name": "SelectTrigger",
+      "path": "./src/components/lv1/Select/Select.stories.tsx",
+      "import": "import {\n  Button,\n  Field,\n  Select,\n  SelectContent,\n  SelectGroup,\n  SelectItem,\n  SelectLabel,\n  SelectSeparator,\n  SelectTrigger,\n  SelectValue,\n} from '@yasmro/schatten';",
+      "stories": {
+        "components-lv1-select--playground": {
+          "id": "components-lv1-select--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <Select>\n  <SelectTrigger size=\"md\" isError={false} disabled={false}>\n    <SelectValue placeholder=\"Select a fruit\" />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectItem value=\"apple\">Apple</SelectItem>\n    <SelectItem value=\"banana\">Banana</SelectItem>\n    <SelectItem value=\"cherry\">Cherry</SelectItem>\n    <SelectItem value=\"grape\">Grape</SelectItem>\n    <SelectItem value=\"orange\">Orange</SelectItem>\n  </SelectContent>\n</Select>;",
+          "template": [
+            "const Playground = () => <Select>\n  <SelectTrigger",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isError",
+              "text": " isError={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "isError",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n    <SelectValue placeholder=\"Select a fruit\" />\n  </SelectTrigger>\n  <SelectContent>\n    <SelectItem value=\"apple\">Apple</SelectItem>\n    <SelectItem value=\"banana\">Banana</SelectItem>\n    <SelectItem value=\"cherry\">Cherry</SelectItem>\n    <SelectItem value=\"grape\">Grape</SelectItem>\n    <SelectItem value=\"orange\">Orange</SelectItem>\n  </SelectContent>\n</Select>;"
+          ]
+        },
+        "components-lv1-select--sizes": {
+          "id": "components-lv1-select--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex flex-col gap-4\">\n    {/* role=\"combobox\" gets no accessible name from its content, so every\n     * standalone trigger carries aria-label (the real-usage alternative is\n     * a wrapping <Field label> — see SelectTriggerProps TSDoc) (#345). */}\n    <Select>\n      <SelectTrigger size=\"sm\" aria-label=\"Small select\">\n        <SelectValue placeholder=\"Small\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select>\n      <SelectTrigger size=\"md\" aria-label=\"Medium select\">\n        <SelectValue placeholder=\"Medium\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select>\n      <SelectTrigger size=\"lg\" aria-label=\"Large select\">\n        <SelectValue placeholder=\"Large\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectContent>\n    </Select>\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex flex-col gap-4\">\n    {/* role=\"combobox\" gets no accessible name from its content, so every\n     * standalone trigger carries aria-label (the real-usage alternative is\n     * a wrapping <Field label> — see SelectTriggerProps TSDoc) (#345). */}\n    <Select>\n      <SelectTrigger size=\"sm\" aria-label=\"Small select\">\n        <SelectValue placeholder=\"Small\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select>\n      <SelectTrigger size=\"md\" aria-label=\"Medium select\">\n        <SelectValue placeholder=\"Medium\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select>\n      <SelectTrigger size=\"lg\" aria-label=\"Large select\">\n        <SelectValue placeholder=\"Large\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectContent>\n    </Select>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-select--with-groups": {
+          "id": "components-lv1-select--with-groups",
+          "name": "With Groups",
+          "snippet": "const WithGroups = () => (\n  <Select>\n    <SelectTrigger aria-label=\"Food\">\n      <SelectValue placeholder=\"Select a food\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectGroup>\n        <SelectLabel>Fruits</SelectLabel>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n        <SelectItem value=\"cherry\">Cherry</SelectItem>\n      </SelectGroup>\n      <SelectSeparator />\n      <SelectGroup>\n        <SelectLabel>Vegetables</SelectLabel>\n        <SelectItem value=\"carrot\">Carrot</SelectItem>\n        <SelectItem value=\"broccoli\">Broccoli</SelectItem>\n        <SelectItem value=\"spinach\">Spinach</SelectItem>\n      </SelectGroup>\n    </SelectContent>\n  </Select>\n);",
+          "template": [
+            "const WithGroups = () => (\n  <Select>\n    <SelectTrigger aria-label=\"Food\">\n      <SelectValue placeholder=\"Select a food\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectGroup>\n        <SelectLabel>Fruits</SelectLabel>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n        <SelectItem value=\"cherry\">Cherry</SelectItem>\n      </SelectGroup>\n      <SelectSeparator />\n      <SelectGroup>\n        <SelectLabel>Vegetables</SelectLabel>\n        <SelectItem value=\"carrot\">Carrot</SelectItem>\n        <SelectItem value=\"broccoli\">Broccoli</SelectItem>\n        <SelectItem value=\"spinach\">Spinach</SelectItem>\n      </SelectGroup>\n    </SelectContent>\n  </Select>\n);"
+          ]
+        },
+        "components-lv1-select--error-state": {
+          "id": "components-lv1-select--error-state",
+          "name": "Error",
+          "snippet": "const ErrorState = () => (\n  <div className=\"flex flex-col gap-4\">\n    <Select>\n      <SelectTrigger isError aria-label=\"Error state\">\n        <SelectValue placeholder=\"Error state\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select defaultValue=\"apple\">\n      <SelectTrigger isError aria-label=\"Error state with value\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectContent>\n    </Select>\n  </div>\n);",
+          "template": [
+            "const ErrorState = () => (\n  <div className=\"flex flex-col gap-4\">\n    <Select>\n      <SelectTrigger isError aria-label=\"Error state\">\n        <SelectValue placeholder=\"Error state\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select defaultValue=\"apple\">\n      <SelectTrigger isError aria-label=\"Error state with value\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectContent>\n    </Select>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-select--disabled": {
+          "id": "components-lv1-select--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <div className=\"flex flex-col gap-4\">\n    <Select disabled>\n      <SelectTrigger aria-label=\"Disabled\">\n        <SelectValue placeholder=\"Disabled\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select disabled defaultValue=\"apple\">\n      <SelectTrigger aria-label=\"Disabled with value\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n      </SelectContent>\n    </Select>\n  </div>\n);",
+          "template": [
+            "const Disabled = () => (\n  <div className=\"flex flex-col gap-4\">\n    <Select disabled>\n      <SelectTrigger aria-label=\"Disabled\">\n        <SelectValue placeholder=\"Disabled\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select disabled defaultValue=\"apple\">\n      <SelectTrigger aria-label=\"Disabled with value\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n      </SelectContent>\n    </Select>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-select--disabled-with-error": {
+          "id": "components-lv1-select--disabled-with-error",
+          "name": "Disabled with error",
+          "snippet": "const DisabledWithError = () => (\n  <div className=\"flex flex-col gap-4\">\n    <Select disabled>\n      <SelectTrigger isError aria-label=\"Disabled with error\">\n        <SelectValue placeholder=\"Disabled + error\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select disabled defaultValue=\"apple\">\n      <SelectTrigger isError aria-label=\"Disabled error with value\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n      </SelectContent>\n    </Select>\n  </div>\n);",
+          "template": [
+            "const DisabledWithError = () => (\n  <div className=\"flex flex-col gap-4\">\n    <Select disabled>\n      <SelectTrigger isError aria-label=\"Disabled with error\">\n        <SelectValue placeholder=\"Disabled + error\" />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n      </SelectContent>\n    </Select>\n    <Select disabled defaultValue=\"apple\">\n      <SelectTrigger isError aria-label=\"Disabled error with value\">\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n      </SelectContent>\n    </Select>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-select--many-items": {
+          "id": "components-lv1-select--many-items",
+          "name": "Many Items",
+          "snippet": "const ManyItems = () => {\n  const items = Array.from({ length: 50 }, (_, i) => `Item ${i + 1}`)\n  return (\n    <Select>\n      <SelectTrigger aria-label=\"Items\">\n        <SelectValue placeholder=\"50 items\" />\n      </SelectTrigger>\n      <SelectContent>\n        {items.map((item) => (\n          <SelectItem key={item} value={item}>\n            {item}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  )\n};",
+          "template": [
+            "const ManyItems = () => {\n  const items = Array.from({ length: 50 }, (_, i) => `Item ${i + 1}`)\n  return (\n    <Select>\n      <SelectTrigger aria-label=\"Items\">\n        <SelectValue placeholder=\"50 items\" />\n      </SelectTrigger>\n      <SelectContent>\n        {items.map((item) => (\n          <SelectItem key={item} value={item}>\n            {item}\n          </SelectItem>\n        ))}\n      </SelectContent>\n    </Select>\n  )\n};"
+          ]
+        },
+        "components-lv1-select--long-text": {
+          "id": "components-lv1-select--long-text",
+          "name": "Long Text",
+          "snippet": "const LongText = () => (\n  <Select>\n    <SelectTrigger aria-label=\"Option\">\n      <SelectValue placeholder=\"Select an option\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectItem value=\"short\">Short</SelectItem>\n      <SelectItem value=\"medium\">A medium length option label</SelectItem>\n      <SelectItem value=\"long\">\n        This is a very long option label that might cause layout issues in the dropdown\n      </SelectItem>\n      <SelectItem value=\"longer\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt\n        ut labore et dolore magna aliqua\n      </SelectItem>\n    </SelectContent>\n  </Select>\n);",
+          "template": [
+            "const LongText = () => (\n  <Select>\n    <SelectTrigger aria-label=\"Option\">\n      <SelectValue placeholder=\"Select an option\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectItem value=\"short\">Short</SelectItem>\n      <SelectItem value=\"medium\">A medium length option label</SelectItem>\n      <SelectItem value=\"long\">\n        This is a very long option label that might cause layout issues in the dropdown\n      </SelectItem>\n      <SelectItem value=\"longer\">\n        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt\n        ut labore et dolore magna aliqua\n      </SelectItem>\n    </SelectContent>\n  </Select>\n);"
+          ]
+        },
+        "components-lv1-select--disabled-items": {
+          "id": "components-lv1-select--disabled-items",
+          "name": "Disabled Items",
+          "snippet": "const DisabledItems = () => (\n  <Select>\n    <SelectTrigger aria-label=\"Availability\">\n      <SelectValue placeholder=\"Some items disabled\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectItem value=\"apple\">Apple</SelectItem>\n      <SelectItem value=\"banana\" disabled>\n        Banana (sold out)\n      </SelectItem>\n      <SelectItem value=\"cherry\">Cherry</SelectItem>\n      <SelectItem value=\"grape\" disabled>\n        Grape (sold out)\n      </SelectItem>\n    </SelectContent>\n  </Select>\n);",
+          "template": [
+            "const DisabledItems = () => (\n  <Select>\n    <SelectTrigger aria-label=\"Availability\">\n      <SelectValue placeholder=\"Some items disabled\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectItem value=\"apple\">Apple</SelectItem>\n      <SelectItem value=\"banana\" disabled>\n        Banana (sold out)\n      </SelectItem>\n      <SelectItem value=\"cherry\">Cherry</SelectItem>\n      <SelectItem value=\"grape\" disabled>\n        Grape (sold out)\n      </SelectItem>\n    </SelectContent>\n  </Select>\n);"
+          ]
+        },
+        "components-lv1-select--open-content": {
+          "id": "components-lv1-select--open-content",
+          "name": "Open Content (VRT)",
+          "snippet": "const OpenContent = () => (\n  <Select defaultOpen>\n    <SelectTrigger aria-label=\"Choose\">\n      <SelectValue placeholder=\"Choose\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectGroup>\n        <SelectLabel>Fruits</SelectLabel>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectGroup>\n      <SelectSeparator />\n      <SelectGroup>\n        <SelectLabel>Vegetables</SelectLabel>\n        <SelectItem value=\"carrot\">Carrot</SelectItem>\n        <SelectItem value=\"broccoli\" disabled>\n          Broccoli (sold out)\n        </SelectItem>\n      </SelectGroup>\n    </SelectContent>\n  </Select>\n);",
+          "template": [
+            "const OpenContent = () => (\n  <Select defaultOpen>\n    <SelectTrigger aria-label=\"Choose\">\n      <SelectValue placeholder=\"Choose\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectGroup>\n        <SelectLabel>Fruits</SelectLabel>\n        <SelectItem value=\"apple\">Apple</SelectItem>\n        <SelectItem value=\"banana\">Banana</SelectItem>\n      </SelectGroup>\n      <SelectSeparator />\n      <SelectGroup>\n        <SelectLabel>Vegetables</SelectLabel>\n        <SelectItem value=\"carrot\">Carrot</SelectItem>\n        <SelectItem value=\"broccoli\" disabled>\n          Broccoli (sold out)\n        </SelectItem>\n      </SelectGroup>\n    </SelectContent>\n  </Select>\n);"
+          ],
+          "description": "Content sub-element coverage in one frame — pins `defaultOpen` so VRT\ncan capture the portaled content (label / item / separator / group /\ndisabled item / item-indicator) in a single screenshot.\n\nThe other stories above (Sizes / ErrorState / Disabled / …) keep\ntheir trigger-only focus on purpose — each one verifies a specific\naxis (size, error, disabled), and overloading them with content\nwould blur the visual diff.\n\nHidden from Docs (`docs.disable: true`) because Radix portals the\nopen content into `document.body`, which on the docs page floats\nover the surrounding story descriptions and confuses readers. The\nstory is still mounted for the dedicated story URL — which is what\nVRT targets — so this only suppresses the docs-tab rendering."
+        },
+        "components-lv1-select--required-in-form": {
+          "id": "components-lv1-select--required-in-form",
+          "name": "Required In Form",
+          "snippet": "const RequiredInForm = function RequiredInFormStory() {\n  const [submitted, setSubmitted] = useState(0)\n  return (\n    <form\n      onSubmit={(event) => {\n        event.preventDefault()\n        setSubmitted((count) => count + 1)\n      }}\n    >\n      <Field label=\"Fruit\">\n        <Select name=\"fruit\" required>\n          <SelectTrigger>\n            <SelectValue placeholder=\"Select a fruit\" />\n          </SelectTrigger>\n          <SelectContent>\n            <SelectItem value=\"apple\">Apple</SelectItem>\n            <SelectItem value=\"banana\">Banana</SelectItem>\n          </SelectContent>\n        </Select>\n      </Field>\n      <Button type=\"submit\">Submit</Button>\n      <p role=\"status\" aria-label=\"Submit count\">\n        submitted: {submitted}\n      </p>\n    </form>\n  )\n};",
+          "template": [
+            "const RequiredInForm = function RequiredInFormStory() {\n  const [submitted, setSubmitted] = useState(0)\n  return (\n    <form\n      onSubmit={(event) => {\n        event.preventDefault()\n        setSubmitted((count) => count + 1)\n      }}\n    >\n      <Field label=\"Fruit\">\n        <Select name=\"fruit\" required>\n          <SelectTrigger>\n            <SelectValue placeholder=\"Select a fruit\" />\n          </SelectTrigger>\n          <SelectContent>\n            <SelectItem value=\"apple\">Apple</SelectItem>\n            <SelectItem value=\"banana\">Banana</SelectItem>\n          </SelectContent>\n        </Select>\n      </Field>\n      <Button type=\"submit\">Submit</Button>\n      <p role=\"status\" aria-label=\"Submit count\">\n        submitted: {submitted}\n      </p>\n    </form>\n  )\n};"
+          ],
+          "description": "A `required` select in a form, left empty. Submitting shows what the browser\ndoes with the hidden select Radix renders for form values. Not in the VRT\nroster: the page is only for the interaction spec."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

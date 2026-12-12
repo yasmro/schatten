@@ -1,0 +1,91 @@
+{
+  "components": {
+    "components-lv1-avatar": {
+      "id": "components-lv1-avatar",
+      "name": "Avatar",
+      "path": "./src/components/lv1/Avatar/Avatar.stories.tsx",
+      "import": "import { Avatar } from '@yasmro/schatten';",
+      "stories": {
+        "components-lv1-avatar--playground": {
+          "id": "components-lv1-avatar--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <Avatar\n    src=\"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='96'%3E%3Crect%20width='96'%20height='96'%20fill='%234f46e5'/%3E%3Ccircle%20cx='48'%20cy='38'%20r='17'%20fill='%23c7d2fe'/%3E%3Crect%20x='20'%20y='60'%20width='56'%20height='34'%20rx='17'%20fill='%23c7d2fe'/%3E%3C/svg%3E\"\n    alt=\"John Doe\"\n    fallback=\"JD\"\n    size=\"md\"\n  />\n);",
+          "template": [
+            "const Playground = () => (\n  <Avatar",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src=\"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='96'%20height='96'%3E%3Crect%20width='96'%20height='96'%20fill='%234f46e5'/%3E%3Ccircle%20cx='48'%20cy='38'%20r='17'%20fill='%23c7d2fe'/%3E%3Crect%20x='20'%20y='60'%20width='56'%20height='34'%20rx='17'%20fill='%23c7d2fe'/%3E%3C/svg%3E\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n    alt=\"John Doe\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "fallback",
+              "text": "\n    fallback=\"JD\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "alt",
+                "fallback",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-lv1-avatar--sizes": {
+          "id": "components-lv1-avatar--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex items-center gap-4\">\n    <Avatar src={IMAGE_SRC} alt=\"John Doe\" fallback=\"JD\" size=\"sm\" />\n    <Avatar src={IMAGE_SRC} alt=\"John Doe\" fallback=\"JD\" size=\"md\" />\n    <Avatar src={IMAGE_SRC} alt=\"John Doe\" fallback=\"JD\" size=\"lg\" />\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex items-center gap-4\">\n    <Avatar src={IMAGE_SRC} alt=\"John Doe\" fallback=\"JD\" size=\"sm\" />\n    <Avatar src={IMAGE_SRC} alt=\"John Doe\" fallback=\"JD\" size=\"md\" />\n    <Avatar src={IMAGE_SRC} alt=\"John Doe\" fallback=\"JD\" size=\"lg\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-avatar--with-image": {
+          "id": "components-lv1-avatar--with-image",
+          "name": "With Image",
+          "snippet": "const WithImage = () => <Avatar src={IMAGE_SRC} alt=\"Alice Anderson\" fallback=\"AA\" size=\"lg\" />;",
+          "template": [
+            "const WithImage = () => <Avatar src={IMAGE_SRC} alt=\"Alice Anderson\" fallback=\"AA\" size=\"lg\" />;"
+          ]
+        },
+        "components-lv1-avatar--fallback": {
+          "id": "components-lv1-avatar--fallback",
+          "name": "Fallback (initials)",
+          "snippet": "const Fallback = () => (\n  <div className=\"flex items-center gap-4\">\n    <Avatar fallback=\"JD\" size=\"sm\" />\n    <Avatar fallback=\"AB\" size=\"md\" />\n    <Avatar fallback=\"CD\" size=\"lg\" />\n  </div>\n);",
+          "template": [
+            "const Fallback = () => (\n  <div className=\"flex items-center gap-4\">\n    <Avatar fallback=\"JD\" size=\"sm\" />\n    <Avatar fallback=\"AB\" size=\"md\" />\n    <Avatar fallback=\"CD\" size=\"lg\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-avatar--with-broken-image": {
+          "id": "components-lv1-avatar--with-broken-image",
+          "name": "With Broken Image",
+          "snippet": "const WithBrokenImage = () => (\n  <Avatar src=\"/this-avatar-image-does-not-exist.png\" alt=\"Broken\" fallback=\"JD\" size=\"lg\" />\n);",
+          "template": [
+            "const WithBrokenImage = () => (\n  <Avatar src=\"/this-avatar-image-does-not-exist.png\" alt=\"Broken\" fallback=\"JD\" size=\"lg\" />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

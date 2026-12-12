@@ -1,0 +1,149 @@
+{
+  "components": {
+    "components-lv2-datepicker": {
+      "id": "components-lv2-datepicker",
+      "name": "DatePicker",
+      "path": "./src/components/lv2/DatePicker/DatePicker.stories.tsx",
+      "import": "import { Button, DatePicker, DateRangePicker, Dialog, Field } from '@yasmro/schatten';",
+      "stories": {
+        "components-lv2-datepicker--playground": {
+          "id": "components-lv2-datepicker--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <div className=\"w-72\">\n  <DatePicker aria-label=\"Date\" defaultValue=\"2026-10-24\" />\n</div>;",
+          "template": [
+            "const Playground = () => <div className=\"w-72\">\n  <DatePicker",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Date\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"2026-10-24\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</div>;"
+          ]
+        },
+        "components-lv2-datepicker--sizes": {
+          "id": "components-lv2-datepicker--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex w-72 flex-col gap-4\">\n    <DatePicker size=\"sm\" defaultValue=\"2026-10-24\" aria-label=\"Small\" />\n    <DatePicker size=\"md\" defaultValue=\"2026-10-24\" aria-label=\"Medium\" />\n    <DatePicker size=\"lg\" defaultValue=\"2026-10-24\" aria-label=\"Large\" />\n    <DateRangePicker\n      size=\"sm\"\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Small range\"\n    />\n    <DateRangePicker\n      size=\"md\"\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Medium range\"\n    />\n    <DateRangePicker\n      size=\"lg\"\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Large range\"\n    />\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex w-72 flex-col gap-4\">\n    <DatePicker size=\"sm\" defaultValue=\"2026-10-24\" aria-label=\"Small\" />\n    <DatePicker size=\"md\" defaultValue=\"2026-10-24\" aria-label=\"Medium\" />\n    <DatePicker size=\"lg\" defaultValue=\"2026-10-24\" aria-label=\"Large\" />\n    <DateRangePicker\n      size=\"sm\"\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Small range\"\n    />\n    <DateRangePicker\n      size=\"md\"\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Medium range\"\n    />\n    <DateRangePicker\n      size=\"lg\"\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Large range\"\n    />\n  </div>\n);"
+          ]
+        },
+        "components-lv2-datepicker--states": {
+          "id": "components-lv2-datepicker--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <div className=\"grid w-[40rem] grid-cols-2 gap-4\">\n    <DatePicker aria-label=\"Empty\" />\n    <DateRangePicker aria-label=\"Empty range\" />\n    <DatePicker isError defaultValue=\"2026-10-24\" aria-label=\"Error\" />\n    <DateRangePicker\n      isError\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Error range\"\n    />\n    <DatePicker readOnly defaultValue=\"2026-10-24\" aria-label=\"Read-only\" />\n    <DateRangePicker\n      readOnly\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Read-only range\"\n    />\n    <DatePicker disabled defaultValue=\"2026-10-24\" aria-label=\"Disabled\" />\n    <DateRangePicker\n      disabled\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Disabled range\"\n    />\n  </div>\n);",
+          "template": [
+            "const States = () => (\n  <div className=\"grid w-[40rem] grid-cols-2 gap-4\">\n    <DatePicker aria-label=\"Empty\" />\n    <DateRangePicker aria-label=\"Empty range\" />\n    <DatePicker isError defaultValue=\"2026-10-24\" aria-label=\"Error\" />\n    <DateRangePicker\n      isError\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Error range\"\n    />\n    <DatePicker readOnly defaultValue=\"2026-10-24\" aria-label=\"Read-only\" />\n    <DateRangePicker\n      readOnly\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Read-only range\"\n    />\n    <DatePicker disabled defaultValue=\"2026-10-24\" aria-label=\"Disabled\" />\n    <DateRangePicker\n      disabled\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Disabled range\"\n    />\n  </div>\n);"
+          ]
+        },
+        "components-lv2-datepicker--in-field": {
+          "id": "components-lv2-datepicker--in-field",
+          "name": "In Field",
+          "snippet": "const InField = () => (\n  <div className=\"flex w-72 flex-col gap-4\">\n    <Field label=\"Departure\" description=\"Pick a weekday.\" required>\n      <DatePicker defaultValue=\"2026-10-24\" />\n    </Field>\n    <Field label=\"Stay\" error=\"Choose both dates.\">\n      <DateRangePicker defaultValue={{ from: '2026-10-20' }} />\n    </Field>\n  </div>\n);",
+          "template": [
+            "const InField = () => (\n  <div className=\"flex w-72 flex-col gap-4\">\n    <Field label=\"Departure\" description=\"Pick a weekday.\" required>\n      <DatePicker defaultValue=\"2026-10-24\" />\n    </Field>\n    <Field label=\"Stay\" error=\"Choose both dates.\">\n      <DateRangePicker defaultValue={{ from: '2026-10-20' }} />\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv2-datepicker--in-form": {
+          "id": "components-lv2-datepicker--in-form",
+          "name": "In Form",
+          "snippet": "const InForm = () => (\n  <form className=\"flex w-72 flex-col gap-4\">\n    <DatePicker name=\"date\" defaultValue=\"2026-10-24\" aria-label=\"Date\" />\n    <DateRangePicker\n      startName=\"start\"\n      endName=\"end\"\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Stay\"\n    />\n    <button type=\"reset\">Reset</button>\n  </form>\n);",
+          "template": [
+            "const InForm = () => (\n  <form className=\"flex w-72 flex-col gap-4\">\n    <DatePicker name=\"date\" defaultValue=\"2026-10-24\" aria-label=\"Date\" />\n    <DateRangePicker\n      startName=\"start\"\n      endName=\"end\"\n      defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n      aria-label=\"Stay\"\n    />\n    <button type=\"reset\">Reset</button>\n  </form>\n);"
+          ]
+        },
+        "components-lv2-datepicker--with-time": {
+          "id": "components-lv2-datepicker--with-time",
+          "name": "With Time",
+          "snippet": "const WithTime = () => (\n  <div className=\"flex w-72 flex-col gap-4\">\n    <DatePicker\n      granularity=\"minute\"\n      size=\"sm\"\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Small\"\n    />\n    <DatePicker\n      granularity=\"minute\"\n      size=\"md\"\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Medium\"\n    />\n    <DatePicker\n      granularity=\"minute\"\n      size=\"lg\"\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Large\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      size=\"sm\"\n      defaultValue={timedRange}\n      aria-label=\"Small range\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      size=\"md\"\n      defaultValue={timedRange}\n      aria-label=\"Medium range\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      size=\"lg\"\n      defaultValue={timedRange}\n      aria-label=\"Large range\"\n    />\n  </div>\n);",
+          "template": [
+            "const WithTime = () => (\n  <div className=\"flex w-72 flex-col gap-4\">\n    <DatePicker\n      granularity=\"minute\"\n      size=\"sm\"\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Small\"\n    />\n    <DatePicker\n      granularity=\"minute\"\n      size=\"md\"\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Medium\"\n    />\n    <DatePicker\n      granularity=\"minute\"\n      size=\"lg\"\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Large\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      size=\"sm\"\n      defaultValue={timedRange}\n      aria-label=\"Small range\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      size=\"md\"\n      defaultValue={timedRange}\n      aria-label=\"Medium range\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      size=\"lg\"\n      defaultValue={timedRange}\n      aria-label=\"Large range\"\n    />\n  </div>\n);"
+          ]
+        },
+        "components-lv2-datepicker--with-time-states": {
+          "id": "components-lv2-datepicker--with-time-states",
+          "name": "With Time States",
+          "snippet": "const WithTimeStates = () => (\n  <div className=\"grid w-[40rem] grid-cols-2 items-start gap-4\">\n    <DatePicker granularity=\"minute\" aria-label=\"Empty\" />\n    <DateRangePicker granularity=\"minute\" aria-label=\"Empty range\" />\n    <DatePicker granularity=\"minute\" isError defaultValue=\"2026-10-24T13:30\" aria-label=\"Error\" />\n    <DateRangePicker\n      granularity=\"minute\"\n      isError\n      defaultValue={timedRange}\n      aria-label=\"Error range\"\n    />\n    <DatePicker\n      granularity=\"minute\"\n      readOnly\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Read-only\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      readOnly\n      defaultValue={timedRange}\n      aria-label=\"Read-only range\"\n    />\n    <DatePicker\n      granularity=\"minute\"\n      disabled\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Disabled\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      disabled\n      defaultValue={timedRange}\n      aria-label=\"Disabled range\"\n    />\n    <Field label=\"Departure\" description=\"Pick a weekday.\" required>\n      <DatePicker granularity=\"minute\" defaultValue=\"2026-10-24T13:30\" />\n    </Field>\n    <Field label=\"Stay\" error=\"Choose both times.\" required>\n      <DateRangePicker granularity=\"minute\" defaultValue={{ from: '2026-10-24T09:00' }} />\n    </Field>\n  </div>\n);",
+          "template": [
+            "const WithTimeStates = () => (\n  <div className=\"grid w-[40rem] grid-cols-2 items-start gap-4\">\n    <DatePicker granularity=\"minute\" aria-label=\"Empty\" />\n    <DateRangePicker granularity=\"minute\" aria-label=\"Empty range\" />\n    <DatePicker granularity=\"minute\" isError defaultValue=\"2026-10-24T13:30\" aria-label=\"Error\" />\n    <DateRangePicker\n      granularity=\"minute\"\n      isError\n      defaultValue={timedRange}\n      aria-label=\"Error range\"\n    />\n    <DatePicker\n      granularity=\"minute\"\n      readOnly\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Read-only\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      readOnly\n      defaultValue={timedRange}\n      aria-label=\"Read-only range\"\n    />\n    <DatePicker\n      granularity=\"minute\"\n      disabled\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Disabled\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      disabled\n      defaultValue={timedRange}\n      aria-label=\"Disabled range\"\n    />\n    <Field label=\"Departure\" description=\"Pick a weekday.\" required>\n      <DatePicker granularity=\"minute\" defaultValue=\"2026-10-24T13:30\" />\n    </Field>\n    <Field label=\"Stay\" error=\"Choose both times.\" required>\n      <DateRangePicker granularity=\"minute\" defaultValue={{ from: '2026-10-24T09:00' }} />\n    </Field>\n  </div>\n);"
+          ]
+        },
+        "components-lv2-datepicker--with-time-in-form": {
+          "id": "components-lv2-datepicker--with-time-in-form",
+          "name": "With Time In Form",
+          "snippet": "const WithTimeInForm = () => (\n  <form className=\"flex w-72 flex-col gap-4\">\n    <DatePicker\n      granularity=\"minute\"\n      name=\"date\"\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Departure\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      startName=\"start\"\n      endName=\"end\"\n      defaultValue={{ from: '2026-10-24T09:00', to: '2026-10-24T18:00' }}\n      aria-label=\"Stay\"\n    />\n    <button type=\"reset\">Reset</button>\n    <button type=\"submit\">Submit</button>\n  </form>\n);",
+          "template": [
+            "const WithTimeInForm = () => (\n  <form className=\"flex w-72 flex-col gap-4\">\n    <DatePicker\n      granularity=\"minute\"\n      name=\"date\"\n      defaultValue=\"2026-10-24T13:30\"\n      aria-label=\"Departure\"\n    />\n    <DateRangePicker\n      granularity=\"minute\"\n      startName=\"start\"\n      endName=\"end\"\n      defaultValue={{ from: '2026-10-24T09:00', to: '2026-10-24T18:00' }}\n      aria-label=\"Stay\"\n    />\n    <button type=\"reset\">Reset</button>\n    <button type=\"submit\">Submit</button>\n  </form>\n);"
+          ]
+        },
+        "components-lv2-datepicker--in-dialog": {
+          "id": "components-lv2-datepicker--in-dialog",
+          "name": "In Dialog",
+          "snippet": "const InDialog = () => <InDialogDemo />;",
+          "template": [
+            "const InDialog = () => <InDialogDemo />;"
+          ]
+        },
+        "components-lv2-datepicker--with-time-in-dialog": {
+          "id": "components-lv2-datepicker--with-time-in-dialog",
+          "name": "With Time In Dialog",
+          "snippet": "const WithTimeInDialog = () => <InDialogDemo isTimed />;",
+          "template": [
+            "const WithTimeInDialog = () => <InDialogDemo isTimed />;"
+          ]
+        },
+        "components-lv2-datepicker--open": {
+          "id": "components-lv2-datepicker--open",
+          "name": "Open",
+          "snippet": "const Open = () => (\n  <div className=\"h-96\">\n    <OpenOnMount>\n      <DatePicker defaultValue=\"2026-10-24\" today=\"2026-10-20\" aria-label=\"Date\" />\n    </OpenOnMount>\n  </div>\n);",
+          "template": [
+            "const Open = () => (\n  <div className=\"h-96\">\n    <OpenOnMount>\n      <DatePicker defaultValue=\"2026-10-24\" today=\"2026-10-20\" aria-label=\"Date\" />\n    </OpenOnMount>\n  </div>\n);"
+          ]
+        },
+        "components-lv2-datepicker--open-range": {
+          "id": "components-lv2-datepicker--open-range",
+          "name": "Open Range",
+          "snippet": "const OpenRange = () => (\n  <div className=\"h-96\">\n    <OpenOnMount>\n      <DateRangePicker\n        defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n        today=\"2026-10-20\"\n        aria-label=\"Stay\"\n      />\n    </OpenOnMount>\n  </div>\n);",
+          "template": [
+            "const OpenRange = () => (\n  <div className=\"h-96\">\n    <OpenOnMount>\n      <DateRangePicker\n        defaultValue={{ from: '2026-10-20', to: '2026-10-24' }}\n        today=\"2026-10-20\"\n        aria-label=\"Stay\"\n      />\n    </OpenOnMount>\n  </div>\n);"
+          ]
+        },
+        "components-lv2-datepicker--open-with-time": {
+          "id": "components-lv2-datepicker--open-with-time",
+          "name": "Open With Time",
+          "snippet": "const OpenWithTime = () => (\n  <div className=\"h-[28rem]\">\n    <OpenOnMount>\n      <DatePicker\n        granularity=\"minute\"\n        defaultValue=\"2026-10-24T13:30\"\n        today=\"2026-10-20\"\n        aria-label=\"Departure\"\n      />\n    </OpenOnMount>\n  </div>\n);",
+          "template": [
+            "const OpenWithTime = () => (\n  <div className=\"h-[28rem]\">\n    <OpenOnMount>\n      <DatePicker\n        granularity=\"minute\"\n        defaultValue=\"2026-10-24T13:30\"\n        today=\"2026-10-20\"\n        aria-label=\"Departure\"\n      />\n    </OpenOnMount>\n  </div>\n);"
+          ]
+        },
+        "components-lv2-datepicker--open-range-with-time": {
+          "id": "components-lv2-datepicker--open-range-with-time",
+          "name": "Open Range With Time",
+          "snippet": "const OpenRangeWithTime = () => (\n  <div className=\"h-[28rem]\">\n    <OpenOnMount>\n      <DateRangePicker\n        granularity=\"minute\"\n        defaultValue={{ from: '2026-10-24T09:00' }}\n        today=\"2026-10-20\"\n        aria-label=\"Stay\"\n      />\n    </OpenOnMount>\n  </div>\n);",
+          "template": [
+            "const OpenRangeWithTime = () => (\n  <div className=\"h-[28rem]\">\n    <OpenOnMount>\n      <DateRangePicker\n        granularity=\"minute\"\n        defaultValue={{ from: '2026-10-24T09:00' }}\n        today=\"2026-10-20\"\n        aria-label=\"Stay\"\n      />\n    </OpenOnMount>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

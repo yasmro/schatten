@@ -1,0 +1,302 @@
+{
+  "components": {
+    "components-lv1-popover": {
+      "id": "components-lv1-popover",
+      "path": "./src/components/lv1/Popover/Popover.stories.tsx",
+      "name": "PopoverContent",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "PopoverContent",
+        "exportName": "PopoverContent",
+        "filePath": "src/components/lv1/Popover/Popover.tsx",
+        "props": {
+          "side": {
+            "name": "side",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                }
+              ]
+            },
+            "description": "The preferred side of the trigger to render the popover against.",
+            "defaultValue": {
+              "value": "'bottom'"
+            },
+            "parent": {
+              "name": "PopoverContentProps",
+              "fileName": "src/components/lv1/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverContentProps",
+                "fileName": "src/components/lv1/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "The alignment against the trigger.",
+            "defaultValue": {
+              "value": "'center'"
+            },
+            "parent": {
+              "name": "PopoverContentProps",
+              "fileName": "src/components/lv1/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverContentProps",
+                "fileName": "src/components/lv1/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "sideOffset": {
+            "name": "sideOffset",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Distance from the trigger, in pixels.",
+            "defaultValue": {
+              "value": "8"
+            },
+            "parent": {
+              "name": "PopoverContentProps",
+              "fileName": "src/components/lv1/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverContentProps",
+                "fileName": "src/components/lv1/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "onOpenAutoFocus": {
+            "name": "onOpenAutoFocus",
+            "required": false,
+            "type": {
+              "name": "(event: Event) => void"
+            },
+            "description": "Fired when focus moves into the panel on open. Call\n`event.preventDefault()` to keep focus where it was — e.g. when several\nnon-modal popovers are pinned open at once.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverContentProps",
+              "fileName": "src/components/lv1/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverContentProps",
+                "fileName": "src/components/lv1/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "onCloseAutoFocus": {
+            "name": "onCloseAutoFocus",
+            "required": false,
+            "type": {
+              "name": "(event: Event) => void"
+            },
+            "description": "Fired when focus would return to the trigger on close. Call\n`event.preventDefault()` to place focus yourself.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverContentProps",
+              "fileName": "src/components/lv1/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverContentProps",
+                "fileName": "src/components/lv1/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "onInteractOutside": {
+            "name": "onInteractOutside",
+            "required": false,
+            "type": {
+              "name": "(event: Event) => void"
+            },
+            "description": "Fired on a pointer press or focus move outside the panel. Call\n`event.preventDefault()` to keep it open, e.g. for a click on a related\ninput. `event.target` is the element interacted with.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverContentProps",
+              "fileName": "src/components/lv1/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverContentProps",
+                "fileName": "src/components/lv1/Popover/Popover.tsx"
+              }
+            ]
+          },
+          "container": {
+            "name": "container",
+            "required": false,
+            "type": {
+              "name": "Element | DocumentFragment | null | undefined"
+            },
+            "description": "Custom container element for the portal. Useful for rendering inside a\nDialog or Drawer.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverContentProps",
+              "fileName": "src/components/lv1/Popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverContentProps",
+                "fileName": "src/components/lv1/Popover/Popover.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "side": {
+          "name": "side",
+          "description": "The preferred side of the trigger to render the popover against.",
+          "type": {
+            "required": false,
+            "raw": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+            "name": "enum",
+            "value": [
+              "top",
+              "right",
+              "bottom",
+              "left"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"right\" | \"bottom\" | \"left\""
+            },
+            "defaultValue": {
+              "summary": "'bottom'"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "The alignment against the trigger.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "'center'"
+            }
+          }
+        },
+        "sideOffset": {
+          "name": "sideOffset",
+          "description": "Distance from the trigger, in pixels.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "8"
+            }
+          }
+        },
+        "onOpenAutoFocus": {
+          "name": "onOpenAutoFocus",
+          "description": "Fired when focus moves into the panel on open. Call\n`event.preventDefault()` to keep focus where it was — e.g. when several\nnon-modal popovers are pinned open at once.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: Event) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: Event) => void"
+            }
+          }
+        },
+        "onCloseAutoFocus": {
+          "name": "onCloseAutoFocus",
+          "description": "Fired when focus would return to the trigger on close. Call\n`event.preventDefault()` to place focus yourself.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: Event) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: Event) => void"
+            }
+          }
+        },
+        "onInteractOutside": {
+          "name": "onInteractOutside",
+          "description": "Fired on a pointer press or focus move outside the panel. Call\n`event.preventDefault()` to keep it open, e.g. for a click on a related\ninput. `event.target` is the element interacted with.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: Event) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: Event) => void"
+            }
+          }
+        },
+        "container": {
+          "name": "container",
+          "description": "Custom container element for the portal. Useful for rendering inside a\nDialog or Drawer.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Element | DocumentFragment | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Element | DocumentFragment | null | undefined"
+            }
+          }
+        }
+      }
+    }
+  }
+}

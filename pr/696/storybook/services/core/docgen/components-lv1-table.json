@@ -1,0 +1,172 @@
+{
+  "components": {
+    "components-lv1-table": {
+      "id": "components-lv1-table",
+      "path": "./src/components/lv1/Table/Table.stories.tsx",
+      "name": "Table",
+      "description": "A semantic `<table>` for tabular data — **presentational only**. Table ships\nthe chrome (`.st-table*` classes, density, zebra / border / hover\ntreatments) and holds **no** sort / filter / pagination / virtualization\nlogic, by design (#152). Compose a headless logic layer (TanStack Table,\nreact-table, or your own) on top: every behavioural hook (`<th onClick>` /\n`aria-sort`, row `data-state` / `aria-selected`) passes straight through\n`...props`, so Table never swallows it.\n\nCompound primitive (no Radix, pure native elements): compose it from\n{@link TableHeader} / {@link TableBody} / {@link TableRow} /\n{@link TableHead} / {@link TableCell} / {@link TableCaption}. All parts\nforward `...props` and `ref` to their element.\n\n```tsx\n<Table striped hoverable>\n  <TableCaption>Team members</TableCaption>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead align=\"end\">Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Taro</TableCell>\n      <TableCell align=\"end\"><Badge>admin</Badge></TableCell>\n    </TableRow>\n  </TableBody>\n</Table>\n```\n\n**Horizontal scroll.** Table renders inside a fixed `.st-table-scroll`\ncontainer (`overflow-x: auto`) so wide tables scroll on narrow viewports.\n`ref`, `...props`, and `className` all land on the inner `<table>`; the\ncontainer is internal chrome with no consumer hooks in v1.\n\n**Accessibility.** The native `<table>` carries the right roles; give it an\naccessible name with a {@link TableCaption} (preferred) or by passing\n`aria-label` / `aria-labelledby` (forwarded to the `<table>`). Table is not\ninteractive on its own — if you make rows clickable, put a real control\n(button / link) inside, never an `onClick` on a bare `<tr>`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Table",
+        "exportName": "Table",
+        "filePath": "src/components/lv1/Table/Table.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Cell density (padding + font-size). Applied on the root and cascaded to\nevery cell via `.st-table--{size} .st-table__cell`.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/lv1/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/lv1/Table/Table.tsx"
+              }
+            ]
+          },
+          "striped": {
+            "name": "striped",
+            "required": false,
+            "type": {
+              "name": "boolean | null | undefined"
+            },
+            "description": "Zebra-stripe the body rows (odd rows get a subtle surface tint).\nOrthogonal to `bordered` — both may be set together.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/lv1/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/lv1/Table/Table.tsx"
+              }
+            ]
+          },
+          "bordered": {
+            "name": "bordered",
+            "required": false,
+            "type": {
+              "name": "boolean | null | undefined"
+            },
+            "description": "Draw a border around every cell. Orthogonal to `striped`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/lv1/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/lv1/Table/Table.tsx"
+              }
+            ]
+          },
+          "hoverable": {
+            "name": "hoverable",
+            "required": false,
+            "type": {
+              "name": "boolean | null | undefined"
+            },
+            "description": "Tint body rows on hover. Presentational only — does NOT imply the rows are\ninteractive; add a real control (button / link) yourself if they are.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/lv1/Table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/lv1/Table/Table.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Cell density (padding + font-size). Applied on the root and cascaded to\nevery cell via `.st-table--{size} .st-table__cell`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "striped": {
+          "name": "striped",
+          "description": "Zebra-stripe the body rows (odd rows get a subtle surface tint).\nOrthogonal to `bordered` — both may be set together.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "Draw a border around every cell. Orthogonal to `striped`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "hoverable": {
+          "name": "hoverable",
+          "description": "Tint body rows on hover. Presentational only — does NOT imply the rows are\ninteractive; add a real control (button / link) yourself if they are.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

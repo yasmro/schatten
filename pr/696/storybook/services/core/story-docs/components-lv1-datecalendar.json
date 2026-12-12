@@ -1,0 +1,143 @@
+{
+  "components": {
+    "components-lv1-datecalendar": {
+      "id": "components-lv1-datecalendar",
+      "name": "DateCalendar as ComponentType<CalendarArgs>",
+      "path": "./src/components/lv1/DateCalendar/DateCalendar.stories.tsx",
+      "import": "import { DateCalendar, DateRangeCalendar, Field } from '@yasmro/schatten';",
+      "stories": {
+        "components-lv1-datecalendar--playground": {
+          "id": "components-lv1-datecalendar--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => (\n  <DateCalendar today=\"2026-10-24\" defaultValue=\"2026-10-20\" />\n);",
+          "template": [
+            "const Playground = () => (\n  <DateCalendar",
+            {
+              "kind": "attr",
+              "arg": "today",
+              "text": " today=\"2026-10-24\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"2026-10-20\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "today",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ],
+          "description": "Interactive single instance — always the first export (storybook-guideline.md)."
+        },
+        "components-lv1-datecalendar--single": {
+          "id": "components-lv1-datecalendar--single",
+          "name": "Single date",
+          "snippet": "const Single = () => <DateCalendar today={TODAY} defaultValue=\"2026-10-20\" />;",
+          "template": [
+            "const Single = () => <DateCalendar today={TODAY} defaultValue=\"2026-10-20\" />;"
+          ]
+        },
+        "components-lv1-datecalendar--range": {
+          "id": "components-lv1-datecalendar--range",
+          "name": "Date range",
+          "snippet": "const Range = () => (\n  <DateRangeCalendar today={TODAY} defaultValue={{ from: '2026-10-13', to: '2026-10-22' }} />\n);",
+          "template": [
+            "const Range = () => (\n  <DateRangeCalendar today={TODAY} defaultValue={{ from: '2026-10-13', to: '2026-10-22' }} />\n);"
+          ]
+        },
+        "components-lv1-datecalendar--disabled-dates": {
+          "id": "components-lv1-datecalendar--disabled-dates",
+          "name": "min, max and disabled dates",
+          "snippet": "const DisabledDates = () => (\n  <DateCalendar\n    today={TODAY}\n    min=\"2026-10-05\"\n    max=\"2026-10-28\"\n    isDateDisabled={(date) => [6, 0].includes(new Date(date).getUTCDay())}\n  />\n);",
+          "template": [
+            "const DisabledDates = () => (\n  <DateCalendar\n    today={TODAY}\n    min=\"2026-10-05\"\n    max=\"2026-10-28\"\n    isDateDisabled={(date) => [6, 0].includes(new Date(date).getUTCDay())}\n  />\n);"
+          ]
+        },
+        "components-lv1-datecalendar--range-constraints": {
+          "id": "components-lv1-datecalendar--range-constraints",
+          "name": "Range: 2–7 days, no weekends inside",
+          "snippet": "const RangeConstraints = () => (\n  <DateRangeCalendar\n    today={TODAY}\n    defaultValue={{ from: '2026-10-20' }}\n    minDays={2}\n    maxDays={7}\n    isDateDisabled={(date) => [6, 0].includes(new Date(date).getUTCDay())}\n  />\n);",
+          "template": [
+            "const RangeConstraints = () => (\n  <DateRangeCalendar\n    today={TODAY}\n    defaultValue={{ from: '2026-10-20' }}\n    minDays={2}\n    maxDays={7}\n    isDateDisabled={(date) => [6, 0].includes(new Date(date).getUTCDay())}\n  />\n);"
+          ]
+        },
+        "components-lv1-datecalendar--two-months": {
+          "id": "components-lv1-datecalendar--two-months",
+          "name": "Two months",
+          "snippet": "const TwoMonths = () => (\n  <DateRangeCalendar\n    today={TODAY}\n    numberOfMonths={2}\n    defaultValue={{ from: '2026-10-26', to: '2026-11-05' }}\n  />\n);",
+          "template": [
+            "const TwoMonths = () => (\n  <DateRangeCalendar\n    today={TODAY}\n    numberOfMonths={2}\n    defaultValue={{ from: '2026-10-26', to: '2026-11-05' }}\n  />\n);"
+          ]
+        },
+        "components-lv1-datecalendar--week-numbers": {
+          "id": "components-lv1-datecalendar--week-numbers",
+          "name": "Week numbers",
+          "snippet": "const WeekNumbers = () => <DateCalendar today={TODAY} showWeekNumber weekStartsOn={1} />;",
+          "template": [
+            "const WeekNumbers = () => <DateCalendar today={TODAY} showWeekNumber weekStartsOn={1} />;"
+          ]
+        },
+        "components-lv1-datecalendar--dropdown": {
+          "id": "components-lv1-datecalendar--dropdown",
+          "name": "Month and year dropdowns",
+          "snippet": "const Dropdown = () => <DateCalendar today={TODAY} captionLayout=\"dropdown\" />;",
+          "template": [
+            "const Dropdown = () => <DateCalendar today={TODAY} captionLayout=\"dropdown\" />;"
+          ]
+        },
+        "components-lv1-datecalendar--rtl": {
+          "id": "components-lv1-datecalendar--rtl",
+          "name": "Right-to-left",
+          "snippet": "const Rtl = () => (\n  <div dir=\"rtl\">\n    <DateRangeCalendar\n      today={TODAY}\n      locale=\"ar-EG\"\n      weekStartsOn={6}\n      defaultValue={{ from: '2026-10-13', to: '2026-10-22' }}\n      labels={{ previousMonth: 'الشهر السابق', nextMonth: 'الشهر التالي' }}\n    />\n  </div>\n);",
+          "template": [
+            "const Rtl = () => (\n  <div dir=\"rtl\">\n    <DateRangeCalendar\n      today={TODAY}\n      locale=\"ar-EG\"\n      weekStartsOn={6}\n      defaultValue={{ from: '2026-10-13', to: '2026-10-22' }}\n      labels={{ previousMonth: 'الشهر السابق', nextMonth: 'الشهر التالي' }}\n    />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-datecalendar--locale-ja": {
+          "id": "components-lv1-datecalendar--locale-ja",
+          "name": "Japanese locale",
+          "snippet": "const LocaleJa = () => (\n  <DateCalendar\n    today={TODAY}\n    locale=\"ja-JP\"\n    defaultValue=\"2026-10-20\"\n    labels={{ previousMonth: '前の月', nextMonth: '次の月' }}\n  />\n);",
+          "template": [
+            "const LocaleJa = () => (\n  <DateCalendar\n    today={TODAY}\n    locale=\"ja-JP\"\n    defaultValue=\"2026-10-20\"\n    labels={{ previousMonth: '前の月', nextMonth: '次の月' }}\n  />\n);"
+          ]
+        },
+        "components-lv1-datecalendar--states": {
+          "id": "components-lv1-datecalendar--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <div className=\"flex flex-wrap items-start gap-10\">\n    <DateCalendar today={TODAY} defaultValue=\"2026-10-20\" aria-label=\"Error\" isError />\n    <DateCalendar today={TODAY} defaultValue=\"2026-10-20\" aria-label=\"Disabled\" disabled />\n    <DateCalendar today={TODAY} defaultValue=\"2026-10-20\" aria-label=\"Read-only\" readOnly />\n  </div>\n);",
+          "template": [
+            "const States = () => (\n  <div className=\"flex flex-wrap items-start gap-10\">\n    <DateCalendar today={TODAY} defaultValue=\"2026-10-20\" aria-label=\"Error\" isError />\n    <DateCalendar today={TODAY} defaultValue=\"2026-10-20\" aria-label=\"Disabled\" disabled />\n    <DateCalendar today={TODAY} defaultValue=\"2026-10-20\" aria-label=\"Read-only\" readOnly />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-datecalendar--in-field": {
+          "id": "components-lv1-datecalendar--in-field",
+          "name": "Inside Field",
+          "snippet": "const InField = () => (\n  <Field label=\"Check-in\" description=\"Earliest is today.\" error=\"Pick a date\">\n    <DateCalendar today={TODAY} min={TODAY} />\n  </Field>\n);",
+          "template": [
+            "const InField = () => (\n  <Field label=\"Check-in\" description=\"Earliest is today.\" error=\"Pick a date\">\n    <DateCalendar today={TODAY} min={TODAY} />\n  </Field>\n);"
+          ]
+        },
+        "components-lv1-datecalendar--returned-value": {
+          "id": "components-lv1-datecalendar--returned-value",
+          "name": "Returned value",
+          "snippet": "const ReturnedValue = () => <ValueReadout />;",
+          "template": [
+            "const ReturnedValue = () => <ValueReadout />;"
+          ],
+          "description": "Prints what `onValueChange` returns, for the time zone interaction tests."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

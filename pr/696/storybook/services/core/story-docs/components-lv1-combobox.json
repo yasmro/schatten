@@ -1,0 +1,114 @@
+{
+  "components": {
+    "components-lv1-combobox": {
+      "id": "components-lv1-combobox",
+      "name": "ComboboxTrigger",
+      "path": "./src/components/lv1/Combobox/Combobox.stories.tsx",
+      "import": "import {\n  Button,\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxGroup,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxLabel,\n  ComboboxList,\n  ComboboxSeparator,\n  ComboboxTrigger,\n  ComboboxValue,\n  Dialog,\n  Field,\n} from '@yasmro/schatten';",
+      "stories": {
+        "components-lv1-combobox--playground": {
+          "id": "components-lv1-combobox--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <Combobox>\n  <ComboboxTrigger\n    size=\"md\"\n    isError={false}\n    disabled={false}\n    aria-label=\"Fruit\"\n  >\n    <ComboboxValue placeholder=\"Select a fruit\" />\n  </ComboboxTrigger>\n  <ComboboxContent>\n    <ComboboxInput placeholder=\"Search fruit\" />\n    <ComboboxList>\n      {FRUITS.map((fruit) => (\n        <ComboboxItem key={fruit} value={fruit.toLowerCase()}>\n          {fruit}\n        </ComboboxItem>\n      ))}\n    </ComboboxList>\n    <ComboboxEmpty>No results</ComboboxEmpty>\n  </ComboboxContent>\n</Combobox>;",
+          "template": [
+            "const Playground = () => <Combobox>\n  <ComboboxTrigger",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "isError",
+              "text": "\n    isError={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Fruit\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "isError",
+                "disabled",
+                "aria-label",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >\n    <ComboboxValue placeholder=\"Select a fruit\" />\n  </ComboboxTrigger>\n  <ComboboxContent>\n    <ComboboxInput placeholder=\"Search fruit\" />\n    <ComboboxList>\n      {FRUITS.map((fruit) => (\n        <ComboboxItem key={fruit} value={fruit.toLowerCase()}>\n          {fruit}\n        </ComboboxItem>\n      ))}\n    </ComboboxList>\n    <ComboboxEmpty>No results</ComboboxEmpty>\n  </ComboboxContent>\n</Combobox>;"
+          ]
+        },
+        "components-lv1-combobox--sizes": {
+          "id": "components-lv1-combobox--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex flex-col gap-4\">\n    {(['sm', 'md', 'lg'] as const).map((size) => (\n      <Combobox key={size} defaultValue=\"apple\">\n        <ComboboxTrigger size={size} aria-label={`${size} combobox`}>\n          <ComboboxValue placeholder=\"Select a fruit\" />\n        </ComboboxTrigger>\n        <Panel />\n      </Combobox>\n    ))}\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex flex-col gap-4\">\n    {(['sm', 'md', 'lg'] as const).map((size) => (\n      <Combobox key={size} defaultValue=\"apple\">\n        <ComboboxTrigger size={size} aria-label={`${size} combobox`}>\n          <ComboboxValue placeholder=\"Select a fruit\" />\n        </ComboboxTrigger>\n        <Panel />\n      </Combobox>\n    ))}\n  </div>\n);"
+          ],
+          "description": "All size options, with one selected value."
+        },
+        "components-lv1-combobox--states": {
+          "id": "components-lv1-combobox--states",
+          "name": "States",
+          "snippet": "const States = () => (\n  <div className=\"flex flex-col gap-4\">\n    <Field label=\"Error\" error=\"Pick a fruit.\">\n      <Combobox>\n        <ComboboxTrigger>\n          <ComboboxValue placeholder=\"Select a fruit\" />\n        </ComboboxTrigger>\n        <Panel />\n      </Combobox>\n    </Field>\n    <Field label=\"Disabled\" disabled>\n      <Combobox defaultValue=\"apple\">\n        <ComboboxTrigger>\n          <ComboboxValue placeholder=\"Select a fruit\" />\n        </ComboboxTrigger>\n        <Panel />\n      </Combobox>\n    </Field>\n  </div>\n);",
+          "template": [
+            "const States = () => (\n  <div className=\"flex flex-col gap-4\">\n    <Field label=\"Error\" error=\"Pick a fruit.\">\n      <Combobox>\n        <ComboboxTrigger>\n          <ComboboxValue placeholder=\"Select a fruit\" />\n        </ComboboxTrigger>\n        <Panel />\n      </Combobox>\n    </Field>\n    <Field label=\"Disabled\" disabled>\n      <Combobox defaultValue=\"apple\">\n        <ComboboxTrigger>\n          <ComboboxValue placeholder=\"Select a fruit\" />\n        </ComboboxTrigger>\n        <Panel />\n      </Combobox>\n    </Field>\n  </div>\n);"
+          ],
+          "description": "Error and disabled, standalone and through `Field`."
+        },
+        "components-lv1-combobox--open-content": {
+          "id": "components-lv1-combobox--open-content",
+          "name": "Open Content",
+          "snippet": "const OpenContent = () => (\n  <Combobox defaultOpen defaultValue=\"apple\">\n    <ComboboxTrigger aria-label=\"Fruit\">\n      <ComboboxValue placeholder=\"Select a fruit\" />\n    </ComboboxTrigger>\n    <ComboboxContent>\n      <ComboboxInput placeholder=\"Search fruit\" />\n      <ComboboxList>\n        <ComboboxGroup>\n          <ComboboxLabel>Pome</ComboboxLabel>\n          <ComboboxItem value=\"apple\">Apple</ComboboxItem>\n          <ComboboxItem value=\"pear\" disabled>\n            Pear\n          </ComboboxItem>\n        </ComboboxGroup>\n        <ComboboxSeparator />\n        <ComboboxGroup>\n          <ComboboxLabel>Stone</ComboboxLabel>\n          <ComboboxItem value=\"cherry\">Cherry</ComboboxItem>\n          <ComboboxItem value=\"peach\">Peach</ComboboxItem>\n        </ComboboxGroup>\n      </ComboboxList>\n      <ComboboxEmpty>No results</ComboboxEmpty>\n    </ComboboxContent>\n  </Combobox>\n);",
+          "template": [
+            "const OpenContent = () => (\n  <Combobox defaultOpen defaultValue=\"apple\">\n    <ComboboxTrigger aria-label=\"Fruit\">\n      <ComboboxValue placeholder=\"Select a fruit\" />\n    </ComboboxTrigger>\n    <ComboboxContent>\n      <ComboboxInput placeholder=\"Search fruit\" />\n      <ComboboxList>\n        <ComboboxGroup>\n          <ComboboxLabel>Pome</ComboboxLabel>\n          <ComboboxItem value=\"apple\">Apple</ComboboxItem>\n          <ComboboxItem value=\"pear\" disabled>\n            Pear\n          </ComboboxItem>\n        </ComboboxGroup>\n        <ComboboxSeparator />\n        <ComboboxGroup>\n          <ComboboxLabel>Stone</ComboboxLabel>\n          <ComboboxItem value=\"cherry\">Cherry</ComboboxItem>\n          <ComboboxItem value=\"peach\">Peach</ComboboxItem>\n        </ComboboxGroup>\n      </ComboboxList>\n      <ComboboxEmpty>No results</ComboboxEmpty>\n    </ComboboxContent>\n  </Combobox>\n);"
+          ],
+          "description": "Open panel with groups, a separator, a selected and a disabled option."
+        },
+        "components-lv1-combobox--server-search": {
+          "id": "components-lv1-combobox--server-search",
+          "name": "Server Search",
+          "snippet": "const ServerSearch = function ServerSearchStory() {\n  const [search, setSearch] = useState('')\n  const results = FRUITS.filter((fruit) => fruit.toLowerCase().startsWith(search.toLowerCase()))\n  return (\n    <Combobox filter={false} onSearchChange={setSearch}>\n      <ComboboxTrigger aria-label=\"Fruit\">\n        <ComboboxValue placeholder=\"Select a fruit\" />\n      </ComboboxTrigger>\n      <ComboboxContent>\n        <ComboboxInput placeholder=\"Starts with…\" />\n        <ComboboxList>\n          {results.map((fruit) => (\n            <ComboboxItem key={fruit} value={fruit.toLowerCase()}>\n              {fruit}\n            </ComboboxItem>\n          ))}\n        </ComboboxList>\n        <ComboboxEmpty>No results</ComboboxEmpty>\n      </ComboboxContent>\n    </Combobox>\n  )\n};",
+          "template": [
+            "const ServerSearch = function ServerSearchStory() {\n  const [search, setSearch] = useState('')\n  const results = FRUITS.filter((fruit) => fruit.toLowerCase().startsWith(search.toLowerCase()))\n  return (\n    <Combobox filter={false} onSearchChange={setSearch}>\n      <ComboboxTrigger aria-label=\"Fruit\">\n        <ComboboxValue placeholder=\"Select a fruit\" />\n      </ComboboxTrigger>\n      <ComboboxContent>\n        <ComboboxInput placeholder=\"Starts with…\" />\n        <ComboboxList>\n          {results.map((fruit) => (\n            <ComboboxItem key={fruit} value={fruit.toLowerCase()}>\n              {fruit}\n            </ComboboxItem>\n          ))}\n        </ComboboxList>\n        <ComboboxEmpty>No results</ComboboxEmpty>\n      </ComboboxContent>\n    </Combobox>\n  )\n};"
+          ],
+          "description": "Options fetched elsewhere: `filter={false}` plus `onSearchChange`."
+        },
+        "components-lv1-combobox--in-dialog": {
+          "id": "components-lv1-combobox--in-dialog",
+          "name": "In Dialog",
+          "snippet": "const InDialog = function InDialogStory() {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Edit address</Button>\n      <Dialog\n        isOpen={open}\n        onOpenChange={setOpen}\n        title=\"Edit address\"\n        actionButton={{ label: 'Save', onClick: () => setOpen(false) }}\n        cancelButton={{ label: 'Cancel' }}\n      >\n        <Field label=\"Country\">\n          <Combobox>\n            <ComboboxTrigger>\n              <ComboboxValue placeholder=\"Select a country\" />\n            </ComboboxTrigger>\n            <ComboboxContent>\n              <ComboboxInput placeholder=\"Search country\" />\n              <ComboboxList>\n                {COUNTRIES.map((country) => (\n                  <ComboboxItem key={country} value={country}>\n                    {country}\n                  </ComboboxItem>\n                ))}\n              </ComboboxList>\n              <ComboboxEmpty>No results</ComboboxEmpty>\n            </ComboboxContent>\n          </Combobox>\n        </Field>\n      </Dialog>\n    </>\n  )\n};",
+          "template": [
+            "const InDialog = function InDialogStory() {\n  const [open, setOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setOpen(true)}>Edit address</Button>\n      <Dialog\n        isOpen={open}\n        onOpenChange={setOpen}\n        title=\"Edit address\"\n        actionButton={{ label: 'Save', onClick: () => setOpen(false) }}\n        cancelButton={{ label: 'Cancel' }}\n      >\n        <Field label=\"Country\">\n          <Combobox>\n            <ComboboxTrigger>\n              <ComboboxValue placeholder=\"Select a country\" />\n            </ComboboxTrigger>\n            <ComboboxContent>\n              <ComboboxInput placeholder=\"Search country\" />\n              <ComboboxList>\n                {COUNTRIES.map((country) => (\n                  <ComboboxItem key={country} value={country}>\n                    {country}\n                  </ComboboxItem>\n                ))}\n              </ComboboxList>\n              <ComboboxEmpty>No results</ComboboxEmpty>\n            </ComboboxContent>\n          </Combobox>\n        </Field>\n      </Dialog>\n    </>\n  )\n};"
+          ],
+          "description": "Inside a `Dialog`: Esc closes the panel only, the list scrolls with the\nwheel, and focus stays in the search field. Opened by the button, so the\ndocs page does not stack a modal on load."
+        },
+        "components-lv1-combobox--required-in-form": {
+          "id": "components-lv1-combobox--required-in-form",
+          "name": "Required In Form",
+          "snippet": "const RequiredInForm = function RequiredInFormStory() {\n  const [submitted, setSubmitted] = useState(0)\n  return (\n    <form\n      onSubmit={(event) => {\n        event.preventDefault()\n        setSubmitted((count) => count + 1)\n      }}\n    >\n      <Field label=\"Fruit\">\n        <Combobox name=\"fruit\" required>\n          <ComboboxTrigger>\n            <ComboboxValue placeholder=\"Select a fruit\" />\n          </ComboboxTrigger>\n          <Panel />\n        </Combobox>\n      </Field>\n      <Button type=\"submit\">Submit</Button>\n      <p role=\"status\" aria-label=\"Submit count\">\n        submitted: {submitted}\n      </p>\n    </form>\n  )\n};",
+          "template": [
+            "const RequiredInForm = function RequiredInFormStory() {\n  const [submitted, setSubmitted] = useState(0)\n  return (\n    <form\n      onSubmit={(event) => {\n        event.preventDefault()\n        setSubmitted((count) => count + 1)\n      }}\n    >\n      <Field label=\"Fruit\">\n        <Combobox name=\"fruit\" required>\n          <ComboboxTrigger>\n            <ComboboxValue placeholder=\"Select a fruit\" />\n          </ComboboxTrigger>\n          <Panel />\n        </Combobox>\n      </Field>\n      <Button type=\"submit\">Submit</Button>\n      <p role=\"status\" aria-label=\"Submit count\">\n        submitted: {submitted}\n      </p>\n    </form>\n  )\n};"
+          ],
+          "description": "A `required` combobox in a form, left empty. Submitting shows what the\nbrowser does with the hidden input: it is the control that fails\nvalidation, and it is not focusable. Not in the VRT roster: the page is\nonly for the interaction spec."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,186 @@
+{
+  "components": {
+    "components-lv1-avatar": {
+      "id": "components-lv1-avatar",
+      "path": "./src/components/lv1/Avatar/Avatar.stories.tsx",
+      "name": "Avatar",
+      "description": "A user's profile image, falling back to initials when the image is absent or\nfails to load — for profile headers, comment authors, and member lists.\n\n`Avatar` is a **flat** wrapper over the three-part `@radix-ui/react-avatar`\nprimitive (Root / Image / Fallback): you pass `src` / `alt` / `fallback` as\nprops and Schatten composes the parts internally, keeping Radix's\nimage→fallback load-status wiring intact. This is the sanctioned\nflat-over-multi-part-Radix exception — see component-architecture §2.\n\n**Shape is a fixed circle** in v1 (`--radius-full`); a square variant can be\nadded additively later.\n\n**Accessibility.** Avatar carries no role of its own — the `<img alt>` supplies\nthe accessible name while the image is shown. When only the `fallback`\ninitials are visible (no/failed image), the initials are not a reliable name;\nfor a standalone meaningful avatar, pass `aria-label` (the full name) or place\na visible label next to it.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Avatar",
+        "exportName": "Avatar",
+        "filePath": "src/components/lv1/Avatar/Avatar.tsx",
+        "props": {
+          "src": {
+            "name": "src",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Image URL. When omitted — or when the image fails to load — the `fallback`\ninitials are shown instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/lv1/Avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/lv1/Avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "alt": {
+            "name": "alt",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Alt text for the image, and the avatar's accessible name while the image is\nshown. Pass the person's name for a meaningful avatar, or `\"\"` when the\navatar is decorative (a visible name sits next to it).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/lv1/Avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/lv1/Avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "fallback": {
+            "name": "fallback",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Initials shown when there is no image, or while/after the image fails to\nload — e.g. `\"JD\"`. A short string only; for an icon fallback, compose your\nown element around `Avatar` (icon support can be added additively later).",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/lv1/Avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/lv1/Avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the avatar.\n- `sm` — 32px\n- `md` — 40px\n- `lg` — 48px",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/lv1/Avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/lv1/Avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "delayMs": {
+            "name": "delayMs",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Delay in milliseconds before the fallback is shown, to avoid a flash of\ninitials while a fast-loading image is still in flight. Forwarded to Radix\n`Avatar.Fallback`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/lv1/Avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/lv1/Avatar/Avatar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "src": {
+          "name": "src",
+          "description": "Image URL. When omitted — or when the image fails to load — the `fallback`\ninitials are shown instead.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "alt": {
+          "name": "alt",
+          "description": "Alt text for the image, and the avatar's accessible name while the image is\nshown. Pass the person's name for a meaningful avatar, or `\"\"` when the\navatar is decorative (a visible name sits next to it).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "fallback": {
+          "name": "fallback",
+          "description": "Initials shown when there is no image, or while/after the image fails to\nload — e.g. `\"JD\"`. A short string only; for an icon fallback, compose your\nown element around `Avatar` (icon support can be added additively later).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the avatar.\n- `sm` — 32px\n- `md` — 40px\n- `lg` — 48px",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "delayMs": {
+          "name": "delayMs",
+          "description": "Delay in milliseconds before the fallback is shown, to avoid a flash of\ninitials while a fast-loading image is still in flight. Forwarded to Radix\n`Avatar.Fallback`.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        }
+      }
+    }
+  }
+}

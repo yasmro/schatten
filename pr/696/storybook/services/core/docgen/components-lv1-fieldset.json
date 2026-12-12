@@ -1,0 +1,339 @@
+{
+  "components": {
+    "components-lv1-fieldset": {
+      "id": "components-lv1-fieldset",
+      "path": "./src/components/lv1/FieldSet/FieldSet.stories.tsx",
+      "name": "FieldSet",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "FieldSet",
+        "exportName": "FieldSet",
+        "filePath": "src/components/lv1/FieldSet/FieldSet.tsx",
+        "props": {
+          "legend": {
+            "name": "legend",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Legend text for the fieldset. Omit for layout-only grouping.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldSetProps",
+              "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldSetProps",
+                "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Description text displayed below the legend.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldSetProps",
+              "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldSetProps",
+                "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Group-level error message displayed below the children. Setting this also implies `isError`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldSetProps",
+              "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldSetProps",
+                "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Explicitly set error state. If not provided, derived from `error` prop presence.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldSetProps",
+              "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldSetProps",
+                "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disable all child fields. Uses native `<fieldset disabled>` behavior, so all descendant\nform controls are disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FieldSetProps",
+              "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldSetProps",
+                "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"row\" | \"column\"",
+              "value": [
+                {
+                  "value": "\"row\""
+                },
+                {
+                  "value": "\"column\""
+                }
+              ]
+            },
+            "description": "Flex direction for children layout.",
+            "defaultValue": {
+              "value": "'column'"
+            },
+            "parent": {
+              "name": "FieldSetProps",
+              "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldSetProps",
+                "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+              }
+            ]
+          },
+          "wrap": {
+            "name": "wrap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enable flex wrap for children. Useful with `direction=\"row\"` for responsive layouts.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FieldSetProps",
+              "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldSetProps",
+                "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "FieldSet content — typically `Field` elements (or nested `FieldSet`s).",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldSetProps",
+              "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldSetProps",
+                "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Additional CSS classes applied to the outer `<fieldset>`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "FieldSetProps",
+              "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FieldSetProps",
+                "fileName": "src/components/lv1/FieldSet/FieldSet.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "legend": {
+          "name": "legend",
+          "description": "Legend text for the fieldset. Omit for layout-only grouping.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Description text displayed below the legend.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Group-level error message displayed below the children. Setting this also implies `isError`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Explicitly set error state. If not provided, derived from `error` prop presence.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disable all child fields. Uses native `<fieldset disabled>` behavior, so all descendant\nform controls are disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "Flex direction for children layout.",
+          "type": {
+            "required": false,
+            "raw": "\"row\" | \"column\"",
+            "name": "enum",
+            "value": [
+              "row",
+              "column"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"row\" | \"column\""
+            },
+            "defaultValue": {
+              "summary": "'column'"
+            }
+          }
+        },
+        "wrap": {
+          "name": "wrap",
+          "description": "Enable flex wrap for children. Useful with `direction=\"row\"` for responsive layouts.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "FieldSet content — typically `Field` elements (or nested `FieldSet`s).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Additional CSS classes applied to the outer `<fieldset>`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

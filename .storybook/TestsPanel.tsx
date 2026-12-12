@@ -5,7 +5,7 @@
 import React, { type ReactNode } from 'react'
 import { AddonPanel } from 'storybook/internal/components'
 import { useStorybookApi, useStorybookState } from 'storybook/manager-api'
-import { styled } from 'storybook/theming'
+import { styled } from 'storybook/theming/emotion'
 import catalog from '../src/docs/__generated__/test-catalog.json'
 
 /*

@@ -143,11 +143,14 @@ const preview: Preview = {
   initialGlobals: {
     // Manual mode — see the `a11y` parameter note above.
     a11y: { manual: true },
+    // Storybook 11 seeds globals from `initialGlobals` only (the toolbar
+    // `defaultValue` was removed), so the toolbar defaults live here.
+    theme: 'light',
+    season: 'none',
   },
   globalTypes: {
     theme: {
       description: 'Color theme',
-      defaultValue: 'light',
       toolbar: {
         title: 'Theme',
         icon: 'mirror',
@@ -160,7 +163,6 @@ const preview: Preview = {
     },
     season: {
       description: 'Season theme',
-      defaultValue: 'none',
       toolbar: {
         title: 'Season',
         icon: 'paintbrush',

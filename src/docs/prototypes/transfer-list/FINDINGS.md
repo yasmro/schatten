@@ -114,7 +114,7 @@ onValueChange source=agent reason=assign
 | コマンド | 結果 |
 |---|---|
 | `pnpm typecheck` | 通った |
-| `pnpm lint`（`biome ci .`） | この試作のレコードは 0 件。既存の警告 23 件と info 1 件はそのまま |
+| `pnpm lint`（`biome ci .`） | この試作への指摘は 0 件。既存の警告 23 件と info 1 件はそのまま |
 | `pnpm test`（全体） | 89 ファイル・2341 件が通った（試作は 17 件） |
 | `pnpm build` | 通った。`dist` に `ui-sdk` の文字列は 0 件 |
 | `pnpm size` | 通った。lv1 61.11 KB / 64、lv2 31.86 KB / 38、`schatten.css` 11.65 KB / 50 |

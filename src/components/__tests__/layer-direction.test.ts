@@ -2,8 +2,8 @@
 import { readFileSync } from 'node:fs'
 import { dirname, posix, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import * as ts from 'typescript'
 import { describe, expect, it } from 'vitest'
+import { collectModuleSpecifiers } from '../../__tests__/collect-module-specifiers'
 
 /*
  * Layer direction between lv1 and lv2.
@@ -63,43 +63,6 @@ interface Violation {
   specifier: string
 }
 
-function specifiersOf(source: string): string[] {
-  const file = ts.createSourceFile(
-    'source',
-    source,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TSX,
-  )
-  const specifiers: string[] = []
-  const visit = (node: ts.Node) => {
-    if (
-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier &&
-      ts.isStringLiteral(node.moduleSpecifier)
-    ) {
-      specifiers.push(node.moduleSpecifier.text)
-    } else if (
-      ts.isImportTypeNode(node) &&
-      ts.isLiteralTypeNode(node.argument) &&
-      ts.isStringLiteral(node.argument.literal)
-    ) {
-      specifiers.push(node.argument.literal.text)
-    } else if (
-      ts.isCallExpression(node) &&
-      (node.expression.kind === ts.SyntaxKind.ImportKeyword ||
-        (ts.isIdentifier(node.expression) && node.expression.text === 'require')) &&
-      node.arguments[0] &&
-      ts.isStringLiteral(node.arguments[0])
-    ) {
-      specifiers.push(node.arguments[0].text)
-    }
-    ts.forEachChild(node, visit)
-  }
-  visit(file)
-  return specifiers
-}
-
 /**
  * `fileUnderSrc` is the importing file's path under `src/`
  * (`components/lv1/Dialog/Dialog.tsx`).
@@ -108,7 +71,7 @@ function findViolations(fileUnderSrc: string, source: string): Violation[] {
   const inLv1 = fileUnderSrc.startsWith('components/lv1/')
   const violations: Violation[] = []
 
-  for (const specifier of specifiersOf(source)) {
+  for (const specifier of collectModuleSpecifiers(source)) {
     const isRelative = specifier.startsWith('.')
     // A relative specifier becomes a path under src/; a bare one is matched as written.
     const target = isRelative

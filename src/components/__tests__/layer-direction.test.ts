@@ -50,6 +50,14 @@ const sourcePaths = Object.keys(
 /** Barrels, as paths under `src/` without extension. */
 const BARRELS = new Set(['', 'components', 'components/lv1', 'components/lv2'])
 
+/**
+ * Barrels named by a bare specifier: the package itself (`@yasmro/schatten`,
+ * `@yasmro/schatten/components/lv2`) and the `@/` alias for `src/`
+ * (`tsconfig.json`: `@/*` → `src/*`). Other packages are not matched, so
+ * `some-lib/components` is not a violation.
+ */
+const BARE_BARREL = /^(?:@yasmro\/schatten|@)(?:\/components(?:\/lv[12])?)?$/
+
 interface Violation {
   rule: 'lv1-imports-lv2' | 'barrel-laundering'
   specifier: string
@@ -110,9 +118,7 @@ function findViolations(fileUnderSrc: string, source: string): Violation[] {
     const normalized = trimmed === '.' ? '' : trimmed.replace(/\/$/, '')
     const segments = normalized.split('/')
 
-    const isBarrel = isRelative
-      ? BARRELS.has(normalized)
-      : /(^|\/)components(\/lv[12])?$/.test(normalized)
+    const isBarrel = isRelative ? BARRELS.has(normalized) : BARE_BARREL.test(normalized)
     if (isBarrel) violations.push({ rule: 'barrel-laundering', specifier })
     if (inLv1 && segments.includes('lv2')) violations.push({ rule: 'lv1-imports-lv2', specifier })
   }
@@ -175,6 +181,25 @@ describe('layer direction (component-architecture.md §6)', () => {
       expect(
         findViolations(lv1, `import { X } from '@yasmro/schatten/components/lv2'`),
       ).toHaveLength(2)
+    })
+
+    it('flags the @/ alias of the barrels and of lv2', () => {
+      expect(findViolations(lv2, `import { X } from '@/components'`)).toHaveLength(1)
+      expect(findViolations(lv2, `import { X } from '@/components/lv1'`)).toHaveLength(1)
+      expect(findViolations(lv2, `import { X } from '@/components/lv2'`)).toHaveLength(1)
+      expect(
+        findViolations(lv1, `import { X } from '@/components/lv2'`).map((v) => v.rule),
+      ).toEqual(['barrel-laundering', 'lv1-imports-lv2'])
+    })
+
+    it('flags the package root as a barrel', () => {
+      expect(findViolations(lv1, `import { X } from '@yasmro/schatten'`)).toHaveLength(1)
+    })
+
+    it('does not flag another package whose path ends in components', () => {
+      expect(findViolations(lv1, `import { X } from 'some-lib/components'`)).toEqual([])
+      expect(findViolations(lv1, `import { X } from '@radix-ui/x/components'`)).toEqual([])
+      expect(findViolations(lv2, `import { X } from 'some-lib/components/lv1'`)).toEqual([])
     })
 
     it('allows a sibling lv1 by directory, and lv2 importing lv1 by directory', () => {

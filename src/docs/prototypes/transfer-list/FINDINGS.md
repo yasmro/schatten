@@ -16,7 +16,7 @@ UI SDK で、schatten の見た目のトランスファーリストを作れた�
 
 `src/docs/prototypes/transfer-list/` に置いた。
 
-- `primitive.ts`: `definePrimitive` の定義（約 280 行）
+- `primitive.ts`: `definePrimitive` の定義（約 300 行）
 - `TransferList.tsx` / `TransferList.css`: React 側と見た目
 - `TransferList.stories.tsx`: Storybook（`Components/Prototypes/UI SDK Transfer List`）
 - `TransferList.test.tsx`: 17 件のテスト

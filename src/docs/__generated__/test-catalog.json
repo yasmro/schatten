@@ -4972,6 +4972,31 @@
       },
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "shows the badge instead of * when required and requiredLabel are set"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "shows * when requiredLabel is not given"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "shows nothing when requiredLabel is given without required"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "hides the badge and the * from assistive tech"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "keeps aria-required on the control and leaves the badge out of its name"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "FieldContext",
         "title": "provides id to children via context"
       },
@@ -5209,6 +5234,18 @@
       {
         "file": "src/components/lv1/Field/Field.vrt.spec.ts",
         "story": "required",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Field/Field.vrt.spec.ts",
+        "story": "required-badge",
         "screenshot": [
           "light",
           "dark"

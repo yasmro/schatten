@@ -14,6 +14,8 @@
  *                                   form input via FieldContext.id).
  * - `.st-field__required-marker`  — the `*` span next to the label
  *                                   when `required` is set.
+ * - `.st-field__required-badge` — the lv1 Badge shown instead of the `*`
+ *                                 when `requiredLabel` is set.
  * - `.st-field__info`             — the Lucide `Info` icon that opens
  *                                   the tooltip on hover/focus.
  * - `.st-field__description`      — the description `<div>`, linked to
@@ -93,6 +95,11 @@
   .st-field__required-marker {
     margin-left: 0.125rem;
     color: var(--color-error-emphasis);
+  }
+
+  .st-field__required-badge {
+    flex-shrink: 0;
+    margin-left: 0.25rem;
   }
 
   .st-field__info {

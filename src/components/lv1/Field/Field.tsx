@@ -4,6 +4,7 @@ import { FieldContext, type FieldContextValue } from '../../../contexts/field'
 import { useFieldSetContext } from '../../../contexts/fieldset'
 import { cn } from '../../../lib/utils'
 import { fieldVariants } from '../../../variants/field'
+import { Badge } from '../Badge/Badge'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip/Tooltip'
 import './Field.css'
 
@@ -26,6 +27,13 @@ export interface FieldProps {
    * @default false
    */
   required?: boolean
+  /**
+   * Replaces the `*` with a Badge in the label row when `required` is true
+   * (e.g. `"必須"` / `"Required"`). Without it the `*` is shown as before.
+   * Visual only: the badge is `aria-hidden`, because the control already
+   * announces "required" through `aria-required`.
+   */
+  requiredLabel?: ReactNode
   /**
    * Disable the field. Propagates to child components via context.
    * @default false
@@ -53,6 +61,7 @@ export function Field({
   error,
   isError: isErrorProp,
   required = false,
+  requiredLabel,
   disabled = false,
   flexGrow,
   flexShrink,
@@ -123,8 +132,17 @@ export function Field({
              * or Switch with no own label — see field-context-guideline. */}
             <label id={labelId} htmlFor={id} className="st-field__label">
               {label}
-              {required && <span className="st-field__required-marker">*</span>}
+              {required && !requiredLabel && (
+                <span className="st-field__required-marker" aria-hidden="true">
+                  *
+                </span>
+              )}
             </label>
+            {required && requiredLabel && (
+              <Badge size="sm" className="st-field__required-badge" aria-hidden="true">
+                {requiredLabel}
+              </Badge>
+            )}
             {tooltip && (
               <Tooltip>
                 <TooltipTrigger>

@@ -323,3 +323,37 @@ export const LabelUsagePatterns: Story = {
     </div>
   ),
 }
+
+export const RequiredBadge: Story = {
+  name: 'Required Badge',
+  render: () => (
+    <div className="flex flex-col gap-8 w-96">
+      <Field label="Full Name" required>
+        <Input placeholder="Marker (*), default" />
+      </Field>
+      <Field label="氏名" required requiredLabel="必須">
+        <Input placeholder="requiredLabel=必須" />
+      </Field>
+      <Field label="Full Name" required requiredLabel="Required">
+        <Input placeholder="requiredLabel=Required" />
+      </Field>
+      <Field
+        label="Password"
+        description="Must be at least 8 characters."
+        tooltip="Use a mix of letters, numbers, and symbols."
+        required
+        requiredLabel="必須"
+      >
+        <Input type="password" placeholder="Enter password" />
+      </Field>
+      <Field
+        label="Email"
+        error="Please enter a valid email address."
+        required
+        requiredLabel="必須"
+      >
+        <Input type="email" defaultValue="invalid-email" />
+      </Field>
+    </div>
+  ),
+}

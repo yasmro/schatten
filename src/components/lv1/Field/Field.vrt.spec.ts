@@ -8,6 +8,7 @@ const stories = [
   'with-select',
   'with-tooltip',
   'required',
+  'required-badge',
   'error-state',
   'disabled',
   'label-usage-patterns',

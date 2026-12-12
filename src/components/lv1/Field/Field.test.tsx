@@ -73,6 +73,62 @@ describe('Field', () => {
     expect(screen.getByText('*')).toBeInTheDocument()
   })
 
+  describe('requiredLabel', () => {
+    it('shows the badge instead of * when required and requiredLabel are set', () => {
+      render(
+        <Field label="Email" required requiredLabel="必須">
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('必須')).toBeInTheDocument()
+      expect(screen.getByText('必須')).toHaveClass('st-badge')
+      expect(screen.queryByText('*')).not.toBeInTheDocument()
+    })
+
+    it('shows * when requiredLabel is not given', () => {
+      render(
+        <Field label="Email" required>
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('*')).toBeInTheDocument()
+    })
+
+    it('shows nothing when requiredLabel is given without required', () => {
+      render(
+        <Field label="Email" requiredLabel="必須">
+          <input />
+        </Field>,
+      )
+      expect(screen.queryByText('必須')).not.toBeInTheDocument()
+    })
+
+    it('hides the badge and the * from assistive tech', () => {
+      const { rerender } = render(
+        <Field label="Email" required requiredLabel="必須">
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('必須')).toHaveAttribute('aria-hidden', 'true')
+      rerender(
+        <Field label="Email" required>
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('*')).toHaveAttribute('aria-hidden', 'true')
+    })
+
+    it('keeps aria-required on the control and leaves the badge out of its name', () => {
+      render(
+        <Field label="Email" required requiredLabel="必須">
+          <Input />
+        </Field>,
+      )
+      const input = screen.getByRole('textbox', { name: 'Email' })
+      expect(input).toHaveAttribute('aria-required', 'true')
+    })
+  })
+
   describe('FieldContext', () => {
     it('provides id to children via context', () => {
       render(

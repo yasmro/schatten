@@ -150,9 +150,7 @@ export function Field({
             <label id={labelId} htmlFor={id} className="st-field__label">
               {label}
               {required && !showRequiredBadge && (
-                <span className="st-field__required-marker" aria-hidden="true">
-                  *
-                </span>
+                <span className="st-field__required-marker">*</span>
               )}
             </label>
             {showRequiredBadge && (

@@ -1610,9 +1610,7 @@ export const Reference: Story = {
               <div className="st-field__label-row">
                 <label htmlFor="cssapi-field-name" className="st-field__label">
                   Name
-                  <span className="st-field__required-marker" aria-hidden="true">
-                    *
-                  </span>
+                  <span className="st-field__required-marker">*</span>
                 </label>
               </div>
               <div className="st-input-wrapper st-input-wrapper--md">
@@ -1684,7 +1682,7 @@ export const Reference: Story = {
 <div class="st-field" data-error="true">
   <div class="st-field__label-row">
     <label for="name" class="st-field__label">
-      Name<span class="st-field__required-marker" aria-hidden="true">*</span>
+      Name<span class="st-field__required-marker">*</span>
     </label>
   </div>
   <div class="st-input-wrapper st-input-wrapper--md">
@@ -1727,7 +1725,7 @@ export const Reference: Story = {
 <!-- Sub-elements -->
 <!-- .st-field__label-row       label + optional tooltip info icon  -->
 <!-- .st-field__label           the <label htmlFor> for the input    -->
-<!-- .st-field__required-marker the * span next to the label (aria-hidden) -->
+<!-- .st-field__required-marker the * span next to the label (part of the name) -->
 <!-- .st-field__required-badge  red Badge replacing the * (aria-hidden)   -->
 <!-- .st-field__optional-badge  neutral Badge for optional fields (aria-hidden) -->
 <!-- .st-field__info            tooltip info icon (Lucide Info)      -->

@@ -2580,6 +2580,16 @@
       },
       {
         "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "inside <Field>",
+        "title": "puts the * in the name of the group when the Field is required"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "inside <Field>",
+        "title": "keeps a requiredLabel badge out of the name of the group"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
         "group": "labels",
         "title": "overrides the navigation names"
       },
@@ -2732,6 +2742,21 @@
         "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
         "group": "disabled days inside a range",
         "title": "allows the span with allowDisabledInRange"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "inside <Field>",
+        "title": "does not put aria-required on a role that forbids it"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "inside <Field>",
+        "title": "puts the * in the name of the group when the Field is required"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "inside <Field>",
+        "title": "keeps a requiredLabel badge out of the name of the group"
       },
       {
         "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
@@ -5008,7 +5033,7 @@
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "requiredLabel",
-        "title": "hides the badge and the * from assistive tech"
+        "title": "hides the badge from assistive tech but keeps the * in the label name"
       },
       {
         "file": "src/components/lv1/Field/Field.test.tsx",

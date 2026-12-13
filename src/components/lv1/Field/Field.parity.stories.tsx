@@ -80,9 +80,7 @@ export const Parity: Story = {
           <div className="st-field__label-row">
             <label htmlFor="v2-input" className="st-field__label">
               Name
-              <span className="st-field__required-marker" aria-hidden="true">
-                *
-              </span>
+              <span className="st-field__required-marker">*</span>
             </label>
           </div>
           <div className="st-input-wrapper st-input-wrapper--md">

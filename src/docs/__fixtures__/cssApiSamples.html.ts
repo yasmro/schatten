@@ -324,7 +324,7 @@ export const vanillaHtml = `
   <div class="st-field" data-error="true">
     <div class="st-field__label-row">
       <label for="fixture-field-name" class="st-field__label">
-        Name<span class="st-field__required-marker" aria-hidden="true">*</span>
+        Name<span class="st-field__required-marker">*</span>
       </label>
     </div>
     <div class="st-input-wrapper st-input-wrapper--md">

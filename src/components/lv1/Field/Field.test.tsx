@@ -159,19 +159,21 @@ describe('Field', () => {
       expect(screen.queryByText('必須')).not.toBeInTheDocument()
     })
 
-    it('hides the badge and the * from assistive tech', () => {
+    it('hides the badge from assistive tech but keeps the * in the label name', () => {
       const { rerender } = render(
         <Field label="Email" required requiredLabel="必須">
-          <input />
+          <Input />
         </Field>,
       )
       expect(screen.getByText('必須')).toHaveAttribute('aria-hidden', 'true')
+      expect(screen.getByRole('textbox', { name: 'Email' })).toBeInTheDocument()
       rerender(
         <Field label="Email" required>
-          <input />
+          <Input />
         </Field>,
       )
-      expect(screen.getByText('*')).toHaveAttribute('aria-hidden', 'true')
+      expect(screen.getByText('*')).not.toHaveAttribute('aria-hidden')
+      expect(screen.getByRole('textbox', { name: 'Email*' })).toBeInTheDocument()
     })
 
     it('keeps aria-required off the control for an optional field', () => {

@@ -94,6 +94,12 @@ jobs:
       - name: ESM-only exports contract
         run: pnpm check:esm-only
 
+      # `@biomejs/biome` is pinned exact, so a Dependabot bump leaves the
+      # `$schema` version in `biome.json` behind (#701). This fails on that
+      # PR; fix with `pnpm exec biome migrate --write`.
+      - name: biome.json $schema matches @biomejs/biome
+        run: pnpm check:biome-schema
+
   typecheck:
     runs-on: ubuntu-latest
     steps:

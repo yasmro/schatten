@@ -1,14 +1,16 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { BACKDROP_TOKENS } from './Backdrop.tokens'
 
 /*
  * Backdrop docs drift guard (#703).
  *
- * `Backdrop.stories.tsx` prints the default of each `--st-backdrop-*` token.
+ * The `Tokens/Backdrop` page prints the default of each `--st-backdrop-*` token.
  * The defaults live in `src/styles/backdrop.css` as `var()` fallbacks, so the
- * printed value is a hand-copy of them. This test reads both files as text and
- * pins them together, and pins the story's token list to the registrar.
+ * printed value is a hand-copy of them. This test reads the CSS as text and
+ * pins the table in `Backdrop.tokens.ts` to it, and pins the table's token
+ * list to the registrar.
  */
 
 // Comments out, then one line: the formatter wraps long `var()` chains.
@@ -18,13 +20,8 @@ const CSS = readFileSync(resolve(__dirname, '../styles/backdrop.css'), 'utf8')
   .replace(/\( /g, '(')
   .replace(/ \)/g, ')')
 const REGISTRAR = readFileSync(resolve(__dirname, '../styles/public-tokens.css'), 'utf8')
-const STORY = readFileSync(resolve(__dirname, 'Backdrop.stories.tsx'), 'utf8')
 
-const storyDefaults = new Map(
-  [...STORY.matchAll(/name: '(--st-backdrop-[\w-]+)',\s*default: '([^']+)'/g)].map(
-    ([, name, value]) => [name, value] as const,
-  ),
-)
+const storyDefaults = new Map<string, string>(BACKDROP_TOKENS.map((t) => [t.name, t.default]))
 
 /** The fallback of `var(<name>, <fallback>)` in backdrop.css, balanced on parentheses. */
 function cssFallback(name: string): string {

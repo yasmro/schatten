@@ -2473,13 +2473,19 @@ src?: string</code></pre>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Backdrop.stories.tsx: (6:0)
-&gt; 6 | const meta: Meta = {
-    | ^
+src/docs/Backdrop.stories.tsx: (12:0)
+&gt; 12 | const meta: Meta = {
+     | ^
 
 ./src/docs/Backdrop.stories.tsx:
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;
-import type { CSSProperties } from &#39;react&#39;
+import { Inbox } from &#39;lucide-react&#39;
+import type { CSSProperties, ReactNode } from &#39;react&#39;
+import { Button } from &#39;../components/lv1/Button&#39;
+import { Card, CardContent, CardHeader, CardTitle } from &#39;../components/lv1/Card&#39;
+import { Field } from &#39;../components/lv1/Field&#39;
+import { Input } from &#39;../components/lv1/Input&#39;
+import { EmptyState } from &#39;../components/lv2/EmptyState&#39;
 import &#39;../styles/backdrop.css&#39;
 import { CodeBlock, DocsTable, Lead, Note, PageTitle, SectionTitle } from &#39;./docs-ui&#39;
 
@@ -2506,22 +2512,22 @@ export const BACKDROP_TOKENS = [
   {
     name: &#39;--st-backdrop-base&#39;,
     default: &#39;var(--color-background)&#39;,
-    note: &#39;Flat color under the mesh. Also the single color shown when the gradient is off (forced colors, more contrast, reduced transparency, print).&#39;,
+    note: &#39;Flat color under the mesh. Also the single color shown when the gradient is off (forced colors, more contrast, reduced transparency, print). Text contrast is not guaranteed once you change it.&#39;,
   },
   {
     name: &#39;--st-backdrop-accent&#39;,
     default: &#39;var(--color-theme-500)&#39;,
-    note: &#39;The one hue of the mesh. It follows the active Special, so a seasonal theme tints the backdrop with no extra work.&#39;,
+    note: &#39;The one hue of the mesh. It follows the active Special, so a seasonal theme gives the backdrop a slight tint.&#39;,
   },
   {
     name: &#39;--st-backdrop-accent-2&#39;,
-    default: &#39;var(--color-theme-300)&#39;,
-    note: &#39;An optional second hue. The default is a lighter rung of the same ramp; pass any color for a second hue.&#39;,
+    default: &#39;var(--st-backdrop-accent, var(--color-theme-300))&#39;,
+    note: &#39;An optional second hue. It follows --st-backdrop-accent, so one accent gives a one-hue mesh. With neither set it is a lighter rung of the theme ramp.&#39;,
   },
   {
     name: &#39;--st-backdrop-grain&#39;,
     default: &#39;0.08&#39;,
-    note: &#39;Grain strength. 0 turns the grain off. Clamped to 0.1 so text contrast holds.&#39;,
+    note: &#39;Grain strength, a number. 0 turns it off. Mostly for turning it down: the cap, 0.1, looks almost like the default. Larger values are clamped, and a non-number such as 8% falls back to 0.08.&#39;,
   },
   {
     name: &#39;--st-backdrop-grain-size&#39;,
@@ -2533,21 +2539,29 @@ export const BACKDROP_TOKENS = [
 const RegionText = () =&gt; (
   &lt;div className=&quot;max-w-md&quot;&gt;
     &lt;h2 className=&quot;text-2xl font-semibold text-foreground m-0&quot;&gt;A quiet place to begin&lt;/h2&gt;
-    &lt;p className=&quot;mt-3 mb-0 text-base text-foreground&quot;&gt;
-      Primary text keeps AA contrast on the lightest and the darkest point of the region.
-    &lt;/p&gt;
+    &lt;p className=&quot;mt-3 mb-0 text-base text-foreground&quot;&gt;Body text sits directly on the backdrop.&lt;/p&gt;
     &lt;p className=&quot;mt-2 mb-0 text-sm text-foreground-muted&quot;&gt;
-      Muted text does too, in light and dark, with every seasonal theme.
+      Muted text carries the supporting detail.
     &lt;/p&gt;
   &lt;/div&gt;
 )
 
 type Vars = CSSProperties &amp; Record&lt;`--st-backdrop-${string}`, string&gt;
 
-const Region = ({ label, style }: { label: string; style?: Vars }) =&gt; (
+const Region = ({
+  label,
+  style,
+  className = &#39;p-8 min-h-60&#39;,
+  children = &lt;RegionText /&gt;,
+}: {
+  label: string
+  style?: Vars
+  className?: string
+  children?: ReactNode
+}) =&gt; (
   &lt;figure className=&quot;m-0&quot;&gt;
-    &lt;div className=&quot;st-backdrop rounded-2xl p-8 min-h-60&quot; style={style}&gt;
-      &lt;RegionText /&gt;
+    &lt;div className={`st-backdrop rounded-2xl ${className}`} style={style}&gt;
+      {children}
     &lt;/div&gt;
     &lt;figcaption className=&quot;mt-2 text-xs font-mono text-foreground-muted&quot;&gt;{label}&lt;/figcaption&gt;
   &lt;/figure&gt;
@@ -2562,27 +2576,58 @@ export const Mesh: Story = {
         &lt;code&gt;.st-backdrop&lt;/code&gt; is a decorative background for large regions — a hero, a sign-in
         screen, an empty area — and for docs and landing pages. It is a soft mesh gradient with a
         fine grain over it, made with CSS only: no image file, no script, no{&#39; &#39;}
-        &lt;code&gt;backdrop-filter&lt;/code&gt;. It is opt-in; no component uses it. Do not put it on the
-        surface of a Card or a Popover.
+        &lt;code&gt;backdrop-filter&lt;/code&gt;. It is opt-in; no component uses it. It is not the dimming
+        layer behind a Dialog. Do not put it on the surface of a Card or a Popover.
       &lt;/Lead&gt;
-
-      &lt;SectionTitle&gt;Mesh with the default hue&lt;/SectionTitle&gt;
       &lt;Note&gt;
         With no Special active, the ramp is the neutral alabaster scale, so the mesh is nearly
-        neutral. Switch the Theme toolbar to a season to see it take that hue.
+        neutral. Pick a season in the Season toolbar to see the examples take a faint tint of its
+        hue. In an app, set &lt;code&gt;data-theme&lt;/code&gt; on &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;.
       &lt;/Note&gt;
-      &lt;Region label=&quot;class=&#39;st-backdrop&#39;&quot; /&gt;
 
-      &lt;SectionTitle&gt;Tinted by the theme ramp&lt;/SectionTitle&gt;
-      &lt;Note&gt;
-        The accent is a rung of &lt;code&gt;--color-theme-*&lt;/code&gt;. Here the accent is set on the region
-        to stand in for a Special; in an app, set &lt;code&gt;data-theme&lt;/code&gt; on{&#39; &#39;}
-        &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;.
-      &lt;/Note&gt;
-      &lt;Region
-        label=&quot;--st-backdrop-accent: oklch(0.64 0.1 12)&quot;
-        style={{ &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39; }}
-      /&gt;
+      &lt;SectionTitle&gt;Hero&lt;/SectionTitle&gt;
+      &lt;Region label=&quot;class=&#39;st-backdrop&#39;&quot; className=&quot;px-8 py-16&quot;&gt;
+        &lt;div className=&quot;max-w-md&quot;&gt;
+          &lt;h2 className=&quot;text-3xl font-semibold text-foreground m-0&quot;&gt;Write it down, calmly&lt;/h2&gt;
+          &lt;p className=&quot;mt-3 mb-6 text-base text-foreground-muted&quot;&gt;
+            A notebook for the work that needs a second look.
+          &lt;/p&gt;
+          &lt;div className=&quot;flex gap-3&quot;&gt;
+            &lt;Button&gt;Start writing&lt;/Button&gt;
+            &lt;Button variant=&quot;secondary&quot;&gt;Read the guide&lt;/Button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/Region&gt;
+
+      &lt;SectionTitle&gt;Sign-in screen&lt;/SectionTitle&gt;
+      &lt;Region label=&quot;st-backdrop behind a Card&quot; className=&quot;flex justify-center px-8 py-12&quot;&gt;
+        &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
+          &lt;CardHeader&gt;
+            &lt;CardTitle&gt;Sign in&lt;/CardTitle&gt;
+          &lt;/CardHeader&gt;
+          &lt;CardContent&gt;
+            &lt;div className=&quot;grid gap-4&quot;&gt;
+              &lt;Field label=&quot;Email&quot;&gt;
+                &lt;Input type=&quot;email&quot; autoComplete=&quot;email&quot; placeholder=&quot;you@example.com&quot; /&gt;
+              &lt;/Field&gt;
+              &lt;Field label=&quot;Password&quot;&gt;
+                &lt;Input type=&quot;password&quot; autoComplete=&quot;current-password&quot; /&gt;
+              &lt;/Field&gt;
+              &lt;Button&gt;Sign in&lt;/Button&gt;
+            &lt;/div&gt;
+          &lt;/CardContent&gt;
+        &lt;/Card&gt;
+      &lt;/Region&gt;
+
+      &lt;SectionTitle&gt;Empty state&lt;/SectionTitle&gt;
+      &lt;Region label=&quot;st-backdrop around an EmptyState&quot; className=&quot;px-8 py-10&quot;&gt;
+        &lt;EmptyState
+          icon={Inbox}
+          title=&quot;No notes yet&quot;
+          description=&quot;Notes you write appear here.&quot;
+          action={&lt;Button&gt;New note&lt;/Button&gt;}
+        /&gt;
+      &lt;/Region&gt;
     &lt;/div&gt;
   ),
 }
@@ -2594,21 +2639,25 @@ export const GrainAndSecondHue: Story = {
       &lt;PageTitle&gt;Grain and second hue&lt;/PageTitle&gt;
       &lt;Lead&gt;
         The grain is its own axis: &lt;code&gt;--st-backdrop-grain&lt;/code&gt; sets its strength and 0 turns it
-        off. A second hue is passed with &lt;code&gt;--st-backdrop-accent-2&lt;/code&gt;. The contrast guarantee
-        holds while the color you pass has a lightness between ramp rungs 400 and 600.
+        off. One accent gives a one-hue mesh, because &lt;code&gt;--st-backdrop-accent-2&lt;/code&gt; follows
+        it; pass a second color for a second hue.
       &lt;/Lead&gt;
 
       &lt;div className=&quot;grid gap-6&quot;&gt;
         &lt;Region label=&quot;--st-backdrop-grain: 0&quot; style={{ &#39;--st-backdrop-grain&#39;: &#39;0&#39; }} /&gt;
         &lt;Region
           label=&quot;--st-backdrop-grain: 0.1 (the cap)&quot;
-          style={{ &#39;--st-backdrop-grain&#39;: &#39;0.1&#39;, &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39; }}
+          style={{ &#39;--st-backdrop-grain&#39;: &#39;0.1&#39; }}
         /&gt;
         &lt;Region
-          label=&quot;--st-backdrop-accent: oklch(0.64 0.1 12); --st-backdrop-accent-2: oklch(0.64 0.1 250)&quot;
+          label=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;
+          style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39; }}
+        /&gt;
+        &lt;Region
+          label=&quot;accent: var(--color-vermillion); accent-2: var(--color-indigo) (the pair is outside the contrast guarantee)&quot;
           style={{
-            &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39;,
-            &#39;--st-backdrop-accent-2&#39;: &#39;oklch(0.64 0.1 250)&#39;,
+            &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39;,
+            &#39;--st-backdrop-accent-2&#39;: &#39;var(--color-indigo)&#39;,
           }}
         /&gt;
       &lt;/div&gt;
@@ -2637,16 +2686,51 @@ export const TokensAndUsage: Story = {
       /&gt;
 
       &lt;SectionTitle&gt;Use&lt;/SectionTitle&gt;
+      &lt;Note&gt;HTML. A custom property can be passed inline:&lt;/Note&gt;
       &lt;CodeBlock&gt;{`&lt;section class=&quot;st-backdrop&quot; style=&quot;padding: 4rem 2rem&quot;&gt;
   &lt;h1&gt;Welcome&lt;/h1&gt;
   &lt;p&gt;Content paints above the mesh and the grain.&lt;/p&gt;
 &lt;/section&gt;
 
-/* second hue and a stronger grain */
-.hero {
-  --st-backdrop-accent-2: oklch(0.64 0.1 250);
-  --st-backdrop-grain: 0.1;
+&lt;section class=&quot;st-backdrop&quot;
+  style=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;&gt;
+  &lt;h2&gt;One vermillion hue&lt;/h2&gt;
+&lt;/section&gt;`}&lt;/CodeBlock&gt;
+      &lt;Note&gt;CSS. Or set the properties in a rule of your own:&lt;/Note&gt;
+      &lt;CodeBlock&gt;{`.hero {
+  --st-backdrop-accent: var(--color-vermillion);
+  --st-backdrop-accent-2: var(--color-indigo);
+  --st-backdrop-grain: 0.05;
 }`}&lt;/CodeBlock&gt;
+
+      &lt;SectionTitle&gt;Where to put it&lt;/SectionTitle&gt;
+      &lt;Note&gt;
+        Put &lt;code&gt;st-backdrop&lt;/code&gt; on an outer element, not on a scrolling one. The grain covers
+        the visible box only, so on an element with &lt;code&gt;overflow: auto&lt;/code&gt; or{&#39; &#39;}
+        &lt;code&gt;scroll&lt;/code&gt; it scrolls away with the content.
+      &lt;/Note&gt;
+
+      &lt;SectionTitle&gt;Contrast guarantee&lt;/SectionTitle&gt;
+      &lt;Note&gt;
+        Text in &lt;code&gt;--color-foreground&lt;/code&gt; and &lt;code&gt;--color-foreground-muted&lt;/code&gt; keeps AA
+        (4.5:1) at the lightest and the darkest point, with the grain at its cap, in light and dark,
+        in every theme, when the accent is one of these:
+      &lt;/Note&gt;
+      &lt;ul className=&quot;text-sm text-foreground-muted leading-relaxed pl-5 list-disc&quot;&gt;
+        &lt;li&gt;the default (left unset);&lt;/li&gt;
+        &lt;li&gt;
+          a color whose OKLCH lightness is between ramp rungs 400 and 600: L 0.56–0.74 on the
+          seasonal ramps, L 0.48–0.71 on the default ramp, so L 0.56–0.71 holds in every theme;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;code&gt;--color-vermillion&lt;/code&gt; alone, or &lt;code&gt;--color-indigo&lt;/code&gt; alone.
+        &lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;Note&gt;
+        Not guaranteed: vermillion and indigo together, any other text color (for example{&#39; &#39;}
+        &lt;code&gt;--color-foreground-subtle&lt;/code&gt;), or an overridden &lt;code&gt;--st-backdrop-base&lt;/code&gt; or{&#39; &#39;}
+        &lt;code&gt;--color-surface&lt;/code&gt;.
+      &lt;/Note&gt;
 
       &lt;SectionTitle&gt;What it does for you&lt;/SectionTitle&gt;
       &lt;ul className=&quot;text-sm text-foreground-muted leading-relaxed pl-5 list-disc&quot;&gt;
@@ -2658,11 +2742,6 @@ export const TokensAndUsage: Story = {
         &lt;li&gt;
           Follows light and dark, and the active Special, through the theme tokens; the mesh colors
           are low-percentage mixes of the accent into the base.
-        &lt;/li&gt;
-        &lt;li&gt;
-          Text contrast (AA) for &lt;code&gt;--color-foreground&lt;/code&gt; and{&#39; &#39;}
-          &lt;code&gt;--color-foreground-muted&lt;/code&gt; is checked at the lightest and the darkest point,
-          with the grain at its cap, for the default ramp and every seasonal theme in both modes.
         &lt;/li&gt;
         &lt;li&gt;
           Under &lt;code&gt;forced-colors&lt;/code&gt;, &lt;code&gt;prefers-contrast: more&lt;/code&gt;,{&#39; &#39;}
@@ -2703,8 +2782,8 @@ export const TokensAndUsage: Story = {
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-src/docs/Backdrop.stories.tsx: (25:31)
-&gt; 25 | export const BACKDROP_TOKENS = [
+src/docs/Backdrop.stories.tsx: (31:31)
+&gt; 31 | export const BACKDROP_TOKENS = [
      |                                ^</code></pre>
             </div>
           
@@ -2713,7 +2792,22 @@ src/docs/Backdrop.stories.tsx: (25:31)
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { CodeBlock, DocsTable, Lead, Note, PageTitle, SectionTitle } from '@yasmro/schatten';</code></pre>
+                <pre><code>import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CodeBlock,
+  DocsTable,
+  EmptyState,
+  Field,
+  Input,
+  Lead,
+  Note,
+  PageTitle,
+  SectionTitle,
+} from '@yasmro/schatten';</code></pre>
               </div>
           
           
@@ -2731,27 +2825,58 @@ src/docs/Backdrop.stories.tsx: (25:31)
       &lt;code&gt;.st-backdrop&lt;/code&gt; is a decorative background for large regions — a hero, a sign-in
       screen, an empty area — and for docs and landing pages. It is a soft mesh gradient with a
       fine grain over it, made with CSS only: no image file, no script, no{&#39; &#39;}
-      &lt;code&gt;backdrop-filter&lt;/code&gt;. It is opt-in; no component uses it. Do not put it on the
-      surface of a Card or a Popover.
+      &lt;code&gt;backdrop-filter&lt;/code&gt;. It is opt-in; no component uses it. It is not the dimming
+      layer behind a Dialog. Do not put it on the surface of a Card or a Popover.
     &lt;/Lead&gt;
-
-    &lt;SectionTitle&gt;Mesh with the default hue&lt;/SectionTitle&gt;
     &lt;Note&gt;
       With no Special active, the ramp is the neutral alabaster scale, so the mesh is nearly
-      neutral. Switch the Theme toolbar to a season to see it take that hue.
+      neutral. Pick a season in the Season toolbar to see the examples take a faint tint of its
+      hue. In an app, set &lt;code&gt;data-theme&lt;/code&gt; on &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;.
     &lt;/Note&gt;
-    &lt;Region label=&quot;class=&#39;st-backdrop&#39;&quot; /&gt;
 
-    &lt;SectionTitle&gt;Tinted by the theme ramp&lt;/SectionTitle&gt;
-    &lt;Note&gt;
-      The accent is a rung of &lt;code&gt;--color-theme-*&lt;/code&gt;. Here the accent is set on the region
-      to stand in for a Special; in an app, set &lt;code&gt;data-theme&lt;/code&gt; on{&#39; &#39;}
-      &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;.
-    &lt;/Note&gt;
-    &lt;Region
-      label=&quot;--st-backdrop-accent: oklch(0.64 0.1 12)&quot;
-      style={{ &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39; }}
-    /&gt;
+    &lt;SectionTitle&gt;Hero&lt;/SectionTitle&gt;
+    &lt;Region label=&quot;class=&#39;st-backdrop&#39;&quot; className=&quot;px-8 py-16&quot;&gt;
+      &lt;div className=&quot;max-w-md&quot;&gt;
+        &lt;h2 className=&quot;text-3xl font-semibold text-foreground m-0&quot;&gt;Write it down, calmly&lt;/h2&gt;
+        &lt;p className=&quot;mt-3 mb-6 text-base text-foreground-muted&quot;&gt;
+          A notebook for the work that needs a second look.
+        &lt;/p&gt;
+        &lt;div className=&quot;flex gap-3&quot;&gt;
+          &lt;Button&gt;Start writing&lt;/Button&gt;
+          &lt;Button variant=&quot;secondary&quot;&gt;Read the guide&lt;/Button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/Region&gt;
+
+    &lt;SectionTitle&gt;Sign-in screen&lt;/SectionTitle&gt;
+    &lt;Region label=&quot;st-backdrop behind a Card&quot; className=&quot;flex justify-center px-8 py-12&quot;&gt;
+      &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
+        &lt;CardHeader&gt;
+          &lt;CardTitle&gt;Sign in&lt;/CardTitle&gt;
+        &lt;/CardHeader&gt;
+        &lt;CardContent&gt;
+          &lt;div className=&quot;grid gap-4&quot;&gt;
+            &lt;Field label=&quot;Email&quot;&gt;
+              &lt;Input type=&quot;email&quot; autoComplete=&quot;email&quot; placeholder=&quot;you@example.com&quot; /&gt;
+            &lt;/Field&gt;
+            &lt;Field label=&quot;Password&quot;&gt;
+              &lt;Input type=&quot;password&quot; autoComplete=&quot;current-password&quot; /&gt;
+            &lt;/Field&gt;
+            &lt;Button&gt;Sign in&lt;/Button&gt;
+          &lt;/div&gt;
+        &lt;/CardContent&gt;
+      &lt;/Card&gt;
+    &lt;/Region&gt;
+
+    &lt;SectionTitle&gt;Empty state&lt;/SectionTitle&gt;
+    &lt;Region label=&quot;st-backdrop around an EmptyState&quot; className=&quot;px-8 py-10&quot;&gt;
+      &lt;EmptyState
+        icon={Inbox}
+        title=&quot;No notes yet&quot;
+        description=&quot;Notes you write appear here.&quot;
+        action={&lt;Button&gt;New note&lt;/Button&gt;}
+      /&gt;
+    &lt;/Region&gt;
   &lt;/div&gt;
 );</code></pre>
               
@@ -2768,21 +2893,25 @@ src/docs/Backdrop.stories.tsx: (25:31)
     &lt;PageTitle&gt;Grain and second hue&lt;/PageTitle&gt;
     &lt;Lead&gt;
       The grain is its own axis: &lt;code&gt;--st-backdrop-grain&lt;/code&gt; sets its strength and 0 turns it
-      off. A second hue is passed with &lt;code&gt;--st-backdrop-accent-2&lt;/code&gt;. The contrast guarantee
-      holds while the color you pass has a lightness between ramp rungs 400 and 600.
+      off. One accent gives a one-hue mesh, because &lt;code&gt;--st-backdrop-accent-2&lt;/code&gt; follows
+      it; pass a second color for a second hue.
     &lt;/Lead&gt;
 
     &lt;div className=&quot;grid gap-6&quot;&gt;
       &lt;Region label=&quot;--st-backdrop-grain: 0&quot; style={{ &#39;--st-backdrop-grain&#39;: &#39;0&#39; }} /&gt;
       &lt;Region
         label=&quot;--st-backdrop-grain: 0.1 (the cap)&quot;
-        style={{ &#39;--st-backdrop-grain&#39;: &#39;0.1&#39;, &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39; }}
+        style={{ &#39;--st-backdrop-grain&#39;: &#39;0.1&#39; }}
       /&gt;
       &lt;Region
-        label=&quot;--st-backdrop-accent: oklch(0.64 0.1 12); --st-backdrop-accent-2: oklch(0.64 0.1 250)&quot;
+        label=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;
+        style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39; }}
+      /&gt;
+      &lt;Region
+        label=&quot;accent: var(--color-vermillion); accent-2: var(--color-indigo) (the pair is outside the contrast guarantee)&quot;
         style={{
-          &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39;,
-          &#39;--st-backdrop-accent-2&#39;: &#39;oklch(0.64 0.1 250)&#39;,
+          &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39;,
+          &#39;--st-backdrop-accent-2&#39;: &#39;var(--color-indigo)&#39;,
         }}
       /&gt;
     &lt;/div&gt;
@@ -2816,16 +2945,51 @@ src/docs/Backdrop.stories.tsx: (25:31)
     /&gt;
 
     &lt;SectionTitle&gt;Use&lt;/SectionTitle&gt;
+    &lt;Note&gt;HTML. A custom property can be passed inline:&lt;/Note&gt;
     &lt;CodeBlock&gt;{`&lt;section class=&quot;st-backdrop&quot; style=&quot;padding: 4rem 2rem&quot;&gt;
   &lt;h1&gt;Welcome&lt;/h1&gt;
   &lt;p&gt;Content paints above the mesh and the grain.&lt;/p&gt;
 &lt;/section&gt;
 
-/* second hue and a stronger grain */
-.hero {
-  --st-backdrop-accent-2: oklch(0.64 0.1 250);
-  --st-backdrop-grain: 0.1;
+&lt;section class=&quot;st-backdrop&quot;
+  style=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;&gt;
+  &lt;h2&gt;One vermillion hue&lt;/h2&gt;
+&lt;/section&gt;`}&lt;/CodeBlock&gt;
+    &lt;Note&gt;CSS. Or set the properties in a rule of your own:&lt;/Note&gt;
+    &lt;CodeBlock&gt;{`.hero {
+  --st-backdrop-accent: var(--color-vermillion);
+  --st-backdrop-accent-2: var(--color-indigo);
+  --st-backdrop-grain: 0.05;
 }`}&lt;/CodeBlock&gt;
+
+    &lt;SectionTitle&gt;Where to put it&lt;/SectionTitle&gt;
+    &lt;Note&gt;
+      Put &lt;code&gt;st-backdrop&lt;/code&gt; on an outer element, not on a scrolling one. The grain covers
+      the visible box only, so on an element with &lt;code&gt;overflow: auto&lt;/code&gt; or{&#39; &#39;}
+      &lt;code&gt;scroll&lt;/code&gt; it scrolls away with the content.
+    &lt;/Note&gt;
+
+    &lt;SectionTitle&gt;Contrast guarantee&lt;/SectionTitle&gt;
+    &lt;Note&gt;
+      Text in &lt;code&gt;--color-foreground&lt;/code&gt; and &lt;code&gt;--color-foreground-muted&lt;/code&gt; keeps AA
+      (4.5:1) at the lightest and the darkest point, with the grain at its cap, in light and dark,
+      in every theme, when the accent is one of these:
+    &lt;/Note&gt;
+    &lt;ul className=&quot;text-sm text-foreground-muted leading-relaxed pl-5 list-disc&quot;&gt;
+      &lt;li&gt;the default (left unset);&lt;/li&gt;
+      &lt;li&gt;
+        a color whose OKLCH lightness is between ramp rungs 400 and 600: L 0.56–0.74 on the
+        seasonal ramps, L 0.48–0.71 on the default ramp, so L 0.56–0.71 holds in every theme;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;code&gt;--color-vermillion&lt;/code&gt; alone, or &lt;code&gt;--color-indigo&lt;/code&gt; alone.
+      &lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;Note&gt;
+      Not guaranteed: vermillion and indigo together, any other text color (for example{&#39; &#39;}
+      &lt;code&gt;--color-foreground-subtle&lt;/code&gt;), or an overridden &lt;code&gt;--st-backdrop-base&lt;/code&gt; or{&#39; &#39;}
+      &lt;code&gt;--color-surface&lt;/code&gt;.
+    &lt;/Note&gt;
 
     &lt;SectionTitle&gt;What it does for you&lt;/SectionTitle&gt;
     &lt;ul className=&quot;text-sm text-foreground-muted leading-relaxed pl-5 list-disc&quot;&gt;
@@ -2837,11 +3001,6 @@ src/docs/Backdrop.stories.tsx: (25:31)
       &lt;li&gt;
         Follows light and dark, and the active Special, through the theme tokens; the mesh colors
         are low-percentage mixes of the accent into the base.
-      &lt;/li&gt;
-      &lt;li&gt;
-        Text contrast (AA) for &lt;code&gt;--color-foreground&lt;/code&gt; and{&#39; &#39;}
-        &lt;code&gt;--color-foreground-muted&lt;/code&gt; is checked at the lightest and the darkest point,
-        with the grain at its cap, for the default ramp and every seasonal theme in both modes.
       &lt;/li&gt;
       &lt;li&gt;
         Under &lt;code&gt;forced-colors&lt;/code&gt;, &lt;code&gt;prefers-contrast: more&lt;/code&gt;,{&#39; &#39;}
@@ -29278,13 +29437,19 @@ pnpm test:vrt     # playwright test --grep-invert a11y    → screenshots only`}
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Backdrop.stories.tsx: (6:0)
-&gt; 6 | const meta: Meta = {
-    | ^
+src/docs/Backdrop.stories.tsx: (12:0)
+&gt; 12 | const meta: Meta = {
+     | ^
 
 ./src/docs/Backdrop.stories.tsx:
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;
-import type { CSSProperties } from &#39;react&#39;
+import { Inbox } from &#39;lucide-react&#39;
+import type { CSSProperties, ReactNode } from &#39;react&#39;
+import { Button } from &#39;../components/lv1/Button&#39;
+import { Card, CardContent, CardHeader, CardTitle } from &#39;../components/lv1/Card&#39;
+import { Field } from &#39;../components/lv1/Field&#39;
+import { Input } from &#39;../components/lv1/Input&#39;
+import { EmptyState } from &#39;../components/lv2/EmptyState&#39;
 import &#39;../styles/backdrop.css&#39;
 import { CodeBlock, DocsTable, Lead, Note, PageTitle, SectionTitle } from &#39;./docs-ui&#39;
 
@@ -29311,22 +29476,22 @@ export const BACKDROP_TOKENS = [
   {
     name: &#39;--st-backdrop-base&#39;,
     default: &#39;var(--color-background)&#39;,
-    note: &#39;Flat color under the mesh. Also the single color shown when the gradient is off (forced colors, more contrast, reduced transparency, print).&#39;,
+    note: &#39;Flat color under the mesh. Also the single color shown when the gradient is off (forced colors, more contrast, reduced transparency, print). Text contrast is not guaranteed once you change it.&#39;,
   },
   {
     name: &#39;--st-backdrop-accent&#39;,
     default: &#39;var(--color-theme-500)&#39;,
-    note: &#39;The one hue of the mesh. It follows the active Special, so a seasonal theme tints the backdrop with no extra work.&#39;,
+    note: &#39;The one hue of the mesh. It follows the active Special, so a seasonal theme gives the backdrop a slight tint.&#39;,
   },
   {
     name: &#39;--st-backdrop-accent-2&#39;,
-    default: &#39;var(--color-theme-300)&#39;,
-    note: &#39;An optional second hue. The default is a lighter rung of the same ramp; pass any color for a second hue.&#39;,
+    default: &#39;var(--st-backdrop-accent, var(--color-theme-300))&#39;,
+    note: &#39;An optional second hue. It follows --st-backdrop-accent, so one accent gives a one-hue mesh. With neither set it is a lighter rung of the theme ramp.&#39;,
   },
   {
     name: &#39;--st-backdrop-grain&#39;,
     default: &#39;0.08&#39;,
-    note: &#39;Grain strength. 0 turns the grain off. Clamped to 0.1 so text contrast holds.&#39;,
+    note: &#39;Grain strength, a number. 0 turns it off. Mostly for turning it down: the cap, 0.1, looks almost like the default. Larger values are clamped, and a non-number such as 8% falls back to 0.08.&#39;,
   },
   {
     name: &#39;--st-backdrop-grain-size&#39;,
@@ -29338,21 +29503,29 @@ export const BACKDROP_TOKENS = [
 const RegionText = () =&gt; (
   &lt;div className=&quot;max-w-md&quot;&gt;
     &lt;h2 className=&quot;text-2xl font-semibold text-foreground m-0&quot;&gt;A quiet place to begin&lt;/h2&gt;
-    &lt;p className=&quot;mt-3 mb-0 text-base text-foreground&quot;&gt;
-      Primary text keeps AA contrast on the lightest and the darkest point of the region.
-    &lt;/p&gt;
+    &lt;p className=&quot;mt-3 mb-0 text-base text-foreground&quot;&gt;Body text sits directly on the backdrop.&lt;/p&gt;
     &lt;p className=&quot;mt-2 mb-0 text-sm text-foreground-muted&quot;&gt;
-      Muted text does too, in light and dark, with every seasonal theme.
+      Muted text carries the supporting detail.
     &lt;/p&gt;
   &lt;/div&gt;
 )
 
 type Vars = CSSProperties &amp; Record&lt;`--st-backdrop-${string}`, string&gt;
 
-const Region = ({ label, style }: { label: string; style?: Vars }) =&gt; (
+const Region = ({
+  label,
+  style,
+  className = &#39;p-8 min-h-60&#39;,
+  children = &lt;RegionText /&gt;,
+}: {
+  label: string
+  style?: Vars
+  className?: string
+  children?: ReactNode
+}) =&gt; (
   &lt;figure className=&quot;m-0&quot;&gt;
-    &lt;div className=&quot;st-backdrop rounded-2xl p-8 min-h-60&quot; style={style}&gt;
-      &lt;RegionText /&gt;
+    &lt;div className={`st-backdrop rounded-2xl ${className}`} style={style}&gt;
+      {children}
     &lt;/div&gt;
     &lt;figcaption className=&quot;mt-2 text-xs font-mono text-foreground-muted&quot;&gt;{label}&lt;/figcaption&gt;
   &lt;/figure&gt;
@@ -29367,27 +29540,58 @@ export const Mesh: Story = {
         &lt;code&gt;.st-backdrop&lt;/code&gt; is a decorative background for large regions — a hero, a sign-in
         screen, an empty area — and for docs and landing pages. It is a soft mesh gradient with a
         fine grain over it, made with CSS only: no image file, no script, no{&#39; &#39;}
-        &lt;code&gt;backdrop-filter&lt;/code&gt;. It is opt-in; no component uses it. Do not put it on the
-        surface of a Card or a Popover.
+        &lt;code&gt;backdrop-filter&lt;/code&gt;. It is opt-in; no component uses it. It is not the dimming
+        layer behind a Dialog. Do not put it on the surface of a Card or a Popover.
       &lt;/Lead&gt;
-
-      &lt;SectionTitle&gt;Mesh with the default hue&lt;/SectionTitle&gt;
       &lt;Note&gt;
         With no Special active, the ramp is the neutral alabaster scale, so the mesh is nearly
-        neutral. Switch the Theme toolbar to a season to see it take that hue.
+        neutral. Pick a season in the Season toolbar to see the examples take a faint tint of its
+        hue. In an app, set &lt;code&gt;data-theme&lt;/code&gt; on &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;.
       &lt;/Note&gt;
-      &lt;Region label=&quot;class=&#39;st-backdrop&#39;&quot; /&gt;
 
-      &lt;SectionTitle&gt;Tinted by the theme ramp&lt;/SectionTitle&gt;
-      &lt;Note&gt;
-        The accent is a rung of &lt;code&gt;--color-theme-*&lt;/code&gt;. Here the accent is set on the region
-        to stand in for a Special; in an app, set &lt;code&gt;data-theme&lt;/code&gt; on{&#39; &#39;}
-        &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;.
-      &lt;/Note&gt;
-      &lt;Region
-        label=&quot;--st-backdrop-accent: oklch(0.64 0.1 12)&quot;
-        style={{ &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39; }}
-      /&gt;
+      &lt;SectionTitle&gt;Hero&lt;/SectionTitle&gt;
+      &lt;Region label=&quot;class=&#39;st-backdrop&#39;&quot; className=&quot;px-8 py-16&quot;&gt;
+        &lt;div className=&quot;max-w-md&quot;&gt;
+          &lt;h2 className=&quot;text-3xl font-semibold text-foreground m-0&quot;&gt;Write it down, calmly&lt;/h2&gt;
+          &lt;p className=&quot;mt-3 mb-6 text-base text-foreground-muted&quot;&gt;
+            A notebook for the work that needs a second look.
+          &lt;/p&gt;
+          &lt;div className=&quot;flex gap-3&quot;&gt;
+            &lt;Button&gt;Start writing&lt;/Button&gt;
+            &lt;Button variant=&quot;secondary&quot;&gt;Read the guide&lt;/Button&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+      &lt;/Region&gt;
+
+      &lt;SectionTitle&gt;Sign-in screen&lt;/SectionTitle&gt;
+      &lt;Region label=&quot;st-backdrop behind a Card&quot; className=&quot;flex justify-center px-8 py-12&quot;&gt;
+        &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
+          &lt;CardHeader&gt;
+            &lt;CardTitle&gt;Sign in&lt;/CardTitle&gt;
+          &lt;/CardHeader&gt;
+          &lt;CardContent&gt;
+            &lt;div className=&quot;grid gap-4&quot;&gt;
+              &lt;Field label=&quot;Email&quot;&gt;
+                &lt;Input type=&quot;email&quot; autoComplete=&quot;email&quot; placeholder=&quot;you@example.com&quot; /&gt;
+              &lt;/Field&gt;
+              &lt;Field label=&quot;Password&quot;&gt;
+                &lt;Input type=&quot;password&quot; autoComplete=&quot;current-password&quot; /&gt;
+              &lt;/Field&gt;
+              &lt;Button&gt;Sign in&lt;/Button&gt;
+            &lt;/div&gt;
+          &lt;/CardContent&gt;
+        &lt;/Card&gt;
+      &lt;/Region&gt;
+
+      &lt;SectionTitle&gt;Empty state&lt;/SectionTitle&gt;
+      &lt;Region label=&quot;st-backdrop around an EmptyState&quot; className=&quot;px-8 py-10&quot;&gt;
+        &lt;EmptyState
+          icon={Inbox}
+          title=&quot;No notes yet&quot;
+          description=&quot;Notes you write appear here.&quot;
+          action={&lt;Button&gt;New note&lt;/Button&gt;}
+        /&gt;
+      &lt;/Region&gt;
     &lt;/div&gt;
   ),
 }
@@ -29399,21 +29603,25 @@ export const GrainAndSecondHue: Story = {
       &lt;PageTitle&gt;Grain and second hue&lt;/PageTitle&gt;
       &lt;Lead&gt;
         The grain is its own axis: &lt;code&gt;--st-backdrop-grain&lt;/code&gt; sets its strength and 0 turns it
-        off. A second hue is passed with &lt;code&gt;--st-backdrop-accent-2&lt;/code&gt;. The contrast guarantee
-        holds while the color you pass has a lightness between ramp rungs 400 and 600.
+        off. One accent gives a one-hue mesh, because &lt;code&gt;--st-backdrop-accent-2&lt;/code&gt; follows
+        it; pass a second color for a second hue.
       &lt;/Lead&gt;
 
       &lt;div className=&quot;grid gap-6&quot;&gt;
         &lt;Region label=&quot;--st-backdrop-grain: 0&quot; style={{ &#39;--st-backdrop-grain&#39;: &#39;0&#39; }} /&gt;
         &lt;Region
           label=&quot;--st-backdrop-grain: 0.1 (the cap)&quot;
-          style={{ &#39;--st-backdrop-grain&#39;: &#39;0.1&#39;, &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39; }}
+          style={{ &#39;--st-backdrop-grain&#39;: &#39;0.1&#39; }}
         /&gt;
         &lt;Region
-          label=&quot;--st-backdrop-accent: oklch(0.64 0.1 12); --st-backdrop-accent-2: oklch(0.64 0.1 250)&quot;
+          label=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;
+          style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39; }}
+        /&gt;
+        &lt;Region
+          label=&quot;accent: var(--color-vermillion); accent-2: var(--color-indigo) (the pair is outside the contrast guarantee)&quot;
           style={{
-            &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39;,
-            &#39;--st-backdrop-accent-2&#39;: &#39;oklch(0.64 0.1 250)&#39;,
+            &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39;,
+            &#39;--st-backdrop-accent-2&#39;: &#39;var(--color-indigo)&#39;,
           }}
         /&gt;
       &lt;/div&gt;
@@ -29442,16 +29650,51 @@ export const TokensAndUsage: Story = {
       /&gt;
 
       &lt;SectionTitle&gt;Use&lt;/SectionTitle&gt;
+      &lt;Note&gt;HTML. A custom property can be passed inline:&lt;/Note&gt;
       &lt;CodeBlock&gt;{`&lt;section class=&quot;st-backdrop&quot; style=&quot;padding: 4rem 2rem&quot;&gt;
   &lt;h1&gt;Welcome&lt;/h1&gt;
   &lt;p&gt;Content paints above the mesh and the grain.&lt;/p&gt;
 &lt;/section&gt;
 
-/* second hue and a stronger grain */
-.hero {
-  --st-backdrop-accent-2: oklch(0.64 0.1 250);
-  --st-backdrop-grain: 0.1;
+&lt;section class=&quot;st-backdrop&quot;
+  style=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;&gt;
+  &lt;h2&gt;One vermillion hue&lt;/h2&gt;
+&lt;/section&gt;`}&lt;/CodeBlock&gt;
+      &lt;Note&gt;CSS. Or set the properties in a rule of your own:&lt;/Note&gt;
+      &lt;CodeBlock&gt;{`.hero {
+  --st-backdrop-accent: var(--color-vermillion);
+  --st-backdrop-accent-2: var(--color-indigo);
+  --st-backdrop-grain: 0.05;
 }`}&lt;/CodeBlock&gt;
+
+      &lt;SectionTitle&gt;Where to put it&lt;/SectionTitle&gt;
+      &lt;Note&gt;
+        Put &lt;code&gt;st-backdrop&lt;/code&gt; on an outer element, not on a scrolling one. The grain covers
+        the visible box only, so on an element with &lt;code&gt;overflow: auto&lt;/code&gt; or{&#39; &#39;}
+        &lt;code&gt;scroll&lt;/code&gt; it scrolls away with the content.
+      &lt;/Note&gt;
+
+      &lt;SectionTitle&gt;Contrast guarantee&lt;/SectionTitle&gt;
+      &lt;Note&gt;
+        Text in &lt;code&gt;--color-foreground&lt;/code&gt; and &lt;code&gt;--color-foreground-muted&lt;/code&gt; keeps AA
+        (4.5:1) at the lightest and the darkest point, with the grain at its cap, in light and dark,
+        in every theme, when the accent is one of these:
+      &lt;/Note&gt;
+      &lt;ul className=&quot;text-sm text-foreground-muted leading-relaxed pl-5 list-disc&quot;&gt;
+        &lt;li&gt;the default (left unset);&lt;/li&gt;
+        &lt;li&gt;
+          a color whose OKLCH lightness is between ramp rungs 400 and 600: L 0.56–0.74 on the
+          seasonal ramps, L 0.48–0.71 on the default ramp, so L 0.56–0.71 holds in every theme;
+        &lt;/li&gt;
+        &lt;li&gt;
+          &lt;code&gt;--color-vermillion&lt;/code&gt; alone, or &lt;code&gt;--color-indigo&lt;/code&gt; alone.
+        &lt;/li&gt;
+      &lt;/ul&gt;
+      &lt;Note&gt;
+        Not guaranteed: vermillion and indigo together, any other text color (for example{&#39; &#39;}
+        &lt;code&gt;--color-foreground-subtle&lt;/code&gt;), or an overridden &lt;code&gt;--st-backdrop-base&lt;/code&gt; or{&#39; &#39;}
+        &lt;code&gt;--color-surface&lt;/code&gt;.
+      &lt;/Note&gt;
 
       &lt;SectionTitle&gt;What it does for you&lt;/SectionTitle&gt;
       &lt;ul className=&quot;text-sm text-foreground-muted leading-relaxed pl-5 list-disc&quot;&gt;
@@ -29463,11 +29706,6 @@ export const TokensAndUsage: Story = {
         &lt;li&gt;
           Follows light and dark, and the active Special, through the theme tokens; the mesh colors
           are low-percentage mixes of the accent into the base.
-        &lt;/li&gt;
-        &lt;li&gt;
-          Text contrast (AA) for &lt;code&gt;--color-foreground&lt;/code&gt; and{&#39; &#39;}
-          &lt;code&gt;--color-foreground-muted&lt;/code&gt; is checked at the lightest and the darkest point,
-          with the grain at its cap, for the default ramp and every seasonal theme in both modes.
         &lt;/li&gt;
         &lt;li&gt;
           Under &lt;code&gt;forced-colors&lt;/code&gt;, &lt;code&gt;prefers-contrast: more&lt;/code&gt;,{&#39; &#39;}
@@ -29508,8 +29746,8 @@ export const TokensAndUsage: Story = {
               
               
               <pre><code>Expected story to be csf factory, function or an object expression
-src/docs/Backdrop.stories.tsx: (25:31)
-&gt; 25 | export const BACKDROP_TOKENS = [
+src/docs/Backdrop.stories.tsx: (31:31)
+&gt; 31 | export const BACKDROP_TOKENS = [
      |                                ^</code></pre>
             </div>
           
@@ -29518,7 +29756,22 @@ src/docs/Backdrop.stories.tsx: (25:31)
                 <div class="row">
                   <span class="ex-name">Imports</span>
                 </div>
-                <pre><code>import { CodeBlock, DocsTable, Lead, Note, PageTitle, SectionTitle } from '@yasmro/schatten';</code></pre>
+                <pre><code>import {
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CodeBlock,
+  DocsTable,
+  EmptyState,
+  Field,
+  Input,
+  Lead,
+  Note,
+  PageTitle,
+  SectionTitle,
+} from '@yasmro/schatten';</code></pre>
               </div>
           
           
@@ -29536,27 +29789,58 @@ src/docs/Backdrop.stories.tsx: (25:31)
       &lt;code&gt;.st-backdrop&lt;/code&gt; is a decorative background for large regions — a hero, a sign-in
       screen, an empty area — and for docs and landing pages. It is a soft mesh gradient with a
       fine grain over it, made with CSS only: no image file, no script, no{&#39; &#39;}
-      &lt;code&gt;backdrop-filter&lt;/code&gt;. It is opt-in; no component uses it. Do not put it on the
-      surface of a Card or a Popover.
+      &lt;code&gt;backdrop-filter&lt;/code&gt;. It is opt-in; no component uses it. It is not the dimming
+      layer behind a Dialog. Do not put it on the surface of a Card or a Popover.
     &lt;/Lead&gt;
-
-    &lt;SectionTitle&gt;Mesh with the default hue&lt;/SectionTitle&gt;
     &lt;Note&gt;
       With no Special active, the ramp is the neutral alabaster scale, so the mesh is nearly
-      neutral. Switch the Theme toolbar to a season to see it take that hue.
+      neutral. Pick a season in the Season toolbar to see the examples take a faint tint of its
+      hue. In an app, set &lt;code&gt;data-theme&lt;/code&gt; on &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;.
     &lt;/Note&gt;
-    &lt;Region label=&quot;class=&#39;st-backdrop&#39;&quot; /&gt;
 
-    &lt;SectionTitle&gt;Tinted by the theme ramp&lt;/SectionTitle&gt;
-    &lt;Note&gt;
-      The accent is a rung of &lt;code&gt;--color-theme-*&lt;/code&gt;. Here the accent is set on the region
-      to stand in for a Special; in an app, set &lt;code&gt;data-theme&lt;/code&gt; on{&#39; &#39;}
-      &lt;code&gt;&amp;lt;html&amp;gt;&lt;/code&gt;.
-    &lt;/Note&gt;
-    &lt;Region
-      label=&quot;--st-backdrop-accent: oklch(0.64 0.1 12)&quot;
-      style={{ &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39; }}
-    /&gt;
+    &lt;SectionTitle&gt;Hero&lt;/SectionTitle&gt;
+    &lt;Region label=&quot;class=&#39;st-backdrop&#39;&quot; className=&quot;px-8 py-16&quot;&gt;
+      &lt;div className=&quot;max-w-md&quot;&gt;
+        &lt;h2 className=&quot;text-3xl font-semibold text-foreground m-0&quot;&gt;Write it down, calmly&lt;/h2&gt;
+        &lt;p className=&quot;mt-3 mb-6 text-base text-foreground-muted&quot;&gt;
+          A notebook for the work that needs a second look.
+        &lt;/p&gt;
+        &lt;div className=&quot;flex gap-3&quot;&gt;
+          &lt;Button&gt;Start writing&lt;/Button&gt;
+          &lt;Button variant=&quot;secondary&quot;&gt;Read the guide&lt;/Button&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/Region&gt;
+
+    &lt;SectionTitle&gt;Sign-in screen&lt;/SectionTitle&gt;
+    &lt;Region label=&quot;st-backdrop behind a Card&quot; className=&quot;flex justify-center px-8 py-12&quot;&gt;
+      &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
+        &lt;CardHeader&gt;
+          &lt;CardTitle&gt;Sign in&lt;/CardTitle&gt;
+        &lt;/CardHeader&gt;
+        &lt;CardContent&gt;
+          &lt;div className=&quot;grid gap-4&quot;&gt;
+            &lt;Field label=&quot;Email&quot;&gt;
+              &lt;Input type=&quot;email&quot; autoComplete=&quot;email&quot; placeholder=&quot;you@example.com&quot; /&gt;
+            &lt;/Field&gt;
+            &lt;Field label=&quot;Password&quot;&gt;
+              &lt;Input type=&quot;password&quot; autoComplete=&quot;current-password&quot; /&gt;
+            &lt;/Field&gt;
+            &lt;Button&gt;Sign in&lt;/Button&gt;
+          &lt;/div&gt;
+        &lt;/CardContent&gt;
+      &lt;/Card&gt;
+    &lt;/Region&gt;
+
+    &lt;SectionTitle&gt;Empty state&lt;/SectionTitle&gt;
+    &lt;Region label=&quot;st-backdrop around an EmptyState&quot; className=&quot;px-8 py-10&quot;&gt;
+      &lt;EmptyState
+        icon={Inbox}
+        title=&quot;No notes yet&quot;
+        description=&quot;Notes you write appear here.&quot;
+        action={&lt;Button&gt;New note&lt;/Button&gt;}
+      /&gt;
+    &lt;/Region&gt;
   &lt;/div&gt;
 );</code></pre>
               
@@ -29573,21 +29857,25 @@ src/docs/Backdrop.stories.tsx: (25:31)
     &lt;PageTitle&gt;Grain and second hue&lt;/PageTitle&gt;
     &lt;Lead&gt;
       The grain is its own axis: &lt;code&gt;--st-backdrop-grain&lt;/code&gt; sets its strength and 0 turns it
-      off. A second hue is passed with &lt;code&gt;--st-backdrop-accent-2&lt;/code&gt;. The contrast guarantee
-      holds while the color you pass has a lightness between ramp rungs 400 and 600.
+      off. One accent gives a one-hue mesh, because &lt;code&gt;--st-backdrop-accent-2&lt;/code&gt; follows
+      it; pass a second color for a second hue.
     &lt;/Lead&gt;
 
     &lt;div className=&quot;grid gap-6&quot;&gt;
       &lt;Region label=&quot;--st-backdrop-grain: 0&quot; style={{ &#39;--st-backdrop-grain&#39;: &#39;0&#39; }} /&gt;
       &lt;Region
         label=&quot;--st-backdrop-grain: 0.1 (the cap)&quot;
-        style={{ &#39;--st-backdrop-grain&#39;: &#39;0.1&#39;, &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39; }}
+        style={{ &#39;--st-backdrop-grain&#39;: &#39;0.1&#39; }}
       /&gt;
       &lt;Region
-        label=&quot;--st-backdrop-accent: oklch(0.64 0.1 12); --st-backdrop-accent-2: oklch(0.64 0.1 250)&quot;
+        label=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;
+        style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39; }}
+      /&gt;
+      &lt;Region
+        label=&quot;accent: var(--color-vermillion); accent-2: var(--color-indigo) (the pair is outside the contrast guarantee)&quot;
         style={{
-          &#39;--st-backdrop-accent&#39;: &#39;oklch(0.64 0.1 12)&#39;,
-          &#39;--st-backdrop-accent-2&#39;: &#39;oklch(0.64 0.1 250)&#39;,
+          &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39;,
+          &#39;--st-backdrop-accent-2&#39;: &#39;var(--color-indigo)&#39;,
         }}
       /&gt;
     &lt;/div&gt;
@@ -29621,16 +29909,51 @@ src/docs/Backdrop.stories.tsx: (25:31)
     /&gt;
 
     &lt;SectionTitle&gt;Use&lt;/SectionTitle&gt;
+    &lt;Note&gt;HTML. A custom property can be passed inline:&lt;/Note&gt;
     &lt;CodeBlock&gt;{`&lt;section class=&quot;st-backdrop&quot; style=&quot;padding: 4rem 2rem&quot;&gt;
   &lt;h1&gt;Welcome&lt;/h1&gt;
   &lt;p&gt;Content paints above the mesh and the grain.&lt;/p&gt;
 &lt;/section&gt;
 
-/* second hue and a stronger grain */
-.hero {
-  --st-backdrop-accent-2: oklch(0.64 0.1 250);
-  --st-backdrop-grain: 0.1;
+&lt;section class=&quot;st-backdrop&quot;
+  style=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;&gt;
+  &lt;h2&gt;One vermillion hue&lt;/h2&gt;
+&lt;/section&gt;`}&lt;/CodeBlock&gt;
+    &lt;Note&gt;CSS. Or set the properties in a rule of your own:&lt;/Note&gt;
+    &lt;CodeBlock&gt;{`.hero {
+  --st-backdrop-accent: var(--color-vermillion);
+  --st-backdrop-accent-2: var(--color-indigo);
+  --st-backdrop-grain: 0.05;
 }`}&lt;/CodeBlock&gt;
+
+    &lt;SectionTitle&gt;Where to put it&lt;/SectionTitle&gt;
+    &lt;Note&gt;
+      Put &lt;code&gt;st-backdrop&lt;/code&gt; on an outer element, not on a scrolling one. The grain covers
+      the visible box only, so on an element with &lt;code&gt;overflow: auto&lt;/code&gt; or{&#39; &#39;}
+      &lt;code&gt;scroll&lt;/code&gt; it scrolls away with the content.
+    &lt;/Note&gt;
+
+    &lt;SectionTitle&gt;Contrast guarantee&lt;/SectionTitle&gt;
+    &lt;Note&gt;
+      Text in &lt;code&gt;--color-foreground&lt;/code&gt; and &lt;code&gt;--color-foreground-muted&lt;/code&gt; keeps AA
+      (4.5:1) at the lightest and the darkest point, with the grain at its cap, in light and dark,
+      in every theme, when the accent is one of these:
+    &lt;/Note&gt;
+    &lt;ul className=&quot;text-sm text-foreground-muted leading-relaxed pl-5 list-disc&quot;&gt;
+      &lt;li&gt;the default (left unset);&lt;/li&gt;
+      &lt;li&gt;
+        a color whose OKLCH lightness is between ramp rungs 400 and 600: L 0.56–0.74 on the
+        seasonal ramps, L 0.48–0.71 on the default ramp, so L 0.56–0.71 holds in every theme;
+      &lt;/li&gt;
+      &lt;li&gt;
+        &lt;code&gt;--color-vermillion&lt;/code&gt; alone, or &lt;code&gt;--color-indigo&lt;/code&gt; alone.
+      &lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;Note&gt;
+      Not guaranteed: vermillion and indigo together, any other text color (for example{&#39; &#39;}
+      &lt;code&gt;--color-foreground-subtle&lt;/code&gt;), or an overridden &lt;code&gt;--st-backdrop-base&lt;/code&gt; or{&#39; &#39;}
+      &lt;code&gt;--color-surface&lt;/code&gt;.
+    &lt;/Note&gt;
 
     &lt;SectionTitle&gt;What it does for you&lt;/SectionTitle&gt;
     &lt;ul className=&quot;text-sm text-foreground-muted leading-relaxed pl-5 list-disc&quot;&gt;
@@ -29642,11 +29965,6 @@ src/docs/Backdrop.stories.tsx: (25:31)
       &lt;li&gt;
         Follows light and dark, and the active Special, through the theme tokens; the mesh colors
         are low-percentage mixes of the accent into the base.
-      &lt;/li&gt;
-      &lt;li&gt;
-        Text contrast (AA) for &lt;code&gt;--color-foreground&lt;/code&gt; and{&#39; &#39;}
-        &lt;code&gt;--color-foreground-muted&lt;/code&gt; is checked at the lightest and the darkest point,
-        with the grain at its cap, for the default ramp and every seasonal theme in both modes.
       &lt;/li&gt;
       &lt;li&gt;
         Under &lt;code&gt;forced-colors&lt;/code&gt;, &lt;code&gt;prefers-contrast: more&lt;/code&gt;,{&#39; &#39;}

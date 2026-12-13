@@ -253,6 +253,84 @@ describe('Field', () => {
     })
   })
 
+  describe('optional convention: required on the control', () => {
+    it('announces a required Input inside <Field optionalLabel> without showing the *', () => {
+      render(
+        <>
+          <Field label="Name">
+            <Input required />
+          </Field>
+          <Field label="Phone" optionalLabel="任意">
+            <Input />
+          </Field>
+        </>,
+      )
+      expect(screen.getByRole('textbox', { name: 'Name' })).toBeRequired()
+      expect(screen.queryByText('*')).not.toBeInTheDocument()
+      expect(screen.getByRole('textbox', { name: 'Phone' })).not.toBeRequired()
+      expect(screen.getByText('任意')).toBeInTheDocument()
+    })
+
+    it('announces a required Select trigger', () => {
+      render(
+        <>
+          <Field label="Fruit">
+            <Select required>
+              <SelectTrigger>
+                <SelectValue placeholder="Choose" />
+              </SelectTrigger>
+            </Select>
+          </Field>
+          <Field label="Color" optionalLabel="任意">
+            <Select>
+              <SelectTrigger>
+                <SelectValue placeholder="Choose" />
+              </SelectTrigger>
+            </Select>
+          </Field>
+        </>,
+      )
+      expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveAttribute(
+        'aria-required',
+        'true',
+      )
+      expect(screen.getByRole('combobox', { name: 'Color' })).not.toHaveAttribute('aria-required')
+    })
+
+    it('announces a required Checkbox', () => {
+      render(
+        <>
+          <Field label="Agree">
+            <Checkbox required />
+          </Field>
+          <Field label="News" optionalLabel="任意">
+            <Checkbox />
+          </Field>
+        </>,
+      )
+      expect(screen.getByRole('checkbox', { name: 'Agree' })).toHaveAttribute(
+        'aria-required',
+        'true',
+      )
+      expect(screen.getByRole('checkbox', { name: 'News' })).not.toHaveAttribute('aria-required')
+    })
+
+    it('gets native validation from the control, which Field required never enables', () => {
+      render(
+        <>
+          <Field label="Direct">
+            <Input required />
+          </Field>
+          <Field label="Via Field" required>
+            <Input />
+          </Field>
+        </>,
+      )
+      expect(screen.getByRole('textbox', { name: 'Direct' })).toHaveAttribute('required')
+      expect(screen.getByRole('textbox', { name: 'Via Field*' })).not.toHaveAttribute('required')
+    })
+  })
+
   describe('FieldContext', () => {
     it('provides id to children via context', () => {
       render(

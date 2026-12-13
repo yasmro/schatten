@@ -37,6 +37,22 @@ const meta: Meta<typeof Field> = {
         type: { summary: 'ReactNode' },
       },
     },
+    requiredLabel: {
+      description:
+        'Wording shown as a badge when the field is required. The * is shown when it is not given. An empty string counts as not given.',
+      control: 'text',
+      table: {
+        type: { summary: 'ReactNode' },
+      },
+    },
+    optionalLabel: {
+      description:
+        'Wording shown as a badge when the field is not required. An empty string shows nothing.',
+      control: 'text',
+      table: {
+        type: { summary: 'ReactNode' },
+      },
+    },
     tooltip: {
       description: 'Tooltip content displayed on hover of info icon next to label.',
       control: 'text',
@@ -361,6 +377,31 @@ export const RequiredBadge: Story = {
         requiredLabel="Required"
       >
         <Input type="email" defaultValue="invalid-email" />
+      </Field>
+    </div>
+  ),
+}
+
+export const OptionalConvention: Story = {
+  name: 'Optional Convention',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'When most fields are required, mark the optional ones. Put `required` on the control itself (not on `Field`, which would show the `*`): it sets `aria-required` and native validation. Only the optional field gets `optionalLabel`.',
+      },
+    },
+  },
+  render: () => (
+    <div className="flex flex-col gap-8 w-96">
+      <Field label="Name">
+        <Input required placeholder="required on the control" />
+      </Field>
+      <Field label="Email">
+        <Input required type="email" placeholder="required on the control" />
+      </Field>
+      <Field label="Phone" optionalLabel="Optional">
+        <Input type="tel" placeholder="optional (neutral)" />
       </Field>
     </div>
   ),

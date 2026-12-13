@@ -156,7 +156,17 @@ both.
   `<label>` and is not hidden, so it is part of the name ("Email*"), as before.
   Assistive technology learns that a field is required from `aria-required`
   ([above](#required-propagation-via-aria-required-announce-only)). An optional
-  field announces nothing extra.
+  field announces nothing extra of its own; in the optional convention, the
+  required fields are announced through the control's own `required` (next item).
+- **In the optional convention, put `required` on the control, not on `Field`.**
+  `Field`'s `required` shows the `*`, which the optional convention does not want
+  on the required fields. Without it the control gets no `aria-required` from the
+  Field, and "required" would not reach assistive technology. Set `required`
+  directly on the control instead (`<Input required>`, `<Select required>`,
+  `<Checkbox required>`). That sets `aria-required` (Radix controls set their
+  equivalent) **and** turns on native validation. The two differ: `Field`'s
+  `required` is announce-only and never enables validation, while the control's own
+  `required` does both. The optional fields carry only `optionalLabel`.
 - **`DateCalendar` / `DateRangeCalendar` cannot carry `aria-required`.** Their
   root is `role="group"` and their table is `role="grid"`, and ARIA does not
   allow `aria-required` on either. The `*` is part of the group's name through the

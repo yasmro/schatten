@@ -10,6 +10,7 @@ const stories = [
   'required',
   'required-badge',
   'required-and-optional-badges',
+  'optional-convention',
   'error-state',
   'disabled',
   'label-usage-patterns',

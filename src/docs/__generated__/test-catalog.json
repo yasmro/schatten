@@ -5072,6 +5072,26 @@
       },
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optional convention: required on the control",
+        "title": "announces a required Input inside <Field optionalLabel> without showing the *"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optional convention: required on the control",
+        "title": "announces a required Select trigger"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optional convention: required on the control",
+        "title": "announces a required Checkbox"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optional convention: required on the control",
+        "title": "gets native validation from the control, which Field required never enables"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "FieldContext",
         "title": "provides id to children via context"
       },
@@ -5333,6 +5353,18 @@
       {
         "file": "src/components/lv1/Field/Field.vrt.spec.ts",
         "story": "required-and-optional-badges",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Field/Field.vrt.spec.ts",
+        "story": "optional-convention",
         "screenshot": [
           "light",
           "dark"

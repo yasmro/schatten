@@ -4,6 +4,7 @@ import { FieldContext, type FieldContextValue } from '../../../contexts/field'
 import { useFieldSetContext } from '../../../contexts/fieldset'
 import { cn } from '../../../lib/utils'
 import { fieldVariants } from '../../../variants/field'
+import { Badge } from '../Badge/Badge'
 import { Tooltip, TooltipContent, TooltipTrigger } from '../Tooltip/Tooltip'
 import './Field.css'
 
@@ -26,6 +27,26 @@ export interface FieldProps {
    * @default false
    */
   required?: boolean
+  /**
+   * Replaces the `*` with a red (`error`) Badge in the label row when `required` is true
+   * (e.g. `"必須"` / `"Required"`). Without it, or with an empty string, the `*`
+   * is shown as before. Text only: widening to `ReactNode` later (for example to
+   * emphasise part of the wording) is backward compatible.
+   * Visual only: the badge is `aria-hidden`, because the control already
+   * announces "required" through `aria-required`.
+   * Where `Field` does not wire `aria-required` (`DateCalendar` /
+   * `DateRangeCalendar`, or a custom control), swapping the `*` for the badge
+   * leaves "required" out of the name; pass the wording with `aria-describedby`.
+   */
+  requiredLabel?: string
+  /**
+   * Shows a neutral Badge in the label row (e.g. `"任意"` / `"Optional"`) when
+   * `required` is false. Nothing is shown when it is missing or an empty string.
+   * Text only, like `requiredLabel`. Ignored when `required` is true: only the required
+   * indicator (`requiredLabel` or `*`) is shown, never both. Visual only: the
+   * badge is `aria-hidden`.
+   */
+  optionalLabel?: string
   /**
    * Disable the field. Propagates to child components via context.
    * @default false
@@ -53,6 +74,8 @@ export function Field({
   error,
   isError: isErrorProp,
   required = false,
+  requiredLabel,
+  optionalLabel,
   disabled = false,
   flexGrow,
   flexShrink,
@@ -90,6 +113,11 @@ export function Field({
     }
   })
 
+  // `''` counts as not given: an empty `requiredLabel` falls back to the `*`,
+  // and an empty `optionalLabel` shows nothing.
+  const showRequiredBadge = required && !!requiredLabel
+  const showOptionalBadge = !required && !!optionalLabel
+
   const hasLabel = !!label
   const contextValue = useMemo<FieldContextValue>(
     () => ({
@@ -123,8 +151,25 @@ export function Field({
              * or Switch with no own label — see field-context-guideline. */}
             <label id={labelId} htmlFor={id} className="st-field__label">
               {label}
-              {required && <span className="st-field__required-marker">*</span>}
+              {required && !showRequiredBadge && (
+                <span className="st-field__required-marker">*</span>
+              )}
             </label>
+            {showRequiredBadge && (
+              <Badge
+                variant="error"
+                size="sm"
+                className="st-field__required-badge"
+                aria-hidden="true"
+              >
+                {requiredLabel}
+              </Badge>
+            )}
+            {showOptionalBadge && (
+              <Badge size="sm" className="st-field__optional-badge" aria-hidden="true">
+                {optionalLabel}
+              </Badge>
+            )}
             {tooltip && (
               <Tooltip>
                 <TooltipTrigger>

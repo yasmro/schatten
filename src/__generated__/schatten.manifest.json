@@ -148,6 +148,8 @@
     "st-field__info",
     "st-field__label",
     "st-field__label-row",
+    "st-field__optional-badge",
+    "st-field__required-badge",
     "st-field__required-marker",
     "st-fieldset",
     "st-fieldset__children",

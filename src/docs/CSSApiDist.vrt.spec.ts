@@ -254,10 +254,17 @@ function isolateSection(slug: string): string {
   return match[0]
 }
 
+// Per-component files that style an lv1 they sit on, and so need that lv1's
+// file next to them. Field's badges are `.st-badge`s: a consumer of
+// `css/field` alone also imports `css/badge` (see Field.css, README).
+const REQUIRES_CSS: Readonly<Record<string, readonly string[]>> = { field: ['badge'] }
+
 for (const { slug } of PER_COMPONENT) {
   for (const theme of themes) {
     test(`CSS API dist / css/${slug}.css / ${theme}`, async ({ page }) => {
-      const componentCss = readCss(resolve(DIST_CSS_DIR, `${slug}.css`))
+      const componentCss = [slug, ...(REQUIRES_CSS[slug] ?? [])]
+        .map((name) => readCss(resolve(DIST_CSS_DIR, `${name}.css`)))
+        .join('\n')
       // Tokens + default theme have to be layered in because the
       // per-component file ships only the `.st-*` rules. This is the
       // realistic consumer setup — they `@import` tokens once and

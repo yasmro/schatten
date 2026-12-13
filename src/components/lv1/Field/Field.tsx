@@ -29,22 +29,24 @@ export interface FieldProps {
   required?: boolean
   /**
    * Replaces the `*` with a red (`error`) Badge in the label row when `required` is true
-   * (e.g. `"必須"` / `"Required"`). Without it, or with an empty value
-   * (`''` / `null` / `false`), the `*` is shown as before.
+   * (e.g. `"必須"` / `"Required"`). Without it, or with an empty string, the `*`
+   * is shown as before. Text only: widening to `ReactNode` later (for example to
+   * emphasise part of the wording) is backward compatible.
    * Visual only: the badge is `aria-hidden`, because the control already
    * announces "required" through `aria-required`.
    * Where `Field` does not wire `aria-required` (`DateCalendar` /
    * `DateRangeCalendar`, or a custom control), swapping the `*` for the badge
    * leaves "required" out of the name; pass the wording with `aria-describedby`.
    */
-  requiredLabel?: ReactNode
+  requiredLabel?: string
   /**
    * Shows a neutral Badge in the label row (e.g. `"任意"` / `"Optional"`) when
-   * `required` is false. Ignored when `required` is true: only the required
+   * `required` is false. Nothing is shown when it is missing or an empty string.
+   * Text only, like `requiredLabel`. Ignored when `required` is true: only the required
    * indicator (`requiredLabel` or `*`) is shown, never both. Visual only: the
    * badge is `aria-hidden`.
    */
-  optionalLabel?: ReactNode
+  optionalLabel?: string
   /**
    * Disable the field. Propagates to child components via context.
    * @default false
@@ -111,13 +113,10 @@ export function Field({
     }
   })
 
-  // A badge label counts only when it renders something: `0` is a real label,
-  // while `''`, `null`, `undefined` and `false` are "not given". An empty
-  // `requiredLabel` therefore falls back to the `*`, and an empty
-  // `optionalLabel` shows nothing.
-  const hasBadgeLabel = (node: ReactNode) => node != null && node !== false && node !== ''
-  const showRequiredBadge = required && hasBadgeLabel(requiredLabel)
-  const showOptionalBadge = !required && hasBadgeLabel(optionalLabel)
+  // `''` counts as not given: an empty `requiredLabel` falls back to the `*`,
+  // and an empty `optionalLabel` shows nothing.
+  const showRequiredBadge = required && !!requiredLabel
+  const showOptionalBadge = !required && !!optionalLabel
 
   const hasLabel = !!label
   const contextValue = useMemo<FieldContextValue>(

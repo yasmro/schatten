@@ -115,39 +115,27 @@ describe('Field', () => {
       )
     })
 
-    it('accepts a ReactNode requiredLabel', () => {
+    it('shows the requiredLabel text in the badge and drops the *', () => {
       render(
-        <Field label="Email" required requiredLabel={<em data-testid="rich">必須</em>}>
+        <Field label="Email" required requiredLabel="Required">
           <input />
         </Field>,
       )
-      expect(screen.getByTestId('rich').closest('.st-badge')).toHaveAttribute('aria-hidden', 'true')
+      expect(screen.getByText('Required').closest('.st-badge')).toHaveAttribute(
+        'aria-hidden',
+        'true',
+      )
       expect(screen.queryByText('*')).not.toBeInTheDocument()
     })
 
-    it('falls back to * when requiredLabel is empty', () => {
-      const { rerender } = render(
+    it('falls back to * when requiredLabel is an empty string', () => {
+      render(
         <Field label="Email" required requiredLabel="">
           <input />
         </Field>,
       )
       expect(screen.getByText('*')).toBeInTheDocument()
       expect(document.querySelector('.st-badge')).toBeNull()
-      rerender(
-        <Field label="Email" required requiredLabel={false}>
-          <input />
-        </Field>,
-      )
-      expect(screen.getByText('*')).toBeInTheDocument()
-    })
-
-    it('renders 0 as a badge label, not as bare text', () => {
-      render(
-        <Field label="Email" required requiredLabel={0}>
-          <input />
-        </Field>,
-      )
-      expect(screen.getByText('0')).toHaveClass('st-badge')
     })
 
     it('shows nothing when requiredLabel is given without required', () => {
@@ -218,13 +206,13 @@ describe('Field', () => {
       expect(screen.getByText('任意').closest('label')).toBeNull()
     })
 
-    it('accepts a ReactNode optionalLabel and shows nothing when it is empty', () => {
+    it('shows the optionalLabel text and nothing when it is an empty string', () => {
       const { rerender } = render(
-        <Field label="Email" optionalLabel={<em data-testid="rich">任意</em>}>
+        <Field label="Email" optionalLabel="Optional">
           <input />
         </Field>,
       )
-      expect(screen.getByTestId('rich').closest('.st-badge')).toHaveClass('st-badge--neutral')
+      expect(screen.getByText('Optional')).toHaveClass('st-badge--neutral')
       rerender(
         <Field label="Email" optionalLabel="">
           <input />

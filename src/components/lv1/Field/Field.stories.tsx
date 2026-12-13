@@ -39,18 +39,18 @@ const meta: Meta<typeof Field> = {
     },
     requiredLabel: {
       description:
-        'Wording shown as a badge when the field is required. The * is shown when it is not given. An empty string counts as not given.',
+        'Wording shown as a badge when the field is required. The * is shown when it is not given. An empty string counts as not given. Text only.',
       control: 'text',
       table: {
-        type: { summary: 'ReactNode' },
+        type: { summary: 'string' },
       },
     },
     optionalLabel: {
       description:
-        'Wording shown as a badge when the field is not required. An empty string shows nothing.',
+        'Wording shown as a badge when the field is not required. An empty string shows nothing. Text only.',
       control: 'text',
       table: {
-        type: { summary: 'ReactNode' },
+        type: { summary: 'string' },
       },
     },
     tooltip: {

@@ -5013,17 +5013,12 @@
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "requiredLabel",
-        "title": "accepts a ReactNode requiredLabel"
+        "title": "shows the requiredLabel text in the badge and drops the *"
       },
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "requiredLabel",
-        "title": "falls back to * when requiredLabel is empty"
-      },
-      {
-        "file": "src/components/lv1/Field/Field.test.tsx",
-        "group": "requiredLabel",
-        "title": "renders 0 as a badge label, not as bare text"
+        "title": "falls back to * when requiredLabel is an empty string"
       },
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
@@ -5058,7 +5053,7 @@
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "optionalLabel",
-        "title": "accepts a ReactNode optionalLabel and shows nothing when it is empty"
+        "title": "shows the optionalLabel text and nothing when it is an empty string"
       },
       {
         "file": "src/components/lv1/Field/Field.test.tsx",

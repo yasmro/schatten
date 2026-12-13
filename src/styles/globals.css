@@ -3,7 +3,7 @@
  *
  * Stories use Tailwind utilities (`flex` / `gap-4` / `bg-surface` / …) as
  * layout scaffolding, so this entry imports Tailwind plus the `@theme`
- * registrations in `core/tokens/base.css` / `themes/default/fonts.css`.
+ * registrations in `core/tokens/base.css` and the default theme's font stacks.
  * None of this ships: the published `dist/schatten.css` is built from the
  * Tailwind-free twin `src/styles/entry.css` (lightningcss — see
  * scripts/build-css.mjs). Keep the two entries' body reset in sync:

@@ -234,7 +234,10 @@ export function generateDesignMd() {
   const spacingTokens = collectVars(read('src/core/tokens/spacing.css'), rootRule)
   const typographyTokens = collectVars(read('src/core/tokens/typography.css'), rootRule)
   const animationTokens = collectVars(read('src/core/tokens/animation.css'), rootRule)
-  const fonts = collectVars(read('src/themes/default/fonts.css'), (n) => n.type === 'atrule' && n.name === 'theme')
+  const fonts = collectVars(
+    read('src/themes/default/fonts.css'),
+    (n) => n.type === 'rule' && n.selectors.includes(':root'),
+  )
 
   const scope = new Map([
     ...primitives,

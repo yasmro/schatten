@@ -12,13 +12,18 @@
  * Scope: large regions (hero, sign-in screen, empty area) and docs / LP
  * decoration. Not for the surface of a Card / Popover (brand-concept §3.4).
  *
+ * Put it on an outer element, not on a scrolling container: the grain layer
+ * covers the element's visible box only, so on an element with
+ * `overflow: auto` / `scroll` the grain scrolls away with the content.
+ *
  * Published surface: the block class `.st-backdrop` and the custom
  * properties below. There are no modifiers and no `__*` sub-elements.
  *
  *   --st-backdrop-base       flat color under the mesh   (default --color-background)
  *   --st-backdrop-accent     the one hue of the mesh     (default --color-theme-500)
- *   --st-backdrop-accent-2   an optional second hue      (default --color-theme-300,
- *                            i.e. a lighter rung of the same ramp)
+ *   --st-backdrop-accent-2   an optional second hue      (default: follows
+ *                            --st-backdrop-accent; when that is unset too,
+ *                            --color-theme-300, a lighter rung of the same ramp)
  *   --st-backdrop-grain      grain strength, 0 = off     (default 0.08, capped at 0.1)
  *   --st-backdrop-grain-size tile edge of the grain      (default 240px)
  *
@@ -28,17 +33,28 @@
  *
  * Color: every mesh layer is a low-percentage `color-mix` of an accent into
  * the base, so the lightest and the darkest point of the region stay inside a
- * known band in light and dark mode and in every Special. Text contrast (AA)
- * for `--color-foreground` and `--color-foreground-muted` at both extremes is
- * pinned by `backdrop.contrast.test.ts`, which parses the `--schatten-backdrop-c*`
- * declarations here. Change a percentage and that test re-checks the band.
- * An `--st-backdrop-accent*` from outside the theme ramp is guaranteed only
- * while its lightness lies between ramp rungs 400 and 600.
+ * known band in light and dark mode and in every Special. Text contrast is
+ * pinned by `backdrop.contrast.test.ts`, which reads the layers here. Change a
+ * percentage and that test re-checks the band.
+ *
+ * What is guaranteed (AA 4.5:1, default base and surface):
+ *   - text in `--color-foreground` and `--color-foreground-muted`;
+ *   - accent left at its default, in every Special;
+ *   - an `--st-backdrop-accent*` whose OKLCH lightness is between ramp rungs
+ *     400 and 600: L 0.56–0.74 on the seasonal ramps, L 0.48–0.71 on the
+ *     default ramp, so L 0.56–0.71 holds in every theme;
+ *   - `--color-vermillion` alone or `--color-indigo` alone as the accent.
+ * Not guaranteed: vermillion and indigo together, other text colors, or an
+ * overridden `--st-backdrop-base` / `--color-surface`.
  *
  * Grain: a small SVG tile (`feTurbulence`) in a `::before` layer behind the
  * content. It paints black and white specks whose alpha follows the noise, so
  * it darkens and lightens in equal measure and reads in both modes. Strength
- * is `opacity`, clamped to 0.1. The tile's own alpha peaks at 0.5, so a speck
+ * is `opacity`, clamped to 0.1; the default 0.08 is close to the cap, so the
+ * token is mostly for turning the grain down. A value that is not a number
+ * (`8%`, `none`) falls back to 0.08: `opacity` alone would treat it as unset
+ * and paint the grain at 1, so it goes through a registered `<number>`
+ * property. The tile's own alpha peaks at 0.5, so a speck
  * never moves a pixel more than 5% toward black or white; that bound is what
  * the contrast band above is computed with. When CSP
  * forbids `img-src data:` the tile does not load and only the gradient shows.
@@ -52,6 +68,15 @@
  * A consumer that needs another `position` overrides it from the
  * `utilities` layer.
  */
+/* Scoped, not public. Registering the type makes an invalid
+ * `--st-backdrop-grain` compute to a number instead of voiding `opacity`.
+ * `inherits: true` — with `false` the value would not reach `::before`. */
+@property --schatten-backdrop-grain {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.08;
+}
+
 @layer components {
   .st-backdrop {
     /* Scoped derivation vars (css-api.md §Structural :has(): `--schatten-*`
@@ -59,7 +84,11 @@
      * color: an accent mixed into the base at a low, fixed percentage. */
     --schatten-backdrop-base: var(--st-backdrop-base, var(--color-background));
     --schatten-backdrop-accent: var(--st-backdrop-accent, var(--color-theme-500));
-    --schatten-backdrop-accent-2: var(--st-backdrop-accent-2, var(--color-theme-300));
+    --schatten-backdrop-accent-2: var(
+      --st-backdrop-accent-2,
+      var(--st-backdrop-accent, var(--color-theme-300))
+    );
+    --schatten-backdrop-grain: var(--st-backdrop-grain, 0.08);
     --schatten-backdrop-c1: color-mix(
       in oklab,
       var(--schatten-backdrop-accent) 10%,
@@ -106,7 +135,7 @@
     pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 3 0 0 0 -1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 1'/%3E%3CfeFuncG type='discrete' tableValues='0 1'/%3E%3CfeFuncB type='discrete' tableValues='0 1'/%3E%3CfeFuncA type='table' tableValues='.5 0 .5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
     background-size: var(--st-backdrop-grain-size, 240px);
-    opacity: min(var(--st-backdrop-grain, 0.08), 0.1);
+    opacity: min(var(--schatten-backdrop-grain), 0.1);
   }
 
   @media (forced-colors: active), (prefers-contrast: more), print {

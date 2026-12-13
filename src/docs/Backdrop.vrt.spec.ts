@@ -67,3 +67,44 @@ test('Backdrop / contrast preferences drop the layers', async ({ page }) => {
   })
   expect(state).toEqual({ image: 'none', grain: 'none' })
 })
+
+// `opacity: min(8%, 0.1)` would be void, leaving the grain at 1. The registered
+// `<number>` property turns any non-number into the default (#703).
+test('Backdrop / a grain value that is not a number falls back to 0.08', async ({ page }) => {
+  await page.goto(storyUrl('mesh', 'light'))
+  await page.waitForSelector('.st-backdrop')
+  const opacity = await page.evaluate(() => {
+    const el = document.querySelector('.st-backdrop') as HTMLElement
+    return ['8%', 'none', '0.08px', ' '].map((value) => {
+      el.style.setProperty('--st-backdrop-grain', value)
+      return getComputedStyle(el, '::before').opacity
+    })
+  })
+  expect(opacity).toEqual(['0.08', '0.08', '0.08', '0.08'])
+})
+
+test('Backdrop / print and reduced transparency drop the layers', async ({ page }) => {
+  await page.goto(storyUrl('mesh', 'light'))
+  await page.waitForSelector('.st-backdrop')
+  const layers = () =>
+    page.evaluate(() => {
+      const el = document.querySelector('.st-backdrop') as HTMLElement
+      return {
+        image: getComputedStyle(el).backgroundImage,
+        grain: getComputedStyle(el, '::before').display,
+      }
+    })
+
+  await page.emulateMedia({ media: 'print' })
+  expect(await layers()).toEqual({ image: 'none', grain: 'none' })
+
+  await page.emulateMedia({ media: 'screen' })
+  expect((await layers()).image).toContain('radial-gradient')
+
+  // Playwright has no option for this preference; ask Chromium directly.
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+  })
+  expect(await layers()).toEqual({ image: 'none', grain: 'none' })
+})

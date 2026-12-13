@@ -28,7 +28,9 @@ import { describe, expect, it } from 'vitest'
  *
  * An `--st-backdrop-accent*` from outside the theme ramp is guaranteed only
  * while its lightness lies between ramp rungs 400 and 600; the test pins that
- * band by using rung 400 and rung 600 of each ramp as the accent.
+ * band by using rung 400 and rung 600 of each ramp as the accent. The two brand
+ * colors, vermillion and indigo, are also guaranteed, each alone — not both at
+ * once.
  */
 
 const ROOT = resolve(__dirname, '..')
@@ -56,10 +58,14 @@ function blockBody(css: string, selector: string): string {
   throw new Error(`unbalanced braces for ${selector}`)
 }
 
+/** A value on one line, without the padding a formatter adds inside parentheses. */
+const oneLine = (value: string) =>
+  value.replace(/\s+/g, ' ').replace(/\( /g, '(').replace(/ \)/g, ')').trim()
+
 function declarations(body: string): Map<string, string> {
   const map = new Map<string, string>()
   for (const m of body.matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
-    map.set(m[1], m[2].replace(/\s+/g, ' ').trim())
+    map.set(m[1], oneLine(m[2]))
   }
   return map
 }
@@ -193,7 +199,7 @@ const contrast = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a
 /** The grain's opacity cap, read from the CSS (`opacity: min(var(...), <cap>)`). */
 const GRAIN_OPACITY_CAP = (() => {
   const m = backdropCss.match(
-    /opacity:\s*min\(\s*var\(--st-backdrop-grain,\s*[\d.]+\)\s*,\s*([\d.]+)\s*\)/,
+    /opacity:\s*min\(\s*var\(--schatten-backdrop-grain\)\s*,\s*([\d.]+)\s*\)/,
   )
   if (!m) throw new Error('grain opacity cap not found in backdrop.css')
   return Number(m[1])
@@ -239,7 +245,55 @@ function backdropExtremes(scope: Scope): Extremes {
 const textLuminance = (scope: Scope, token: string) =>
   luminance(oklabToLinear(evalColor(`var(${token})`, scope)))
 
-const RUNGS = ['400', '600'] as const
+const ACCENTS: Array<{ name: string; value?: string; second?: string }> = [
+  { name: 'default' },
+  // The accent band: both hues on the same rung.
+  ...['400', '600'].map((rung) => ({
+    name: rung,
+    value: `var(--color-theme-${rung})`,
+    second: `var(--color-theme-${rung})`,
+  })),
+  // A brand color passed alone: `-accent-2` is left unset and follows it.
+  { name: 'vermillion only', value: 'var(--color-vermillion)' },
+  { name: 'indigo only', value: 'var(--color-indigo)' },
+]
+
+/** The declaration of `property` in the `.st-backdrop` block. */
+function backdropDeclaration(property: string): string {
+  const body = blockBody(backdropCss, '.st-backdrop {')
+  const m = body.match(new RegExp(`(?:^|;)\\s*${property}\\s*:\\s*([^;]+);`))
+  if (!m) throw new Error(`${property} not found in .st-backdrop`)
+  return oneLine(m[1])
+}
+
+/*
+ * The extremes below are computed from `c1`…`c5` and the base, so what is
+ * actually painted has to be those colors and nothing else.
+ */
+describe('.st-backdrop — painted layers', () => {
+  const layers = splitTop(backdropDeclaration('background-image'))
+
+  it('paints the base color under the mesh', () => {
+    expect(backdropDeclaration('background-color')).toBe('var(--schatten-backdrop-base)')
+  })
+
+  it('stacks at most five radial gradients', () => {
+    expect(layers.length).toBeGreaterThan(0)
+    expect(layers.length).toBeLessThanOrEqual(5)
+    for (const layer of layers) expect(layer).toMatch(/^radial-gradient\([\s\S]*\)$/)
+  })
+
+  it('uses only the checked layer colors and transparent as color stops', () => {
+    for (const layer of layers) {
+      const [shape, ...stops] = splitTop(layer.slice('radial-gradient('.length, -1))
+      expect(shape).toMatch(/^[\d.]+% [\d.]+% at [\d.]+% [\d.]+%$/)
+      expect(stops.length).toBeGreaterThan(0)
+      for (const stop of stops) {
+        expect(stop).toMatch(/^(var\(--schatten-backdrop-c[1-5]\)|transparent)$/)
+      }
+    }
+  })
+})
 
 describe('.st-backdrop — layer colors', () => {
   it('derives five mesh layer colors and the base', () => {
@@ -258,6 +312,16 @@ describe('.st-backdrop — layer colors', () => {
     expect(backdropCss).toMatch(/var\(--st-backdrop-grain-size,\s*[\d.]+px\)/)
   })
 
+  it('routes the grain through a registered <number>, so an invalid value cannot be 1', () => {
+    const registered = blockBody(backdropCss, '@property --schatten-backdrop-grain {')
+    expect(registered).toMatch(/syntax:\s*"<number>";/)
+    expect(registered).toMatch(/inherits:\s*true;/)
+    const initial = registered.match(/initial-value:\s*([\d.]+);/)?.[1]
+    expect(backdropVars.get('--schatten-backdrop-grain')).toBe(
+      `var(--st-backdrop-grain, ${initial})`,
+    )
+  })
+
   it('caps the grain strength so the contrast band below holds', () => {
     expect(GRAIN_OPACITY_CAP).toBeGreaterThan(0)
     expect(GRAIN_OPACITY_CAP).toBeLessThanOrEqual(0.1)
@@ -271,13 +335,11 @@ describe('.st-backdrop — text contrast (AA 4.5:1) at the lightest and darkest 
   for (const mode of ['light', 'dark'] as const) {
     for (const special of ramps) {
       const label = `${mode} / ${special ?? 'default ramp'}`
-      for (const accent of ['default', ...RUNGS] as const) {
-        it(`keeps foreground and muted text at AA — ${label} / accent ${accent}`, () => {
+      for (const accent of ACCENTS) {
+        it(`keeps foreground and muted text at AA — ${label} / accent ${accent.name}`, () => {
           const scope = scopeFor(mode, special)
-          if (accent !== 'default') {
-            scope.set('--st-backdrop-accent', `var(--color-theme-${accent})`)
-            scope.set('--st-backdrop-accent-2', `var(--color-theme-${accent})`)
-          }
+          if (accent.value) scope.set('--st-backdrop-accent', accent.value)
+          if (accent.second) scope.set('--st-backdrop-accent-2', accent.second)
           const { lightest, darkest } = backdropExtremes(scope)
           for (const token of ['--color-foreground', '--color-foreground-muted']) {
             const text = textLuminance(scope, token)

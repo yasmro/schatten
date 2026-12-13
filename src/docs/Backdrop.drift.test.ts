@@ -11,10 +11,12 @@ import { describe, expect, it } from 'vitest'
  * pins them together, and pins the story's token list to the registrar.
  */
 
-const CSS = readFileSync(resolve(__dirname, '../styles/backdrop.css'), 'utf8').replace(
-  /\/\*[\s\S]*?\*\//g,
-  '',
-)
+// Comments out, then one line: the formatter wraps long `var()` chains.
+const CSS = readFileSync(resolve(__dirname, '../styles/backdrop.css'), 'utf8')
+  .replace(/\/\*[\s\S]*?\*\//g, '')
+  .replace(/\s+/g, ' ')
+  .replace(/\( /g, '(')
+  .replace(/ \)/g, ')')
 const REGISTRAR = readFileSync(resolve(__dirname, '../styles/public-tokens.css'), 'utf8')
 const STORY = readFileSync(resolve(__dirname, 'Backdrop.stories.tsx'), 'utf8')
 

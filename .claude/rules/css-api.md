@@ -1168,8 +1168,13 @@ differences:
   [`backdrop.contrast.test.ts`](../../src/styles/backdrop.contrast.test.ts) parses the
   layer colors and the grain cap from the CSS and asserts AA for `--color-foreground` and
   `--color-foreground-muted` at the lightest and darkest point, in both modes, for the
-  default ramp and every seasonal Special. Changing a mix percentage or the grain cap
+  default ramp and every seasonal Special, with the accent at its default, at ramp rungs
+  400 / 600, and at vermillion or indigo alone. It also checks that the painted
+  gradients use only those layer colors. Changing a mix percentage or the grain cap
   re-runs that check.
+- **The grain goes through a registered property** (`@property --schatten-backdrop-grain`),
+  so a non-number `--st-backdrop-grain` cannot void `opacity` and paint the grain at 1.
+- **Put it on an outer element, not a scrolling one**: the grain covers the visible box only.
 - **Reduced fidelity** (`forced-colors`, `prefers-contrast: more`,
   `prefers-reduced-transparency`, print) drops the gradient and the grain.
 

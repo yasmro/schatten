@@ -1,0 +1,537 @@
+{
+  "v": 1,
+  "components": {
+    "components-lv1-accordion": {
+      "id": "components-lv1-accordion",
+      "name": "Accordion",
+      "description": "A vertically stacked set of sections, each opened and closed by its own\nheading button. Compound: compose `AccordionItem` / `AccordionTrigger` /\n`AccordionContent` inside it (component-architecture §2).\n\nAccessibility: each trigger is a native `<button>` inside a heading (level\nset by `AccordionTrigger`'s `headingLevel`), carries `aria-expanded`, and\nnames its panel, which renders as `role=\"region\"`. Radix wires the keyboard\n— Enter / Space toggle, ArrowDown / ArrowUp / Home / End move between\ntriggers. A named region is a landmark, so an accordion with many items\nadds many landmarks; it is meant for content sections (FAQ, settings\ngroups), not for navigation menus.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-accordion.json#/components/components-lv1-accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-accordion.json#/components/components-lv1-accordion"
+      }
+    },
+    "components-lv1-avatar": {
+      "id": "components-lv1-avatar",
+      "name": "Avatar",
+      "description": "A user's profile image, falling back to initials when the image is absent or\nfails to load — for profile headers, comment authors, and member lists.\n\n`Avatar` is a **flat** wrapper over the three-part `@radix-ui/react-avatar`\nprimitive (Root / Image / Fallback): you pass `src` / `alt` / `fallback` as\nprops and Schatten composes the parts internally, keeping Radix's\nimage→fallback load-status wiring intact. This is the sanctioned\nflat-over-multi-part-Radix exception — see component-architecture §2.\n\n**Shape is a fixed circle** in v1 (`--radius-full`); a square variant can be\nadded additively later.\n\n**Accessibility.** Avatar carries no role of its own — the `<img alt>` supplies\nthe accessible name while the image is shown. When only the `fallback`\ninitials are visible (no/failed image), the initials are not a reliable name;\nfor a standalone meaningful avatar, pass `aria-label` (the full name) or place\na visible label next to it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-avatar.json#/components/components-lv1-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-avatar.json#/components/components-lv1-avatar"
+      }
+    },
+    "components-lv1-badge": {
+      "id": "components-lv1-badge",
+      "name": "Badge",
+      "description": "Badge displays small status descriptors. Two axes drive its\nappearance:\n\n- **`variant`** — semantic tone (`neutral` / `success` / `error` /\n  `warning` / `info`). State variants reuse the same state semantic\n  tokens as Toast and Callout.\n- **`appearance`** — visual weight (`subtle` (default) / `solid` /\n  `outline`). Value names align 1:1 with the underlying token\n  suffix (`bg-{state}-subtle`, `bg-{state}`).\n\nReach for `subtle` for ambient list rows and status tags, `solid` for\nemphasis, and `outline` for the lightest, border-only style.\n\nBadge is intentionally state-oriented (no `destructive` variant) —\nuse `error` for \"failed/invalid\" tags. For destructive *actions*,\nuse `<Button variant=\"destructive\">`. There is intentionally **no\nbrand-accent variant** — Pattern B keeps a single non-state surface\n(`neutral`) plus the four state variants.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-badge.json#/components/components-lv1-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-badge.json#/components/components-lv1-badge"
+      }
+    },
+    "components-lv1-button": {
+      "id": "components-lv1-button",
+      "name": "Button",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-button.json#/components/components-lv1-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-button.json#/components/components-lv1-button"
+      }
+    },
+    "components-lv1-callout": {
+      "id": "components-lv1-callout",
+      "name": "Callout",
+      "description": "Callout displays inline contextual information — beta notices, form\nwarnings, page-level announcements. It mirrors `Toast`'s variants and\ntwo appearances so the visual language is shared, but lives in normal\nlayout flow rather than overlaying the viewport.\n\n## Body content\nPass body content either as `children` (rich JSX) or as the\n`description` prop (plain text — matches Toast's API). If both are\nprovided, `description` wins.\n\n## Action\nThe `action` prop accepts any ReactNode, so you can drop in a Button,\na link, or a more complex affordance. Unlike Toast (where action is a\n`{label, onClick}` shape), Callouts often persist on screen and may\nneed richer UI.\n\n**On `appearance=\"solid\"`, prefer `<Button variant=\"inverted\">`** for\naction buttons so they remain legible on the saturated fill — see the\n\"Solid With Action\" story below.\n\n## Dismissibility\nPass `onClose` to render a close (X) button. Omit it for a static,\nnon-dismissible callout. State management for the closed-or-not flag\nlives with the consumer.\n\n## a11y\nNo `role` is set by default, and static informational callouts do not\nrequire one. To announce a callout that appears at runtime, pass\n`role=\"alert\"` (assertive), or render it inside a wrapper that stays mounted\nand carries `role=\"status\"` (polite) — a status region that mounts together\nwith its content is usually not read out.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-callout.json#/components/components-lv1-callout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-callout.json#/components/components-lv1-callout"
+      }
+    },
+    "components-lv1-card": {
+      "id": "components-lv1-card",
+      "name": "Card",
+      "description": "A bordered, subtly-elevated surface that groups related content — the\ncanonical container for dashboard widgets, list items, and settings panels.\n\nCard is a **compound primitive** (no Radix, pure `<div>`s): compose it from\nthe named sub-parts — {@link CardHeader} / {@link CardTitle} /\n{@link CardDescription} / {@link CardContent} / {@link CardFooter} — each of\nwhich is an independently-styled region. All parts forward `...props` to\ntheir root element, so `className`, `style`, `data-*`, `id`, and `ref` pass\nstraight through.\n\n```tsx\n<Card>\n  <CardHeader>\n    <CardTitle>Title</CardTitle>\n    <CardDescription>Description</CardDescription>\n  </CardHeader>\n  <CardContent>…</CardContent>\n  <CardFooter><Button>Action</Button></CardFooter>\n</Card>\n```\n\n**Background treatment via `variant`.** `filled` (default) is a `bg-surface`\ncard with `--shadow-card`; `plain` is transparent with no shadow (border\nonly), so the page or parent surface shows through — for nested or\nlow-emphasis grouping. This is an out-of-pattern single axis (like\n`Spinner`), not the role / tone × shape patterns.\n\n**Square corners.** Card has no border-radius, matching the system's current\nsquare baseline (Dialog is also shadowed + square). Round it per-instance via\na `className` (`rounded-lg`) if needed.\n\n**Accessibility.** Card carries no role by default — it is a generic\ncontainer. To expose it as a labelled landmark, pass `role=\"region\"` plus\n`aria-labelledby` pointing at the `CardTitle`'s `id`:\n`<Card role=\"region\" aria-labelledby=\"t\"><CardTitle id=\"t\">…</CardTitle></Card>`.\nTo apply the surface styling to your own semantic element instead, use\n`cardVariants()` from `@yasmro/schatten/variants`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-card.json#/components/components-lv1-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-card.json#/components/components-lv1-card"
+      }
+    },
+    "components-lv1-checkbox": {
+      "id": "components-lv1-checkbox",
+      "name": "Checkbox",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-checkbox.json#/components/components-lv1-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-checkbox.json#/components/components-lv1-checkbox"
+      }
+    },
+    "components-lv1-combobox": {
+      "id": "components-lv1-combobox",
+      "name": "ComboboxTrigger",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-combobox.json#/components/components-lv1-combobox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-combobox.json#/components/components-lv1-combobox"
+      }
+    },
+    "components-lv1-datecalendar": {
+      "id": "components-lv1-datecalendar",
+      "name": "DateCalendar as ComponentType<CalendarArgs>",
+      "description": "Always-visible month grid for picking a date (`DateCalendar`) or a range\n(`DateRangeCalendar`). Values are ISO `YYYY-MM-DD` strings, typed `DateValue`, so\na time zone can never shift a date by one day.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-datecalendar.json#/components/components-lv1-datecalendar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-datecalendar.json#/components/components-lv1-datecalendar"
+      }
+    },
+    "components-lv1-dialog": {
+      "id": "components-lv1-dialog",
+      "name": "Dialog",
+      "description": "Dialog renders a modal overlay for important content or actions —\nconfirmations, form input, detail views. The API is **flat**: all\nstate and footer slots are passed as props; only the body is `children`.\n\n## Open state is controlled\n\nThe parent owns `isOpen` / `onOpenChange`. There is no `<DialogTrigger>` —\nany button can open the dialog.\n\n```tsx\nconst [isOpen, setIsOpen] = useState(false)\n\n<Button onClick={() => setIsOpen(true)}>Open</Button>\n<Dialog\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  title=\"...\"\n  actionButton={{ label: 'Confirm', onClick: handleConfirm }}\n  cancelButton={{ label: 'Cancel' }}\n/>\n```\n\n## Async actions\n\nSet `isLoading: true` on the slot whose handler is in flight\n(`actionButton` or `subActionButton`). While any footer button is\nloading:\n- That button shows a spinner\n- The other footer buttons (and close ✕) are disabled\n- ESC, overlay click, and the close ✕ are blocked\n\nFlip `isLoading` true before awaiting and back to false (or close the\ndialog) when the promise settles. Errors are the parent's\nresponsibility — the dialog stays open on rejection.\n\n## Footer slots\n\n- `actionButton` (required) — primary action. `variant: 'primary' | 'destructive'`\n- `cancelButton` (optional) — closes the dialog. `variant: secondary` (fixed)\n- `subActionButton` (optional) — tertiary alternative. `variant: tertiary` (fixed)\n\nLayout:\n- Desktop: `[SubAction] ────── [Cancel] [Action]`\n- Mobile:  `[Action] / [Cancel] / ── ── ── / [SubAction]`\n  (separator only when `subActionButton` is provided)",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-dialog.json#/components/components-lv1-dialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-dialog.json#/components/components-lv1-dialog"
+      }
+    },
+    "components-lv1-dropdownmenu": {
+      "id": "components-lv1-dropdownmenu",
+      "name": "DropdownMenuItem",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-dropdownmenu.json#/components/components-lv1-dropdownmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-dropdownmenu.json#/components/components-lv1-dropdownmenu"
+      }
+    },
+    "components-lv1-field": {
+      "id": "components-lv1-field",
+      "name": "Field",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-field.json#/components/components-lv1-field"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-field.json#/components/components-lv1-field"
+      }
+    },
+    "components-lv1-fieldset": {
+      "id": "components-lv1-fieldset",
+      "name": "FieldSet",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-fieldset.json#/components/components-lv1-fieldset"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-fieldset.json#/components/components-lv1-fieldset"
+      }
+    },
+    "components-lv1-icon": {
+      "id": "components-lv1-icon",
+      "name": "Icon",
+      "description": "Thin wrapper around a `lucide-react` icon that normalizes sizing and color\nand applies accessibility defaults.\n\nAccessibility is driven by the standard `aria-label` / `aria-labelledby`\nattributes (inherited from the SVG prop surface, so no dedicated prop is\nneeded):\n- Decorative by default: with no label, `aria-hidden=\"true\"` is set. An\n  empty-string `aria-label` does not count as a label.\n- Meaningful when labelled: with `aria-label` (or `aria-labelledby`),\n  `role=\"img\"` is set so the icon is queryable via\n  `getByRole('img', { name })`.\n\n`Icon` is not interactive — for a clickable icon use `<Button icon={…} />`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-icon.json#/components/components-lv1-icon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-icon.json#/components/components-lv1-icon"
+      }
+    },
+    "components-lv1-input": {
+      "id": "components-lv1-input",
+      "name": "Input",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-input.json#/components/components-lv1-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-input.json#/components/components-lv1-input"
+      }
+    },
+    "components-lv1-popover": {
+      "id": "components-lv1-popover",
+      "name": "PopoverContent",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-popover.json#/components/components-lv1-popover"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-popover.json#/components/components-lv1-popover"
+      }
+    },
+    "components-lv1-radio": {
+      "id": "components-lv1-radio",
+      "name": "Radio",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-radio.json#/components/components-lv1-radio"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-radio.json#/components/components-lv1-radio"
+      }
+    },
+    "components-lv1-select": {
+      "id": "components-lv1-select",
+      "name": "SelectTrigger",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-select.json#/components/components-lv1-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-select.json#/components/components-lv1-select"
+      }
+    },
+    "components-lv1-separator": {
+      "id": "components-lv1-separator",
+      "name": "Separator",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-separator.json#/components/components-lv1-separator"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-separator.json#/components/components-lv1-separator"
+      }
+    },
+    "components-lv1-skeleton": {
+      "id": "components-lv1-skeleton",
+      "name": "Skeleton",
+      "description": "A shimmering placeholder shown while content is loading.\n\nSkeleton is purely decorative: it carries `aria-hidden=\"true\"` by default\nand exposes no role. Announce the loading state on the *container* instead\n— e.g. `<div role=\"status\" aria-busy=\"true\">…skeletons…</div>` — so a screen\nreader hears \"loading\" once rather than a wall of empty placeholders.\n\nSize and shape are set via `className`:\n- text line — `className=\"h-4 w-[200px]\"`\n- avatar    — `className=\"h-12 w-12 rounded-full\"`\n\nThe shimmer animation is disabled automatically under\n`prefers-reduced-motion: reduce`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-skeleton.json#/components/components-lv1-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-skeleton.json#/components/components-lv1-skeleton"
+      }
+    },
+    "components-lv1-spinner": {
+      "id": "components-lv1-spinner",
+      "name": "Spinner",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-spinner.json#/components/components-lv1-spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-spinner.json#/components/components-lv1-spinner"
+      }
+    },
+    "components-lv1-switch": {
+      "id": "components-lv1-switch",
+      "name": "Switch",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-switch.json#/components/components-lv1-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-switch.json#/components/components-lv1-switch"
+      }
+    },
+    "components-lv1-table": {
+      "id": "components-lv1-table",
+      "name": "Table",
+      "description": "A semantic `<table>` for tabular data — **presentational only**. Table ships\nthe chrome (`.st-table*` classes, density, zebra / border / hover\ntreatments) and holds **no** sort / filter / pagination / virtualization\nlogic, by design (#152). Compose a headless logic layer (TanStack Table,\nreact-table, or your own) on top: every behavioural hook (`<th onClick>` /\n`aria-sort`, row `data-state` / `aria-selected`) passes straight through\n`...props`, so Table never swallows it.\n\nCompound primitive (no Radix, pure native elements): compose it from\n{@link TableHeader} / {@link TableBody} / {@link TableRow} /\n{@link TableHead} / {@link TableCell} / {@link TableCaption}. All parts\nforward `...props` and `ref` to their element.\n\n```tsx\n<Table striped hoverable>\n  <TableCaption>Team members</TableCaption>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead align=\"end\">Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Taro</TableCell>\n      <TableCell align=\"end\"><Badge>admin</Badge></TableCell>\n    </TableRow>\n  </TableBody>\n</Table>\n```\n\n**Horizontal scroll.** Table renders inside a fixed `.st-table-scroll`\ncontainer (`overflow-x: auto`) so wide tables scroll on narrow viewports.\n`ref`, `...props`, and `className` all land on the inner `<table>`; the\ncontainer is internal chrome with no consumer hooks in v1.\n\n**Accessibility.** The native `<table>` carries the right roles; give it an\naccessible name with a {@link TableCaption} (preferred) or by passing\n`aria-label` / `aria-labelledby` (forwarded to the `<table>`). Table is not\ninteractive on its own — if you make rows clickable, put a real control\n(button / link) inside, never an `onClick` on a bare `<tr>`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-table.json#/components/components-lv1-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-table.json#/components/components-lv1-table"
+      }
+    },
+    "components-lv1-tabs": {
+      "id": "components-lv1-tabs",
+      "name": "Tabs",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-tabs.json#/components/components-lv1-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-tabs.json#/components/components-lv1-tabs"
+      }
+    },
+    "components-lv1-text": {
+      "id": "components-lv1-text",
+      "name": "Text",
+      "description": "Text renders semantic typography (`body` / `label` / `heading`) at\npredefined sizes, with color, alignment, and truncation as\northogonal axes.\n\n## `color` is grouped into three parallel hierarchies\n\n- **Foreground** (most → least prominent): `default` / `muted` /\n  `subtle` — primary, secondary/helper, and tertiary text. Reach for\n  these for ordinary on-page typography.\n- **State**: `error` / `success` / `warning` / `info` — inline\n  status text such as form errors, success notes, or beta callouts.\n  References the same state semantic tokens as Toast / Callout /\n  Badge.\n- **Inverted** (most → least prominent): `inverted` / `inverted-muted`\n  / `inverted-subtle` — for text placed on saturated surfaces (a\n  solid Toast or Callout, a primary-colored fill, …). Mirrors the\n  foreground hierarchy.\n\n- **Brand**: `vermillion` (朱) / `indigo` (藍) — the two Schatten\n  brand colors, for deliberate brand emphasis where neither a state\n  color nor a foreground tier is the right fit.\n\nPlus `inherit` (delegates to the parent's color).\n\n## Element selection\n\n`as` controls the rendered tag. By default `body` and `heading`\nrender `<p>`, and `label` renders `<label>`. To apply Text's classes\nto an arbitrary element (e.g. a framework `<Link>`), use\n`textVariants(...)` on that element directly.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-text.json#/components/components-lv1-text"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-text.json#/components/components-lv1-text"
+      }
+    },
+    "components-lv1-textarea": {
+      "id": "components-lv1-textarea",
+      "name": "Textarea",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-textarea.json#/components/components-lv1-textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-textarea.json#/components/components-lv1-textarea"
+      }
+    },
+    "components-lv1-toast": {
+      "id": "components-lv1-toast",
+      "name": "Toaster",
+      "description": "Mount once at the app root. Renders Sonner's toast viewport — Sonner owns\nstacking / swipe / enter-exit / auto-dismiss, while each toast's body is\nrendered by Schatten via `toast.custom()` (see Toast.tsx) using real\n`<Icon>` / `<Spinner>` / `<Button>` and the `.st-toast*` class API, mirroring\n`Callout`. `toastOptions.unstyled` strips Sonner's own visual CSS so the\n`.st-toast` skin in Toast.css is the only styling that applies.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-toast.json#/components/components-lv1-toast"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-toast.json#/components/components-lv1-toast"
+      }
+    },
+    "components-lv1-tooltip": {
+      "id": "components-lv1-tooltip",
+      "name": "TooltipContent",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-tooltip.json#/components/components-lv1-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-tooltip.json#/components/components-lv1-tooltip"
+      }
+    },
+    "components-lv2-datepicker": {
+      "id": "components-lv2-datepicker",
+      "name": "DatePicker",
+      "description": "Date input with a calendar in a popover. Typing `YYYY-MM-DD` and picking a\nday stay in sync; a click on the input opens the panel with focus left there,\nand typing closes it. The calendar button or Alt+ArrowDown opens it with focus\nlands on the selected day, and closing returns it to the button.\n\nReads `Field` like `Input`: the `Field` label names the input through\n`htmlFor`. Outside a `Field`, pass `aria-label`. `ref` and unknown props land\non the root `<div>`; `id` and the `aria-label*` / `aria-describedby` props\nland on the input. Out of pattern, like the other form controls.\n\nWith `granularity=\"minute\"` the input holds `YYYY-MM-DD HH:mm`, and the panel\ngains a date input and a time input above the calendar. Typing a date there\nmoves the calendar to its month. Picking a day moves focus to the time and\nleaves the panel open,\nuntil a click outside or Escape. A day without a time is an unfinished value:\nno time is assumed. Enter in either panel input closes the panel. Times are always\n24-hour, whatever the locale. The error state waits until focus leaves the\npicker or the panel closes.\n\nlv2 — React only. Without React, use `<input type=\"date\">`, or\n`<input type=\"datetime-local\">` for a time.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv2-datepicker.json#/components/components-lv2-datepicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv2-datepicker.json#/components/components-lv2-datepicker"
+      }
+    },
+    "components-lv2-emptystate": {
+      "id": "components-lv2-emptystate",
+      "name": "EmptyState",
+      "description": "The \"nothing here yet\" pattern: icon, title, description and a next step in\none frozen layout.\n\nShips role-less, like `Callout`: a static empty state needs no role. When it\nappears at runtime (e.g. search results emptying out) and that should be\nannounced, wrap it in an element that carries `role=\"status\"` and stays\nmounted: a status region announces changes to its content, so one that mounts\ntogether with its content is usually not read out. A `role` on EmptyState\nitself only works when EmptyState is already mounted before its text changes.\n\nlv2 — React only. Without React, compose the `.st-icon` / `.st-text` /\n`.st-btn` classes directly.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv2-emptystate.json#/components/components-lv2-emptystate"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv2-emptystate.json#/components/components-lv2-emptystate"
+      }
+    },
+    "patterns-accessibility": {
+      "id": "patterns-accessibility",
+      "name": "Accessibility",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-accessibility.json#/components/patterns-accessibility"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-accessibility.json#/components/patterns-accessibility"
+      }
+    },
+    "css-api-overview": {
+      "id": "css-api-overview",
+      "name": "Overview",
+      "docgen": {
+        "$ref": "../services/core/docgen/css-api-overview.json#/components/css-api-overview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/css-api-overview.json#/components/css-api-overview"
+      }
+    },
+    "tokens-color": {
+      "id": "tokens-color",
+      "name": "Color",
+      "docgen": {
+        "$ref": "../services/core/docgen/tokens-color.json#/components/tokens-color"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tokens-color.json#/components/tokens-color"
+      }
+    },
+    "patterns-composition-with-aschild": {
+      "id": "patterns-composition-with-aschild",
+      "name": "CompositionwithasChild",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-composition-with-aschild.json#/components/patterns-composition-with-aschild"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-composition-with-aschild.json#/components/patterns-composition-with-aschild"
+      }
+    },
+    "patterns-data-table": {
+      "id": "patterns-data-table",
+      "name": "DataTable",
+      "description": "A semantic `<table>` for tabular data — **presentational only**. Table ships\nthe chrome (`.st-table*` classes, density, zebra / border / hover\ntreatments) and holds **no** sort / filter / pagination / virtualization\nlogic, by design (#152). Compose a headless logic layer (TanStack Table,\nreact-table, or your own) on top: every behavioural hook (`<th onClick>` /\n`aria-sort`, row `data-state` / `aria-selected`) passes straight through\n`...props`, so Table never swallows it.\n\nCompound primitive (no Radix, pure native elements): compose it from\n{@link TableHeader} / {@link TableBody} / {@link TableRow} /\n{@link TableHead} / {@link TableCell} / {@link TableCaption}. All parts\nforward `...props` and `ref` to their element.\n\n```tsx\n<Table striped hoverable>\n  <TableCaption>Team members</TableCaption>\n  <TableHeader>\n    <TableRow>\n      <TableHead>Name</TableHead>\n      <TableHead align=\"end\">Role</TableHead>\n    </TableRow>\n  </TableHeader>\n  <TableBody>\n    <TableRow>\n      <TableCell>Taro</TableCell>\n      <TableCell align=\"end\"><Badge>admin</Badge></TableCell>\n    </TableRow>\n  </TableBody>\n</Table>\n```\n\n**Horizontal scroll.** Table renders inside a fixed `.st-table-scroll`\ncontainer (`overflow-x: auto`) so wide tables scroll on narrow viewports.\n`ref`, `...props`, and `className` all land on the inner `<table>`; the\ncontainer is internal chrome with no consumer hooks in v1.\n\n**Accessibility.** The native `<table>` carries the right roles; give it an\naccessible name with a {@link TableCaption} (preferred) or by passing\n`aria-label` / `aria-labelledby` (forwarded to the `<table>`). Table is not\ninteractive on its own — if you make rows clickable, put a real control\n(button / link) inside, never an `onClick` on a bare `<tr>`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-data-table.json#/components/patterns-data-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-data-table.json#/components/patterns-data-table"
+      }
+    },
+    "tokens-elevation": {
+      "id": "tokens-elevation",
+      "name": "Elevation",
+      "docgen": {
+        "$ref": "../services/core/docgen/tokens-elevation.json#/components/tokens-elevation"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tokens-elevation.json#/components/tokens-elevation"
+      }
+    },
+    "patterns-form-composition": {
+      "id": "patterns-form-composition",
+      "name": "FormComposition",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-form-composition.json#/components/patterns-form-composition"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-form-composition.json#/components/patterns-form-composition"
+      }
+    },
+    "patterns-form-states": {
+      "id": "patterns-form-states",
+      "name": "FormStates",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-form-states.json#/components/patterns-form-states"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-form-states.json#/components/patterns-form-states"
+      }
+    },
+    "tokens-iconography": {
+      "id": "tokens-iconography",
+      "name": "Iconography",
+      "description": "Thin wrapper around a `lucide-react` icon that normalizes sizing and color\nand applies accessibility defaults.\n\nAccessibility is driven by the standard `aria-label` / `aria-labelledby`\nattributes (inherited from the SVG prop surface, so no dedicated prop is\nneeded):\n- Decorative by default: with no label, `aria-hidden=\"true\"` is set. An\n  empty-string `aria-label` does not count as a label.\n- Meaningful when labelled: with `aria-label` (or `aria-labelledby`),\n  `role=\"img\"` is set so the icon is queryable via\n  `getByRole('img', { name })`.\n\n`Icon` is not interactive — for a clickable icon use `<Button icon={…} />`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/tokens-iconography.json#/components/tokens-iconography"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tokens-iconography.json#/components/tokens-iconography"
+      }
+    },
+    "patterns-layout": {
+      "id": "patterns-layout",
+      "name": "Layout",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-layout.json#/components/patterns-layout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-layout.json#/components/patterns-layout"
+      }
+    },
+    "tokens-motion": {
+      "id": "tokens-motion",
+      "name": "Motion",
+      "docgen": {
+        "$ref": "../services/core/docgen/tokens-motion.json#/components/tokens-motion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tokens-motion.json#/components/tokens-motion"
+      }
+    },
+    "tokens-radius": {
+      "id": "tokens-radius",
+      "name": "Radius",
+      "docgen": {
+        "$ref": "../services/core/docgen/tokens-radius.json#/components/tokens-radius"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tokens-radius.json#/components/tokens-radius"
+      }
+    },
+    "tokens-spacing": {
+      "id": "tokens-spacing",
+      "name": "Spacing",
+      "docgen": {
+        "$ref": "../services/core/docgen/tokens-spacing.json#/components/tokens-spacing"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tokens-spacing.json#/components/tokens-spacing"
+      }
+    },
+    "patterns-testing": {
+      "id": "patterns-testing",
+      "name": "Testing",
+      "docgen": {
+        "$ref": "../services/core/docgen/patterns-testing.json#/components/patterns-testing"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/patterns-testing.json#/components/patterns-testing"
+      }
+    },
+    "tokens-typography": {
+      "id": "tokens-typography",
+      "name": "Typography",
+      "docgen": {
+        "$ref": "../services/core/docgen/tokens-typography.json#/components/tokens-typography"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tokens-typography.json#/components/tokens-typography"
+      }
+    },
+    "welcome": {
+      "id": "welcome",
+      "name": "Welcome",
+      "docgen": {
+        "$ref": "../services/core/docgen/welcome.json#/components/welcome"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/welcome.json#/components/welcome"
+      }
+    },
+    "tokens-z-index": {
+      "id": "tokens-z-index",
+      "name": "Z-Index",
+      "docgen": {
+        "$ref": "../services/core/docgen/tokens-z-index.json#/components/tokens-z-index"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tokens-z-index.json#/components/tokens-z-index"
+      }
+    },
+    "theming-seasonal-showcase": {
+      "id": "theming-seasonal-showcase",
+      "name": "SeasonalShowcase",
+      "docgen": {
+        "$ref": "../services/core/docgen/theming-seasonal-showcase.json#/components/theming-seasonal-showcase"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/theming-seasonal-showcase.json#/components/theming-seasonal-showcase"
+      }
+    },
+    "theming-theme-audit": {
+      "id": "theming-theme-audit",
+      "name": "ThemeAudit",
+      "docgen": {
+        "$ref": "../services/core/docgen/theming-theme-audit.json#/components/theming-theme-audit"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/theming-theme-audit.json#/components/theming-theme-audit"
+      }
+    },
+    "theming-themeinitscript": {
+      "id": "theming-themeinitscript",
+      "name": "ThemeInitScript",
+      "description": "Renders the synchronous FOUC-avoidance `<script>` for the first paint.\n\nPlace it in your document `<head>`, before any stylesheet, so the persisted\nMode (`.dark`) and Special (`data-theme`) are applied before the browser\npaints — avoiding a flash of the light/default theme. The script body is\n{@link THEME_INIT_SCRIPT} for the default key, or a key-specific build from\n{@link buildThemeInitScript} when `storageKey` is customized.\n\nFor non-React documents, inline {@link THEME_INIT_SCRIPT} as a string\ninstead of rendering this component.",
+      "docgen": {
+        "$ref": "../services/core/docgen/theming-themeinitscript.json#/components/theming-themeinitscript"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/theming-themeinitscript.json#/components/theming-themeinitscript"
+      }
+    },
+    "theming-themeprovider": {
+      "id": "theming-themeprovider",
+      "name": "ThemeProvider",
+      "description": "Declarative manager for the Mode (light/dark) and Special\n(`data-theme`) axes. Wrap your app root once and consume state with\n`useTheme()`.\n\nThe provider is client-only — Server Component imports work because\nthe package banner injects `'use client'` at build time.",
+      "docgen": {
+        "$ref": "../services/core/docgen/theming-themeprovider.json#/components/theming-themeprovider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/theming-themeprovider.json#/components/theming-themeprovider"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

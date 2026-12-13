@@ -94,6 +94,62 @@ describe('Field', () => {
       expect(screen.getByText('*')).toBeInTheDocument()
     })
 
+    it('puts the required badge outside the label with error / sm / required-badge classes', () => {
+      render(
+        <Field label="Email" required requiredLabel="必須">
+          <Input />
+        </Field>,
+      )
+      const badge = screen.getByText('必須')
+      expect(badge).toHaveClass(
+        'st-badge',
+        'st-badge--error',
+        'st-badge--sm',
+        'st-field__required-badge',
+      )
+      expect(badge.closest('label')).toBeNull()
+      expect(badge.parentElement).toHaveClass('st-field__label-row')
+      expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
+        'aria-required',
+        'true',
+      )
+    })
+
+    it('accepts a ReactNode requiredLabel', () => {
+      render(
+        <Field label="Email" required requiredLabel={<em data-testid="rich">必須</em>}>
+          <input />
+        </Field>,
+      )
+      expect(screen.getByTestId('rich').closest('.st-badge')).toHaveAttribute('aria-hidden', 'true')
+      expect(screen.queryByText('*')).not.toBeInTheDocument()
+    })
+
+    it('falls back to * when requiredLabel is empty', () => {
+      const { rerender } = render(
+        <Field label="Email" required requiredLabel="">
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('*')).toBeInTheDocument()
+      expect(document.querySelector('.st-badge')).toBeNull()
+      rerender(
+        <Field label="Email" required requiredLabel={false}>
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('*')).toBeInTheDocument()
+    })
+
+    it('renders 0 as a badge label, not as bare text', () => {
+      render(
+        <Field label="Email" required requiredLabel={0}>
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('0')).toHaveClass('st-badge')
+    })
+
     it('shows nothing when requiredLabel is given without required', () => {
       render(
         <Field label="Email" requiredLabel="必須">
@@ -118,7 +174,7 @@ describe('Field', () => {
       expect(screen.getByText('*')).toHaveAttribute('aria-hidden', 'true')
     })
 
-    it('keeps aria-required on the control and leaves the badge out of its name', () => {
+    it('keeps aria-required off the control for an optional field', () => {
       render(
         <Field label="Email" required requiredLabel="必須">
           <Input />
@@ -149,6 +205,30 @@ describe('Field', () => {
       )
       expect(screen.queryByText('任意')).not.toBeInTheDocument()
       expect(screen.getByText('必須')).toBeInTheDocument()
+    })
+
+    it('puts the optional badge outside the label', () => {
+      render(
+        <Field label="Email" optionalLabel="任意">
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('任意').closest('label')).toBeNull()
+    })
+
+    it('accepts a ReactNode optionalLabel and shows nothing when it is empty', () => {
+      const { rerender } = render(
+        <Field label="Email" optionalLabel={<em data-testid="rich">任意</em>}>
+          <input />
+        </Field>,
+      )
+      expect(screen.getByTestId('rich').closest('.st-badge')).toHaveClass('st-badge--neutral')
+      rerender(
+        <Field label="Email" optionalLabel="">
+          <input />
+        </Field>,
+      )
+      expect(document.querySelector('.st-badge')).toBeNull()
     })
 
     it('shows only * when required without requiredLabel', () => {

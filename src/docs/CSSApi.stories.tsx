@@ -1609,7 +1609,10 @@ export const Reference: Story = {
             <div className="st-field" data-error="true">
               <div className="st-field__label-row">
                 <label htmlFor="cssapi-field-name" className="st-field__label">
-                  Name<span className="st-field__required-marker">*</span>
+                  Name
+                  <span className="st-field__required-marker" aria-hidden="true">
+                    *
+                  </span>
                 </label>
               </div>
               <div className="st-input-wrapper st-input-wrapper--md">
@@ -1624,6 +1627,43 @@ export const Reference: Story = {
               <p id="cssapi-field-name-error" className="st-field__error">
                 Name is required
               </p>
+            </div>
+            <div className="st-field">
+              <div className="st-field__label-row">
+                <label htmlFor="cssapi-field-phone" className="st-field__label">
+                  Phone
+                </label>
+                <div
+                  className="st-badge st-badge--neutral st-badge--subtle st-badge--sm st-field__optional-badge"
+                  aria-hidden="true"
+                >
+                  Optional
+                </div>
+              </div>
+              <div className="st-input-wrapper st-input-wrapper--md">
+                <input id="cssapi-field-phone" type="tel" className="st-input" />
+              </div>
+            </div>
+            <div className="st-field">
+              <div className="st-field__label-row">
+                <label htmlFor="cssapi-field-contact" className="st-field__label">
+                  Email
+                </label>
+                <div
+                  className="st-badge st-badge--error st-badge--subtle st-badge--sm st-field__required-badge"
+                  aria-hidden="true"
+                >
+                  Required
+                </div>
+              </div>
+              <div className="st-input-wrapper st-input-wrapper--md">
+                <input
+                  id="cssapi-field-contact"
+                  type="email"
+                  className="st-input"
+                  aria-required="true"
+                />
+              </div>
             </div>
           </div>
           <CodeBlock>{`<!-- Basic field (label + description + input) -->
@@ -1644,7 +1684,7 @@ export const Reference: Story = {
 <div class="st-field" data-error="true">
   <div class="st-field__label-row">
     <label for="name" class="st-field__label">
-      Name<span class="st-field__required-marker">*</span>
+      Name<span class="st-field__required-marker" aria-hidden="true">*</span>
     </label>
   </div>
   <div class="st-input-wrapper st-input-wrapper--md">
@@ -1652,6 +1692,31 @@ export const Reference: Story = {
            aria-invalid="true" aria-describedby="name-error">
   </div>
   <p id="name-error" class="st-field__error">Name is required</p>
+</div>
+
+<!-- Required badge (instead of the *) and optional badge: a Badge in the
+     label row, outside the <label>, aria-hidden. Wire aria-required yourself.
+     Use ONE convention per form: mark the required fields or the optional
+     ones, never both. Needs the Badge CSS too (css/badge). -->
+<div class="st-field">
+  <div class="st-field__label-row">
+    <label for="contact" class="st-field__label">Email</label>
+    <div class="st-badge st-badge--error st-badge--subtle st-badge--sm st-field__required-badge"
+         aria-hidden="true">Required</div>
+  </div>
+  <div class="st-input-wrapper st-input-wrapper--md">
+    <input id="contact" type="email" class="st-input" aria-required="true">
+  </div>
+</div>
+<div class="st-field">
+  <div class="st-field__label-row">
+    <label for="phone" class="st-field__label">Phone</label>
+    <div class="st-badge st-badge--neutral st-badge--subtle st-badge--sm st-field__optional-badge"
+         aria-hidden="true">Optional</div>
+  </div>
+  <div class="st-input-wrapper st-input-wrapper--md">
+    <input id="phone" type="tel" class="st-input">
+  </div>
 </div>
 
 <!-- Modifier vocabulary (derived from props in React; emit alongside .st-field) -->
@@ -1662,7 +1727,9 @@ export const Reference: Story = {
 <!-- Sub-elements -->
 <!-- .st-field__label-row       label + optional tooltip info icon  -->
 <!-- .st-field__label           the <label htmlFor> for the input    -->
-<!-- .st-field__required-marker the * span next to the label         -->
+<!-- .st-field__required-marker the * span next to the label (aria-hidden) -->
+<!-- .st-field__required-badge  red Badge replacing the * (aria-hidden)   -->
+<!-- .st-field__optional-badge  neutral Badge for optional fields (aria-hidden) -->
 <!-- .st-field__info            tooltip info icon (Lucide Info)      -->
 <!-- .st-field__description     description <div>, linked by
                                 aria-describedby (not a <label>) -->

@@ -147,6 +147,9 @@ both.
 - **`required` wins.** When `required` is true, `optionalLabel` is not shown, so
   one field never shows both badges. Without `requiredLabel`, a required field
   shows the `*`, as before.
+- **An empty label counts as not given.** `''`, `null`, `undefined` and `false`
+  are "not given": an empty `requiredLabel` on a required field falls back to the
+  `*`, and an empty `optionalLabel` shows nothing. `0` is a real label.
 - **The badge is visual only.** Both badges and the `*` are `aria-hidden` and sit
   outside the `<label>`, so they are not part of the accessible name. Assistive
   technology learns that a field is required from `aria-required`

@@ -209,6 +209,12 @@ export function ReactSamples() {
         <Field label="Name" required isError error="Name is required">
           <Input />
         </Field>
+        <Field label="Phone" optionalLabel="Optional">
+          <Input type="tel" />
+        </Field>
+        <Field label="Email" required requiredLabel="Required">
+          <Input type="email" />
+        </Field>
       </section>
 
       <section className="cssapi-fixture__sample" data-component="fieldset">

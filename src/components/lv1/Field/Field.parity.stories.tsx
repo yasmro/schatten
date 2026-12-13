@@ -48,6 +48,12 @@ export const Parity: Story = {
         <Field label="Name" required error="Name is required">
           <Input id="r2-input" defaultValue="" />
         </Field>
+        <Field label="Phone" optionalLabel="Optional">
+          <Input id="r3-input" type="tel" />
+        </Field>
+        <Field label="Email" required requiredLabel="Required">
+          <Input id="r4-input" type="email" />
+        </Field>
       </div>
       <div className="space-y-6">
         <p className="text-xs text-foreground-muted">Vanilla HTML</p>
@@ -74,7 +80,9 @@ export const Parity: Story = {
           <div className="st-field__label-row">
             <label htmlFor="v2-input" className="st-field__label">
               Name
-              <span className="st-field__required-marker">*</span>
+              <span className="st-field__required-marker" aria-hidden="true">
+                *
+              </span>
             </label>
           </div>
           <div className="st-input-wrapper st-input-wrapper--md">
@@ -90,6 +98,38 @@ export const Parity: Story = {
           <p id="v2-error" className="st-field__error">
             Name is required
           </p>
+        </div>
+        <div className="st-field">
+          <div className="st-field__label-row">
+            <label htmlFor="v3-input" className="st-field__label">
+              Phone
+            </label>
+            <div
+              className="st-badge st-badge--neutral st-badge--subtle st-badge--sm st-field__optional-badge"
+              aria-hidden="true"
+            >
+              Optional
+            </div>
+          </div>
+          <div className="st-input-wrapper st-input-wrapper--md">
+            <input id="v3-input" type="tel" className="st-input" />
+          </div>
+        </div>
+        <div className="st-field">
+          <div className="st-field__label-row">
+            <label htmlFor="v4-input" className="st-field__label">
+              Email
+            </label>
+            <div
+              className="st-badge st-badge--error st-badge--subtle st-badge--sm st-field__required-badge"
+              aria-hidden="true"
+            >
+              Required
+            </div>
+          </div>
+          <div className="st-input-wrapper st-input-wrapper--md">
+            <input id="v4-input" type="email" className="st-input" aria-required="true" />
+          </div>
         </div>
       </div>
     </div>

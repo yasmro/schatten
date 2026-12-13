@@ -29,7 +29,8 @@ export interface FieldProps {
   required?: boolean
   /**
    * Replaces the `*` with a red (`error`) Badge in the label row when `required` is true
-   * (e.g. `"必須"` / `"Required"`). Without it the `*` is shown as before.
+   * (e.g. `"必須"` / `"Required"`). Without it, or with an empty value
+   * (`''` / `null` / `false`), the `*` is shown as before.
    * Visual only: the badge is `aria-hidden`, because the control already
    * announces "required" through `aria-required`.
    */
@@ -107,6 +108,14 @@ export function Field({
     }
   })
 
+  // A badge label counts only when it renders something: `0` is a real label,
+  // while `''`, `null`, `undefined` and `false` are "not given". An empty
+  // `requiredLabel` therefore falls back to the `*`, and an empty
+  // `optionalLabel` shows nothing.
+  const hasBadgeLabel = (node: ReactNode) => node != null && node !== false && node !== ''
+  const showRequiredBadge = required && hasBadgeLabel(requiredLabel)
+  const showOptionalBadge = !required && hasBadgeLabel(optionalLabel)
+
   const hasLabel = !!label
   const contextValue = useMemo<FieldContextValue>(
     () => ({
@@ -140,13 +149,13 @@ export function Field({
              * or Switch with no own label — see field-context-guideline. */}
             <label id={labelId} htmlFor={id} className="st-field__label">
               {label}
-              {required && !requiredLabel && (
+              {required && !showRequiredBadge && (
                 <span className="st-field__required-marker" aria-hidden="true">
                   *
                 </span>
               )}
             </label>
-            {required && requiredLabel && (
+            {showRequiredBadge && (
               <Badge
                 variant="error"
                 size="sm"
@@ -156,7 +165,7 @@ export function Field({
                 {requiredLabel}
               </Badge>
             )}
-            {!required && optionalLabel && (
+            {showOptionalBadge && (
               <Badge size="sm" className="st-field__optional-badge" aria-hidden="true">
                 {optionalLabel}
               </Badge>

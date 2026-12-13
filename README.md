@@ -908,6 +908,9 @@ Tokens must be imported separately — the per-component files reference
 integrated `@yasmro/schatten/schatten.css` is still the right default
 for projects that use most of the library; per-component subpaths are
 the escape hatch for "only import what you use" scenarios.
+`css/field` does not include the Badge rules: if you use the
+`.st-field__required-badge` / `.st-field__optional-badge` classes, also import
+`@yasmro/schatten/css/badge`.
 
 A detailed delivery recipe (critical-CSS inlining, defer patterns,
 Lighthouse "Reduce unused CSS" remediation) lives in

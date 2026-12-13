@@ -1,5 +1,4 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Badge } from '../Badge/Badge'
 import { Checkbox } from '../Checkbox/Checkbox'
 import { Input } from '../Input/Input'
 import { Radio, RadioGroup } from '../Radio/Radio'
@@ -326,42 +325,32 @@ export const LabelUsagePatterns: Story = {
 }
 
 export const RequiredBadge: Story = {
+  name: 'Required Badge',
   parameters: {
     docs: {
       description: {
         story:
-          'Use one convention per form: mark the required fields (`required` + `requiredLabel`) or the optional ones (`optionalLabel`), whichever are fewer. The wording comes from the caller, and the badges are `aria-hidden` (required is announced through `aria-required`).',
+          'With `required`, `requiredLabel` replaces the `*` with a red Badge. The wording comes from the caller (the second Name field shows a Japanese label).',
       },
     },
   },
-  name: 'Required Badge',
   render: () => (
     <div className="flex flex-col gap-8 w-96">
       <Field label="Full Name" required>
-        <Input placeholder="Marker (*), default" />
-      </Field>
-      {/* Reference only: the earlier gray (neutral) badge, hand-built. */}
-      <div className="st-field">
-        <div className="st-field__label-row">
-          <span className="st-field__label">氏名 (previous gray version)</span>
-          <Badge size="sm" aria-hidden="true">
-            必須
-          </Badge>
-        </div>
-        <Input placeholder="neutral badge, for comparison" />
-      </div>
-      <Field label="氏名" required requiredLabel="必須">
-        <Input placeholder="requiredLabel=必須 (red)" />
+        <Input placeholder="Default marker (*)" />
       </Field>
       <Field label="Full Name" required requiredLabel="Required">
-        <Input placeholder="requiredLabel=Required" />
+        <Input placeholder="requiredLabel (red)" />
+      </Field>
+      <Field label="Name" required requiredLabel="必須">
+        <Input placeholder="requiredLabel, Japanese wording" />
       </Field>
       <Field
         label="Password"
         description="Must be at least 8 characters."
         tooltip="Use a mix of letters, numbers, and symbols."
         required
-        requiredLabel="必須"
+        requiredLabel="Required"
       >
         <Input type="password" placeholder="Enter password" />
       </Field>
@@ -369,7 +358,7 @@ export const RequiredBadge: Story = {
         label="Email"
         error="Please enter a valid email address."
         required
-        requiredLabel="必須"
+        requiredLabel="Required"
       >
         <Input type="email" defaultValue="invalid-email" />
       </Field>
@@ -378,28 +367,25 @@ export const RequiredBadge: Story = {
 }
 
 export const RequiredAndOptionalBadges: Story = {
+  name: 'Required and Optional Badges',
   parameters: {
     docs: {
       description: {
         story:
-          'Use one convention per form: mark the required fields (`required` + `requiredLabel`) or the optional ones (`optionalLabel`), whichever are fewer. The wording comes from the caller, and the badges are `aria-hidden` (required is announced through `aria-required`).',
+          'Use one convention per form: mark the required fields (`required` + `requiredLabel`) or the optional ones (`optionalLabel`), whichever are fewer, and never both. The badges are `aria-hidden`; required is announced through `aria-required`. This story shows both only to compare the two looks.',
       },
     },
   },
-  name: 'Required and Optional Badges',
   render: () => (
     <div className="flex flex-col gap-8 w-96">
-      <Field label="氏名" required requiredLabel="必須">
+      <Field label="Name" required requiredLabel="Required">
         <Input placeholder="required (red)" />
       </Field>
-      <Field label="電話番号" optionalLabel="任意">
+      <Field label="Phone" optionalLabel="Optional">
         <Input type="tel" placeholder="optional (neutral)" />
       </Field>
-      <Field label="Full Name" required requiredLabel="Required">
-        <Input placeholder="required (red)" />
-      </Field>
-      <Field label="Phone" optionalLabel="Optional" description="We only call about your order.">
-        <Input type="tel" placeholder="optional (neutral)" />
+      <Field label="Company" optionalLabel="Optional" description="Shown on your invoice.">
+        <Input placeholder="optional (neutral)" />
       </Field>
     </div>
   ),

@@ -4983,6 +4983,26 @@
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "requiredLabel",
+        "title": "puts the required badge outside the label with error / sm / required-badge classes"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "accepts a ReactNode requiredLabel"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "falls back to * when requiredLabel is empty"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "renders 0 as a badge label, not as bare text"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
         "title": "shows nothing when requiredLabel is given without required"
       },
       {
@@ -4993,7 +5013,7 @@
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "requiredLabel",
-        "title": "keeps aria-required on the control and leaves the badge out of its name"
+        "title": "keeps aria-required off the control for an optional field"
       },
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
@@ -5004,6 +5024,16 @@
         "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "optionalLabel",
         "title": "does not show it when required, even with requiredLabel"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "puts the optional badge outside the label"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "accepts a ReactNode optionalLabel and shows nothing when it is empty"
       },
       {
         "file": "src/components/lv1/Field/Field.test.tsx",

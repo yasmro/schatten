@@ -324,7 +324,7 @@ export const vanillaHtml = `
   <div class="st-field" data-error="true">
     <div class="st-field__label-row">
       <label for="fixture-field-name" class="st-field__label">
-        Name<span class="st-field__required-marker">*</span>
+        Name<span class="st-field__required-marker" aria-hidden="true">*</span>
       </label>
     </div>
     <div class="st-input-wrapper st-input-wrapper--md">
@@ -332,6 +332,26 @@ export const vanillaHtml = `
              aria-invalid="true" aria-describedby="fixture-field-name-error" />
     </div>
     <p id="fixture-field-name-error" class="st-field__error">Name is required</p>
+  </div>
+  <div class="st-field">
+    <div class="st-field__label-row">
+      <label for="fixture-field-phone" class="st-field__label">Phone</label>
+      <div class="st-badge st-badge--neutral st-badge--subtle st-badge--sm st-field__optional-badge"
+           aria-hidden="true">Optional</div>
+    </div>
+    <div class="st-input-wrapper st-input-wrapper--md">
+      <input id="fixture-field-phone" class="st-input" type="tel" />
+    </div>
+  </div>
+  <div class="st-field">
+    <div class="st-field__label-row">
+      <label for="fixture-field-email" class="st-field__label">Email</label>
+      <div class="st-badge st-badge--error st-badge--subtle st-badge--sm st-field__required-badge"
+           aria-hidden="true">Required</div>
+    </div>
+    <div class="st-input-wrapper st-input-wrapper--md">
+      <input id="fixture-field-email" class="st-input" type="email" aria-required="true" />
+    </div>
   </div>
 </section>
 

@@ -195,5 +195,10 @@
     --motion-feedback: var(--motion-feedback);
     --st-spinner-duration: var(--st-spinner-duration);
     --st-spinner-ripple-delay: var(--st-spinner-ripple-delay);
+    --st-backdrop-base: var(--st-backdrop-base);
+    --st-backdrop-accent: var(--st-backdrop-accent);
+    --st-backdrop-accent-2: var(--st-backdrop-accent-2);
+    --st-backdrop-grain: var(--st-backdrop-grain);
+    --st-backdrop-grain-size: var(--st-backdrop-grain-size);
   }
 }

@@ -145,6 +145,10 @@
  * lv2). Flattens `.st-input-wrapper`, so it must follow Input. */
 @import "../components/lv2/DatePicker/DatePicker.css";
 
+/* #703 — `.st-backdrop` decorative background. Not a component: no `css/backdrop`
+ * subpath; it ships in this bundle only (docs/decisions/2026-12-st-backdrop.md). */
+@import "./backdrop.css";
+
 /*
  * Font configuration — load-to-activate, symmetric for sans and serif.
  *

@@ -1146,6 +1146,33 @@ actually wins the cascade is checked in a real browser by the "reduced
 motion" tests above; jsdom loads no stylesheet and the screenshots pause
 animations, so neither can see it.
 
+## Non-component blocks — `st-backdrop`
+
+One `.st-*` block does not belong to a component: **`.st-backdrop`**, a decorative
+mesh-gradient background with a grain over it (#703,
+[docs/decisions/2026-12-st-backdrop.md](../../docs/decisions/2026-12-st-backdrop.md)).
+Its stylesheet is [`src/styles/backdrop.css`](../../src/styles/backdrop.css), imported
+by `entry.css`, and the rules above apply to it as to any block, with these
+differences:
+
+- **It ships in `dist/schatten.css` only.** It has no `.tsx`, no `lv1-slugs` entry, no
+  `css/backdrop` subpath and no `.size-limit.json` row of its own. Giving it a subpath
+  means extending `lv1-slugs.mjs`, `build-component-css.mjs` and `.size-limit.json`; do
+  that when a consumer asks.
+- **Its public surface is the block plus five `--st-backdrop-*` variables** (layer 4 of
+  the [four-layer model](api-stability.md#css-variable-naming--the-four-layer-model)),
+  registered in `public-tokens.css`. Defaults are `var()` fallbacks inside the rule, not
+  `:root` declarations, so a `data-theme` or `.dark` set below `<html>` still applies.
+  `check:registrar` scans the file.
+- **Contrast is pinned by a test, not by a screenshot.**
+  [`backdrop.contrast.test.ts`](../../src/styles/backdrop.contrast.test.ts) parses the
+  layer colors and the grain cap from the CSS and asserts AA for `--color-foreground` and
+  `--color-foreground-muted` at the lightest and darkest point, in both modes, for the
+  default ramp and every seasonal Special. Changing a mix percentage or the grain cap
+  re-runs that check.
+- **Reduced fidelity** (`forced-colors`, `prefers-contrast: more`,
+  `prefers-reduced-transparency`, print) drops the gradient and the grain.
+
 ## Quick reference
 
 - **Prefix**: `st-` (frozen for v1.0).

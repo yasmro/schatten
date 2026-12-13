@@ -162,6 +162,12 @@ modifier classes. No JavaScript runtime is required.
 - **Component classes** ([css-api.md](.claude/rules/css-api.md) — [#58](https://github.com/yasmro/schatten/issues/58) Phase 2): every lv1 component is reachable via `.st-*` since v0.9.0
 - **Build**: `dist/schatten.css` is compiled Tailwind-free by lightningcss (since [#317](https://github.com/yasmro/schatten/issues/317)) from plain-CSS sources — raw tokens, the hand-written `@layer theme` registrar, a vendored preflight, and the `.st-*` component rules. Tailwind v4 remains a **dev-only** dependency for the Storybook path and never ships. **Consumers do not need to install Tailwind.**
 
+One class is not tied to a component: `st-backdrop`, an opt-in decorative
+background (a soft mesh gradient with a fine grain) for a hero, a sign-in
+screen or an empty area. It ships in `schatten.css` only. See
+[`Tokens/Backdrop` in Storybook](https://yasmro.github.io/schatten/storybook/?path=/story/tokens-backdrop--mesh)
+for examples, its `--st-backdrop-*` properties and the contrast guarantee.
+
 Stable from **v1.0.0**: class names and CSS custom properties are
 part of the public API contract (see
 [`.claude/rules/api-stability.md`](.claude/rules/api-stability.md)).

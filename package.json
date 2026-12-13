@@ -95,6 +95,7 @@
     "check:registrar": "node scripts/check-registrar-sync.mjs",
     "check:body-reset": "node scripts/check-body-reset-sync.mjs",
     "check:esm-only": "node scripts/check-esm-only.mjs",
+    "check:biome-schema": "node scripts/check-biome-schema.mjs",
     "build:storybook": "storybook build",
     "test": "vitest",
     "test:ui": "vitest --ui",

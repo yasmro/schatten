@@ -1,0 +1,234 @@
+{
+  "components": {
+    "components-lv1-toast": {
+      "id": "components-lv1-toast",
+      "path": "./src/components/lv1/Toast/Toast.stories.tsx",
+      "name": "Toaster",
+      "description": "Mount once at the app root. Renders Sonner's toast viewport — Sonner owns\nstacking / swipe / enter-exit / auto-dismiss, while each toast's body is\nrendered by Schatten via `toast.custom()` (see Toast.tsx) using real\n`<Icon>` / `<Spinner>` / `<Button>` and the `.st-toast*` class API, mirroring\n`Callout`. `toastOptions.unstyled` strips Sonner's own visual CSS so the\n`.st-toast` skin in Toast.css is the only styling that applies.",
+      "jsDocTags": {
+        "example": [
+          "<App>\n    ...\n    <Toaster position=\"bottom-center\" />\n  </App>\n\n  // Anywhere in the app:\n  import { toast } from '@yasmro/schatten/components/lv1'\n  toast({ title: 'Saved', variant: 'success' })"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Toaster",
+        "exportName": "Toaster",
+        "filePath": "src/components/lv1/Toast/Toaster.tsx",
+        "props": {
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"",
+              "value": [
+                {
+                  "value": "\"top-left\""
+                },
+                {
+                  "value": "\"top-center\""
+                },
+                {
+                  "value": "\"top-right\""
+                },
+                {
+                  "value": "\"bottom-left\""
+                },
+                {
+                  "value": "\"bottom-center\""
+                },
+                {
+                  "value": "\"bottom-right\""
+                }
+              ]
+            },
+            "description": "Where the toast viewport sits on screen.",
+            "defaultValue": {
+              "value": "'bottom-center'"
+            },
+            "parent": {
+              "name": "ToasterProps",
+              "fileName": "src/components/lv1/Toast/Toaster.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToasterProps",
+                "fileName": "src/components/lv1/Toast/Toaster.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Default auto-dismiss duration in ms applied when a toast does not\nspecify its own. Per-toast `duration` always wins.",
+            "defaultValue": {
+              "value": "5000"
+            },
+            "parent": {
+              "name": "ToasterProps",
+              "fileName": "src/components/lv1/Toast/Toaster.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToasterProps",
+                "fileName": "src/components/lv1/Toast/Toaster.tsx"
+              }
+            ]
+          },
+          "className": {
+            "name": "className",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional class applied to the viewport container.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToasterProps",
+              "fileName": "src/components/lv1/Toast/Toaster.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToasterProps",
+                "fileName": "src/components/lv1/Toast/Toaster.tsx"
+              }
+            ]
+          },
+          "expand": {
+            "name": "expand",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Render stacked toasts expanded (all spread out, gap-separated) instead of\nSonner's collapsed card stack. Schatten defaults this to `true`: the\ncollapsed stack mis-positions toasts of very different heights (a short\ntoast in front of a tall one), and an expanded list is more predictable\nfor a design system. Pass `expand={false}` for the card-stack look.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ToasterProps",
+              "fileName": "src/components/lv1/Toast/Toaster.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToasterProps",
+                "fileName": "src/components/lv1/Toast/Toaster.tsx"
+              }
+            ]
+          },
+          "visibleToasts": {
+            "name": "visibleToasts",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of toasts visible at once; older toasts collapse behind.",
+            "defaultValue": {
+              "value": "3"
+            },
+            "parent": {
+              "name": "ToasterProps",
+              "fileName": "src/components/lv1/Toast/Toaster.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToasterProps",
+                "fileName": "src/components/lv1/Toast/Toaster.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "position": {
+          "name": "position",
+          "description": "Where the toast viewport sits on screen.",
+          "type": {
+            "required": false,
+            "raw": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\"",
+            "name": "enum",
+            "value": [
+              "top-left",
+              "top-center",
+              "top-right",
+              "bottom-left",
+              "bottom-center",
+              "bottom-right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top-left\" | \"top-center\" | \"top-right\" | \"bottom-left\" | \"bottom-center\" | \"bottom-right\""
+            },
+            "defaultValue": {
+              "summary": "'bottom-center'"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Default auto-dismiss duration in ms applied when a toast does not\nspecify its own. Per-toast `duration` always wins.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5000"
+            }
+          }
+        },
+        "className": {
+          "name": "className",
+          "description": "Optional class applied to the viewport container.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "expand": {
+          "name": "expand",
+          "description": "Render stacked toasts expanded (all spread out, gap-separated) instead of\nSonner's collapsed card stack. Schatten defaults this to `true`: the\ncollapsed stack mis-positions toasts of very different heights (a short\ntoast in front of a tall one), and an expanded list is more predictable\nfor a design system. Pass `expand={false}` for the card-stack look.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "visibleToasts": {
+          "name": "visibleToasts",
+          "description": "Maximum number of toasts visible at once; older toasts collapse behind.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3"
+            }
+          }
+        }
+      }
+    }
+  }
+}

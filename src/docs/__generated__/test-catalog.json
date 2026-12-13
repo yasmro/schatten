@@ -4997,6 +4997,26 @@
       },
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "shows a neutral badge when not required"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "does not show it when required, even with requiredLabel"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "shows only * when required without requiredLabel"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "shows nothing without optionalLabel and keeps the control name"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "FieldContext",
         "title": "provides id to children via context"
       },
@@ -5246,6 +5266,18 @@
       {
         "file": "src/components/lv1/Field/Field.vrt.spec.ts",
         "story": "required-badge",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Field/Field.vrt.spec.ts",
+        "story": "required-and-optional-badges",
         "screenshot": [
           "light",
           "dark"

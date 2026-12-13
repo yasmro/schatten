@@ -35,6 +35,13 @@ export interface FieldProps {
    */
   requiredLabel?: ReactNode
   /**
+   * Shows a neutral Badge in the label row (e.g. `"任意"` / `"Optional"`) when
+   * `required` is false. Ignored when `required` is true: only the required
+   * indicator (`requiredLabel` or `*`) is shown, never both. Visual only: the
+   * badge is `aria-hidden`.
+   */
+  optionalLabel?: ReactNode
+  /**
    * Disable the field. Propagates to child components via context.
    * @default false
    */
@@ -62,6 +69,7 @@ export function Field({
   isError: isErrorProp,
   required = false,
   requiredLabel,
+  optionalLabel,
   disabled = false,
   flexGrow,
   flexShrink,
@@ -146,6 +154,11 @@ export function Field({
                 aria-hidden="true"
               >
                 {requiredLabel}
+              </Badge>
+            )}
+            {!required && optionalLabel && (
+              <Badge size="sm" className="st-field__optional-badge" aria-hidden="true">
+                {optionalLabel}
               </Badge>
             )}
             {tooltip && (

@@ -16,6 +16,8 @@
  *                                   when `required` is set.
  * - `.st-field__required-badge` — the lv1 Badge shown instead of the `*`
  *                                 when `requiredLabel` is set.
+ * - `.st-field__optional-badge` — the neutral lv1 Badge shown when
+ *                                 `optionalLabel` is set and `required` is not.
  * - `.st-field__info`             — the Lucide `Info` icon that opens
  *                                   the tooltip on hover/focus.
  * - `.st-field__description`      — the description `<div>`, linked to
@@ -97,7 +99,8 @@
     color: var(--color-error-emphasis);
   }
 
-  .st-field__required-badge {
+  .st-field__required-badge,
+  .st-field__optional-badge {
     flex-shrink: 0;
     margin-left: 0.25rem;
   }

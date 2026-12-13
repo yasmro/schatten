@@ -368,3 +368,23 @@ export const RequiredBadge: Story = {
     </div>
   ),
 }
+
+export const RequiredAndOptionalBadges: Story = {
+  name: 'Required and Optional Badges',
+  render: () => (
+    <div className="flex flex-col gap-8 w-96">
+      <Field label="氏名" required requiredLabel="必須">
+        <Input placeholder="required (red)" />
+      </Field>
+      <Field label="電話番号" optionalLabel="任意">
+        <Input type="tel" placeholder="optional (neutral)" />
+      </Field>
+      <Field label="Full Name" required requiredLabel="Required">
+        <Input placeholder="required (red)" />
+      </Field>
+      <Field label="Phone" optionalLabel="Optional" description="We only call about your order.">
+        <Input type="tel" placeholder="optional (neutral)" />
+      </Field>
+    </div>
+  ),
+}

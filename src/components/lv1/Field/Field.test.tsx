@@ -129,6 +129,48 @@ describe('Field', () => {
     })
   })
 
+  describe('optionalLabel', () => {
+    it('shows a neutral badge when not required', () => {
+      render(
+        <Field label="Email" optionalLabel="任意">
+          <input />
+        </Field>,
+      )
+      const badge = screen.getByText('任意')
+      expect(badge).toHaveClass('st-badge', 'st-badge--neutral', 'st-field__optional-badge')
+      expect(badge).toHaveAttribute('aria-hidden', 'true')
+    })
+
+    it('does not show it when required, even with requiredLabel', () => {
+      render(
+        <Field label="Email" required requiredLabel="必須" optionalLabel="任意">
+          <input />
+        </Field>,
+      )
+      expect(screen.queryByText('任意')).not.toBeInTheDocument()
+      expect(screen.getByText('必須')).toBeInTheDocument()
+    })
+
+    it('shows only * when required without requiredLabel', () => {
+      render(
+        <Field label="Email" required optionalLabel="任意">
+          <input />
+        </Field>,
+      )
+      expect(screen.queryByText('任意')).not.toBeInTheDocument()
+      expect(screen.getByText('*')).toBeInTheDocument()
+    })
+
+    it('shows nothing without optionalLabel and keeps the control name', () => {
+      render(
+        <Field label="Email" optionalLabel="任意">
+          <Input />
+        </Field>,
+      )
+      expect(screen.getByRole('textbox', { name: 'Email' })).not.toHaveAttribute('aria-required')
+    })
+  })
+
   describe('FieldContext', () => {
     it('provides id to children via context', () => {
       render(

@@ -1,1 +1,0 @@
-import"./iframe-DZBYw19p.js";import"./chunk-242VQQM5-BDNGcZg6.js";import"./react-dom-BRMWnxdk.js";import{X as e,Z as t}from"./DocsRenderer-VNB4F7I7-D1kgK40W.js";t();export{e as createCopyToClipboardFunction};

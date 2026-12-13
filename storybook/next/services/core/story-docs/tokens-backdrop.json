@@ -6,14 +6,6 @@
       "path": "./src/docs/Backdrop.stories.tsx",
       "import": "import {\n  Button,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CodeBlock,\n  DocsTable,\n  EmptyState,\n  Field,\n  Input,\n  Lead,\n  Note,\n  PageTitle,\n  SectionTitle,\n} from '@yasmro/schatten';",
       "stories": {
-        "tokens-backdrop--backdrop-tokens": {
-          "id": "tokens-backdrop--backdrop-tokens",
-          "name": "BACKDROP TOKENS",
-          "error": {
-            "name": "SyntaxError",
-            "message": "Expected story to be csf factory, function or an object expression\nsrc/docs/Backdrop.stories.tsx: (31:31)\n> 31 | export const BACKDROP_TOKENS = [\n     |                                ^"
-          }
-        },
         "tokens-backdrop--mesh": {
           "id": "tokens-backdrop--mesh",
           "name": "Mesh",

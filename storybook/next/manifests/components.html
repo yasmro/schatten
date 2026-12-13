@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/52 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">41/52 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/52 without API description</a><a class="filter-pill err" data-k="story-errors" href="#filter-story-errors">1/333 story errors</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/52 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">41/52 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/52 without API description</a><span class="filter-pill ok" aria-disabled="true">332 stories ok</span></div>
   </div>
 </header>
 <main>
@@ -2435,7 +2435,7 @@ src?: string</code></pre>
   class="card 
   has-error
   has-info
-  has-story-error
+  no-story-error
   no-story-warning
   
   no-doc-error"
@@ -2447,7 +2447,7 @@ src?: string</code></pre>
       <div class="badges">
         <label for="c-3-tokens-backdrop-err" class="badge err as-toggle">API error</label>
         <label for="c-3-tokens-backdrop-info" class="badge info as-toggle">1 info</label>
-        <label for="c-3-tokens-backdrop-stories" class="badge err as-toggle">1/4 story errors</label>
+        <label for="c-3-tokens-backdrop-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -2473,8 +2473,8 @@ src?: string</code></pre>
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Backdrop.stories.tsx: (12:0)
-&gt; 12 | const meta: Meta = {
+src/docs/Backdrop.stories.tsx: (13:0)
+&gt; 13 | const meta: Meta = {
      | ^
 
 ./src/docs/Backdrop.stories.tsx:
@@ -2487,6 +2487,7 @@ import { Field } from &#39;../components/lv1/Field&#39;
 import { Input } from &#39;../components/lv1/Input&#39;
 import { EmptyState } from &#39;../components/lv2/EmptyState&#39;
 import &#39;../styles/backdrop.css&#39;
+import { BACKDROP_TOKENS } from &#39;./Backdrop.tokens&#39;
 import { CodeBlock, DocsTable, Lead, Note, PageTitle, SectionTitle } from &#39;./docs-ui&#39;
 
 const meta: Meta = {
@@ -2498,43 +2499,6 @@ const meta: Meta = {
 
 export default meta
 type Story = StoryObj
-
-/**
- * The public `--st-backdrop-*` custom properties, sourced from
- * `src/styles/backdrop.css` (the defaults are `var()` fallbacks there, not
- * `:root` declarations — `Backdrop.drift.test.ts` pins this table to them).
- *
- * `default` is the literal fallback; `follows` names the token it resolves to
- * when the fallback is itself a token, so the table reads as
- * &quot;what does this follow, and where&quot;.
- */
-export const BACKDROP_TOKENS = [
-  {
-    name: &#39;--st-backdrop-base&#39;,
-    default: &#39;var(--color-background)&#39;,
-    note: &#39;Flat color under the mesh. Also the single color shown when the gradient is off (forced colors, more contrast, reduced transparency, print). Text contrast is not guaranteed once you change it.&#39;,
-  },
-  {
-    name: &#39;--st-backdrop-accent&#39;,
-    default: &#39;var(--color-theme-500)&#39;,
-    note: &#39;The one hue of the mesh. It follows the active Special, so a seasonal theme gives the backdrop a slight tint.&#39;,
-  },
-  {
-    name: &#39;--st-backdrop-accent-2&#39;,
-    default: &#39;var(--st-backdrop-accent, var(--color-theme-300))&#39;,
-    note: &#39;An optional second hue. It follows --st-backdrop-accent, so one accent gives a one-hue mesh. With neither set it is a lighter rung of the theme ramp.&#39;,
-  },
-  {
-    name: &#39;--st-backdrop-grain&#39;,
-    default: &#39;0.08&#39;,
-    note: &#39;Grain strength, a number. 0 turns it off. Mostly for turning it down: the cap, 0.1, looks almost like the default. Larger values are clamped, and a non-number such as 8% falls back to 0.08.&#39;,
-  },
-  {
-    name: &#39;--st-backdrop-grain-size&#39;,
-    default: &#39;240px&#39;,
-    note: &#39;Edge of the repeating grain tile.&#39;,
-  },
-] as const
 
 const RegionText = () =&gt; (
   &lt;div className=&quot;max-w-md&quot;&gt;
@@ -2771,21 +2735,6 @@ export const TokensAndUsage: Story = {
     
         <div class="panel panel-stories">
           
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">BACKDROP TOKENS</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Expected story to be csf factory, function or an object expression
-src/docs/Backdrop.stories.tsx: (31:31)
-&gt; 31 | export const BACKDROP_TOKENS = [
-     |                                ^</code></pre>
-            </div>
           
           
           <div class="note ok">
@@ -29399,7 +29348,7 @@ pnpm test:vrt     # playwright test --grep-invert a11y    → screenshots only`}
   class="card 
   has-error
   has-info
-  has-story-error
+  no-story-error
   no-story-warning
   
   no-doc-error"
@@ -29411,7 +29360,7 @@ pnpm test:vrt     # playwright test --grep-invert a11y    → screenshots only`}
       <div class="badges">
         <label for="c-error-1-tokens-backdrop-err" class="badge err as-toggle">API error</label>
         <label for="c-error-1-tokens-backdrop-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-1-tokens-backdrop-stories" class="badge err as-toggle">1/4 story errors</label>
+        <label for="c-error-1-tokens-backdrop-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -29437,8 +29386,8 @@ pnpm test:vrt     # playwright test --grep-invert a11y    → screenshots only`}
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Backdrop.stories.tsx: (12:0)
-&gt; 12 | const meta: Meta = {
+src/docs/Backdrop.stories.tsx: (13:0)
+&gt; 13 | const meta: Meta = {
      | ^
 
 ./src/docs/Backdrop.stories.tsx:
@@ -29451,6 +29400,7 @@ import { Field } from &#39;../components/lv1/Field&#39;
 import { Input } from &#39;../components/lv1/Input&#39;
 import { EmptyState } from &#39;../components/lv2/EmptyState&#39;
 import &#39;../styles/backdrop.css&#39;
+import { BACKDROP_TOKENS } from &#39;./Backdrop.tokens&#39;
 import { CodeBlock, DocsTable, Lead, Note, PageTitle, SectionTitle } from &#39;./docs-ui&#39;
 
 const meta: Meta = {
@@ -29462,43 +29412,6 @@ const meta: Meta = {
 
 export default meta
 type Story = StoryObj
-
-/**
- * The public `--st-backdrop-*` custom properties, sourced from
- * `src/styles/backdrop.css` (the defaults are `var()` fallbacks there, not
- * `:root` declarations — `Backdrop.drift.test.ts` pins this table to them).
- *
- * `default` is the literal fallback; `follows` names the token it resolves to
- * when the fallback is itself a token, so the table reads as
- * &quot;what does this follow, and where&quot;.
- */
-export const BACKDROP_TOKENS = [
-  {
-    name: &#39;--st-backdrop-base&#39;,
-    default: &#39;var(--color-background)&#39;,
-    note: &#39;Flat color under the mesh. Also the single color shown when the gradient is off (forced colors, more contrast, reduced transparency, print). Text contrast is not guaranteed once you change it.&#39;,
-  },
-  {
-    name: &#39;--st-backdrop-accent&#39;,
-    default: &#39;var(--color-theme-500)&#39;,
-    note: &#39;The one hue of the mesh. It follows the active Special, so a seasonal theme gives the backdrop a slight tint.&#39;,
-  },
-  {
-    name: &#39;--st-backdrop-accent-2&#39;,
-    default: &#39;var(--st-backdrop-accent, var(--color-theme-300))&#39;,
-    note: &#39;An optional second hue. It follows --st-backdrop-accent, so one accent gives a one-hue mesh. With neither set it is a lighter rung of the theme ramp.&#39;,
-  },
-  {
-    name: &#39;--st-backdrop-grain&#39;,
-    default: &#39;0.08&#39;,
-    note: &#39;Grain strength, a number. 0 turns it off. Mostly for turning it down: the cap, 0.1, looks almost like the default. Larger values are clamped, and a non-number such as 8% falls back to 0.08.&#39;,
-  },
-  {
-    name: &#39;--st-backdrop-grain-size&#39;,
-    default: &#39;240px&#39;,
-    note: &#39;Edge of the repeating grain tile.&#39;,
-  },
-] as const
 
 const RegionText = () =&gt; (
   &lt;div className=&quot;max-w-md&quot;&gt;
@@ -29735,21 +29648,6 @@ export const TokensAndUsage: Story = {
     
         <div class="panel panel-stories">
           
-            <div class="note err">
-              <div class="row">
-                <span class="ex-name">BACKDROP TOKENS</span>
-                <span class="badge err">story error</span>
-                
-              </div>
-              
-              
-              
-              
-              <pre><code>Expected story to be csf factory, function or an object expression
-src/docs/Backdrop.stories.tsx: (31:31)
-&gt; 31 | export const BACKDROP_TOKENS = [
-     |                                ^</code></pre>
-            </div>
           
           
           <div class="note ok">

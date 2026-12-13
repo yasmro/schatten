@@ -28,8 +28,9 @@
  * public, not to define its value. The exceptions are load-bearing REAL
  * definitions with no unlayered counterpart:
  *   - `--font-sans` / `--font-serif` / `--font-mono` (mono since #644) carry
- *     the brand stacks (mirroring the Storybook-only `@theme` registration in
- *     `src/themes/default/fonts.css`) and are the LIVE dist defaults —
+ *     the brand stacks (mirrored by `src/themes/default/fonts.css`, which the
+ *     per-component route reads instead of this file — the sync is pinned by
+ *     `per-component-route.test.ts`, #674) and are the LIVE dist defaults —
  *     load-to-activate: a consumer who loads the faces gets the brand
  *     rendering, one who doesn't falls through to the system fallback at
  *     the end of each stack. Consumers replace them with an unlayered

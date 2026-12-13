@@ -795,7 +795,14 @@ Spinner.css / Tooltip.css / Dialog.css / Toast.css comply — they carry
 only `@keyframes` / `prefers-reduced-motion`, no Tailwind directives).
 Tailwind syntax (`@theme` / `@apply` / `@custom-variant`) is allowed
 only in the Storybook-only entry chain (`globals.css` →
-`core/tokens/base.css` / `themes/default/fonts.css`).
+`core/tokens/base.css`). The token subpaths the per-component route imports
+(`core/tokens` / `themes/default`) are copied into `dist/` verbatim, with no
+build step to strip that syntax, so every file they `@import` must be plain
+CSS: a browser drops an `@theme` block without a warning. That is how
+`themes/default/fonts.css` shipped no font stacks until
+[#674](https://github.com/yasmro/schatten/issues/674);
+[`per-component-route.test.ts`](../../src/core/tokens/__tests__/per-component-route.test.ts)
+now walks those imports and pins it.
 
 ### State-driven color lives on the block; sub-elements inherit `currentColor`
 

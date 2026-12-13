@@ -55,9 +55,10 @@
 
 /* Default theme (no [data-theme] active). Imported as colors.css directly —
  * NOT via `themes/default/index.css` — because its sibling `fonts.css`
- * registers the brand font stacks through a Tailwind `@theme` block, which
- * is Storybook-only syntax post-#317. The dist gets the same two variables
- * (`--font-sans` / `--font-serif` brand stacks) from `public-tokens.css`. */
+ * declares the three brand font stacks that `public-tokens.css` already
+ * declares here, and `build-css.test.ts` pins each to exactly one
+ * declaration in the dist. `fonts.css` serves the per-component route
+ * (`core/tokens` + `themes/default` + `css/<slug>`), which has no registrar. */
 @import "../themes/default/colors.css";
 
 /* Seasonal palettes (data-theme attribute) */

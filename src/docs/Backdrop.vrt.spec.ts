@@ -2,7 +2,10 @@ import { expect, test } from '@playwright/test'
 
 const STORY_ID_PREFIX = 'tokens-backdrop'
 
-const stories = ['mesh', 'grain-and-second-hue', 'tokens-and-usage'] as const
+// 'tokens-and-usage' — a docs page of prose, a table and code that draws no
+// backdrop, so a screenshot would pin nothing (vrt-spec-guideline.md §docs /
+// token stories). Its values are pinned by Backdrop.drift.test.ts.
+const stories = ['mesh', 'grain-and-second-hue'] as const
 
 const themes = ['light', 'dark'] as const
 
@@ -26,7 +29,12 @@ for (const story of stories) {
         { timeout: 10_000 },
       )
 
-      await expect(page).toHaveScreenshot(`backdrop-${story}-${theme}.png`, { fullPage: true })
+      // The mesh and the grain are a few levels of color off the base: at the
+      // default per-pixel threshold (0.2) the shot still passes with both gone.
+      await expect(page).toHaveScreenshot(`backdrop-${story}-${theme}.png`, {
+        fullPage: true,
+        threshold: 0.01,
+      })
     })
   }
 }

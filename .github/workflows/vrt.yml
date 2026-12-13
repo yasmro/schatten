@@ -40,6 +40,10 @@ jobs:
     # #storybook-root) makes every test burn its full timeout × retries and
     # can otherwise occupy the runner for 2h+ — fail fast instead.
     timeout-minutes: 20
+    # `pull-requests: write` is for the failure comment below (#683).
+    permissions:
+      contents: read
+      pull-requests: write
     steps:
       - uses: actions/checkout@v7
 

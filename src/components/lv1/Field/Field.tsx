@@ -33,6 +33,9 @@ export interface FieldProps {
    * (`''` / `null` / `false`), the `*` is shown as before.
    * Visual only: the badge is `aria-hidden`, because the control already
    * announces "required" through `aria-required`.
+   * Where `Field` does not wire `aria-required` (`DateCalendar` /
+   * `DateRangeCalendar`, or a custom control), swapping the `*` for the badge
+   * leaves "required" out of the name; pass the wording with `aria-describedby`.
    */
   requiredLabel?: ReactNode
   /**

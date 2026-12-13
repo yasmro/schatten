@@ -330,7 +330,7 @@ export const RequiredBadge: Story = {
     docs: {
       description: {
         story:
-          'With `required`, `requiredLabel` replaces the `*` with a red Badge. The wording comes from the caller (the second Name field shows a Japanese label).',
+          'With `required`, `requiredLabel` replaces the `*` with a red Badge. The wording comes from the caller (the second Name field shows a Japanese label). On a control that gets no `aria-required` from Field (`DateCalendar` / `DateRangeCalendar`, a custom control), swapping the `*` for the badge leaves "required" out of the name: pass the wording with `aria-describedby`.',
       },
     },
   },

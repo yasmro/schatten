@@ -176,7 +176,7 @@ describe('Field', () => {
       expect(screen.getByRole('textbox', { name: 'Email*' })).toBeInTheDocument()
     })
 
-    it('keeps aria-required off the control for an optional field', () => {
+    it('keeps aria-required on the control when the badge replaces the *', () => {
       render(
         <Field label="Email" required requiredLabel="必須">
           <Input />

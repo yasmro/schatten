@@ -5038,7 +5038,7 @@
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "requiredLabel",
-        "title": "keeps aria-required off the control for an optional field"
+        "title": "keeps aria-required on the control when the badge replaces the *"
       },
       {
         "file": "src/components/lv1/Field/Field.test.tsx",

@@ -325,6 +325,16 @@
         "$ref": "../services/core/story-docs/patterns-accessibility.json#/components/patterns-accessibility"
       }
     },
+    "tokens-backdrop": {
+      "id": "tokens-backdrop",
+      "name": "Backdrop",
+      "docgen": {
+        "$ref": "../services/core/docgen/tokens-backdrop.json#/components/tokens-backdrop"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/tokens-backdrop.json#/components/tokens-backdrop"
+      }
+    },
     "css-api-overview": {
       "id": "css-api-overview",
       "name": "Overview",

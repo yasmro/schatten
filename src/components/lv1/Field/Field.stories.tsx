@@ -326,6 +326,14 @@ export const LabelUsagePatterns: Story = {
 }
 
 export const RequiredBadge: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use one convention per form: mark the required fields (`required` + `requiredLabel`) or the optional ones (`optionalLabel`), whichever are fewer. The wording comes from the caller, and the badges are `aria-hidden` (required is announced through `aria-required`).',
+      },
+    },
+  },
   name: 'Required Badge',
   render: () => (
     <div className="flex flex-col gap-8 w-96">
@@ -370,6 +378,14 @@ export const RequiredBadge: Story = {
 }
 
 export const RequiredAndOptionalBadges: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use one convention per form: mark the required fields (`required` + `requiredLabel`) or the optional ones (`optionalLabel`), whichever are fewer. The wording comes from the caller, and the badges are `aria-hidden` (required is announced through `aria-required`).',
+      },
+    },
+  },
   name: 'Required and Optional Badges',
   render: () => (
     <div className="flex flex-col gap-8 w-96">

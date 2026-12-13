@@ -128,6 +128,34 @@ Radix controls. **Do not "unify" the two idioms onto the naive form.**
 trigger button; its standalone path is `<Select required>` on the Root, which
 Radix reflects onto the combobox via `context.required`.
 
+## Required and optional indicators (one convention per form)
+
+`Field` can show whether a field is required through `requiredLabel` or
+`optionalLabel`. These are visual aids. A form uses **one convention**, never
+both.
+
+- **Pick one per form.** Either mark the required fields (`required` +
+  `requiredLabel`) or mark the optional fields (`optionalLabel`). Do not mix them
+  in the same form: a reader could not tell whether an unmarked field is required
+  or optional.
+- **Mark the smaller group.** In a form where most fields are required, put
+  `optionalLabel` on the few optional ones. In a form where most are optional, put
+  `required` + `requiredLabel` on the few required ones.
+- **The wording comes from the caller.** `requiredLabel` and `optionalLabel` take
+  a `ReactNode` (`"必須"` / `"Required"` / `"任意"` / `"Optional"`). `Field` embeds
+  no wording, so the language and the term stay under the product's control.
+- **`required` wins.** When `required` is true, `optionalLabel` is not shown, so
+  one field never shows both badges. Without `requiredLabel`, a required field
+  shows the `*`, as before.
+- **The badge is visual only.** Both badges and the `*` are `aria-hidden` and sit
+  outside the `<label>`, so they are not part of the accessible name. Assistive
+  technology learns that a field is required from `aria-required`
+  ([above](#required-propagation-via-aria-required-announce-only)). An optional
+  field announces nothing extra.
+- **No `requiredLabel` is not an "optional" mark.** A field without `required` and
+  without `optionalLabel` shows nothing. Use `optionalLabel` to mark optional
+  fields.
+
 ## Naming via `labelId` (self-labelled / group components)
 
 `Field` renders its `<label>` with `id={labelId}` and exposes that id through

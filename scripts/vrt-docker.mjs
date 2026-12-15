@@ -119,13 +119,50 @@ function findFreePort() {
   })
 }
 
+const FETCH_TIMEOUT_MS = 5_000
+
+/**
+ * How many tests Playwright said it would run, from its `Running N tests`
+ * line. Returns undefined when the line is absent.
+ *
+ * @param {string} output
+ * @returns {number | undefined}
+ */
+export function parseRunningCount(output) {
+  const match = /Running (\d+) tests?\b/.exec(output)
+  return match ? Number(match[1]) : undefined
+}
+
+/**
+ * The exit code for a run. A zero exit is trusted only when Playwright
+ * reported at least one test; a run that started none counts as a failure
+ * (#708). `--list` prints no `Running` line on purpose and is exempt.
+ *
+ * @param {{ code: number | null, signal: string | null, output: string, argv: string[] }} run
+ * @returns {{ code: number, reason?: string }}
+ */
+export function resolveExitCode({ code, signal, output, argv }) {
+  if (code === null || code === undefined) return { code: signal ? 1 : 0 }
+  if (code !== 0 || argv.includes('--list')) return { code }
+  const count = parseRunningCount(output)
+  if (count === undefined || count === 0) {
+    return {
+      code: 1,
+      reason: `vrt-docker: Playwright exited 0 but ran no tests (${count === 0 ? '`Running 0 tests`' : 'no `Running N tests` line'}). Treating the run as failed.`,
+    }
+  }
+  return { code }
+}
+
 // `run-server` answers plain HTTP once it listens. Before that, Docker's port
 // proxy accepts the connection and drops it, so fetch rejects.
 async function waitForServer(port, name, timeoutMs = 180_000) {
   const deadline = Date.now() + timeoutMs
   while (Date.now() < deadline) {
     try {
-      await fetch(`http://127.0.0.1:${port}/`)
+      // Without a timeout a fetch that never settles leaves nothing in the
+      // event loop, and Node exits with code 0 before any test runs (#708).
+      await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
       return
     } catch {
       // Not listening yet.
@@ -146,6 +183,15 @@ function printContainerLog(name) {
 }
 
 async function main(argv) {
+  // If the event loop empties before the run ends, Node would exit 0 with no
+  // test run. Turn that into a failure (#708).
+  let finished = false
+  process.on('beforeExit', () => {
+    if (finished) return
+    console.error('vrt-docker: exited before the test run finished. Treating it as failed.')
+    process.exit(1)
+  })
+
   if (!dockerIsRunning()) {
     console.error(NO_DOCKER_MESSAGE)
     process.exit(1)
@@ -188,12 +234,23 @@ async function main(argv) {
 
   console.error(`vrt-docker: browser from ${image} on port ${port}`)
   const child = spawn('pnpm', playwrightTestArgs(argv), {
-    stdio: 'inherit',
+    // stdout is piped so the `Running N tests` line can be checked; it is
+    // forwarded unchanged.
+    stdio: ['inherit', 'pipe', 'inherit'],
     env: { ...process.env, ...connectEnv(port) },
   })
-  child.on('exit', (code, signal) => {
+  let output = ''
+  child.stdout.on('data', (chunk) => {
+    process.stdout.write(chunk)
+    // The line is printed at the start; keeping the head is enough.
+    if (output.length < 65_536) output += chunk.toString()
+  })
+  child.on('close', (code, signal) => {
     removeContainer()
-    process.exit(code ?? (signal ? 1 : 0))
+    const result = resolveExitCode({ code, signal, output, argv })
+    if (result.reason) console.error(result.reason)
+    finished = true
+    process.exit(result.code)
   })
 }
 

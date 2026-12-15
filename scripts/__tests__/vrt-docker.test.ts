@@ -4,7 +4,9 @@ import {
   dockerRunArgs,
   imageFor,
   NO_DOCKER_MESSAGE,
+  parseRunningCount,
   playwrightTestArgs,
+  resolveExitCode,
 } from '../vrt-docker.mjs'
 
 // Unit tests for the pure helpers behind `node scripts/vrt-docker.mjs`.
@@ -88,5 +90,47 @@ describe('NO_DOCKER_MESSAGE', () => {
   it('points to the native run and says its pixels do not match', () => {
     expect(NO_DOCKER_MESSAGE).toContain('pnpm test:vrt:native')
     expect(NO_DOCKER_MESSAGE).toMatch(/not match the committed baselines/)
+  })
+})
+
+describe('parseRunningCount', () => {
+  it('reads N from the `Running N tests` line', () => {
+    expect(parseRunningCount('Running 601 tests using 4 workers\n')).toBe(601)
+  })
+
+  it('reads the singular form', () => {
+    expect(parseRunningCount('Running 1 test using 1 worker')).toBe(1)
+  })
+
+  it('returns undefined when the line is absent', () => {
+    expect(parseRunningCount('Pulling image…')).toBeUndefined()
+  })
+})
+
+describe('resolveExitCode', () => {
+  const base = { signal: null, argv: [] as string[] }
+
+  it('passes a zero exit that ran tests', () => {
+    expect(resolveExitCode({ ...base, code: 0, output: 'Running 603 tests' })).toEqual({ code: 0 })
+  })
+
+  it('fails a zero exit with no `Running` line', () => {
+    expect(resolveExitCode({ ...base, code: 0, output: '' }).code).toBe(1)
+  })
+
+  it('fails a zero exit that ran 0 tests', () => {
+    expect(resolveExitCode({ ...base, code: 0, output: 'Running 0 tests' }).code).toBe(1)
+  })
+
+  it('keeps a non-zero exit as it is', () => {
+    expect(resolveExitCode({ ...base, code: 2, output: '' })).toEqual({ code: 2 })
+  })
+
+  it('exempts --list, which prints no `Running` line', () => {
+    expect(resolveExitCode({ ...base, argv: ['--list'], code: 0, output: '' })).toEqual({ code: 0 })
+  })
+
+  it('fails when the child was killed by a signal', () => {
+    expect(resolveExitCode({ ...base, code: null, signal: 'SIGKILL', output: '' }).code).toBe(1)
   })
 })

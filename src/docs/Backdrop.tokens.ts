@@ -32,7 +32,7 @@ export const BACKDROP_TOKENS = [
   {
     name: '--st-backdrop-grain',
     default: '0.08',
-    note: 'Grain strength, a number. 0 turns it off. Mostly for turning it down: the cap, 0.1, looks almost like the default. Larger values are clamped, and a non-number such as 8% falls back to 0.08.',
+    note: 'Grain strength, a number. 0 turns it off. Mostly for turning it down: the cap, 0.1, looks almost like the default. Larger values are clamped, and a non-number such as 8% falls back to 0.08. On a vivid region the default is 0.18 and the cap 0.25.',
   },
   {
     name: '--st-backdrop-grain-size',
@@ -41,22 +41,22 @@ export const BACKDROP_TOKENS = [
   },
   {
     name: '--st-backdrop-stop-1',
-    default: 'var(--schatten-backdrop-p1)',
-    note: "The darkest color of a vivid region, at the top. Vivid regions only. Unset, it is the palette's own color.",
+    default: 'oklch(0.17 0.008 70)',
+    note: 'The darkest color of a vivid region, at the top. Vivid regions only. Unset, it follows the active season; the default shown is the color with no season.',
   },
   {
     name: '--st-backdrop-stop-2',
-    default: 'var(--schatten-backdrop-p2)',
-    note: "The second color, at about a third of the way down. Vivid regions only. Unset, it is the palette's own color.",
+    default: 'oklch(0.42 0.012 70)',
+    note: 'The second color, at about a third of the way down. Vivid regions only. Unset, it follows the active season; the default shown is the color with no season.',
   },
   {
     name: '--st-backdrop-stop-3',
-    default: 'var(--schatten-backdrop-p3)',
-    note: "The third color, at about two thirds. Vivid regions only. Unset, it is the palette's own color.",
+    default: 'oklch(0.69 0.012 75)',
+    note: 'The third color, at about two thirds. Vivid regions only. Unset, it follows the active season; the default shown is the color with no season.',
   },
   {
     name: '--st-backdrop-stop-4',
-    default: 'var(--schatten-backdrop-p4)',
-    note: "The lightest color, at the bottom. Vivid regions only. Unset, it is the palette's own color.",
+    default: 'oklch(0.92 0.008 80)',
+    note: 'The lightest color, at the bottom. Vivid regions only. Unset, it follows the active season; the default shown is the color with no season.',
   },
 ] as const

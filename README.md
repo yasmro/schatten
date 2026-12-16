@@ -166,7 +166,7 @@ One class is not tied to a component: `st-backdrop`, an opt-in decorative
 background (a soft mesh gradient with a fine grain) for a hero, a sign-in
 screen or an empty area. It ships in `schatten.css` only. See
 [`Tokens/Backdrop` in Storybook](https://yasmro.github.io/schatten/storybook/?path=/story/tokens-backdrop--mesh)
-for examples, its `--st-backdrop-*` properties and the contrast guarantee. `st-backdrop--vivid` and five palettes (`--indigo-dusk`, `--ember`, `--jade`, `--wisteria`, `--mist`) give a stronger dark-to-light variant; text on it is not covered by the guarantee.
+for examples, its `--st-backdrop-*` properties and the contrast guarantee. `st-backdrop--vivid` gives a stronger dark-to-light variant whose colors follow the seasonal theme; text on it is not covered by the guarantee.
 
 Stable from **v1.0.0**: class names and CSS custom properties are
 part of the public API contract (see

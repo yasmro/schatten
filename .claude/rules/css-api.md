@@ -1166,7 +1166,7 @@ differences:
   `css/backdrop` subpath and no `.size-limit.json` row of its own. Giving it a subpath
   means extending `lv1-slugs.mjs`, `build-component-css.mjs` and `.size-limit.json`; do
   that when a consumer asks.
-- **Its public surface is the block, the `--vivid` modifier with five palettes (`--indigo-dusk` / `--ember` / `--jade` / `--wisteria` / `--mist`) and nine `--st-backdrop-*` variables** (layer 4 of
+- **Its public surface is the block, the `--vivid` modifier and nine `--st-backdrop-*` variables** (layer 4 of
   the [four-layer model](api-stability.md#css-variable-naming--the-four-layer-model)),
   registered in `public-tokens.css`. Defaults are `var()` fallbacks inside the rule, not
   `:root` declarations, so a `data-theme` or `.dark` set below `<html>` still applies.
@@ -1179,9 +1179,11 @@ differences:
   400 / 600, and at vermillion or indigo alone. It also checks that the painted
   gradients use only those layer colors. Changing a mix percentage or the grain cap
   re-runs that check.
-- **Vivid is outside the contrast guarantee.** Its four colors are fixed OKLCH stops on one
-  lightness ladder (0.17 / 0.42 / 0.68 / 0.85), pinned by
-  [`backdrop.vivid.test.ts`](../../src/styles/backdrop.vivid.test.ts); text goes on a panel.
+- **Vivid is outside the contrast guarantee**; text goes on a panel. Its four stops follow
+  the seasonal Special: `backdrop.css` declares private stop colors on each
+  `[data-theme="season--…"]`, and a new season needs a palette there
+  ([`backdrop.vivid.test.ts`](../../src/styles/backdrop.vivid.test.ts) compares the two lists).
+  The Special's own file still writes only `--color-theme-*`.
 - **The grain goes through a registered property** (`@property --schatten-backdrop-grain`),
   so a non-number `--st-backdrop-grain` cannot void `opacity` and paint the grain at 1.
 - **Put it on an outer element, not a scrolling one**: the grain covers the visible box only.

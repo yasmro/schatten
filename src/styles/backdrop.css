@@ -16,10 +16,8 @@
  * covers the element's visible box only, so on an element with
  * `overflow: auto` / `scroll` the grain scrolls away with the content.
  *
- * Published surface: the block class `.st-backdrop`, its modifiers
- * `--vivid` and the five palettes `--indigo-dusk` / `--ember` / `--jade` /
- * `--wisteria` / `--mist` (one axis; see "Vivid" below), and the custom
- * properties below. There are no `__*` sub-elements.
+ * Published surface: the block class `.st-backdrop`, its modifier `--vivid`
+ * (see "Vivid" below), and the custom properties below. There are no `__*` sub-elements.
  *
  *   --st-backdrop-base       flat color under the mesh   (default --color-background)
  *   --st-backdrop-accent     the one hue of the mesh     (default --color-theme-500)
@@ -29,7 +27,7 @@
  *   --st-backdrop-grain      grain strength, 0 = off     (default 0.08, capped at 0.1)
  *   --st-backdrop-grain-size tile edge of the grain      (default 240px)
  *   --st-backdrop-stop-1..4  the four colors of a vivid region, dark to light
- *                            (default: the palette's own; vivid only)
+ *                            (default: the active season's; vivid only)
  *
  * Defaults live as `var()` fallbacks below, not as `:root` declarations: a
  * `:root` value would be substituted once on `<html>` and could not follow a
@@ -79,6 +77,13 @@
   syntax: "<number>";
   inherits: true;
   initial-value: 0.08;
+}
+
+/* The same guard for vivid, whose default strength is its own. */
+@property --schatten-backdrop-vivid-grain {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.18;
 }
 
 @layer components {
@@ -143,73 +148,100 @@
   }
 
   /* Vivid: a dark-to-light mesh in four stops, for hero and landing regions.
-   * A palette modifier is enough on its own; `--vivid` alone uses the
-   * indigo-dusk stops. The stops are fixed colors, not theme tokens: a vivid
-   * region looks the same in light, dark and every Special, and no text
-   * contrast is guaranteed on it (put text on a panel). */
-  .st-backdrop--vivid,
-  .st-backdrop--indigo-dusk,
-  .st-backdrop--ember,
-  .st-backdrop--jade,
-  .st-backdrop--wisteria,
-  .st-backdrop--mist {
-    --schatten-backdrop-p1: oklch(0.17 0.06 275);
-    --schatten-backdrop-p2: oklch(0.42 0.18 268);
-    --schatten-backdrop-p3: oklch(0.68 0.15 290);
-    --schatten-backdrop-p4: oklch(0.85 0.08 55);
+   * Used with the block class: `class="st-backdrop st-backdrop--vivid"`.
+   *
+   * The stops follow the seasonal Special. Each season declares its four colors
+   * on its own `data-theme` element and they reach the region by inheritance,
+   * so the nearest season wins, on `<html>` or on a wrapper. With no season the
+   * stops are a warm ash gray. The palettes are scenes from the first section
+   * of The Pillow Book, two per season. They are the same in light and dark.
+   * No text contrast is guaranteed on a vivid region (put text on a panel). */
+  /* 紫の雲 */
+  [data-theme="season--spring-early"] {
+    --schatten-backdrop-season-1: oklch(0.17 0.05 310);
+    --schatten-backdrop-season-2: oklch(0.42 0.12 330);
+    --schatten-backdrop-season-3: oklch(0.68 0.12 12);
+    --schatten-backdrop-season-4: oklch(0.87 0.05 50);
   }
 
-  .st-backdrop--indigo-dusk {
-    --schatten-backdrop-p1: oklch(0.17 0.06 275);
-    --schatten-backdrop-p2: oklch(0.42 0.18 268);
-    --schatten-backdrop-p3: oklch(0.68 0.15 290);
-    --schatten-backdrop-p4: oklch(0.85 0.08 55);
+  /* 山ぎは */
+  [data-theme="season--spring-late"] {
+    --schatten-backdrop-season-1: oklch(0.17 0.04 270);
+    --schatten-backdrop-season-2: oklch(0.42 0.07 210);
+    --schatten-backdrop-season-3: oklch(0.68 0.1 138);
+    --schatten-backdrop-season-4: oklch(0.87 0.07 95);
   }
 
-  .st-backdrop--ember {
-    --schatten-backdrop-p1: oklch(0.17 0.06 15);
-    --schatten-backdrop-p2: oklch(0.42 0.17 12);
-    --schatten-backdrop-p3: oklch(0.68 0.18 40);
-    --schatten-backdrop-p4: oklch(0.85 0.12 80);
+  /* 蛍 */
+  [data-theme="season--summer-early"] {
+    --schatten-backdrop-season-1: oklch(0.17 0.03 220);
+    --schatten-backdrop-season-2: oklch(0.42 0.08 185);
+    --schatten-backdrop-season-3: oklch(0.68 0.13 162);
+    --schatten-backdrop-season-4: oklch(0.87 0.14 115);
   }
 
-  .st-backdrop--jade {
-    --schatten-backdrop-p1: oklch(0.17 0.04 190);
-    --schatten-backdrop-p2: oklch(0.42 0.09 185);
-    --schatten-backdrop-p3: oklch(0.68 0.13 165);
-    --schatten-backdrop-p4: oklch(0.85 0.12 125);
+  /* 月のころ */
+  [data-theme="season--summer-peak"] {
+    --schatten-backdrop-season-1: oklch(0.17 0.05 275);
+    --schatten-backdrop-season-2: oklch(0.42 0.1 300);
+    --schatten-backdrop-season-3: oklch(0.68 0.12 45);
+    --schatten-backdrop-season-4: oklch(0.88 0.1 90);
   }
 
-  .st-backdrop--wisteria {
-    --schatten-backdrop-p1: oklch(0.17 0.06 300);
-    --schatten-backdrop-p2: oklch(0.42 0.17 305);
-    --schatten-backdrop-p3: oklch(0.68 0.15 300);
-    --schatten-backdrop-p4: oklch(0.85 0.08 230);
+  /* 雁 */
+  [data-theme="season--autumn-early"] {
+    --schatten-backdrop-season-1: oklch(0.17 0.04 255);
+    --schatten-backdrop-season-2: oklch(0.42 0.09 230);
+    --schatten-backdrop-season-3: oklch(0.68 0.08 280);
+    --schatten-backdrop-season-4: oklch(0.86 0.08 60);
   }
 
-  .st-backdrop--mist {
-    --schatten-backdrop-p1: oklch(0.17 0.03 215);
-    --schatten-backdrop-p2: oklch(0.42 0.05 200);
-    --schatten-backdrop-p3: oklch(0.68 0.04 165);
-    --schatten-backdrop-p4: oklch(0.85 0.04 95);
+  /* 入日 */
+  [data-theme="season--autumn-late"] {
+    --schatten-backdrop-season-1: oklch(0.17 0.04 40);
+    --schatten-backdrop-season-2: oklch(0.42 0.12 35);
+    --schatten-backdrop-season-3: oklch(0.68 0.15 55);
+    --schatten-backdrop-season-4: oklch(0.86 0.12 80);
   }
 
-  .st-backdrop--vivid,
-  .st-backdrop--indigo-dusk,
-  .st-backdrop--ember,
-  .st-backdrop--jade,
-  .st-backdrop--wisteria,
-  .st-backdrop--mist {
-    --schatten-backdrop-s1: var(--st-backdrop-stop-1, var(--schatten-backdrop-p1));
-    --schatten-backdrop-s2: var(--st-backdrop-stop-2, var(--schatten-backdrop-p2));
-    --schatten-backdrop-s3: var(--st-backdrop-stop-3, var(--schatten-backdrop-p3));
-    --schatten-backdrop-s4: var(--st-backdrop-stop-4, var(--schatten-backdrop-p4));
-    --schatten-backdrop-grain: var(--st-backdrop-grain, 0.18);
+  /* 霜 */
+  [data-theme="season--winter-early"] {
+    --schatten-backdrop-season-1: oklch(0.17 0.04 265);
+    --schatten-backdrop-season-2: oklch(0.42 0.07 250);
+    --schatten-backdrop-season-3: oklch(0.68 0.05 235);
+    --schatten-backdrop-season-4: oklch(0.91 0.02 220);
+  }
+
+  /* 雪明かり */
+  [data-theme="season--winter-deep"] {
+    --schatten-backdrop-season-1: oklch(0.17 0.035 290);
+    --schatten-backdrop-season-2: oklch(0.42 0.05 285);
+    --schatten-backdrop-season-3: oklch(0.7 0.04 295);
+    --schatten-backdrop-season-4: oklch(0.94 0.012 280);
+  }
+
+  .st-backdrop--vivid {
+    --schatten-backdrop-s1: var(
+      --st-backdrop-stop-1,
+      var(--schatten-backdrop-season-1, oklch(0.17 0.008 70))
+    );
+    --schatten-backdrop-s2: var(
+      --st-backdrop-stop-2,
+      var(--schatten-backdrop-season-2, oklch(0.42 0.012 70))
+    );
+    --schatten-backdrop-s3: var(
+      --st-backdrop-stop-3,
+      var(--schatten-backdrop-season-3, oklch(0.69 0.012 75))
+    );
+    --schatten-backdrop-s4: var(
+      --st-backdrop-stop-4,
+      var(--schatten-backdrop-season-4, oklch(0.92 0.008 80))
+    );
+    --schatten-backdrop-vivid-grain: var(--st-backdrop-grain, 0.18);
 
     background-color: var(--schatten-backdrop-s1);
     background-image:
-      radial-gradient(60% 40% at 28% 24%, var(--schatten-backdrop-s1), transparent),
-      radial-gradient(50% 40% at 6% 50%, var(--schatten-backdrop-s2), transparent),
+      radial-gradient(60% 40% at 6% 50%, var(--schatten-backdrop-s2), transparent),
       radial-gradient(60% 40% at 30% 70%, var(--schatten-backdrop-s3), transparent),
       radial-gradient(60% 35% at 80% 96%, var(--schatten-backdrop-s4), transparent),
       linear-gradient(
@@ -221,23 +253,13 @@
       );
   }
 
-  .st-backdrop--vivid::before,
-  .st-backdrop--indigo-dusk::before,
-  .st-backdrop--ember::before,
-  .st-backdrop--jade::before,
-  .st-backdrop--wisteria::before,
-  .st-backdrop--mist::before {
-    opacity: min(var(--schatten-backdrop-grain), 0.25);
+  .st-backdrop--vivid::before {
+    opacity: min(var(--schatten-backdrop-vivid-grain), 0.25);
   }
 
   @media (forced-colors: active), (prefers-contrast: more), print {
     .st-backdrop,
-    .st-backdrop--vivid,
-    .st-backdrop--indigo-dusk,
-    .st-backdrop--ember,
-    .st-backdrop--jade,
-    .st-backdrop--wisteria,
-    .st-backdrop--mist {
+    .st-backdrop--vivid {
       background-color: var(--schatten-backdrop-base);
       background-image: none;
     }
@@ -248,12 +270,7 @@
 
   @media (prefers-reduced-transparency: reduce) {
     .st-backdrop,
-    .st-backdrop--vivid,
-    .st-backdrop--indigo-dusk,
-    .st-backdrop--ember,
-    .st-backdrop--jade,
-    .st-backdrop--wisteria,
-    .st-backdrop--mist {
+    .st-backdrop--vivid {
       background-color: var(--schatten-backdrop-base);
       background-image: none;
     }

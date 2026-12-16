@@ -64,7 +64,10 @@ describe('Backdrop story ↔ backdrop.css defaults', () => {
     '--st-backdrop-stop-4',
   ]) {
     it(`${name} default matches the fallback in backdrop.css`, () => {
-      expect(storyDefaults.get(name)).toBe(cssFallback(name))
+      const stop = name.match(/^--st-backdrop-stop-([1-4])$/)?.[1]
+      // A stop falls back to the season's color first; the table prints the last fallback.
+      const fallback = stop ? cssFallback(`--schatten-backdrop-season-${stop}`) : cssFallback(name)
+      expect(storyDefaults.get(name)).toBe(fallback)
     })
 
     it(`${name} is registered as public in public-tokens.css`, () => {

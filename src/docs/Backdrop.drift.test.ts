@@ -38,13 +38,17 @@ function cssFallback(name: string): string {
 }
 
 describe('Backdrop story ↔ backdrop.css defaults', () => {
-  it('lists the five public tokens', () => {
+  it('lists the nine public tokens', () => {
     expect([...storyDefaults.keys()].sort()).toEqual([
       '--st-backdrop-accent',
       '--st-backdrop-accent-2',
       '--st-backdrop-base',
       '--st-backdrop-grain',
       '--st-backdrop-grain-size',
+      '--st-backdrop-stop-1',
+      '--st-backdrop-stop-2',
+      '--st-backdrop-stop-3',
+      '--st-backdrop-stop-4',
     ])
   })
 
@@ -54,6 +58,10 @@ describe('Backdrop story ↔ backdrop.css defaults', () => {
     '--st-backdrop-accent-2',
     '--st-backdrop-grain',
     '--st-backdrop-grain-size',
+    '--st-backdrop-stop-1',
+    '--st-backdrop-stop-2',
+    '--st-backdrop-stop-3',
+    '--st-backdrop-stop-4',
   ]) {
     it(`${name} default matches the fallback in backdrop.css`, () => {
       expect(storyDefaults.get(name)).toBe(cssFallback(name))

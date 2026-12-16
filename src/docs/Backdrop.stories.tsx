@@ -149,14 +149,80 @@ export const GrainAndSecondHue: Story = {
   ),
 }
 
+const PALETTES = [
+  { cls: 'st-backdrop--indigo-dusk', name: 'Indigo Dusk' },
+  { cls: 'st-backdrop--ember', name: 'Ember' },
+  { cls: 'st-backdrop--jade', name: 'Jade' },
+  { cls: 'st-backdrop--wisteria', name: 'Wisteria' },
+  { cls: 'st-backdrop--mist', name: 'Mist' },
+] as const
+
+export const Vivid: Story = {
+  name: 'Vivid',
+  render: () => (
+    <div className="max-w-3xl mx-auto px-8 py-12">
+      <PageTitle>Vivid backdrop</PageTitle>
+      <Lead>
+        A palette modifier on <code>st-backdrop</code> gives a region four saturated colors, dark at
+        the top and light at the bottom, with a stronger grain. Use it for a hero or a landing
+        section that should carry the page, not for a quiet background. The colors are fixed: a
+        vivid region looks the same in light, dark and every Special.
+      </Lead>
+      <Note>
+        No text contrast is guaranteed on a vivid region. Put text on a panel (a Card, or a dark
+        block), as in the examples, and check the pair you ship.
+      </Note>
+
+      <div className="grid gap-8 mt-6">
+        {PALETTES.map((p) => (
+          <figure key={p.cls} className="m-0">
+            <div
+              className={`st-backdrop ${p.cls} rounded-2xl px-8 py-10 min-h-96 flex items-center`}
+            >
+              <Card className="w-full max-w-xs">
+                <CardHeader>
+                  <CardTitle>{p.name}</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p className="m-0 text-sm text-foreground-muted">Text sits on a panel.</p>
+                </CardContent>
+              </Card>
+            </div>
+            <figcaption className="mt-2 text-xs font-mono text-foreground-muted">
+              class=&quot;st-backdrop {p.cls}&quot;
+            </figcaption>
+          </figure>
+        ))}
+        <Region
+          label="--vivid with your own stops: --st-backdrop-stop-1..4"
+          className="p-8 min-h-60 st-backdrop--vivid"
+          style={{
+            '--st-backdrop-stop-1': 'oklch(0.17 0.05 150)',
+            '--st-backdrop-stop-2': 'oklch(0.42 0.12 150)',
+            '--st-backdrop-stop-3': 'oklch(0.68 0.15 100)',
+            '--st-backdrop-stop-4': 'oklch(0.85 0.12 70)',
+          }}
+        >
+          <Card className="w-full max-w-xs">
+            <CardContent>
+              <p className="m-0 text-sm">Four stops, dark to light.</p>
+            </CardContent>
+          </Card>
+        </Region>
+      </div>
+    </div>
+  ),
+}
+
 export const TokensAndUsage: Story = {
   name: 'Tokens and Usage',
   render: () => (
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Backdrop tokens</PageTitle>
       <Lead>
-        The class <code>st-backdrop</code> and five custom properties are the whole public surface.
-        It ships in <code>schatten.css</code> only; there is no <code>css/backdrop</code> subpath.
+        The class <code>st-backdrop</code>, its vivid modifiers and nine custom properties are the
+        whole public surface. It ships in <code>schatten.css</code> only; there is no{' '}
+        <code>css/backdrop</code> subpath.
       </Lead>
 
       <SectionTitle>Custom properties</SectionTitle>

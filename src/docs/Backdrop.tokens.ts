@@ -39,4 +39,24 @@ export const BACKDROP_TOKENS = [
     default: '240px',
     note: 'Edge of the repeating grain tile.',
   },
+  {
+    name: '--st-backdrop-stop-1',
+    default: 'var(--schatten-backdrop-p1)',
+    note: "The darkest color of a vivid region, at the top. Vivid regions only. Unset, it is the palette's own color.",
+  },
+  {
+    name: '--st-backdrop-stop-2',
+    default: 'var(--schatten-backdrop-p2)',
+    note: "The second color, at about a third of the way down. Vivid regions only. Unset, it is the palette's own color.",
+  },
+  {
+    name: '--st-backdrop-stop-3',
+    default: 'var(--schatten-backdrop-p3)',
+    note: "The third color, at about two thirds. Vivid regions only. Unset, it is the palette's own color.",
+  },
+  {
+    name: '--st-backdrop-stop-4',
+    default: 'var(--schatten-backdrop-p4)',
+    note: "The lightest color, at the bottom. Vivid regions only. Unset, it is the palette's own color.",
+  },
 ] as const

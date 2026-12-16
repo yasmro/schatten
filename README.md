@@ -1275,4 +1275,4 @@ plus incremental token / API trade-offs.
 
 ## License
 
-MIT
+[MIT](LICENSE)

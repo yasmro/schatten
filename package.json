@@ -58,7 +58,8 @@
   },
   "files": [
     "dist",
-    "DESIGN.md"
+    "DESIGN.md",
+    "LICENSE"
   ],
   "sideEffects": [
     "*.css",

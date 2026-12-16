@@ -31,7 +31,7 @@ const PR_TEMPLATE = '.github/PULL_REQUEST_TEMPLATE.md'
 const FORM_REQUIRED = ['name', 'description', 'body']
 const CONFIG_ANY = ['blank_issues_enabled', 'contact_links']
 
-const forms = ['bug_report.yml', 'feature_request.yml']
+const forms = ['bug_report.yml', 'feature_request.yml', 'question.yml']
 
 /** @type {string[]} */
 const errors = []

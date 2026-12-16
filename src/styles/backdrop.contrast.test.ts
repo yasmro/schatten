@@ -225,12 +225,13 @@ interface Extremes {
   darkest: number
 }
 
-function backdropExtremes(scope: Scope): Extremes {
+function backdropExtremes(scope: Scope, overrides: Scope = new Map()): Extremes {
   const layerNames = ['base', 'c1', 'c2', 'c3', 'c4', 'c5'].map((n) => `--schatten-backdrop-${n}`)
   // Layer declarations are evaluated in the block's own scope: the tokens plus
   // the sibling derivation vars, in declaration order.
   const local: Scope = new Map(scope)
   for (const [k, v] of backdropVars) local.set(k, v)
+  for (const [k, v] of overrides) local.set(k, v)
   const colors = layerNames.map((n) => oklabToLinear(evalColor(`var(${n})`, local)))
 
   const points: Rgb[] = []
@@ -329,6 +330,26 @@ describe('.st-backdrop — layer colors', () => {
   })
 })
 
+describe('.st-backdrop--deep', () => {
+  const body = oneLine(blockBody(backdropCss, '.st-backdrop--deep {'))
+
+  it('raises the four accent layers to 40% and keeps their hues', () => {
+    const layers = { c1: 'accent', c2: 'accent-2', c4: 'accent', c5: 'accent-2' }
+    for (const [layer, hue] of Object.entries(layers)) {
+      const value = body.match(new RegExp(`--schatten-backdrop-${layer}:\\s*([^;]+);`))?.[1]
+      expect(value?.replace(/\s+/g, '')).toBe(
+        `color-mix(inoklab,var(--schatten-backdrop-${hue})40%,var(--schatten-backdrop-base))`,
+      )
+    }
+  })
+
+  // Painting anything else here would bypass the reduced-fidelity rules and the grain cap.
+  it('declares nothing but those four layer colors', () => {
+    const properties = [...body.matchAll(/(?:^|;)\s*([\w-]+)\s*:/g)].map((m) => m[1])
+    expect(properties).toEqual(['c1', 'c2', 'c4', 'c5'].map((n) => `--schatten-backdrop-${n}`))
+  })
+})
+
 describe('.st-backdrop — text contrast (AA 4.5:1) at the lightest and darkest point', () => {
   const ramps: Array<string | null> = [null, ...SPECIALS]
 
@@ -361,4 +382,33 @@ describe('.st-backdrop — text contrast (AA 4.5:1) at the lightest and darkest 
   it('covers the default ramp and all eight seasonal Specials', () => {
     expect(SPECIALS).toHaveLength(8)
   })
+})
+
+/*
+ * A deep region guarantees no text contrast, but a button can sit on it, so the
+ * default focus ring has to stay visible (WCAG 1.4.11, 3:1).
+ */
+describe('.st-backdrop--deep — focus ring contrast (3:1)', () => {
+  const body = oneLine(blockBody(backdropCss, '.st-backdrop--deep {'))
+  const deepLayers: Scope = new Map(
+    [...body.matchAll(/(--schatten-backdrop-c[1-5]):\s*([^;]+);/g)].map((m) => [m[1], m[2]]),
+  )
+  const accents = ACCENTS.filter((a) => !['400', '600'].includes(a.name))
+
+  for (const mode of ['light', 'dark'] as const) {
+    for (const special of [null, ...SPECIALS]) {
+      for (const accent of accents) {
+        it(`keeps --color-ring at 3:1 — ${mode} / ${special ?? 'default ramp'} / accent ${accent.name}`, () => {
+          const scope = scopeFor(mode, special)
+          if (accent.value) scope.set('--st-backdrop-accent', accent.value)
+          const { lightest, darkest } = backdropExtremes(scope, deepLayers)
+          const ring = textLuminance(scope, '--color-ring')
+          expect(ring > lightest || ring < darkest, '--color-ring inside the band').toBe(true)
+          expect(
+            Math.min(contrast(ring, lightest), contrast(ring, darkest)),
+          ).toBeGreaterThanOrEqual(3)
+        })
+      }
+    }
+  }
 })

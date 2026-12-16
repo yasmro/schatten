@@ -398,3 +398,39 @@ describe('Switch', () => {
     expect(screen.getByTestId('notify')).toBe(screen.getByRole('switch', { name: 'sw' }))
   })
 })
+
+describe('Switch keyboard interaction', () => {
+  async function renderFocused(props: { disabled?: boolean } = {}) {
+    const user = userEvent.setup()
+    const onCheckedChange = vi.fn()
+    render(<Switch aria-label="sw" onCheckedChange={onCheckedChange} {...props} />)
+    await user.tab()
+    return { user, onCheckedChange, sw: screen.getByRole('switch') }
+  }
+
+  it('is reachable with Tab', async () => {
+    const { sw } = await renderFocused()
+    expect(sw).toHaveFocus()
+  })
+
+  it('toggles on and off with Space', async () => {
+    const { user, sw } = await renderFocused()
+    await user.keyboard(' ')
+    expect(sw).toBeChecked()
+    await user.keyboard(' ')
+    expect(sw).not.toBeChecked()
+  })
+
+  it('toggles with Enter', async () => {
+    const { user, sw } = await renderFocused()
+    await user.keyboard('{Enter}')
+    expect(sw).toBeChecked()
+  })
+
+  it('is skipped by Tab and does not toggle when disabled', async () => {
+    const { user, onCheckedChange, sw } = await renderFocused({ disabled: true })
+    expect(sw).not.toHaveFocus()
+    await user.keyboard(' ')
+    expect(onCheckedChange).not.toHaveBeenCalled()
+  })
+})

@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react'
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { dismissAll, toast } from './Toast'
@@ -42,11 +42,34 @@ describe('toast()', () => {
     expect(screen.getByText('render-desc')).toBeInTheDocument()
   })
 
-  it('renders an accessible close button labeled "Close toast" by default', async () => {
+  it('renders an accessible close button labeled "Close" by default', async () => {
     render(<Toaster />)
     toast({ title: 'has-close' })
-    await screen.findByText('has-close')
-    expect(screen.getByRole('button', { name: /close/i })).toBeInTheDocument()
+    const el = await toastByTitle('has-close')
+    expect(within(el).getByRole('button', { name: 'Close' })).toBeInTheDocument()
+  })
+
+  it('labels the close button with closeLabel', async () => {
+    render(<Toaster />)
+    toast({ title: 'ja-close', closeLabel: '閉じる' })
+    const el = await toastByTitle('ja-close')
+    expect(within(el).getByRole('button', { name: '閉じる' })).toBeInTheDocument()
+  })
+
+  it('falls back to "Close" when closeLabel is empty', async () => {
+    render(<Toaster />)
+    toast({ title: 'empty-close', closeLabel: '' })
+    const el = await toastByTitle('empty-close')
+    expect(within(el).getByRole('button', { name: 'Close' })).toBeInTheDocument()
+  })
+
+  it('keeps closeLabel through update()', async () => {
+    render(<Toaster />)
+    const handle = toast({ title: 'update-close', closeLabel: '閉じる' })
+    await screen.findByText('update-close')
+    handle.update({ title: 'update-close-done' })
+    const el = await toastByTitle('update-close-done')
+    expect(within(el).getByRole('button', { name: '閉じる' })).toBeInTheDocument()
   })
 })
 

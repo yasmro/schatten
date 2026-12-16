@@ -50,9 +50,15 @@ describe('vivid backdrop', () => {
     }
   })
 
-  it('publishes one modifier and no named palettes', () => {
-    const modifiers = [...new Set([...CSS.matchAll(/\.st-backdrop--([a-z-]+)/g)].map((m) => m[1]))]
-    expect(modifiers).toEqual(['vivid'])
+  // Other modifiers may exist; what must not come back is a class per palette (ADR decision 19).
+  it('selects its colors by season, not by a modifier class per palette', () => {
+    const palettes = CSS.match(
+      /\.st-backdrop--[a-z-]+[^{}]*\{[^}]*--schatten-backdrop-season-[1-4]:/g,
+    )
+    expect(palettes).toBeNull()
+    for (const name of ['indigo-dusk', 'ember', 'jade', 'wisteria', 'mist']) {
+      expect(CSS).not.toContain(`.st-backdrop--${name}`)
+    }
   })
 
   it('drops the gradient under both reduced-fidelity queries', () => {

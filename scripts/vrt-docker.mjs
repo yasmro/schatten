@@ -12,7 +12,7 @@
 // 2. Run `playwright test` on the host with PW_TEST_CONNECT_WS_ENDPOINT set, so
 //    every worker opens its browser in the container.
 // 3. PW_TEST_CONNECT_EXPOSE_NETWORK='<loopback>' lets that browser reach the
-//    host's localhost, where the `pnpm dev` webServer serves Storybook.
+//    host's localhost, where the Playwright webServer serves Storybook.
 // 4. Remove the container when the run ends, passed or failed.
 //
 // The image tag follows the installed @playwright/test, so the browser and the

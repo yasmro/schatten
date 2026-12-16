@@ -597,67 +597,29 @@ pnpm test:vrt:native --grep "Button"
 when the run ends, so two worktrees can run it at the same time. The first run
 pulls the image and `npx -y playwright@<version>`, so it needs network access.
 
-> **Before trusting a local VRT pass, confirm no *other* worktree is
-> serving Storybook on port 6006.** `playwright.config.ts` sets
-> `reuseExistingServer: !CI`, and that reuse is **not** scoped to the
-> current worktree — if a sibling git worktree already has `pnpm dev`
-> running on 6006, Playwright screenshots *that* worktree's branch, so
-> your local run can pass (or fail) against code you are not editing.
-> This silently masked a real baseline drift in PR #325. Guard with
-> `lsof -ti:6006` (kill the stale server, or run with the port free) so
-> the fresh `webServer` boots against the worktree under test. CI is
-> immune (`reuseExistingServer` is false there) — which is exactly why a
-> green local run can still fail CI.
+### Storybook is a static build on a free port
 
-### Re-check the port before every re-baseline — a cross-worktree trap
+Since [#85](https://github.com/yasmro/schatten/issues/85) the specs do not run
+against `pnpm dev`. The `webServer` in `playwright.config.ts` runs
+[`scripts/vrt-storybook-server.mjs`](../../scripts/vrt-storybook-server.mjs),
+which runs `storybook build` into `.vrt-storybook/` (a few seconds) and serves
+the result. Three consequences:
 
-**Check the port before *every* re-baseline, not once per session.** The
-guard above reads as a setup step, and that is not enough: a sibling
-worktree can claim 6006 **mid-session**, between an early check and a
-later `--update-snapshots`. That is what happened in #531 — the port was
-verified free at the start, a parallel session's Storybook (#530's
-worktree) came up ~7 hours later, and the next re-baseline silently wrote
-*that* branch's render into this branch's PNGs. The tell is a re-baseline
-whose output does not match what you just changed (here: a 268×148 file
-for a story that renders 300×212). Two habits catch it:
+- **Every run picks a free port and never reuses a running server.** A
+  `pnpm dev` on 6006, in this worktree or another, has no effect on the run, so
+  there is no port to check before trusting a pass or re-baselining. (Under the
+  dev server, reuse of a sibling worktree's 6006 masked a drift in #325 and
+  wrote another branch's render into the PNGs in #531.)
+- **A story gets only the CSS its import graph contains.** A component's
+  `import './X.css'` is dropped with the component when nothing imports it, while
+  `pnpm dev` loads the whole lv1 barrel. A story that renders `.st-*` markup
+  without the React component must import that `.css` itself. An element that
+  looks unstyled only under `pnpm test:vrt` (an icon at the SVG default size)
+  points here; re-baselining it would be wrong.
+- **A story edit needs a new run**, not a reload. There is no HMR.
 
-- **Never filter the guard's output away.** In #531 the `lsof` warning did
-  fire; it was piped through a `grep` that only kept Playwright's own
-  lines. Run the check as its own visible command.
-- **Verify the artifact, not just the exit code.** `--update-snapshots`
-  exits 0 whatever it captured. Confirm the written PNG afterwards —
-  `file …/foo.png` for the dimensions, and open it — before committing.
-
-**When you cannot have the port, take a different one.** Killing a
-sibling session's server mid-run breaks *their* work. Instead, run
-against a Storybook bound to your own worktree on a private port with a
-throwaway config (delete it before committing):
-
-```ts
-// playwright.isolated.config.ts — temporary, do not commit
-import base from './playwright.config'
-const PORT = 6017
-export default {
-  ...base,
-  use: { ...base.use, baseURL: `http://localhost:${PORT}` },
-  webServer: {
-    command: `pnpm exec storybook dev -p ${PORT} --no-open --quiet`,
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: false,
-    timeout: 180_000,
-  },
-}
-```
-
-```bash
-node scripts/vrt-docker.mjs --config playwright.isolated.config.ts src/components/lv1/Switch/
-```
-
-`vrt-docker.mjs` passes `--config` through, and the container's browser
-reaches any host port, so the private port needs no other change.
-
-`reuseExistingServer: false` is the load-bearing line — it makes the
-contamination structurally impossible rather than merely unlikely.
+`--update-snapshots` exits 0 whatever it captured, so open the written PNG
+before committing it.
 
 ## Re-baselining (updating snapshots)
 

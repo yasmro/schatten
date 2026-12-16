@@ -6,6 +6,7 @@ dist/
 
 # Storybook
 storybook-static/
+.vrt-storybook/
 
 # IDE
 .idea/

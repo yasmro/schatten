@@ -1,4 +1,14 @@
+import { execFileSync } from 'node:child_process'
 import { defineConfig } from '@playwright/test'
+
+// Storybook is served on a free port, so a server from another worktree can
+// never supply the pages under test. Playwright evaluates this file again in
+// every worker; the workers inherit the port through the environment.
+process.env.VRT_STORYBOOK_PORT ||= execFileSync(process.execPath, [
+  '-e',
+  "const s = require('node:net').createServer().listen(0, '127.0.0.1', () => { process.stdout.write(String(s.address().port)); s.close() })",
+]).toString()
+const storybookUrl = `http://127.0.0.1:${process.env.VRT_STORYBOOK_PORT}`
 
 export default defineConfig({
   testDir: './src',
@@ -13,14 +23,12 @@ export default defineConfig({
   // + a settled DOM before capturing, so the render is deterministic
   // regardless of worker count — parallelism changes speed, not pixels.
   // Local runs keep the default (undefined → 50% of the dev machine).
-  // If the shared Storybook dev server becomes the bottleneck under
-  // parallelism, the next step is serving a static `storybook build`.
   workers: process.env.CI ? '100%' : undefined,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   reporter: process.env.CI ? 'github' : 'list',
   use: {
-    baseURL: 'http://localhost:6006',
+    baseURL: storybookUrl,
   },
   expect: {
     toHaveScreenshot: {
@@ -40,10 +48,12 @@ export default defineConfig({
         },
       ]
     : undefined,
+  // A static `storybook build`, rebuilt on every run (#85). Never reuse a
+  // running server: it could hold another build of the stories.
   webServer: {
-    command: 'pnpm dev',
-    url: 'http://localhost:6006',
-    reuseExistingServer: !process.env.CI,
+    command: `node scripts/vrt-storybook-server.mjs ${process.env.VRT_STORYBOOK_PORT}`,
+    url: `${storybookUrl}/iframe.html`,
+    reuseExistingServer: false,
     timeout: 120_000,
   },
 })

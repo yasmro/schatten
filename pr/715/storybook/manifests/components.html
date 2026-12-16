@@ -2629,12 +2629,16 @@ export const GrainAndSecondHue: Story = {
   ),
 }
 
-const PALETTES = [
-  { cls: &#39;st-backdrop--indigo-dusk&#39;, name: &#39;Indigo Dusk&#39; },
-  { cls: &#39;st-backdrop--ember&#39;, name: &#39;Ember&#39; },
-  { cls: &#39;st-backdrop--jade&#39;, name: &#39;Jade&#39; },
-  { cls: &#39;st-backdrop--wisteria&#39;, name: &#39;Wisteria&#39; },
-  { cls: &#39;st-backdrop--mist&#39;, name: &#39;Mist&#39; },
+const VIVID_SCENES = [
+  { theme: undefined, name: &#39;White ash&#39; },
+  { theme: &#39;season--spring-early&#39;, name: &#39;Purple clouds&#39; },
+  { theme: &#39;season--spring-late&#39;, name: &#39;Mountain rim&#39; },
+  { theme: &#39;season--summer-early&#39;, name: &#39;Fireflies&#39; },
+  { theme: &#39;season--summer-peak&#39;, name: &#39;Moonlit night&#39; },
+  { theme: &#39;season--autumn-early&#39;, name: &#39;Wild geese&#39; },
+  { theme: &#39;season--autumn-late&#39;, name: &#39;Setting sun&#39; },
+  { theme: &#39;season--winter-early&#39;, name: &#39;Frost&#39; },
+  { theme: &#39;season--winter-deep&#39;, name: &#39;Snow light&#39; },
 ] as const
 
 export const Vivid: Story = {
@@ -2643,53 +2647,36 @@ export const Vivid: Story = {
     &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
       &lt;PageTitle&gt;Vivid backdrop&lt;/PageTitle&gt;
       &lt;Lead&gt;
-        A palette modifier on &lt;code&gt;st-backdrop&lt;/code&gt; gives a region four saturated colors, dark at
-        the top and light at the bottom, with a stronger grain. Use it for a hero or a landing
-        section that should carry the page, not for a quiet background. The colors are fixed: a
-        vivid region looks the same in light, dark and every Special.
+        &lt;code&gt;st-backdrop--vivid&lt;/code&gt; gives a region four colors, dark at the top and light at the
+        bottom. The colors follow the seasonal Special: each season has its own palette, after a
+        scene from the opening of &lt;em&gt;The Pillow Book&lt;/em&gt;. With no season the region is a warm ash
+        gray. Light and dark mode use the same colors.
       &lt;/Lead&gt;
       &lt;Note&gt;
-        No text contrast is guaranteed on a vivid region. Put text on a panel (a Card, or a dark
-        block), as in the examples, and check the pair you ship.
+        No text contrast is guaranteed on a vivid region. Put text on a Card or another opaque
+        panel.
       &lt;/Note&gt;
 
-      &lt;div className=&quot;grid gap-8 mt-6&quot;&gt;
-        {PALETTES.map((p) =&gt; (
-          &lt;figure key={p.cls} className=&quot;m-0&quot;&gt;
-            &lt;div
-              className={`st-backdrop ${p.cls} rounded-2xl px-8 py-10 min-h-96 flex items-center`}
-            &gt;
-              &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
-                &lt;CardHeader&gt;
-                  &lt;CardTitle&gt;{p.name}&lt;/CardTitle&gt;
-                &lt;/CardHeader&gt;
-                &lt;CardContent&gt;
-                  &lt;p className=&quot;m-0 text-sm text-foreground-muted&quot;&gt;Text sits on a panel.&lt;/p&gt;
-                &lt;/CardContent&gt;
-              &lt;/Card&gt;
-            &lt;/div&gt;
-            &lt;figcaption className=&quot;mt-2 text-xs font-mono text-foreground-muted&quot;&gt;
-              class=&amp;quot;st-backdrop {p.cls}&amp;quot;
+      &lt;div className=&quot;mt-8 grid grid-cols-3 gap-4&quot;&gt;
+        {VIVID_SCENES.map((scene) =&gt; (
+          &lt;figure key={scene.name} className=&quot;m-0&quot; data-theme={scene.theme}&gt;
+            &lt;div className=&quot;st-backdrop st-backdrop--vivid rounded-2xl aspect-[3/4]&quot; /&gt;
+            &lt;figcaption className=&quot;mt-2 text-xs text-foreground-muted&quot;&gt;
+              &lt;span className=&quot;block font-semibold text-foreground&quot;&gt;{scene.name}&lt;/span&gt;
+              &lt;code&gt;{scene.theme ?? &#39;no Special&#39;}&lt;/code&gt;
             &lt;/figcaption&gt;
           &lt;/figure&gt;
         ))}
-        &lt;Region
-          label=&quot;--vivid with your own stops: --st-backdrop-stop-1..4&quot;
-          className=&quot;p-8 min-h-60 st-backdrop--vivid&quot;
-          style={{
-            &#39;--st-backdrop-stop-1&#39;: &#39;oklch(0.17 0.05 150)&#39;,
-            &#39;--st-backdrop-stop-2&#39;: &#39;oklch(0.42 0.12 150)&#39;,
-            &#39;--st-backdrop-stop-3&#39;: &#39;oklch(0.68 0.15 100)&#39;,
-            &#39;--st-backdrop-stop-4&#39;: &#39;oklch(0.85 0.12 70)&#39;,
-          }}
-        &gt;
-          &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
-            &lt;CardContent&gt;
-              &lt;p className=&quot;m-0 text-sm&quot;&gt;Four stops, dark to light.&lt;/p&gt;
-            &lt;/CardContent&gt;
-          &lt;/Card&gt;
-        &lt;/Region&gt;
       &lt;/div&gt;
+
+      &lt;SectionTitle&gt;Your own colors&lt;/SectionTitle&gt;
+      &lt;Note&gt;Set the four stops, dark to light, to use a palette of your own in every season:&lt;/Note&gt;
+      &lt;CodeBlock&gt;{`.hero {
+  --st-backdrop-stop-1: oklch(0.17 0.04 190);
+  --st-backdrop-stop-2: oklch(0.42 0.09 185);
+  --st-backdrop-stop-3: oklch(0.68 0.13 165);
+  --st-backdrop-stop-4: oklch(0.85 0.12 125);
+}`}&lt;/CodeBlock&gt;
     &lt;/div&gt;
   ),
 }
@@ -2700,9 +2687,9 @@ export const TokensAndUsage: Story = {
     &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
       &lt;PageTitle&gt;Backdrop tokens&lt;/PageTitle&gt;
       &lt;Lead&gt;
-        The class &lt;code&gt;st-backdrop&lt;/code&gt;, its vivid modifiers and nine custom properties are the
-        whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only; there is no{&#39; &#39;}
-        &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
+        The class &lt;code&gt;st-backdrop&lt;/code&gt;, its modifier &lt;code&gt;st-backdrop--vivid&lt;/code&gt; and nine
+        custom properties are the whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only;
+        there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
       &lt;/Lead&gt;
 
       &lt;SectionTitle&gt;Custom properties&lt;/SectionTitle&gt;
@@ -2945,53 +2932,36 @@ export const TokensAndUsage: Story = {
   &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
     &lt;PageTitle&gt;Vivid backdrop&lt;/PageTitle&gt;
     &lt;Lead&gt;
-      A palette modifier on &lt;code&gt;st-backdrop&lt;/code&gt; gives a region four saturated colors, dark at
-      the top and light at the bottom, with a stronger grain. Use it for a hero or a landing
-      section that should carry the page, not for a quiet background. The colors are fixed: a
-      vivid region looks the same in light, dark and every Special.
+      &lt;code&gt;st-backdrop--vivid&lt;/code&gt; gives a region four colors, dark at the top and light at the
+      bottom. The colors follow the seasonal Special: each season has its own palette, after a
+      scene from the opening of &lt;em&gt;The Pillow Book&lt;/em&gt;. With no season the region is a warm ash
+      gray. Light and dark mode use the same colors.
     &lt;/Lead&gt;
     &lt;Note&gt;
-      No text contrast is guaranteed on a vivid region. Put text on a panel (a Card, or a dark
-      block), as in the examples, and check the pair you ship.
+      No text contrast is guaranteed on a vivid region. Put text on a Card or another opaque
+      panel.
     &lt;/Note&gt;
 
-    &lt;div className=&quot;grid gap-8 mt-6&quot;&gt;
-      {PALETTES.map((p) =&gt; (
-        &lt;figure key={p.cls} className=&quot;m-0&quot;&gt;
-          &lt;div
-            className={`st-backdrop ${p.cls} rounded-2xl px-8 py-10 min-h-96 flex items-center`}
-          &gt;
-            &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
-              &lt;CardHeader&gt;
-                &lt;CardTitle&gt;{p.name}&lt;/CardTitle&gt;
-              &lt;/CardHeader&gt;
-              &lt;CardContent&gt;
-                &lt;p className=&quot;m-0 text-sm text-foreground-muted&quot;&gt;Text sits on a panel.&lt;/p&gt;
-              &lt;/CardContent&gt;
-            &lt;/Card&gt;
-          &lt;/div&gt;
-          &lt;figcaption className=&quot;mt-2 text-xs font-mono text-foreground-muted&quot;&gt;
-            class=&amp;quot;st-backdrop {p.cls}&amp;quot;
+    &lt;div className=&quot;mt-8 grid grid-cols-3 gap-4&quot;&gt;
+      {VIVID_SCENES.map((scene) =&gt; (
+        &lt;figure key={scene.name} className=&quot;m-0&quot; data-theme={scene.theme}&gt;
+          &lt;div className=&quot;st-backdrop st-backdrop--vivid rounded-2xl aspect-[3/4]&quot; /&gt;
+          &lt;figcaption className=&quot;mt-2 text-xs text-foreground-muted&quot;&gt;
+            &lt;span className=&quot;block font-semibold text-foreground&quot;&gt;{scene.name}&lt;/span&gt;
+            &lt;code&gt;{scene.theme ?? &#39;no Special&#39;}&lt;/code&gt;
           &lt;/figcaption&gt;
         &lt;/figure&gt;
       ))}
-      &lt;Region
-        label=&quot;--vivid with your own stops: --st-backdrop-stop-1..4&quot;
-        className=&quot;p-8 min-h-60 st-backdrop--vivid&quot;
-        style={{
-          &#39;--st-backdrop-stop-1&#39;: &#39;oklch(0.17 0.05 150)&#39;,
-          &#39;--st-backdrop-stop-2&#39;: &#39;oklch(0.42 0.12 150)&#39;,
-          &#39;--st-backdrop-stop-3&#39;: &#39;oklch(0.68 0.15 100)&#39;,
-          &#39;--st-backdrop-stop-4&#39;: &#39;oklch(0.85 0.12 70)&#39;,
-        }}
-      &gt;
-        &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
-          &lt;CardContent&gt;
-            &lt;p className=&quot;m-0 text-sm&quot;&gt;Four stops, dark to light.&lt;/p&gt;
-          &lt;/CardContent&gt;
-        &lt;/Card&gt;
-      &lt;/Region&gt;
     &lt;/div&gt;
+
+    &lt;SectionTitle&gt;Your own colors&lt;/SectionTitle&gt;
+    &lt;Note&gt;Set the four stops, dark to light, to use a palette of your own in every season:&lt;/Note&gt;
+    &lt;CodeBlock&gt;{`.hero {
+  --st-backdrop-stop-1: oklch(0.17 0.04 190);
+  --st-backdrop-stop-2: oklch(0.42 0.09 185);
+  --st-backdrop-stop-3: oklch(0.68 0.13 165);
+  --st-backdrop-stop-4: oklch(0.85 0.12 125);
+}`}&lt;/CodeBlock&gt;
   &lt;/div&gt;
 );</code></pre>
               
@@ -3007,9 +2977,9 @@ export const TokensAndUsage: Story = {
   &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
     &lt;PageTitle&gt;Backdrop tokens&lt;/PageTitle&gt;
     &lt;Lead&gt;
-      The class &lt;code&gt;st-backdrop&lt;/code&gt;, its vivid modifiers and nine custom properties are the
-      whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only; there is no{&#39; &#39;}
-      &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
+      The class &lt;code&gt;st-backdrop&lt;/code&gt;, its modifier &lt;code&gt;st-backdrop--vivid&lt;/code&gt; and nine
+      custom properties are the whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only;
+      there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
     &lt;/Lead&gt;
 
     &lt;SectionTitle&gt;Custom properties&lt;/SectionTitle&gt;
@@ -29671,12 +29641,16 @@ export const GrainAndSecondHue: Story = {
   ),
 }
 
-const PALETTES = [
-  { cls: &#39;st-backdrop--indigo-dusk&#39;, name: &#39;Indigo Dusk&#39; },
-  { cls: &#39;st-backdrop--ember&#39;, name: &#39;Ember&#39; },
-  { cls: &#39;st-backdrop--jade&#39;, name: &#39;Jade&#39; },
-  { cls: &#39;st-backdrop--wisteria&#39;, name: &#39;Wisteria&#39; },
-  { cls: &#39;st-backdrop--mist&#39;, name: &#39;Mist&#39; },
+const VIVID_SCENES = [
+  { theme: undefined, name: &#39;White ash&#39; },
+  { theme: &#39;season--spring-early&#39;, name: &#39;Purple clouds&#39; },
+  { theme: &#39;season--spring-late&#39;, name: &#39;Mountain rim&#39; },
+  { theme: &#39;season--summer-early&#39;, name: &#39;Fireflies&#39; },
+  { theme: &#39;season--summer-peak&#39;, name: &#39;Moonlit night&#39; },
+  { theme: &#39;season--autumn-early&#39;, name: &#39;Wild geese&#39; },
+  { theme: &#39;season--autumn-late&#39;, name: &#39;Setting sun&#39; },
+  { theme: &#39;season--winter-early&#39;, name: &#39;Frost&#39; },
+  { theme: &#39;season--winter-deep&#39;, name: &#39;Snow light&#39; },
 ] as const
 
 export const Vivid: Story = {
@@ -29685,53 +29659,36 @@ export const Vivid: Story = {
     &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
       &lt;PageTitle&gt;Vivid backdrop&lt;/PageTitle&gt;
       &lt;Lead&gt;
-        A palette modifier on &lt;code&gt;st-backdrop&lt;/code&gt; gives a region four saturated colors, dark at
-        the top and light at the bottom, with a stronger grain. Use it for a hero or a landing
-        section that should carry the page, not for a quiet background. The colors are fixed: a
-        vivid region looks the same in light, dark and every Special.
+        &lt;code&gt;st-backdrop--vivid&lt;/code&gt; gives a region four colors, dark at the top and light at the
+        bottom. The colors follow the seasonal Special: each season has its own palette, after a
+        scene from the opening of &lt;em&gt;The Pillow Book&lt;/em&gt;. With no season the region is a warm ash
+        gray. Light and dark mode use the same colors.
       &lt;/Lead&gt;
       &lt;Note&gt;
-        No text contrast is guaranteed on a vivid region. Put text on a panel (a Card, or a dark
-        block), as in the examples, and check the pair you ship.
+        No text contrast is guaranteed on a vivid region. Put text on a Card or another opaque
+        panel.
       &lt;/Note&gt;
 
-      &lt;div className=&quot;grid gap-8 mt-6&quot;&gt;
-        {PALETTES.map((p) =&gt; (
-          &lt;figure key={p.cls} className=&quot;m-0&quot;&gt;
-            &lt;div
-              className={`st-backdrop ${p.cls} rounded-2xl px-8 py-10 min-h-96 flex items-center`}
-            &gt;
-              &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
-                &lt;CardHeader&gt;
-                  &lt;CardTitle&gt;{p.name}&lt;/CardTitle&gt;
-                &lt;/CardHeader&gt;
-                &lt;CardContent&gt;
-                  &lt;p className=&quot;m-0 text-sm text-foreground-muted&quot;&gt;Text sits on a panel.&lt;/p&gt;
-                &lt;/CardContent&gt;
-              &lt;/Card&gt;
-            &lt;/div&gt;
-            &lt;figcaption className=&quot;mt-2 text-xs font-mono text-foreground-muted&quot;&gt;
-              class=&amp;quot;st-backdrop {p.cls}&amp;quot;
+      &lt;div className=&quot;mt-8 grid grid-cols-3 gap-4&quot;&gt;
+        {VIVID_SCENES.map((scene) =&gt; (
+          &lt;figure key={scene.name} className=&quot;m-0&quot; data-theme={scene.theme}&gt;
+            &lt;div className=&quot;st-backdrop st-backdrop--vivid rounded-2xl aspect-[3/4]&quot; /&gt;
+            &lt;figcaption className=&quot;mt-2 text-xs text-foreground-muted&quot;&gt;
+              &lt;span className=&quot;block font-semibold text-foreground&quot;&gt;{scene.name}&lt;/span&gt;
+              &lt;code&gt;{scene.theme ?? &#39;no Special&#39;}&lt;/code&gt;
             &lt;/figcaption&gt;
           &lt;/figure&gt;
         ))}
-        &lt;Region
-          label=&quot;--vivid with your own stops: --st-backdrop-stop-1..4&quot;
-          className=&quot;p-8 min-h-60 st-backdrop--vivid&quot;
-          style={{
-            &#39;--st-backdrop-stop-1&#39;: &#39;oklch(0.17 0.05 150)&#39;,
-            &#39;--st-backdrop-stop-2&#39;: &#39;oklch(0.42 0.12 150)&#39;,
-            &#39;--st-backdrop-stop-3&#39;: &#39;oklch(0.68 0.15 100)&#39;,
-            &#39;--st-backdrop-stop-4&#39;: &#39;oklch(0.85 0.12 70)&#39;,
-          }}
-        &gt;
-          &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
-            &lt;CardContent&gt;
-              &lt;p className=&quot;m-0 text-sm&quot;&gt;Four stops, dark to light.&lt;/p&gt;
-            &lt;/CardContent&gt;
-          &lt;/Card&gt;
-        &lt;/Region&gt;
       &lt;/div&gt;
+
+      &lt;SectionTitle&gt;Your own colors&lt;/SectionTitle&gt;
+      &lt;Note&gt;Set the four stops, dark to light, to use a palette of your own in every season:&lt;/Note&gt;
+      &lt;CodeBlock&gt;{`.hero {
+  --st-backdrop-stop-1: oklch(0.17 0.04 190);
+  --st-backdrop-stop-2: oklch(0.42 0.09 185);
+  --st-backdrop-stop-3: oklch(0.68 0.13 165);
+  --st-backdrop-stop-4: oklch(0.85 0.12 125);
+}`}&lt;/CodeBlock&gt;
     &lt;/div&gt;
   ),
 }
@@ -29742,9 +29699,9 @@ export const TokensAndUsage: Story = {
     &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
       &lt;PageTitle&gt;Backdrop tokens&lt;/PageTitle&gt;
       &lt;Lead&gt;
-        The class &lt;code&gt;st-backdrop&lt;/code&gt;, its vivid modifiers and nine custom properties are the
-        whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only; there is no{&#39; &#39;}
-        &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
+        The class &lt;code&gt;st-backdrop&lt;/code&gt;, its modifier &lt;code&gt;st-backdrop--vivid&lt;/code&gt; and nine
+        custom properties are the whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only;
+        there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
       &lt;/Lead&gt;
 
       &lt;SectionTitle&gt;Custom properties&lt;/SectionTitle&gt;
@@ -29987,53 +29944,36 @@ export const TokensAndUsage: Story = {
   &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
     &lt;PageTitle&gt;Vivid backdrop&lt;/PageTitle&gt;
     &lt;Lead&gt;
-      A palette modifier on &lt;code&gt;st-backdrop&lt;/code&gt; gives a region four saturated colors, dark at
-      the top and light at the bottom, with a stronger grain. Use it for a hero or a landing
-      section that should carry the page, not for a quiet background. The colors are fixed: a
-      vivid region looks the same in light, dark and every Special.
+      &lt;code&gt;st-backdrop--vivid&lt;/code&gt; gives a region four colors, dark at the top and light at the
+      bottom. The colors follow the seasonal Special: each season has its own palette, after a
+      scene from the opening of &lt;em&gt;The Pillow Book&lt;/em&gt;. With no season the region is a warm ash
+      gray. Light and dark mode use the same colors.
     &lt;/Lead&gt;
     &lt;Note&gt;
-      No text contrast is guaranteed on a vivid region. Put text on a panel (a Card, or a dark
-      block), as in the examples, and check the pair you ship.
+      No text contrast is guaranteed on a vivid region. Put text on a Card or another opaque
+      panel.
     &lt;/Note&gt;
 
-    &lt;div className=&quot;grid gap-8 mt-6&quot;&gt;
-      {PALETTES.map((p) =&gt; (
-        &lt;figure key={p.cls} className=&quot;m-0&quot;&gt;
-          &lt;div
-            className={`st-backdrop ${p.cls} rounded-2xl px-8 py-10 min-h-96 flex items-center`}
-          &gt;
-            &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
-              &lt;CardHeader&gt;
-                &lt;CardTitle&gt;{p.name}&lt;/CardTitle&gt;
-              &lt;/CardHeader&gt;
-              &lt;CardContent&gt;
-                &lt;p className=&quot;m-0 text-sm text-foreground-muted&quot;&gt;Text sits on a panel.&lt;/p&gt;
-              &lt;/CardContent&gt;
-            &lt;/Card&gt;
-          &lt;/div&gt;
-          &lt;figcaption className=&quot;mt-2 text-xs font-mono text-foreground-muted&quot;&gt;
-            class=&amp;quot;st-backdrop {p.cls}&amp;quot;
+    &lt;div className=&quot;mt-8 grid grid-cols-3 gap-4&quot;&gt;
+      {VIVID_SCENES.map((scene) =&gt; (
+        &lt;figure key={scene.name} className=&quot;m-0&quot; data-theme={scene.theme}&gt;
+          &lt;div className=&quot;st-backdrop st-backdrop--vivid rounded-2xl aspect-[3/4]&quot; /&gt;
+          &lt;figcaption className=&quot;mt-2 text-xs text-foreground-muted&quot;&gt;
+            &lt;span className=&quot;block font-semibold text-foreground&quot;&gt;{scene.name}&lt;/span&gt;
+            &lt;code&gt;{scene.theme ?? &#39;no Special&#39;}&lt;/code&gt;
           &lt;/figcaption&gt;
         &lt;/figure&gt;
       ))}
-      &lt;Region
-        label=&quot;--vivid with your own stops: --st-backdrop-stop-1..4&quot;
-        className=&quot;p-8 min-h-60 st-backdrop--vivid&quot;
-        style={{
-          &#39;--st-backdrop-stop-1&#39;: &#39;oklch(0.17 0.05 150)&#39;,
-          &#39;--st-backdrop-stop-2&#39;: &#39;oklch(0.42 0.12 150)&#39;,
-          &#39;--st-backdrop-stop-3&#39;: &#39;oklch(0.68 0.15 100)&#39;,
-          &#39;--st-backdrop-stop-4&#39;: &#39;oklch(0.85 0.12 70)&#39;,
-        }}
-      &gt;
-        &lt;Card className=&quot;w-full max-w-xs&quot;&gt;
-          &lt;CardContent&gt;
-            &lt;p className=&quot;m-0 text-sm&quot;&gt;Four stops, dark to light.&lt;/p&gt;
-          &lt;/CardContent&gt;
-        &lt;/Card&gt;
-      &lt;/Region&gt;
     &lt;/div&gt;
+
+    &lt;SectionTitle&gt;Your own colors&lt;/SectionTitle&gt;
+    &lt;Note&gt;Set the four stops, dark to light, to use a palette of your own in every season:&lt;/Note&gt;
+    &lt;CodeBlock&gt;{`.hero {
+  --st-backdrop-stop-1: oklch(0.17 0.04 190);
+  --st-backdrop-stop-2: oklch(0.42 0.09 185);
+  --st-backdrop-stop-3: oklch(0.68 0.13 165);
+  --st-backdrop-stop-4: oklch(0.85 0.12 125);
+}`}&lt;/CodeBlock&gt;
   &lt;/div&gt;
 );</code></pre>
               
@@ -30049,9 +29989,9 @@ export const TokensAndUsage: Story = {
   &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
     &lt;PageTitle&gt;Backdrop tokens&lt;/PageTitle&gt;
     &lt;Lead&gt;
-      The class &lt;code&gt;st-backdrop&lt;/code&gt;, its vivid modifiers and nine custom properties are the
-      whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only; there is no{&#39; &#39;}
-      &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
+      The class &lt;code&gt;st-backdrop&lt;/code&gt;, its modifier &lt;code&gt;st-backdrop--vivid&lt;/code&gt; and nine
+      custom properties are the whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only;
+      there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
     &lt;/Lead&gt;
 
     &lt;SectionTitle&gt;Custom properties&lt;/SectionTitle&gt;

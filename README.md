@@ -162,6 +162,13 @@ modifier classes. No JavaScript runtime is required.
 - **Component classes** ([css-api.md](.claude/rules/css-api.md) — [#58](https://github.com/yasmro/schatten/issues/58) Phase 2): every lv1 component is reachable via `.st-*` since v0.9.0
 - **Build**: `dist/schatten.css` is compiled Tailwind-free by lightningcss (since [#317](https://github.com/yasmro/schatten/issues/317)) from plain-CSS sources — raw tokens, the hand-written `@layer theme` registrar, a vendored preflight, and the `.st-*` component rules. Tailwind v4 remains a **dev-only** dependency for the Storybook path and never ships. **Consumers do not need to install Tailwind.**
 
+One class is not tied to a component: `st-backdrop`, an opt-in decorative
+background (a soft mesh gradient with a fine grain) for a hero, a sign-in
+screen or an empty area. Add `st-backdrop--deep` for a stronger mesh, with text
+on an opaque panel. It ships in `schatten.css` only. See
+[`Tokens/Backdrop` in Storybook](https://yasmro.github.io/schatten/storybook/?path=/story/tokens-backdrop--mesh)
+for examples, its `--st-backdrop-*` properties and the contrast guarantee. `st-backdrop--vivid` gives a stronger dark-to-light variant whose colors follow the seasonal theme; text on it is not covered by the guarantee.
+
 Stable from **v1.0.0**: class names and CSS custom properties are
 part of the public API contract (see
 [`.claude/rules/api-stability.md`](.claude/rules/api-stability.md)).
@@ -908,6 +915,9 @@ Tokens must be imported separately — the per-component files reference
 integrated `@yasmro/schatten/schatten.css` is still the right default
 for projects that use most of the library; per-component subpaths are
 the escape hatch for "only import what you use" scenarios.
+`css/field` does not include the Badge rules: if you use the
+`.st-field__required-badge` / `.st-field__optional-badge` classes, also import
+`@yasmro/schatten/css/badge`.
 
 A detailed delivery recipe (critical-CSS inlining, defer patterns,
 Lighthouse "Reduce unused CSS" remediation) lives in
@@ -1265,4 +1275,4 @@ plus incremental token / API trade-offs.
 
 ## License
 
-MIT
+[MIT](LICENSE)

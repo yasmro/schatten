@@ -73,6 +73,252 @@ describe('Field', () => {
     expect(screen.getByText('*')).toBeInTheDocument()
   })
 
+  describe('requiredLabel', () => {
+    it('shows the badge instead of * when required and requiredLabel are set', () => {
+      render(
+        <Field label="Email" required requiredLabel="必須">
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('必須')).toBeInTheDocument()
+      expect(screen.getByText('必須')).toHaveClass('st-badge')
+      expect(screen.queryByText('*')).not.toBeInTheDocument()
+    })
+
+    it('shows * when requiredLabel is not given', () => {
+      render(
+        <Field label="Email" required>
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('*')).toBeInTheDocument()
+    })
+
+    it('puts the required badge outside the label with error / sm / required-badge classes', () => {
+      render(
+        <Field label="Email" required requiredLabel="必須">
+          <Input />
+        </Field>,
+      )
+      const badge = screen.getByText('必須')
+      expect(badge).toHaveClass(
+        'st-badge',
+        'st-badge--error',
+        'st-badge--sm',
+        'st-field__required-badge',
+      )
+      expect(badge.closest('label')).toBeNull()
+      expect(badge.parentElement).toHaveClass('st-field__label-row')
+      expect(screen.getByRole('textbox', { name: 'Email' })).toHaveAttribute(
+        'aria-required',
+        'true',
+      )
+    })
+
+    it('shows the requiredLabel text in the badge and drops the *', () => {
+      render(
+        <Field label="Email" required requiredLabel="Required">
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('Required').closest('.st-badge')).toHaveAttribute(
+        'aria-hidden',
+        'true',
+      )
+      expect(screen.queryByText('*')).not.toBeInTheDocument()
+    })
+
+    it('falls back to * when requiredLabel is an empty string', () => {
+      render(
+        <Field label="Email" required requiredLabel="">
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('*')).toBeInTheDocument()
+      expect(document.querySelector('.st-badge')).toBeNull()
+    })
+
+    it('shows nothing when requiredLabel is given without required', () => {
+      render(
+        <Field label="Email" requiredLabel="必須">
+          <input />
+        </Field>,
+      )
+      expect(screen.queryByText('必須')).not.toBeInTheDocument()
+    })
+
+    it('hides the badge from assistive tech but keeps the * in the label name', () => {
+      const { rerender } = render(
+        <Field label="Email" required requiredLabel="必須">
+          <Input />
+        </Field>,
+      )
+      expect(screen.getByText('必須')).toHaveAttribute('aria-hidden', 'true')
+      expect(screen.getByRole('textbox', { name: 'Email' })).toBeInTheDocument()
+      rerender(
+        <Field label="Email" required>
+          <Input />
+        </Field>,
+      )
+      expect(screen.getByText('*')).not.toHaveAttribute('aria-hidden')
+      expect(screen.getByRole('textbox', { name: 'Email*' })).toBeInTheDocument()
+    })
+
+    it('keeps aria-required on the control when the badge replaces the *', () => {
+      render(
+        <Field label="Email" required requiredLabel="必須">
+          <Input />
+        </Field>,
+      )
+      const input = screen.getByRole('textbox', { name: 'Email' })
+      expect(input).toHaveAttribute('aria-required', 'true')
+    })
+  })
+
+  describe('optionalLabel', () => {
+    it('shows a neutral badge when not required', () => {
+      render(
+        <Field label="Email" optionalLabel="任意">
+          <input />
+        </Field>,
+      )
+      const badge = screen.getByText('任意')
+      expect(badge).toHaveClass('st-badge', 'st-badge--neutral', 'st-field__optional-badge')
+      expect(badge).toHaveAttribute('aria-hidden', 'true')
+    })
+
+    it('does not show it when required, even with requiredLabel', () => {
+      render(
+        <Field label="Email" required requiredLabel="必須" optionalLabel="任意">
+          <input />
+        </Field>,
+      )
+      expect(screen.queryByText('任意')).not.toBeInTheDocument()
+      expect(screen.getByText('必須')).toBeInTheDocument()
+    })
+
+    it('puts the optional badge outside the label', () => {
+      render(
+        <Field label="Email" optionalLabel="任意">
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('任意').closest('label')).toBeNull()
+    })
+
+    it('shows the optionalLabel text and nothing when it is an empty string', () => {
+      const { rerender } = render(
+        <Field label="Email" optionalLabel="Optional">
+          <input />
+        </Field>,
+      )
+      expect(screen.getByText('Optional')).toHaveClass('st-badge--neutral')
+      rerender(
+        <Field label="Email" optionalLabel="">
+          <input />
+        </Field>,
+      )
+      expect(document.querySelector('.st-badge')).toBeNull()
+    })
+
+    it('shows only * when required without requiredLabel', () => {
+      render(
+        <Field label="Email" required optionalLabel="任意">
+          <input />
+        </Field>,
+      )
+      expect(screen.queryByText('任意')).not.toBeInTheDocument()
+      expect(screen.getByText('*')).toBeInTheDocument()
+    })
+
+    it('shows nothing without optionalLabel and keeps the control name', () => {
+      render(
+        <Field label="Email" optionalLabel="任意">
+          <Input />
+        </Field>,
+      )
+      expect(screen.getByRole('textbox', { name: 'Email' })).not.toHaveAttribute('aria-required')
+    })
+  })
+
+  describe('optional convention: required on the control', () => {
+    it('announces a required Input inside <Field optionalLabel> without showing the *', () => {
+      render(
+        <>
+          <Field label="Name">
+            <Input required />
+          </Field>
+          <Field label="Phone" optionalLabel="任意">
+            <Input />
+          </Field>
+        </>,
+      )
+      expect(screen.getByRole('textbox', { name: 'Name' })).toBeRequired()
+      expect(screen.queryByText('*')).not.toBeInTheDocument()
+      expect(screen.getByRole('textbox', { name: 'Phone' })).not.toBeRequired()
+      expect(screen.getByText('任意')).toBeInTheDocument()
+    })
+
+    it('announces a required Select trigger', () => {
+      render(
+        <>
+          <Field label="Fruit">
+            <Select required>
+              <SelectTrigger>
+                <SelectValue placeholder="Choose" />
+              </SelectTrigger>
+            </Select>
+          </Field>
+          <Field label="Color" optionalLabel="任意">
+            <Select>
+              <SelectTrigger>
+                <SelectValue placeholder="Choose" />
+              </SelectTrigger>
+            </Select>
+          </Field>
+        </>,
+      )
+      expect(screen.getByRole('combobox', { name: 'Fruit' })).toHaveAttribute(
+        'aria-required',
+        'true',
+      )
+      expect(screen.getByRole('combobox', { name: 'Color' })).not.toHaveAttribute('aria-required')
+    })
+
+    it('announces a required Checkbox', () => {
+      render(
+        <>
+          <Field label="Agree">
+            <Checkbox required />
+          </Field>
+          <Field label="News" optionalLabel="任意">
+            <Checkbox />
+          </Field>
+        </>,
+      )
+      expect(screen.getByRole('checkbox', { name: 'Agree' })).toHaveAttribute(
+        'aria-required',
+        'true',
+      )
+      expect(screen.getByRole('checkbox', { name: 'News' })).not.toHaveAttribute('aria-required')
+    })
+
+    it('gets native validation from the control, which Field required never enables', () => {
+      render(
+        <>
+          <Field label="Direct">
+            <Input required />
+          </Field>
+          <Field label="Via Field" required>
+            <Input />
+          </Field>
+        </>,
+      )
+      expect(screen.getByRole('textbox', { name: 'Direct' })).toHaveAttribute('required')
+      expect(screen.getByRole('textbox', { name: 'Via Field*' })).not.toHaveAttribute('required')
+    })
+  })
+
   describe('FieldContext', () => {
     it('provides id to children via context', () => {
       render(

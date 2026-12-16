@@ -795,7 +795,14 @@ Spinner.css / Tooltip.css / Dialog.css / Toast.css comply — they carry
 only `@keyframes` / `prefers-reduced-motion`, no Tailwind directives).
 Tailwind syntax (`@theme` / `@apply` / `@custom-variant`) is allowed
 only in the Storybook-only entry chain (`globals.css` →
-`core/tokens/base.css` / `themes/default/fonts.css`).
+`core/tokens/base.css`). The token subpaths the per-component route imports
+(`core/tokens` / `themes/default`) are copied into `dist/` verbatim, with no
+build step to strip that syntax, so every file they `@import` must be plain
+CSS: a browser drops an `@theme` block without a warning. That is how
+`themes/default/fonts.css` shipped no font stacks until
+[#674](https://github.com/yasmro/schatten/issues/674);
+[`per-component-route.test.ts`](../../src/core/tokens/__tests__/per-component-route.test.ts)
+now walks those imports and pins it.
 
 ### State-driven color lives on the block; sub-elements inherit `currentColor`
 
@@ -1145,6 +1152,46 @@ which reads every lv1 / lv2 stylesheet as text. Whether the reduce rule
 actually wins the cascade is checked in a real browser by the "reduced
 motion" tests above; jsdom loads no stylesheet and the screenshots pause
 animations, so neither can see it.
+
+## Non-component blocks — `st-backdrop`
+
+One `.st-*` block does not belong to a component: **`.st-backdrop`**, a decorative
+mesh-gradient background with a grain over it (#703,
+[docs/decisions/2026-12-st-backdrop.md](../../docs/decisions/2026-12-st-backdrop.md)).
+Its stylesheet is [`src/styles/backdrop.css`](../../src/styles/backdrop.css), imported
+by `entry.css`, and the rules above apply to it as to any block, with these
+differences:
+
+- **It ships in `dist/schatten.css` only.** It has no `.tsx`, no `lv1-slugs` entry, no
+  `css/backdrop` subpath and no `.size-limit.json` row of its own. Giving it a subpath
+  means extending `lv1-slugs.mjs`, `build-component-css.mjs` and `.size-limit.json`; do
+  that when a consumer asks.
+- **Its public surface is the block, the `--deep` and `--vivid` modifiers and nine `--st-backdrop-*` variables** (layer 4 of
+  the [four-layer model](api-stability.md#css-variable-naming--the-four-layer-model)),
+  registered in `public-tokens.css`. Defaults are `var()` fallbacks inside the rule, not
+  `:root` declarations, so a `data-theme` or `.dark` set below `<html>` still applies.
+  `check:registrar` scans the file.
+- **Contrast is pinned by a test, not by a screenshot.**
+  [`backdrop.contrast.test.ts`](../../src/styles/backdrop.contrast.test.ts) parses the
+  layer colors and the grain cap from the CSS and asserts AA for `--color-foreground` and
+  `--color-foreground-muted` at the lightest and darkest point, in both modes, for the
+  default ramp and every seasonal Special, with the accent at its default, at ramp rungs
+  400 / 600, and at vermillion or indigo alone. It also checks that the painted
+  gradients use only those layer colors. Changing a mix percentage or the grain cap
+  re-runs that check.
+- **`--deep` is outside the text contrast guarantee.** It mixes the accent in at 40%; text
+  and forms go on an opaque panel. What the test does pin on it is the default focus ring
+  at 3:1 (the error focus ring does not reach 3:1 there).
+- **Vivid is outside the contrast guarantee**; text goes on a panel. Its four stops follow
+  the seasonal Special: `backdrop.css` declares private stop colors on each
+  `[data-theme="season--…"]`, and a new season needs a palette there
+  ([`backdrop.vivid.test.ts`](../../src/styles/backdrop.vivid.test.ts) compares the two lists).
+  The Special's own file still writes only `--color-theme-*`.
+- **The grain goes through a registered property** (`@property --schatten-backdrop-grain`),
+  so a non-number `--st-backdrop-grain` cannot void `opacity` and paint the grain at 1.
+- **Put it on an outer element, not a scrolling one**: the grain covers the visible box only.
+- **Reduced fidelity** (`forced-colors`, `prefers-contrast: more`,
+  `prefers-reduced-transparency`, print) drops the gradient and the grain.
 
 ## Quick reference
 

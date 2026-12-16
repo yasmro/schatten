@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Thanks for filing a bug. Please search existing issues first.
-        For usage questions, prefer Discussions over an issue.
+        For usage questions, use the [Question form](https://github.com/yasmro/schatten/issues/new?template=question.yml) instead.
   - type: textarea
     id: summary
     attributes:

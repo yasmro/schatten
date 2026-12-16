@@ -2580,6 +2580,16 @@
       },
       {
         "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "inside <Field>",
+        "title": "puts the * in the name of the group when the Field is required"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "inside <Field>",
+        "title": "keeps a requiredLabel badge out of the name of the group"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
         "group": "labels",
         "title": "overrides the navigation names"
       },
@@ -2732,6 +2742,21 @@
         "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
         "group": "disabled days inside a range",
         "title": "allows the span with allowDisabledInRange"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "inside <Field>",
+        "title": "does not put aria-required on a role that forbids it"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "inside <Field>",
+        "title": "puts the * in the name of the group when the Field is required"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "inside <Field>",
+        "title": "keeps a requiredLabel badge out of the name of the group"
       },
       {
         "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
@@ -4434,6 +4459,31 @@
         "file": "src/components/lv1/Dialog/Dialog.test.tsx",
         "group": "",
         "title": "exposes the dialog frame by role + accessible name (from title)"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "moves focus to the action button on open"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "wraps Tab from the last tabbable back to the first"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "wraps Shift+Tab from the first tabbable to the last"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "returns focus to the opener after Escape"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "returns focus to the opener after Cancel"
       }
     ],
     "screenshots": [
@@ -4651,6 +4701,46 @@
         "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
         "group": "",
         "title": "forwards ref to the trigger"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "opens on Enter and focuses the first item"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "opens on Space and focuses the first item"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "opens on ArrowDown and focuses the first item"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "moves between items with ArrowDown / ArrowUp, skipping a disabled one"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "moves to the last and first item with End / Home"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "selects the focused item with Enter and closes"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "closes on Escape and returns focus to the trigger"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "opens a submenu with ArrowRight and closes it with ArrowLeft"
       }
     ],
     "screenshots": [
@@ -4972,6 +5062,96 @@
       },
       {
         "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "shows the badge instead of * when required and requiredLabel are set"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "shows * when requiredLabel is not given"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "puts the required badge outside the label with error / sm / required-badge classes"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "shows the requiredLabel text in the badge and drops the *"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "falls back to * when requiredLabel is an empty string"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "shows nothing when requiredLabel is given without required"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "hides the badge from assistive tech but keeps the * in the label name"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "requiredLabel",
+        "title": "keeps aria-required on the control when the badge replaces the *"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "shows a neutral badge when not required"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "does not show it when required, even with requiredLabel"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "puts the optional badge outside the label"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "shows the optionalLabel text and nothing when it is an empty string"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "shows only * when required without requiredLabel"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optionalLabel",
+        "title": "shows nothing without optionalLabel and keeps the control name"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optional convention: required on the control",
+        "title": "announces a required Input inside <Field optionalLabel> without showing the *"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optional convention: required on the control",
+        "title": "announces a required Select trigger"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optional convention: required on the control",
+        "title": "announces a required Checkbox"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
+        "group": "optional convention: required on the control",
+        "title": "gets native validation from the control, which Field required never enables"
+      },
+      {
+        "file": "src/components/lv1/Field/Field.test.tsx",
         "group": "FieldContext",
         "title": "provides id to children via context"
       },
@@ -5209,6 +5389,42 @@
       {
         "file": "src/components/lv1/Field/Field.vrt.spec.ts",
         "story": "required",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Field/Field.vrt.spec.ts",
+        "story": "required-badge",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Field/Field.vrt.spec.ts",
+        "story": "required-and-optional-badges",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Field/Field.vrt.spec.ts",
+        "story": "optional-convention",
         "screenshot": [
           "light",
           "dark"
@@ -6562,6 +6778,31 @@
         "file": "src/components/lv1/Radio/Radio.test.tsx",
         "group": "",
         "title": "forwards data-testid to the radio control"
+      },
+      {
+        "file": "src/components/lv1/Radio/Radio.test.tsx",
+        "group": "",
+        "title": "puts only the checked radio in the tab order"
+      },
+      {
+        "file": "src/components/lv1/Radio/Radio.test.tsx",
+        "group": "",
+        "title": "selects the next enabled radio on ArrowDown, skipping a disabled one"
+      },
+      {
+        "file": "src/components/lv1/Radio/Radio.test.tsx",
+        "group": "",
+        "title": "selects the next enabled radio on ArrowRight"
+      },
+      {
+        "file": "src/components/lv1/Radio/Radio.test.tsx",
+        "group": "",
+        "title": "selects the previous enabled radio on ArrowUp"
+      },
+      {
+        "file": "src/components/lv1/Radio/Radio.test.tsx",
+        "group": "",
+        "title": "wraps to the first radio on ArrowDown from the last"
       }
     ],
     "screenshots": [
@@ -7366,7 +7607,16 @@
         ]
       }
     ],
-    "interactions": [],
+    "interactions": [
+      {
+        "file": "src/components/lv1/Spinner/Spinner.vrt.spec.ts",
+        "title": "Spinner / reduced motion replaces rotation and scaling with an opacity pulse"
+      },
+      {
+        "file": "src/components/lv1/Spinner/Spinner.vrt.spec.ts",
+        "title": "Spinner / rotates and ripples without a reduced motion preference"
+      }
+    ],
     "aspects": {
       "behaviour": {
         "required": [
@@ -7398,7 +7648,7 @@
       },
       "interaction": {
         "required": false,
-        "status": "na"
+        "status": "prepared"
       },
       "parity": {
         "required": true,
@@ -7654,6 +7904,26 @@
         "file": "src/components/lv1/Switch/Switch.test.tsx",
         "group": "",
         "title": "forwards data-testid to the switch control"
+      },
+      {
+        "file": "src/components/lv1/Switch/Switch.test.tsx",
+        "group": "",
+        "title": "is reachable with Tab"
+      },
+      {
+        "file": "src/components/lv1/Switch/Switch.test.tsx",
+        "group": "",
+        "title": "toggles on and off with Space"
+      },
+      {
+        "file": "src/components/lv1/Switch/Switch.test.tsx",
+        "group": "",
+        "title": "toggles with Enter"
+      },
+      {
+        "file": "src/components/lv1/Switch/Switch.test.tsx",
+        "group": "",
+        "title": "is skipped by Tab and does not toggle when disabled"
       }
     ],
     "screenshots": [
@@ -8029,6 +8299,41 @@
         "file": "src/components/lv1/Tabs/Tabs.test.tsx",
         "group": "testid pass-through",
         "title": "lands data-testid on each part"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves to the first tab on Home"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves to the last tab on End"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves to the next tab on ArrowRight"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves to the previous tab on ArrowLeft"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "wraps from the last tab to the first"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves with ArrowDown when vertical"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves with ArrowUp when vertical"
       }
     ],
     "screenshots": [
@@ -8723,7 +9028,22 @@
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "",
-        "title": "renders an accessible close button labeled \\\"Close toast\\\" by default"
+        "title": "renders an accessible close button labeled \\\"Close\\\" by default"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "labels the close button with closeLabel"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "falls back to \\\"Close\\\" when closeLabel is empty"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "keeps closeLabel through update()"
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
@@ -8976,6 +9296,16 @@
         "file": "src/components/lv1/Tooltip/Tooltip.test.tsx",
         "group": "",
         "title": "forwards data-testid to the trigger"
+      },
+      {
+        "file": "src/components/lv1/Tooltip/Tooltip.test.tsx",
+        "group": "",
+        "title": "closes on Escape and keeps focus on the trigger"
+      },
+      {
+        "file": "src/components/lv1/Tooltip/Tooltip.test.tsx",
+        "group": "",
+        "title": "closes when Tab moves focus away"
       }
     ],
     "screenshots": [

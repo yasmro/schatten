@@ -7,6 +7,12 @@ on:
   push:
     branches: [main, develop]
 
+# No job calls the GitHub API with the token; checkout only needs to read.
+# The repository default is `write`, so this has to be explicit (CodeQL
+# actions/missing-workflow-permissions, #683).
+permissions:
+  contents: read
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -93,6 +99,12 @@ jobs:
       # re-runs it after its build for the dist half (no .cjs emitted).
       - name: ESM-only exports contract
         run: pnpm check:esm-only
+
+      # `@biomejs/biome` is pinned exact, so a Dependabot bump leaves the
+      # `$schema` version in `biome.json` behind (#701). This fails on that
+      # PR; fix with `pnpm exec biome migrate --write`.
+      - name: biome.json $schema matches @biomejs/biome
+        run: pnpm check:biome-schema
 
   typecheck:
     runs-on: ubuntu-latest

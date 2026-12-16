@@ -56,3 +56,33 @@ for (const story of stories) {
     })
   }
 }
+
+/*
+ * jsdom loads no stylesheet and the screenshots pause animations, so whether
+ * the reduced-motion rules win is only visible in a real browser.
+ */
+test('Spinner / reduced motion replaces rotation and scaling with an opacity pulse', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(storyUrl('all-types', 'light'))
+  await page.waitForLoadState('networkidle')
+
+  const first = (part: string) => page.locator(`.st-spinner__${part}`).first()
+  await expect(first('rotor')).toHaveCSS('animation-name', 'schatten-spinner-fade')
+  await expect(first('dot')).toHaveCSS('animation-name', 'schatten-spinner-fade')
+  await expect(first('ripple-1')).toHaveCSS('animation-name', 'none')
+  await expect(first('ripple-2')).toHaveCSS('animation-name', 'none')
+})
+
+test('Spinner / rotates and ripples without a reduced motion preference', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto(storyUrl('all-types', 'light'))
+  await page.waitForLoadState('networkidle')
+
+  const first = (part: string) => page.locator(`.st-spinner__${part}`).first()
+  await expect(first('rotor')).toHaveCSS('animation-name', 'schatten-spin')
+  await expect(first('dot')).toHaveCSS('animation-name', 'schatten-dot-breathe')
+  await expect(first('ripple-1')).toHaveCSS('animation-name', 'schatten-ripple-wave')
+  await expect(first('ripple-2')).toHaveCSS('animation-name', 'schatten-ripple-wave')
+})

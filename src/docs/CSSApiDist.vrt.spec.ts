@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
 // Import from the string-only `.html.ts` module to keep this spec free
 // of the React component graph — Playwright's Babel pipeline mis-parses
@@ -31,13 +31,16 @@ import { dialogFooterHtml, fixtureChromeCss, vanillaHtml } from './__fixtures__/
 
 const DIST_SCHATTEN_CSS = resolve('dist/schatten.css')
 const DIST_CSS_DIR = resolve('dist/css')
-const DIST_TOKENS = [
-  resolve('dist/core/tokens/primitives.css'),
-  resolve('dist/core/tokens/semantic.css'),
-  resolve('dist/core/tokens/typography.css'),
-  resolve('dist/core/tokens/spacing.css'),
-  resolve('dist/core/tokens/z-index.css'),
-]
+/*
+ * The two token entries a per-component consumer imports — the same files
+ * `package.json` exports as `./core/tokens` and `./themes/default`. They are
+ * read through `readCssWithImports`: a `setContent` page has no URL, so a
+ * relative `@import` left in a `<style>` loads nothing. Listing the token
+ * files by hand instead drifted from the entries (#674): `animation.css` was
+ * missing, and `themes/default/index.css` was inlined as two dead `@import`s,
+ * so the page never saw the default theme's font stacks.
+ */
+const DIST_TOKENS = resolve('dist/core/tokens/index.css')
 const DIST_DEFAULT_THEME = resolve('dist/themes/default/index.css')
 
 /*
@@ -121,6 +124,16 @@ function readCss(absPath: string): string {
     )
   }
   return readFileSync(absPath, 'utf8')
+}
+
+/**
+ * Read a CSS entry with its relative `@import`s inlined in place, the way a
+ * browser loading the file from its URL would resolve them.
+ */
+function readCssWithImports(absPath: string): string {
+  return readCss(absPath).replace(/@import\s+["'](\.[^"']+)["']\s*;/g, (_, relative: string) =>
+    readCssWithImports(resolve(dirname(absPath), relative)),
+  )
 }
 
 /**
@@ -254,16 +267,23 @@ function isolateSection(slug: string): string {
   return match[0]
 }
 
+// Per-component files that style an lv1 they sit on, and so need that lv1's
+// file next to them. Field's badges are `.st-badge`s: a consumer of
+// `css/field` alone also imports `css/badge` (see Field.css, README).
+const REQUIRES_CSS: Readonly<Record<string, readonly string[]>> = { field: ['badge'] }
+
 for (const { slug } of PER_COMPONENT) {
   for (const theme of themes) {
     test(`CSS API dist / css/${slug}.css / ${theme}`, async ({ page }) => {
-      const componentCss = readCss(resolve(DIST_CSS_DIR, `${slug}.css`))
+      const componentCss = [slug, ...(REQUIRES_CSS[slug] ?? [])]
+        .map((name) => readCss(resolve(DIST_CSS_DIR, `${name}.css`)))
+        .join('\n')
       // Tokens + default theme have to be layered in because the
       // per-component file ships only the `.st-*` rules. This is the
       // realistic consumer setup — they `@import` tokens once and
       // each subpath separately.
-      const tokenCss = DIST_TOKENS.map((p) => readCss(p)).join('\n')
-      const defaultTheme = readCss(DIST_DEFAULT_THEME)
+      const tokenCss = readCssWithImports(DIST_TOKENS)
+      const defaultTheme = readCssWithImports(DIST_DEFAULT_THEME)
       const section = isolateSection(slug)
 
       const html = buildHtml(theme, [tokenCss, defaultTheme, componentCss], section)

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -385,4 +385,71 @@ describe('Dialog', () => {
     render(<Controlled />)
     expect(screen.getByRole('dialog', { name: 'Test dialog' })).toBeInTheDocument()
   })
+})
+
+function WithOpener() {
+  const [isOpen, setIsOpen] = useState(false)
+  return (
+    <>
+      <button type="button" onClick={() => setIsOpen(true)}>
+        Open
+      </button>
+      <Dialog
+        isOpen={isOpen}
+        onOpenChange={setIsOpen}
+        title="Keyboard dialog"
+        actionButton={{ label: 'Confirm', onClick: () => {} }}
+        cancelButton={{ label: 'Cancel' }}
+      />
+    </>
+  )
+}
+
+describe('Dialog keyboard interaction', () => {
+  async function openWithKeyboard() {
+    const user = userEvent.setup()
+    render(<WithOpener />)
+    await user.tab()
+    await user.keyboard('{Enter}')
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Confirm' })).toHaveFocus())
+    return user
+  }
+
+  it('moves focus to the action button on open', async () => {
+    await openWithKeyboard()
+  })
+
+  it('wraps Tab from the last tabbable back to the first', async () => {
+    const user = await openWithKeyboard()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Confirm' })).toHaveFocus()
+  })
+
+  it('wraps Shift+Tab from the first tabbable to the last', async () => {
+    const user = await openWithKeyboard()
+    await user.tab({ shift: true })
+    expect(screen.getByRole('button', { name: 'Close' })).toHaveFocus()
+  })
+
+  async function expectFocusReturns(
+    dismiss: (user: ReturnType<typeof userEvent.setup>) => Promise<void>,
+  ) {
+    const user = await openWithKeyboard()
+    await dismiss(user)
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Open' })).toHaveFocus())
+  }
+
+  it('returns focus to the opener after Escape', () =>
+    expectFocusReturns((user) => user.keyboard('{Escape}')))
+
+  it('returns focus to the opener after Cancel', () =>
+    expectFocusReturns(async (user) => {
+      await user.tab()
+      await user.keyboard('{Enter}')
+    }))
 })

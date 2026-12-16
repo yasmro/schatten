@@ -1,10 +1,29 @@
 /*
  * Default Theme — Brand Fonts
  * Consumers must load these fonts themselves (e.g. Google Fonts, self-hosted).
+ *
+ * Plain CSS, because this file ships as part of the `./themes/default`
+ * export subpath — the per-component route (`core/tokens` + `themes/default`
+ * + `css/<slug>`) gets its font stacks from here and nowhere else. It used to
+ * be a Tailwind `@theme` block, which a browser drops, so that route defined
+ * no `--font-sans` / `--font-serif` / `--font-mono` at all (#674).
+ *
+ * `@layer theme`, like the registrar in `src/styles/public-tokens.css`, so a
+ * consumer's unlayered `:root { --font-sans: … }` wins whatever the import
+ * order. The values mirror that registrar; the sync is pinned by
+ * `src/core/tokens/__tests__/per-component-route.test.ts`.
+ *
+ * `dist/schatten.css` does not import this file — it declares the same three
+ * variables in `public-tokens.css`, exactly once (`build-css.test.ts`).
+ * Storybook imports it after `core/tokens/base.css`, so these values follow
+ * the fallback-only stacks that file registers with Tailwind.
  */
 
-@theme {
-  --font-sans: "Hanken Grotesk", "LINE Seed JP", var(--font-sans-fallback);
-  --font-serif: "EB Garamond", "Noto Serif JP", var(--font-serif-fallback);
-  --font-mono: "Fira Code", "M PLUS 1 Code", var(--font-mono-fallback);
+@layer theme {
+  :root,
+  :host {
+    --font-sans: "Hanken Grotesk", "LINE Seed JP", var(--font-sans-fallback);
+    --font-serif: "EB Garamond", "Noto Serif JP", var(--font-serif-fallback);
+    --font-mono: "Fira Code", "M PLUS 1 Code", var(--font-mono-fallback);
+  }
 }

@@ -128,6 +128,57 @@ Radix controls. **Do not "unify" the two idioms onto the naive form.**
 trigger button; its standalone path is `<Select required>` on the Root, which
 Radix reflects onto the combobox via `context.required`.
 
+## Required and optional indicators (one convention per form)
+
+`Field` can show whether a field is required through `requiredLabel` or
+`optionalLabel`. These are visual aids. A form uses **one convention**, never
+both.
+
+- **Pick one per form.** Either mark the required fields (`required` +
+  `requiredLabel`) or mark the optional fields (`optionalLabel`). Do not mix them
+  in the same form: a reader could not tell whether an unmarked field is required
+  or optional.
+- **Mark the smaller group.** In a form where most fields are required, put
+  `optionalLabel` on the few optional ones. In a form where most are optional, put
+  `required` + `requiredLabel` on the few required ones.
+- **The wording comes from the caller.** `requiredLabel` and `optionalLabel` take
+  a `string` (`"必須"` / `"Required"` / `"任意"` / `"Optional"`). `Field` embeds
+  no wording, so the language and the term stay under the product's control.
+- **`required` wins.** When `required` is true, `optionalLabel` is not shown, so
+  one field never shows both badges. Without `requiredLabel`, a required field
+  shows the `*`, as before.
+- **An empty label counts as not given.** `''` and `undefined` are "not given": an
+  empty `requiredLabel` on a required field falls back to the `*`, and an empty
+  `optionalLabel` shows nothing. Both props are text only (`string`); widening to
+  `ReactNode` later is backward compatible.
+- **The badges are visual only; the `*` is part of the name.** The badges
+  (`requiredLabel` / `optionalLabel`) are `aria-hidden` and sit outside the
+  `<label>`, so they are not part of the accessible name. The `*` stays inside the
+  `<label>` and is not hidden, so it is part of the name ("Email*"), as before.
+  Assistive technology learns that a field is required from `aria-required`
+  ([above](#required-propagation-via-aria-required-announce-only)). An optional
+  field announces nothing extra of its own; in the optional convention, the
+  required fields are announced through the control's own `required` (next item).
+- **In the optional convention, put `required` on the control, not on `Field`.**
+  `Field`'s `required` shows the `*`, which the optional convention does not want
+  on the required fields. Without it the control gets no `aria-required` from the
+  Field, and "required" would not reach assistive technology. Set `required`
+  directly on the control instead (`<Input required>`, `<Select required>`,
+  `<Checkbox required>`). That sets `aria-required` (Radix controls set their
+  equivalent) **and** turns on native validation. The two differ: `Field`'s
+  `required` is announce-only and never enables validation, while the control's own
+  `required` does both. The optional fields carry only `optionalLabel`.
+- **`DateCalendar` / `DateRangeCalendar` cannot carry `aria-required`.** Their
+  root is `role="group"` and their table is `role="grid"`, and ARIA does not
+  allow `aria-required` on either. The `*` is part of the group's name through the
+  Field label, so it still reaches assistive technology. A `requiredLabel` badge is
+  `aria-hidden` and not in the name: when you use the badge on a calendar, pass the
+  required wording yourself through `aria-describedby`. The lv2 pickers carry
+  `aria-required` on their inputs, so they need nothing extra.
+- **No `requiredLabel` is not an "optional" mark.** A field without `required` and
+  without `optionalLabel` shows nothing. Use `optionalLabel` to mark optional
+  fields.
+
 ## Naming via `labelId` (self-labelled / group components)
 
 `Field` renders its `<label>` with `id={labelId}` and exposes that id through
@@ -140,7 +191,7 @@ Field label's `htmlFor` alone did not reach it (axe `button-name`, found in
 |---|---|
 | `Checkbox` / `Switch` | Only when the component has **no own `label`** and the consumer passed neither `aria-label` nor `aria-labelledby` |
 | `RadioGroup` | At the group root, unless the consumer passed `aria-label` / `aria-labelledby` (items keep their own labels) |
-| `DateCalendar` / `DateRangeCalendar` | At the `role="group"` root, same rule as `RadioGroup`. `Field.required` is **not** wired: `aria-required` is not allowed on `group` / `grid`, and the calendar submits no value of its own. The lv2 pickers (#568) carry it on their inputs |
+| `DateCalendar` / `DateRangeCalendar` | At the `role="group"` root, same rule as `RadioGroup`. `Field.required` is **not** wired: `aria-required` is not allowed on `group` / `grid` (ARIA 1.2; axe `aria-allowed-attr`), and the calendar submits no value of its own. The `*` reaches the name through the Field label; a `requiredLabel` badge does not, so pass the wording with `aria-describedby` (see [Required and optional indicators](#required-and-optional-indicators-one-convention-per-form)). The lv2 pickers (#568) carry it on their inputs |
 | `Input` / `Textarea` / `Select` / `Combobox` | Never — they consume `field.id` and are named natively via `htmlFor` |
 | `DatePicker` (lv2) | Never — its inner `Input` consumes `field.id`, like a bare `Input` |
 | `DateRangePicker` (lv2) | At the `role="group"` root, same rule as `RadioGroup`. See [Range input](#range-input-two-inputs-in-one-group) |

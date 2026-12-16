@@ -37,6 +37,22 @@ const meta: Meta<typeof Field> = {
         type: { summary: 'ReactNode' },
       },
     },
+    requiredLabel: {
+      description:
+        'Wording shown as a badge when the field is required. The * is shown when it is not given. An empty string counts as not given. Text only.',
+      control: 'text',
+      table: {
+        type: { summary: 'string' },
+      },
+    },
+    optionalLabel: {
+      description:
+        'Wording shown as a badge when the field is not required. An empty string shows nothing. Text only.',
+      control: 'text',
+      table: {
+        type: { summary: 'string' },
+      },
+    },
     tooltip: {
       description: 'Tooltip content displayed on hover of info icon next to label.',
       control: 'text',
@@ -320,6 +336,98 @@ export const LabelUsagePatterns: Story = {
           <Switch label="Dark mode" />
         </div>
       </div>
+    </div>
+  ),
+}
+
+export const RequiredBadge: Story = {
+  name: 'Required Badge',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'With `required`, `requiredLabel` replaces the `*` with a red Badge. The wording comes from the caller (the second Name field shows a Japanese label). On a control that gets no `aria-required` from Field (`DateCalendar` / `DateRangeCalendar`, a custom control), swapping the `*` for the badge leaves "required" out of the name: pass the wording with `aria-describedby`.',
+      },
+    },
+  },
+  render: () => (
+    <div className="flex flex-col gap-8 w-96">
+      <Field label="Full Name" required>
+        <Input placeholder="Default marker (*)" />
+      </Field>
+      <Field label="Full Name" required requiredLabel="Required">
+        <Input placeholder="requiredLabel (red)" />
+      </Field>
+      <Field label="Name" required requiredLabel="必須">
+        <Input placeholder="requiredLabel, Japanese wording" />
+      </Field>
+      <Field
+        label="Password"
+        description="Must be at least 8 characters."
+        tooltip="Use a mix of letters, numbers, and symbols."
+        required
+        requiredLabel="Required"
+      >
+        <Input type="password" placeholder="Enter password" />
+      </Field>
+      <Field
+        label="Email"
+        error="Please enter a valid email address."
+        required
+        requiredLabel="Required"
+      >
+        <Input type="email" defaultValue="invalid-email" />
+      </Field>
+    </div>
+  ),
+}
+
+export const OptionalConvention: Story = {
+  name: 'Optional Convention',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'When most fields are required, mark the optional ones. Put `required` on the control itself (not on `Field`, which would show the `*`): it sets `aria-required` and native validation. Only the optional field gets `optionalLabel`.',
+      },
+    },
+  },
+  render: () => (
+    <div className="flex flex-col gap-8 w-96">
+      <Field label="Name">
+        <Input required placeholder="required on the control" />
+      </Field>
+      <Field label="Email">
+        <Input required type="email" placeholder="required on the control" />
+      </Field>
+      <Field label="Phone" optionalLabel="Optional">
+        <Input type="tel" placeholder="optional (neutral)" />
+      </Field>
+    </div>
+  ),
+}
+
+export const RequiredAndOptionalBadges: Story = {
+  name: 'Required and Optional Badges',
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'Use one convention per form: mark the required fields (`required` + `requiredLabel`) or the optional ones (`optionalLabel`), whichever are fewer, and never both. The badges are `aria-hidden`; required is announced through `aria-required`. This story shows both only to compare the two looks.',
+      },
+    },
+  },
+  render: () => (
+    <div className="flex flex-col gap-8 w-96">
+      <Field label="Name" required requiredLabel="Required">
+        <Input placeholder="required (red)" />
+      </Field>
+      <Field label="Phone" optionalLabel="Optional">
+        <Input type="tel" placeholder="optional (neutral)" />
+      </Field>
+      <Field label="Company" optionalLabel="Optional" description="Shown on your invoice.">
+        <Input placeholder="optional (neutral)" />
+      </Field>
     </div>
   ),
 }

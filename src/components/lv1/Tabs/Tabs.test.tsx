@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { User } from 'lucide-react'
 import { createRef } from 'react'
@@ -168,4 +168,48 @@ describe('Tabs', () => {
       expect(screen.getByTestId('content-a')).toBeInTheDocument()
     })
   })
+})
+
+function ThreeTabs(props: { defaultValue: string; orientation?: 'horizontal' | 'vertical' }) {
+  return (
+    <Tabs defaultValue={props.defaultValue} orientation={props.orientation}>
+      <TabsList>
+        <TabsTrigger value="one">One</TabsTrigger>
+        <TabsTrigger value="two">Two</TabsTrigger>
+        <TabsTrigger value="three">Three</TabsTrigger>
+      </TabsList>
+      <TabsContent value="one">Panel one</TabsContent>
+      <TabsContent value="two">Panel two</TabsContent>
+      <TabsContent value="three">Panel three</TabsContent>
+    </Tabs>
+  )
+}
+
+describe('Tabs keyboard interaction', () => {
+  async function expectKeySelects(
+    from: string,
+    key: string,
+    to: string,
+    orientation?: 'horizontal' | 'vertical',
+  ) {
+    const user = userEvent.setup()
+    render(<ThreeTabs defaultValue={from} orientation={orientation} />)
+    await user.tab()
+    await user.keyboard(`{${key}}`)
+    const name = to.charAt(0).toUpperCase() + to.slice(1)
+    const target = screen.getByRole('tab', { name })
+    await waitFor(() => expect(target).toHaveFocus())
+    expect(target).toHaveAttribute('aria-selected', 'true')
+    expect(screen.getByRole('tabpanel')).toHaveTextContent(`Panel ${to}`)
+  }
+
+  it('moves to the first tab on Home', () => expectKeySelects('three', 'Home', 'one'))
+  it('moves to the last tab on End', () => expectKeySelects('one', 'End', 'three'))
+  it('moves to the next tab on ArrowRight', () => expectKeySelects('one', 'ArrowRight', 'two'))
+  it('moves to the previous tab on ArrowLeft', () => expectKeySelects('two', 'ArrowLeft', 'one'))
+  it('wraps from the last tab to the first', () => expectKeySelects('three', 'ArrowRight', 'one'))
+  it('moves with ArrowDown when vertical', () =>
+    expectKeySelects('one', 'ArrowDown', 'two', 'vertical'))
+  it('moves with ArrowUp when vertical', () =>
+    expectKeySelects('two', 'ArrowUp', 'one', 'vertical'))
 })

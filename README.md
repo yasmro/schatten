@@ -167,7 +167,7 @@ background (a soft mesh gradient with a fine grain) for a hero, a sign-in
 screen or an empty area. Add `st-backdrop--deep` for a stronger mesh, with text
 on an opaque panel. It ships in `schatten.css` only. See
 [`Tokens/Backdrop` in Storybook](https://yasmro.github.io/schatten/storybook/?path=/story/tokens-backdrop--mesh)
-for examples, its `--st-backdrop-*` properties and the contrast guarantee.
+for examples, its `--st-backdrop-*` properties and the contrast guarantee. `st-backdrop--vivid` gives a stronger dark-to-light variant whose colors follow the seasonal theme; text on it is not covered by the guarantee.
 
 Stable from **v1.0.0**: class names and CSS custom properties are
 part of the public API contract (see

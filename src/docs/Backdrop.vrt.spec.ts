@@ -5,7 +5,7 @@ const STORY_ID_PREFIX = 'tokens-backdrop'
 // 'tokens-and-usage' — a docs page of prose, a table and code that draws no
 // backdrop, so a screenshot would pin nothing (vrt-spec-guideline.md §docs /
 // token stories). Its values are pinned by Backdrop.drift.test.ts.
-const stories = ['mesh', 'grain-and-second-hue', 'deep'] as const
+const stories = ['mesh', 'grain-and-second-hue', 'deep', 'vivid'] as const
 
 const themes = ['light', 'dark'] as const
 
@@ -115,4 +115,61 @@ test('Backdrop / print and reduced transparency drop the layers', async ({ page 
     features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
   })
   expect(await layers()).toEqual({ image: 'none', grain: 'none' })
+})
+
+// The season's stops reach the region by inheritance from its `data-theme` element.
+test('Backdrop / vivid follows the nearest season and yields to a stop override', async ({
+  page,
+}) => {
+  await page.goto(storyUrl('vivid', 'light'))
+  await page.waitForSelector('.st-backdrop--vivid')
+  const result = await page.evaluate(() => {
+    const images = [...document.querySelectorAll<HTMLElement>('.st-backdrop--vivid')].map(
+      (el) => getComputedStyle(el).backgroundImage,
+    )
+    const winter = document.querySelector<HTMLElement>(
+      '[data-theme="season--winter-deep"] .st-backdrop--vivid',
+    ) as HTMLElement
+    winter.style.setProperty('--st-backdrop-stop-4', 'rgb(1, 2, 3)')
+    return {
+      count: images.length,
+      distinct: new Set(images).size,
+      overridden: getComputedStyle(winter).backgroundImage,
+    }
+  })
+  expect(result.count).toBe(9)
+  expect(result.distinct).toBe(9)
+  expect(result.overridden).toContain('rgb(1, 2, 3)')
+})
+
+test('Backdrop / vivid grain falls back to its own default', async ({ page }) => {
+  await page.goto(storyUrl('vivid', 'light'))
+  await page.waitForSelector('.st-backdrop--vivid')
+  const opacity = await page.evaluate(() => {
+    const el = document.querySelector('.st-backdrop--vivid') as HTMLElement
+    const read = () => getComputedStyle(el, '::before').opacity
+    const unset = read()
+    return [
+      unset,
+      ...['8%', 'none', '0', '0.9'].map((value) => {
+        el.style.setProperty('--st-backdrop-grain', value)
+        return read()
+      }),
+    ]
+  })
+  expect(opacity).toEqual(['0.18', '0.18', '0.18', '0', '0.25'])
+})
+
+test('Backdrop / vivid drops the layers under forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.goto(storyUrl('vivid', 'light'))
+  await page.waitForSelector('.st-backdrop--vivid')
+  const state = await page.evaluate(() => {
+    const el = document.querySelector('.st-backdrop--vivid') as HTMLElement
+    return {
+      image: getComputedStyle(el).backgroundImage,
+      grain: getComputedStyle(el, '::before').display,
+    }
+  })
+  expect(state).toEqual({ image: 'none', grain: 'none' })
 })

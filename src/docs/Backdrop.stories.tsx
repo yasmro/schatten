@@ -194,15 +194,67 @@ export const Deep: Story = {
   ),
 }
 
+const VIVID_SCENES = [
+  { theme: undefined, name: 'White ash' },
+  { theme: 'season--spring-early', name: 'Purple clouds' },
+  { theme: 'season--spring-late', name: 'Mountain rim' },
+  { theme: 'season--summer-early', name: 'Fireflies' },
+  { theme: 'season--summer-peak', name: 'Moonlit night' },
+  { theme: 'season--autumn-early', name: 'Wild geese' },
+  { theme: 'season--autumn-late', name: 'Setting sun' },
+  { theme: 'season--winter-early', name: 'Frost' },
+  { theme: 'season--winter-deep', name: 'Snow light' },
+] as const
+
+export const Vivid: Story = {
+  name: 'Vivid',
+  render: () => (
+    <div className="max-w-3xl mx-auto px-8 py-12">
+      <PageTitle>Vivid backdrop</PageTitle>
+      <Lead>
+        <code>st-backdrop--vivid</code> gives a region four colors, dark at the top and light at the
+        bottom. The colors follow the seasonal Special: each season has its own palette, after a
+        scene from the opening of <em>The Pillow Book</em>. With no season the region is a warm ash
+        gray. Light and dark mode use the same colors.
+      </Lead>
+      <Note>
+        No text contrast is guaranteed on a vivid region. Put text on a Card or another opaque
+        panel.
+      </Note>
+
+      <div className="mt-8 grid grid-cols-3 gap-4">
+        {VIVID_SCENES.map((scene) => (
+          <figure key={scene.name} className="m-0" data-theme={scene.theme}>
+            <div className="st-backdrop st-backdrop--vivid rounded-2xl aspect-[3/4]" />
+            <figcaption className="mt-2 text-xs text-foreground-muted">
+              <span className="block font-semibold text-foreground">{scene.name}</span>
+              <code>{scene.theme ?? 'no Special'}</code>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+
+      <SectionTitle>Your own colors</SectionTitle>
+      <Note>Set the four stops, dark to light, to use a palette of your own in every season:</Note>
+      <CodeBlock>{`.hero {
+  --st-backdrop-stop-1: oklch(0.17 0.04 190);
+  --st-backdrop-stop-2: oklch(0.42 0.09 185);
+  --st-backdrop-stop-3: oklch(0.68 0.13 165);
+  --st-backdrop-stop-4: oklch(0.85 0.12 125);
+}`}</CodeBlock>
+    </div>
+  ),
+}
+
 export const TokensAndUsage: Story = {
   name: 'Tokens and Usage',
   render: () => (
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Backdrop tokens</PageTitle>
       <Lead>
-        The class <code>st-backdrop</code>, its modifier <code>st-backdrop--deep</code> and five
-        custom properties are the whole public surface. It ships in <code>schatten.css</code> only;
-        there is no <code>css/backdrop</code> subpath.
+        The class <code>st-backdrop</code>, its modifiers <code>st-backdrop--deep</code> and{' '}
+        <code>st-backdrop--vivid</code>, and nine custom properties are the whole public surface. It
+        ships in <code>schatten.css</code> only; there is no <code>css/backdrop</code> subpath.
       </Lead>
 
       <SectionTitle>Custom properties</SectionTitle>

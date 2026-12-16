@@ -192,7 +192,7 @@ Each state shifts shades between modes:
 | Light | `*-600` | `*-700` | `paper-white` | `*-50` | `*-700` |
 | Dark | `*-500` | `*-400` | `paper-white-inverted` | `*-900` | `*-400` |
 
-The dark-mode `foreground = paper-white-inverted` (`#1a1a1a`) is intentional: in dark mode the
+The dark-mode `foreground = paper-white-inverted` (`oklch(0.218 0 0)`, ≈ `#1a1a1a`) is intentional: in dark mode the
 state `base` shifts brighter (e.g. `red-500`), and dark text on a bright saturated
 fill achieves higher WCAG contrast than white-on-bright. Verify visually in `Foundation/Color`
 → "Solid Treatments (a11y audit)" before introducing new state-driven UI.

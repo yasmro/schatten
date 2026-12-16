@@ -43,10 +43,13 @@
   --alabaster-900: oklch(0.18 0.01 70);
   --alabaster-950: oklch(0.12 0.008 70);
 
-  /* Paper scale - washi paper inspired, for surfaces/backgrounds */
-  --paper-white: #fafafa;
-  --paper-warm: #f5f3f0;
-  --paper-cream: #f0ede8;
+  /* Paper scale - washi paper inspired, for surfaces/backgrounds. The tinted
+     steps share alabaster's hue 70 (#721). paper-white stays achromatic in both
+     modes: besides the surface, it is the text color on vermillion, indigo and
+     state fills, and a tint would color that text. */
+  --paper-white: oklch(0.985 0 0);
+  --paper-warm: oklch(0.965 0.005 70);
+  --paper-cream: oklch(0.947 0.007 70);
 
   /* Ink inverted (for dark mode semantic mapping) */
   --ink-black-inverted: var(--alabaster-200);
@@ -56,9 +59,9 @@
   --ink-subtle-inverted: var(--alabaster-600);
 
   /* Paper inverted (for dark mode semantic mapping) */
-  --paper-white-inverted: #1a1a1a;
-  --paper-warm-inverted: #1e1e1c;
-  --paper-cream-inverted: #44403a;
+  --paper-white-inverted: oklch(0.218 0 0);
+  --paper-warm-inverted: oklch(0.234 0.004 70);
+  --paper-cream-inverted: oklch(0.373 0.011 70);
 
   /* Brand: Vermillion (朱) — Japanese traditional 真朱, retuned toward Figma vermilion
    * #E73121 (hue 30, more orange / higher chroma than the former crimson-leaning hue 22).

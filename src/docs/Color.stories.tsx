@@ -455,17 +455,17 @@ export const Colors: Story = {
         />
         <ColorRow
           name="--paper-white"
-          description="#fafafa — Lightest paper"
+          description="oklch(0.985 0 0) — Lightest paper"
           style={{ backgroundColor: 'var(--paper-white)', border: '1px solid var(--color-border)' }}
         />
         <ColorRow
           name="--paper-warm"
-          description="#f5f3f0 — Warm paper"
+          description="oklch(0.965 0.005 70) — Warm paper"
           style={{ backgroundColor: 'var(--paper-warm)', border: '1px solid var(--color-border)' }}
         />
         <ColorRow
           name="--paper-cream"
-          description="#f0ede8 — Cream paper"
+          description="oklch(0.947 0.007 70) — Cream paper"
           style={{ backgroundColor: 'var(--paper-cream)', border: '1px solid var(--color-border)' }}
         />
       </div>

@@ -1,0 +1,69 @@
+{
+  "components": {
+    "components-lv1-separator": {
+      "id": "components-lv1-separator",
+      "name": "Separator",
+      "path": "./src/components/lv1/Separator/Separator.stories.tsx",
+      "stories": {
+        "components-lv1-separator--parity": {
+          "id": "components-lv1-separator--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Separator } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"w-64\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <div className=\"space-y-3\">\n        <p className=\"text-sm\">Above</p>\n        <Separator />\n        <p className=\"text-sm\">Below</p>\n      </div>\n      <div className=\"mt-6 flex h-6 items-center gap-3 text-sm\">\n        <span>A</span>\n        <Separator orientation=\"vertical\" />\n        <span>B</span>\n        <Separator orientation=\"vertical\" />\n        <span>C</span>\n      </div>\n    </div>\n    <div className=\"w-64\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"space-y-3\">\n        <p className=\"text-sm\">Above</p>\n        {/* `data-orientation` is informational here — Radix sets it on the React\n            side for a11y wiring, but styling is driven by the modifier class. */}\n        <div\n          className=\"st-separator st-separator--horizontal\"\n          data-orientation=\"horizontal\"\n          role=\"none\"\n        />\n        <p className=\"text-sm\">Below</p>\n      </div>\n      <div className=\"mt-6 flex h-6 items-center gap-3 text-sm\">\n        <span>A</span>\n        <div\n          className=\"st-separator st-separator--vertical\"\n          data-orientation=\"vertical\"\n          role=\"none\"\n        />\n        <span>B</span>\n        <div\n          className=\"st-separator st-separator--vertical\"\n          data-orientation=\"vertical\"\n          role=\"none\"\n        />\n        <span>C</span>\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Separator } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"w-64\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <div className=\"space-y-3\">\n        <p className=\"text-sm\">Above</p>\n        <Separator />\n        <p className=\"text-sm\">Below</p>\n      </div>\n      <div className=\"mt-6 flex h-6 items-center gap-3 text-sm\">\n        <span>A</span>\n        <Separator orientation=\"vertical\" />\n        <span>B</span>\n        <Separator orientation=\"vertical\" />\n        <span>C</span>\n      </div>\n    </div>\n    <div className=\"w-64\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"space-y-3\">\n        <p className=\"text-sm\">Above</p>\n        {/* `data-orientation` is informational here — Radix sets it on the React\n            side for a11y wiring, but styling is driven by the modifier class. */}\n        <div\n          className=\"st-separator st-separator--horizontal\"\n          data-orientation=\"horizontal\"\n          role=\"none\"\n        />\n        <p className=\"text-sm\">Below</p>\n      </div>\n      <div className=\"mt-6 flex h-6 items-center gap-3 text-sm\">\n        <span>A</span>\n        <div\n          className=\"st-separator st-separator--vertical\"\n          data-orientation=\"vertical\"\n          role=\"none\"\n        />\n        <span>B</span>\n        <div\n          className=\"st-separator st-separator--vertical\"\n          data-orientation=\"vertical\"\n          role=\"none\"\n        />\n        <span>C</span>\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-separator--playground": {
+          "id": "components-lv1-separator--playground",
+          "name": "Playground",
+          "snippet": "import { Separator } from '@yasmro/schatten';\n\nconst Playground = (args) => <div className=\"w-64\">\n  <p className=\"text-sm\">Above</p>\n  <Separator\n    orientation=\"horizontal\"\n    decorative\n    className={args.orientation === 'vertical' ? 'h-6' : ''}\n  />\n  <p className=\"text-sm\">Below</p>\n</div>;",
+          "template": [
+            "import { Separator } from '@yasmro/schatten';\n\nconst Playground = (args) => <div className=\"w-64\">\n  <p className=\"text-sm\">Above</p>\n  <Separator",
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": "\n    orientation=\"horizontal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "decorative",
+              "text": "\n    decorative",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "orientation",
+                "decorative"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n    className={args.orientation === 'vertical' ? 'h-6' : ''}\n  />\n  <p className=\"text-sm\">Below</p>\n</div>;"
+          ]
+        },
+        "components-lv1-separator--horizontal": {
+          "id": "components-lv1-separator--horizontal",
+          "name": "Horizontal",
+          "snippet": "import { Separator } from '@yasmro/schatten';\n\nconst Horizontal = () => (\n  <div className=\"w-72 space-y-3\">\n    <div>\n      <h4 className=\"text-sm font-medium\">Schatten UI</h4>\n      <p className=\"text-sm text-foreground-muted\">A design system for the web.</p>\n    </div>\n    <Separator />\n    <div className=\"flex gap-4 text-sm text-foreground-muted\">\n      <span>Docs</span>\n      <span>Components</span>\n      <span>Themes</span>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Separator } from '@yasmro/schatten';\n\nconst Horizontal = () => (\n  <div className=\"w-72 space-y-3\">\n    <div>\n      <h4 className=\"text-sm font-medium\">Schatten UI</h4>\n      <p className=\"text-sm text-foreground-muted\">A design system for the web.</p>\n    </div>\n    <Separator />\n    <div className=\"flex gap-4 text-sm text-foreground-muted\">\n      <span>Docs</span>\n      <span>Components</span>\n      <span>Themes</span>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-separator--vertical": {
+          "id": "components-lv1-separator--vertical",
+          "name": "Vertical",
+          "snippet": "import { Separator } from '@yasmro/schatten';\n\nconst Vertical = () => (\n  <div className=\"flex h-6 items-center gap-3 text-sm\">\n    <span>Docs</span>\n    <Separator orientation=\"vertical\" />\n    <span>Components</span>\n    <Separator orientation=\"vertical\" />\n    <span>Themes</span>\n  </div>\n);",
+          "template": [
+            "import { Separator } from '@yasmro/schatten';\n\nconst Vertical = () => (\n  <div className=\"flex h-6 items-center gap-3 text-sm\">\n    <span>Docs</span>\n    <Separator orientation=\"vertical\" />\n    <span>Components</span>\n    <Separator orientation=\"vertical\" />\n    <span>Themes</span>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

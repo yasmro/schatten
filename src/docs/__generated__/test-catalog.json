@@ -4459,6 +4459,31 @@
         "file": "src/components/lv1/Dialog/Dialog.test.tsx",
         "group": "",
         "title": "exposes the dialog frame by role + accessible name (from title)"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "moves focus to the action button on open"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "wraps Tab from the last tabbable back to the first"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "wraps Shift+Tab from the first tabbable to the last"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "returns focus to the opener after Escape"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "returns focus to the opener after Cancel"
       }
     ],
     "screenshots": [
@@ -4676,6 +4701,46 @@
         "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
         "group": "",
         "title": "forwards ref to the trigger"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "opens on Enter and focuses the first item"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "opens on Space and focuses the first item"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "opens on ArrowDown and focuses the first item"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "moves between items with ArrowDown / ArrowUp, skipping a disabled one"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "moves to the last and first item with End / Home"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "selects the focused item with Enter and closes"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "closes on Escape and returns focus to the trigger"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.test.tsx",
+        "group": "",
+        "title": "opens a submenu with ArrowRight and closes it with ArrowLeft"
       }
     ],
     "screenshots": [
@@ -6713,6 +6778,31 @@
         "file": "src/components/lv1/Radio/Radio.test.tsx",
         "group": "",
         "title": "forwards data-testid to the radio control"
+      },
+      {
+        "file": "src/components/lv1/Radio/Radio.test.tsx",
+        "group": "",
+        "title": "puts only the checked radio in the tab order"
+      },
+      {
+        "file": "src/components/lv1/Radio/Radio.test.tsx",
+        "group": "",
+        "title": "selects the next enabled radio on ArrowDown, skipping a disabled one"
+      },
+      {
+        "file": "src/components/lv1/Radio/Radio.test.tsx",
+        "group": "",
+        "title": "selects the next enabled radio on ArrowRight"
+      },
+      {
+        "file": "src/components/lv1/Radio/Radio.test.tsx",
+        "group": "",
+        "title": "selects the previous enabled radio on ArrowUp"
+      },
+      {
+        "file": "src/components/lv1/Radio/Radio.test.tsx",
+        "group": "",
+        "title": "wraps to the first radio on ArrowDown from the last"
       }
     ],
     "screenshots": [
@@ -7517,7 +7607,16 @@
         ]
       }
     ],
-    "interactions": [],
+    "interactions": [
+      {
+        "file": "src/components/lv1/Spinner/Spinner.vrt.spec.ts",
+        "title": "Spinner / reduced motion replaces rotation and scaling with an opacity pulse"
+      },
+      {
+        "file": "src/components/lv1/Spinner/Spinner.vrt.spec.ts",
+        "title": "Spinner / rotates and ripples without a reduced motion preference"
+      }
+    ],
     "aspects": {
       "behaviour": {
         "required": [
@@ -7549,7 +7648,7 @@
       },
       "interaction": {
         "required": false,
-        "status": "na"
+        "status": "prepared"
       },
       "parity": {
         "required": true,
@@ -7805,6 +7904,26 @@
         "file": "src/components/lv1/Switch/Switch.test.tsx",
         "group": "",
         "title": "forwards data-testid to the switch control"
+      },
+      {
+        "file": "src/components/lv1/Switch/Switch.test.tsx",
+        "group": "",
+        "title": "is reachable with Tab"
+      },
+      {
+        "file": "src/components/lv1/Switch/Switch.test.tsx",
+        "group": "",
+        "title": "toggles on and off with Space"
+      },
+      {
+        "file": "src/components/lv1/Switch/Switch.test.tsx",
+        "group": "",
+        "title": "toggles with Enter"
+      },
+      {
+        "file": "src/components/lv1/Switch/Switch.test.tsx",
+        "group": "",
+        "title": "is skipped by Tab and does not toggle when disabled"
       }
     ],
     "screenshots": [
@@ -8180,6 +8299,41 @@
         "file": "src/components/lv1/Tabs/Tabs.test.tsx",
         "group": "testid pass-through",
         "title": "lands data-testid on each part"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves to the first tab on Home"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves to the last tab on End"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves to the next tab on ArrowRight"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves to the previous tab on ArrowLeft"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "wraps from the last tab to the first"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves with ArrowDown when vertical"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.test.tsx",
+        "group": "",
+        "title": "moves with ArrowUp when vertical"
       }
     ],
     "screenshots": [
@@ -8874,7 +9028,22 @@
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "",
-        "title": "renders an accessible close button labeled \\\"Close toast\\\" by default"
+        "title": "renders an accessible close button labeled \\\"Close\\\" by default"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "labels the close button with closeLabel"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "falls back to \\\"Close\\\" when closeLabel is empty"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "keeps closeLabel through update()"
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
@@ -9127,6 +9296,16 @@
         "file": "src/components/lv1/Tooltip/Tooltip.test.tsx",
         "group": "",
         "title": "forwards data-testid to the trigger"
+      },
+      {
+        "file": "src/components/lv1/Tooltip/Tooltip.test.tsx",
+        "group": "",
+        "title": "closes on Escape and keeps focus on the trigger"
+      },
+      {
+        "file": "src/components/lv1/Tooltip/Tooltip.test.tsx",
+        "group": "",
+        "title": "closes when Tab moves focus away"
       }
     ],
     "screenshots": [

@@ -45,6 +45,12 @@ export interface ToastInput {
    * suppressed — clicking the action also dismisses the toast.
    */
   action?: ToastAction
+  /**
+   * Accessible name of the close (✕) button. Pass the wording in your app's
+   * language, e.g. `'閉じる'`. An empty string falls back to the default.
+   * @default 'Close'
+   */
+  closeLabel?: string
 }
 
 export interface ToastHandle {
@@ -128,6 +134,7 @@ function ToastBody({
   variant = 'neutral',
   appearance = 'subtle',
   action,
+  closeLabel,
   loading,
 }: ToastItemProps) {
   const Icon = iconByVariant[variant]
@@ -169,7 +176,7 @@ function ToastBody({
         <button
           type="button"
           className="st-toast__close"
-          aria-label="Close"
+          aria-label={closeLabel || 'Close'}
           onClick={() => sonnerToast.dismiss(id)}
         >
           <X aria-hidden="true" />

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Field } from '../Field/Field'
@@ -387,4 +387,61 @@ describe('Radio', () => {
     )
     expect(screen.getByTestId('radio-a')).toBe(screen.getByRole('radio', { name: 'A' }))
   })
+})
+
+function Group(props: { onValueChange?: (v: string) => void }) {
+  return (
+    <RadioGroup defaultValue="a" onValueChange={props.onValueChange}>
+      <Radio value="a" label="A" />
+      <Radio value="b" label="B" disabled />
+      <Radio value="c" label="C" />
+    </RadioGroup>
+  )
+}
+
+describe('RadioGroup keyboard interaction', () => {
+  it('puts only the checked radio in the tab order', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <Group />
+        <button type="button">After</button>
+      </>,
+    )
+    await user.tab()
+    expect(screen.getByRole('radio', { name: 'A' })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'After' })).toHaveFocus()
+  })
+
+  // Radix checks a radio on focus only while the arrow key is still held, so
+  // the key is pressed and released in separate steps.
+  async function expectArrowSelects(key: string, from: string, to: string) {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    render(<Group onValueChange={onValueChange} />)
+    await user.tab()
+    if (from === 'C') {
+      await user.keyboard('{ArrowDown>}')
+      await waitFor(() => expect(screen.getByRole('radio', { name: 'C' })).toBeChecked())
+      await user.keyboard('{/ArrowDown}')
+    }
+    await user.keyboard(`{${key}>}`)
+    const target = screen.getByRole('radio', { name: to })
+    await waitFor(() => expect(target).toHaveFocus())
+    await waitFor(() => expect(target).toBeChecked())
+    await user.keyboard(`{/${key}}`)
+    expect(onValueChange).toHaveBeenLastCalledWith(to.toLowerCase())
+  }
+
+  it('selects the next enabled radio on ArrowDown, skipping a disabled one', () =>
+    expectArrowSelects('ArrowDown', 'A', 'C'))
+
+  it('selects the next enabled radio on ArrowRight', () =>
+    expectArrowSelects('ArrowRight', 'A', 'C'))
+
+  it('selects the previous enabled radio on ArrowUp', () => expectArrowSelects('ArrowUp', 'C', 'A'))
+
+  it('wraps to the first radio on ArrowDown from the last', () =>
+    expectArrowSelects('ArrowDown', 'C', 'A'))
 })

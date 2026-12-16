@@ -151,3 +151,37 @@ describe('Tooltip', () => {
     expect(screen.getByTestId('help-trigger')).toBe(screen.getByRole('button', { name: 'Help' }))
   })
 })
+
+describe('Tooltip keyboard interaction', () => {
+  async function openWithTab() {
+    const user = userEvent.setup()
+    renderTooltip(
+      <>
+        <Tooltip>
+          <TooltipTrigger>
+            <button type="button">Help</button>
+          </TooltipTrigger>
+          <TooltipContent>Tooltip content</TooltipContent>
+        </Tooltip>
+        <button type="button">Next</button>
+      </>,
+    )
+    await user.tab()
+    await screen.findByRole('tooltip')
+    return user
+  }
+
+  it('closes on Escape and keeps focus on the trigger', async () => {
+    const user = await openWithTab()
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument())
+    expect(screen.getByRole('button', { name: 'Help' })).toHaveFocus()
+  })
+
+  it('closes when Tab moves focus away', async () => {
+    const user = await openWithTab()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'Next' })).toHaveFocus()
+    await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument())
+  })
+})

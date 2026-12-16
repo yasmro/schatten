@@ -269,6 +269,21 @@ export const Dialog = ({
     }
   }, [isOpen, actionButton.onClick])
 
+  // There is no `DialogPrimitive.Trigger` (the dialog is controlled), so
+  // Radix has nothing to return focus to on close and focus would drop to
+  // `<body>`. Remember what was focused before Radix moves focus inside.
+  const openerRef = useRef<HTMLElement | null>(null)
+  const rememberOpener = useCallback(() => {
+    openerRef.current = document.activeElement as HTMLElement | null
+  }, [])
+  const returnFocusToOpener = useCallback((event: Event) => {
+    const opener = openerRef.current
+    openerRef.current = null
+    if (!opener?.isConnected) return
+    event.preventDefault()
+    opener.focus()
+  }, [])
+
   // Any footer button being in a loading state freezes dismissal (ESC,
   // overlay, close ✕) and disables the *other* footer buttons.
   const anyLoading = !!actionButton.isLoading || !!subActionButton?.isLoading
@@ -285,6 +300,8 @@ export const Dialog = ({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="st-dialog__overlay" />
         <DialogPrimitive.Content
+          onOpenAutoFocus={rememberOpener}
+          onCloseAutoFocus={returnFocusToOpener}
           onEscapeKeyDown={blockWhileLoading}
           onPointerDownOutside={blockWhileLoading}
           onInteractOutside={blockWhileLoading}

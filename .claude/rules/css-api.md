@@ -1166,7 +1166,7 @@ differences:
   `css/backdrop` subpath and no `.size-limit.json` row of its own. Giving it a subpath
   means extending `lv1-slugs.mjs`, `build-component-css.mjs` and `.size-limit.json`; do
   that when a consumer asks.
-- **Its public surface is the block, the `--vivid` modifier and nine `--st-backdrop-*` variables** (layer 4 of
+- **Its public surface is the block, the `--deep` and `--vivid` modifiers and nine `--st-backdrop-*` variables** (layer 4 of
   the [four-layer model](api-stability.md#css-variable-naming--the-four-layer-model)),
   registered in `public-tokens.css`. Defaults are `var()` fallbacks inside the rule, not
   `:root` declarations, so a `data-theme` or `.dark` set below `<html>` still applies.
@@ -1179,6 +1179,9 @@ differences:
   400 / 600, and at vermillion or indigo alone. It also checks that the painted
   gradients use only those layer colors. Changing a mix percentage or the grain cap
   re-runs that check.
+- **`--deep` is outside the text contrast guarantee.** It mixes the accent in at 40%; text
+  and forms go on an opaque panel. What the test does pin on it is the default focus ring
+  at 3:1 (the error focus ring does not reach 3:1 there).
 - **Vivid is outside the contrast guarantee**; text goes on a panel. Its four stops follow
   the seasonal Special: `backdrop.css` declares private stop colors on each
   `[data-theme="season--…"]`, and a new season needs a palette there

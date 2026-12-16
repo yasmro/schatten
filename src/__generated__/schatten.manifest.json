@@ -14,6 +14,7 @@
     "st-avatar__fallback",
     "st-avatar__image",
     "st-backdrop",
+    "st-backdrop--deep",
     "st-backdrop--vivid",
     "st-badge",
     "st-badge--error",

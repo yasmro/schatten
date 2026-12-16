@@ -16,8 +16,9 @@
  * covers the element's visible box only, so on an element with
  * `overflow: auto` / `scroll` the grain scrolls away with the content.
  *
- * Published surface: the block class `.st-backdrop`, its modifier `--vivid`
- * (see "Vivid" below), and the custom properties below. There are no `__*` sub-elements.
+ * Published surface: the block class `.st-backdrop`, its modifiers `--deep` and
+ * `--vivid` (see "Deep" and "Vivid" below), and the custom properties below.
+ * There are no `__*` sub-elements.
  *
  *   --st-backdrop-base       flat color under the mesh   (default --color-background)
  *   --st-backdrop-accent     the one hue of the mesh     (default --color-theme-500)
@@ -33,9 +34,9 @@
  * `:root` value would be substituted once on `<html>` and could not follow a
  * `data-theme` or `.dark` set further down the tree.
  *
- * Color: every mesh layer is a low-percentage `color-mix` of an accent into
- * the base, so the lightest and the darkest point of the region stay inside a
- * known band in light and dark mode and in every Special. Text contrast is
+ * Color: without `--deep`, every mesh layer is a low-percentage `color-mix` of
+ * an accent into the base, so the lightest and the darkest point of the region
+ * stay inside a known band in light and dark mode and in every Special. Text contrast is
  * pinned by `backdrop.contrast.test.ts`, which reads the layers here. Change a
  * percentage and that test re-checks the band.
  *
@@ -46,8 +47,15 @@
  *     400 and 600: L 0.56–0.74 on the seasonal ramps, L 0.48–0.71 on the
  *     default ramp, so L 0.56–0.71 holds in every theme;
  *   - `--color-vermillion` alone or `--color-indigo` alone as the accent.
- * Not guaranteed: vermillion and indigo together, other text colors, or an
- * overridden `--st-backdrop-base` / `--color-surface`.
+ * Not guaranteed: vermillion and indigo together, other text colors, an
+ * overridden `--st-backdrop-base` / `--color-surface`, or `--deep`.
+ *
+ * Deep: `class="st-backdrop st-backdrop--deep"` paints the same mesh with the
+ * accent mixed in at 40%. It still follows the theme and the accent tokens.
+ * Text goes on an opaque panel (a Card), not directly on the region. (The block
+ * itself cannot go darker: at 11%, muted text drops below AA in light mode with
+ * `--color-indigo` as the accent.) The default focus ring keeps 3:1 on a deep
+ * region; the error focus ring does not, so a form goes on a panel too.
  *
  * Grain: a small SVG tile (`feTurbulence`) in a `::before` layer behind the
  * content. It paints black and white specks whose alpha follows the noise, so
@@ -133,6 +141,31 @@
       radial-gradient(70% 60% at 72% 92%, var(--schatten-backdrop-c3), transparent),
       radial-gradient(50% 50% at 8% 86%, var(--schatten-backdrop-c4), transparent),
       radial-gradient(45% 45% at 50% 46%, var(--schatten-backdrop-c5), transparent);
+  }
+
+  /* Deep: the four accent layers at 40%. Geometry, the surface layer (c3) and
+   * the grain are the block's own. */
+  .st-backdrop--deep {
+    --schatten-backdrop-c1: color-mix(
+      in oklab,
+      var(--schatten-backdrop-accent) 40%,
+      var(--schatten-backdrop-base)
+    );
+    --schatten-backdrop-c2: color-mix(
+      in oklab,
+      var(--schatten-backdrop-accent-2) 40%,
+      var(--schatten-backdrop-base)
+    );
+    --schatten-backdrop-c4: color-mix(
+      in oklab,
+      var(--schatten-backdrop-accent) 40%,
+      var(--schatten-backdrop-base)
+    );
+    --schatten-backdrop-c5: color-mix(
+      in oklab,
+      var(--schatten-backdrop-accent-2) 40%,
+      var(--schatten-backdrop-base)
+    );
   }
 
   .st-backdrop::before {

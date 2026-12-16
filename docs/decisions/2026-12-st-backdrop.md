@@ -91,7 +91,8 @@
 
 32. 濃い背景は、modifier `st-backdrop--deep` として足す。accent を混ぜる 4 層の割合を 40% にする。構図、粒状、トークンは既定と同じで、色はテーマと accent に従う。
 33. `--deep` の上の文字のコントラストは、保証しない（決定 20〜22 の対象外）。文字は、Card などの不透明なパネルに載せる。
-34. 既定の割合は上げない。accent の 4 層を 11% にすると、ライトの `--color-foreground-muted` が最も暗い点で 4.47:1 になり、決定 20 を満たさない（2026-12-17 に `backdrop.contrast.test.ts` で確かめた）。
+    フォーカスリング（`--color-ring`）は、`--deep` の上でも 3:1 を保つ（既定・朱・藍、全テーマ、最小 4.49:1。`backdrop.contrast.test.ts` で固定する）。エラー中の Input のリング（`--color-error`）は 1.60〜2.54:1 で、3:1 に届かない。そのため、フォームもパネルに載せる。
+34. 既定の割合は上げない。accent の 4 層を 11% にすると、`--color-indigo` を accent に渡したライトで、`--color-foreground-muted` が最も暗い点で 4.47:1 になり、決定 20 と 22 を満たさない（2026-12-17 に `backdrop.contrast.test.ts` で確かめた。既定の accent では、11% でも満たす）。
 
 ## Rationale
 

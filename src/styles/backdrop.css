@@ -32,9 +32,9 @@
  * `:root` value would be substituted once on `<html>` and could not follow a
  * `data-theme` or `.dark` set further down the tree.
  *
- * Color: every mesh layer is a low-percentage `color-mix` of an accent into
- * the base, so the lightest and the darkest point of the region stay inside a
- * known band in light and dark mode and in every Special. Text contrast is
+ * Color: without `--deep`, every mesh layer is a low-percentage `color-mix` of
+ * an accent into the base, so the lightest and the darkest point of the region
+ * stay inside a known band in light and dark mode and in every Special. Text contrast is
  * pinned by `backdrop.contrast.test.ts`, which reads the layers here. Change a
  * percentage and that test re-checks the band.
  *
@@ -50,8 +50,10 @@
  *
  * Deep: `class="st-backdrop st-backdrop--deep"` paints the same mesh with the
  * accent mixed in at 40%. It still follows the theme and the accent tokens.
- * Text goes on an opaque panel (a Card), not directly on the region: at 11%
- * muted text already drops below AA.
+ * Text goes on an opaque panel (a Card), not directly on the region. (The block
+ * itself cannot go darker: at 11%, muted text drops below AA in light mode with
+ * `--color-indigo` as the accent.) The default focus ring keeps 3:1 on a deep
+ * region; the error focus ring does not, so a form goes on a panel too.
  *
  * Grain: a small SVG tile (`feTurbulence`) in a `::before` layer behind the
  * content. It paints black and white specks whose alpha follows the noise, so

@@ -259,8 +259,10 @@ export const TokensAndUsage: Story = {
       <Note>
         Not guaranteed: vermillion and indigo together, any other text color (for example{' '}
         <code>--color-foreground-subtle</code>), or an overridden <code>--st-backdrop-base</code> or{' '}
-        <code>--color-surface</code>. Nothing is guaranteed on <code>st-backdrop--deep</code>: put
-        text on an opaque panel there.
+        <code>--color-surface</code>. No text contrast is guaranteed on{' '}
+        <code>st-backdrop--deep</code>: put text on an opaque panel there. The default focus ring
+        keeps 3:1 on it, but the focus ring of an invalid field does not, so put forms on a panel
+        too.
       </Note>
 
       <SectionTitle>What it does for you</SectionTitle>
@@ -272,7 +274,8 @@ export const TokensAndUsage: Story = {
         </li>
         <li>
           Follows light and dark, and the active Special, through the theme tokens; the mesh colors
-          are low-percentage mixes of the accent into the base.
+          are mixes of the accent into the base (about 10%, or 40% with{' '}
+          <code>st-backdrop--deep</code>).
         </li>
         <li>
           Under <code>forced-colors</code>, <code>prefers-contrast: more</code>,{' '}

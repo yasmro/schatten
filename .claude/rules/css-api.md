@@ -1179,8 +1179,9 @@ differences:
   400 / 600, and at vermillion or indigo alone. It also checks that the painted
   gradients use only those layer colors. Changing a mix percentage or the grain cap
   re-runs that check.
-- **`--deep` is outside the contrast guarantee.** It mixes the accent in at 40%; text goes
-  on an opaque panel.
+- **`--deep` is outside the text contrast guarantee.** It mixes the accent in at 40%; text
+  and forms go on an opaque panel. What the test does pin on it is the default focus ring
+  at 3:1 (the error focus ring does not reach 3:1 there).
 - **The grain goes through a registered property** (`@property --schatten-backdrop-grain`),
   so a non-number `--st-backdrop-grain` cannot void `opacity` and paint the grain at 1.
 - **Put it on an outer element, not a scrolling one**: the grain covers the visible box only.

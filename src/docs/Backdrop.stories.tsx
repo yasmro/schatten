@@ -149,14 +149,60 @@ export const GrainAndSecondHue: Story = {
   ),
 }
 
+const DeepRegion = ({ label, style }: { label: string; style?: Vars }) => (
+  <figure className="m-0">
+    <div className="st-backdrop st-backdrop--deep rounded-2xl p-8 min-h-60" style={style}>
+      <Card className="max-w-sm">
+        <CardHeader>
+          <CardTitle>A quiet place to begin</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="m-0 text-base text-foreground">Text sits on a Card, not on the backdrop.</p>
+          <p className="mt-2 mb-0 text-sm text-foreground-muted">
+            Muted text carries the supporting detail.
+          </p>
+        </CardContent>
+      </Card>
+    </div>
+    <figcaption className="mt-2 text-xs font-mono text-foreground-muted">{label}</figcaption>
+  </figure>
+)
+
+export const Deep: Story = {
+  name: 'Deep',
+  render: () => (
+    <div className="max-w-3xl mx-auto px-8 py-12">
+      <PageTitle>Deep</PageTitle>
+      <Lead>
+        <code>st-backdrop--deep</code> paints the same mesh with the accent mixed in at 40% instead
+        of about 10%. It still follows light and dark, the active Special and the accent tokens. No
+        text contrast is guaranteed on it, so put text on a Card or another opaque panel.
+      </Lead>
+
+      <div className="grid gap-6">
+        <DeepRegion label="class='st-backdrop st-backdrop--deep'" />
+        <DeepRegion
+          label="--st-backdrop-accent: var(--color-vermillion)"
+          style={{ '--st-backdrop-accent': 'var(--color-vermillion)' }}
+        />
+        <DeepRegion
+          label="--st-backdrop-accent: var(--color-indigo)"
+          style={{ '--st-backdrop-accent': 'var(--color-indigo)' }}
+        />
+      </div>
+    </div>
+  ),
+}
+
 export const TokensAndUsage: Story = {
   name: 'Tokens and Usage',
   render: () => (
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Backdrop tokens</PageTitle>
       <Lead>
-        The class <code>st-backdrop</code> and five custom properties are the whole public surface.
-        It ships in <code>schatten.css</code> only; there is no <code>css/backdrop</code> subpath.
+        The class <code>st-backdrop</code>, its modifier <code>st-backdrop--deep</code> and five
+        custom properties are the whole public surface. It ships in <code>schatten.css</code> only;
+        there is no <code>css/backdrop</code> subpath.
       </Lead>
 
       <SectionTitle>Custom properties</SectionTitle>
@@ -213,7 +259,8 @@ export const TokensAndUsage: Story = {
       <Note>
         Not guaranteed: vermillion and indigo together, any other text color (for example{' '}
         <code>--color-foreground-subtle</code>), or an overridden <code>--st-backdrop-base</code> or{' '}
-        <code>--color-surface</code>.
+        <code>--color-surface</code>. Nothing is guaranteed on <code>st-backdrop--deep</code>: put
+        text on an opaque panel there.
       </Note>
 
       <SectionTitle>What it does for you</SectionTitle>

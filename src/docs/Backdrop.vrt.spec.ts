@@ -5,7 +5,7 @@ const STORY_ID_PREFIX = 'tokens-backdrop'
 // 'tokens-and-usage' — a docs page of prose, a table and code that draws no
 // backdrop, so a screenshot would pin nothing (vrt-spec-guideline.md §docs /
 // token stories). Its values are pinned by Backdrop.drift.test.ts.
-const stories = ['mesh', 'grain-and-second-hue'] as const
+const stories = ['mesh', 'grain-and-second-hue', 'deep'] as const
 
 const themes = ['light', 'dark'] as const
 

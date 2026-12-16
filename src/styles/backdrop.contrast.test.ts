@@ -329,6 +329,26 @@ describe('.st-backdrop — layer colors', () => {
   })
 })
 
+describe('.st-backdrop--deep', () => {
+  const body = oneLine(blockBody(backdropCss, '.st-backdrop--deep {'))
+
+  it('raises the four accent layers to 40% and keeps their hues', () => {
+    const layers = { c1: 'accent', c2: 'accent-2', c4: 'accent', c5: 'accent-2' }
+    for (const [layer, hue] of Object.entries(layers)) {
+      const value = body.match(new RegExp(`--schatten-backdrop-${layer}:\\s*([^;]+);`))?.[1]
+      expect(value?.replace(/\s+/g, '')).toBe(
+        `color-mix(inoklab,var(--schatten-backdrop-${hue})40%,var(--schatten-backdrop-base))`,
+      )
+    }
+  })
+
+  // Painting anything else here would bypass the reduced-fidelity rules and the grain cap.
+  it('declares nothing but those four layer colors', () => {
+    const properties = [...body.matchAll(/(?:^|;)\s*([\w-]+)\s*:/g)].map((m) => m[1])
+    expect(properties).toEqual(['c1', 'c2', 'c4', 'c5'].map((n) => `--schatten-backdrop-${n}`))
+  })
+})
+
 describe('.st-backdrop — text contrast (AA 4.5:1) at the lightest and darkest point', () => {
   const ramps: Array<string | null> = [null, ...SPECIALS]
 

@@ -1,0 +1,21 @@
+{
+  "components": {
+    "patterns-form-states": {
+      "id": "patterns-form-states",
+      "name": "FormStates",
+      "path": "./src/docs/FormStates.stories.tsx",
+      "import": "import {\n  Button,\n  Checkbox,\n  Input,\n  Radio,\n  RadioGroup,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  Switch,\n  Textarea,\n} from '@yasmro/schatten';",
+      "stories": {
+        "patterns-form-states--audit": {
+          "id": "patterns-form-states--audit",
+          "name": "Disabled audit",
+          "snippet": "const Audit = () => (\n  <div className=\"max-w-5xl mx-auto px-8 py-12\">\n    <h1 className=\"text-4xl font-bold text-foreground mb-4\">Form states audit</h1>\n    <p className=\"text-base text-foreground-muted mb-8\">\n      Side-by-side enabled vs. disabled rendering for every lv1 form / action component. Toggle\n      the Storybook theme between light and dark to verify both Modes; the underlying tokens (\n      <code className=\"text-xs\">--color-surface-disabled</code>,{' '}\n      <code className=\"text-xs\">--color-foreground-disabled</code>,{' '}\n      <code className=\"text-xs\">--color-border-disabled</code>) shift between Modes independently.\n    </p>\n\n    <SectionTitle>Enabled vs. Disabled</SectionTitle>\n    <Caption>\n      Disabled controls reuse the same role / shape language as their enabled counterpart — an\n      outlined secondary stays outlined, a tertiary ghost stays ghost. Only the colour slots are\n      remapped to the non-interactive token family.\n    </Caption>\n    <StateMatrix />\n\n    <SectionTitle>Priority: disabled vs. isError</SectionTitle>\n    <Caption>\n      When a control is simultaneously <code className=\"text-xs\">disabled</code> and{' '}\n      <code className=\"text-xs\">isError</code>, the disabled visual wins. The control is no longer\n      actionable, so advertising validation state would be misleading. The control still emits{' '}\n      <code className=\"text-xs\">aria-invalid=\"true\"</code> for assistive tech.\n    </Caption>\n    <PriorityMatrix />\n  </div>\n);",
+          "template": [
+            "const Audit = () => (\n  <div className=\"max-w-5xl mx-auto px-8 py-12\">\n    <h1 className=\"text-4xl font-bold text-foreground mb-4\">Form states audit</h1>\n    <p className=\"text-base text-foreground-muted mb-8\">\n      Side-by-side enabled vs. disabled rendering for every lv1 form / action component. Toggle\n      the Storybook theme between light and dark to verify both Modes; the underlying tokens (\n      <code className=\"text-xs\">--color-surface-disabled</code>,{' '}\n      <code className=\"text-xs\">--color-foreground-disabled</code>,{' '}\n      <code className=\"text-xs\">--color-border-disabled</code>) shift between Modes independently.\n    </p>\n\n    <SectionTitle>Enabled vs. Disabled</SectionTitle>\n    <Caption>\n      Disabled controls reuse the same role / shape language as their enabled counterpart — an\n      outlined secondary stays outlined, a tertiary ghost stays ghost. Only the colour slots are\n      remapped to the non-interactive token family.\n    </Caption>\n    <StateMatrix />\n\n    <SectionTitle>Priority: disabled vs. isError</SectionTitle>\n    <Caption>\n      When a control is simultaneously <code className=\"text-xs\">disabled</code> and{' '}\n      <code className=\"text-xs\">isError</code>, the disabled visual wins. The control is no longer\n      actionable, so advertising validation state would be misleading. The control still emits{' '}\n      <code className=\"text-xs\">aria-invalid=\"true\"</code> for assistive tech.\n    </Caption>\n    <PriorityMatrix />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,187 @@
+{
+  "components": {
+    "components-lv1-dropdownmenu": {
+      "id": "components-lv1-dropdownmenu",
+      "path": "./src/components/lv1/DropdownMenu/DropdownMenu.stories.tsx",
+      "name": "DropdownMenuItem",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DropdownMenuItem",
+        "exportName": "DropdownMenuItem",
+        "filePath": "src/components/lv1/DropdownMenu/DropdownMenu.tsx",
+        "props": {
+          "onSelect": {
+            "name": "onSelect",
+            "required": false,
+            "type": {
+              "name": "(event: Event) => void"
+            },
+            "description": "Fired when the item is chosen (click or Enter/Space). Call\n`event.preventDefault()` to keep the menu open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuItemProps",
+              "fileName": "src/components/lv1/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuItemProps",
+                "fileName": "src/components/lv1/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the item.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuItemProps",
+              "fileName": "src/components/lv1/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuItemProps",
+                "fileName": "src/components/lv1/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "textValue": {
+            "name": "textValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text used for typeahead matching. Defaults to the item's text content —\npass it when the children are not plain text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuItemProps",
+              "fileName": "src/components/lv1/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuItemProps",
+                "fileName": "src/components/lv1/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"destructive\" | \"default\" | null | undefined"
+            },
+            "description": "Visual role of the item.\n- `default` — standard action\n- `destructive` — destructive intent (delete, remove); routes to `--color-destructive`",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "DropdownMenuItemProps",
+              "fileName": "src/components/lv1/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuItemProps",
+                "fileName": "src/components/lv1/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "LucideIcon"
+            },
+            "description": "Leading Lucide icon component, rendered `aria-hidden` before the label.\nImport from `lucide-react` and pass the component directly — e.g.\n`import { Edit } from 'lucide-react'` then `<DropdownMenuItem icon={Edit} />`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DropdownMenuItemProps",
+              "fileName": "src/components/lv1/DropdownMenu/DropdownMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DropdownMenuItemProps",
+                "fileName": "src/components/lv1/DropdownMenu/DropdownMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "onSelect": {
+          "name": "onSelect",
+          "description": "Fired when the item is chosen (click or Enter/Space). Call\n`event.preventDefault()` to keep the menu open.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: Event) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: Event) => void"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables the item.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "textValue": {
+          "name": "textValue",
+          "description": "Text used for typeahead matching. Defaults to the item's text content —\npass it when the children are not plain text.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Visual role of the item.\n- `default` — standard action\n- `destructive` — destructive intent (delete, remove); routes to `--color-destructive`",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"destructive\" | \"default\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"destructive\" | \"default\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Leading Lucide icon component, rendered `aria-hidden` before the label.\nImport from `lucide-react` and pass the component directly — e.g.\n`import { Edit } from 'lucide-react'` then `<DropdownMenuItem icon={Edit} />`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LucideIcon"
+          },
+          "table": {
+            "type": {
+              "summary": "LucideIcon"
+            }
+          }
+        }
+      }
+    }
+  }
+}

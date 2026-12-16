@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/52 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">41/52 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/52 without API description</a><span class="filter-pill ok" aria-disabled="true">332 stories ok</span></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/52 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">41/52 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/52 without API description</a><span class="filter-pill ok" aria-disabled="true">333 stories ok</span></div>
   </div>
 </header>
 <main>
@@ -2447,7 +2447,7 @@ src?: string</code></pre>
       <div class="badges">
         <label for="c-3-tokens-backdrop-err" class="badge err as-toggle">API error</label>
         <label for="c-3-tokens-backdrop-info" class="badge info as-toggle">1 info</label>
-        <label for="c-3-tokens-backdrop-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-3-tokens-backdrop-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -2629,14 +2629,60 @@ export const GrainAndSecondHue: Story = {
   ),
 }
 
+const DeepRegion = ({ label, style }: { label: string; style?: Vars }) =&gt; (
+  &lt;figure className=&quot;m-0&quot;&gt;
+    &lt;div className=&quot;st-backdrop st-backdrop--deep rounded-2xl p-8 min-h-60&quot; style={style}&gt;
+      &lt;Card className=&quot;max-w-sm&quot;&gt;
+        &lt;CardHeader&gt;
+          &lt;CardTitle&gt;A quiet place to begin&lt;/CardTitle&gt;
+        &lt;/CardHeader&gt;
+        &lt;CardContent&gt;
+          &lt;p className=&quot;m-0 text-base text-foreground&quot;&gt;Text sits on a Card, not on the backdrop.&lt;/p&gt;
+          &lt;p className=&quot;mt-2 mb-0 text-sm text-foreground-muted&quot;&gt;
+            Muted text carries the supporting detail.
+          &lt;/p&gt;
+        &lt;/CardContent&gt;
+      &lt;/Card&gt;
+    &lt;/div&gt;
+    &lt;figcaption className=&quot;mt-2 text-xs font-mono text-foreground-muted&quot;&gt;{label}&lt;/figcaption&gt;
+  &lt;/figure&gt;
+)
+
+export const Deep: Story = {
+  name: &#39;Deep&#39;,
+  render: () =&gt; (
+    &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
+      &lt;PageTitle&gt;Deep&lt;/PageTitle&gt;
+      &lt;Lead&gt;
+        &lt;code&gt;st-backdrop--deep&lt;/code&gt; paints the same mesh with the accent mixed in at 40% instead
+        of about 10%. It still follows light and dark, the active Special and the accent tokens. No
+        text contrast is guaranteed on it, so put text on a Card or another opaque panel.
+      &lt;/Lead&gt;
+
+      &lt;div className=&quot;grid gap-6&quot;&gt;
+        &lt;DeepRegion label=&quot;class=&#39;st-backdrop st-backdrop--deep&#39;&quot; /&gt;
+        &lt;DeepRegion
+          label=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;
+          style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39; }}
+        /&gt;
+        &lt;DeepRegion
+          label=&quot;--st-backdrop-accent: var(--color-indigo)&quot;
+          style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-indigo)&#39; }}
+        /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  ),
+}
+
 export const TokensAndUsage: Story = {
   name: &#39;Tokens and Usage&#39;,
   render: () =&gt; (
     &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
       &lt;PageTitle&gt;Backdrop tokens&lt;/PageTitle&gt;
       &lt;Lead&gt;
-        The class &lt;code&gt;st-backdrop&lt;/code&gt; and five custom properties are the whole public surface.
-        It ships in &lt;code&gt;schatten.css&lt;/code&gt; only; there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
+        The class &lt;code&gt;st-backdrop&lt;/code&gt;, its modifier &lt;code&gt;st-backdrop--deep&lt;/code&gt; and five
+        custom properties are the whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only;
+        there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
       &lt;/Lead&gt;
 
       &lt;SectionTitle&gt;Custom properties&lt;/SectionTitle&gt;
@@ -2693,7 +2739,10 @@ export const TokensAndUsage: Story = {
       &lt;Note&gt;
         Not guaranteed: vermillion and indigo together, any other text color (for example{&#39; &#39;}
         &lt;code&gt;--color-foreground-subtle&lt;/code&gt;), or an overridden &lt;code&gt;--st-backdrop-base&lt;/code&gt; or{&#39; &#39;}
-        &lt;code&gt;--color-surface&lt;/code&gt;.
+        &lt;code&gt;--color-surface&lt;/code&gt;. No text contrast is guaranteed on{&#39; &#39;}
+        &lt;code&gt;st-backdrop--deep&lt;/code&gt;: put text on an opaque panel there. The default focus ring
+        keeps 3:1 on it, but the focus ring of an invalid field does not, so put forms on a panel
+        too.
       &lt;/Note&gt;
 
       &lt;SectionTitle&gt;What it does for you&lt;/SectionTitle&gt;
@@ -2705,7 +2754,8 @@ export const TokensAndUsage: Story = {
         &lt;/li&gt;
         &lt;li&gt;
           Follows light and dark, and the active Special, through the theme tokens; the mesh colors
-          are low-percentage mixes of the accent into the base.
+          are mixes of the accent into the base (about 10%, or 40% with{&#39; &#39;}
+          &lt;code&gt;st-backdrop--deep&lt;/code&gt;).
         &lt;/li&gt;
         &lt;li&gt;
           Under &lt;code&gt;forced-colors&lt;/code&gt;, &lt;code&gt;prefers-contrast: more&lt;/code&gt;,{&#39; &#39;}
@@ -2870,6 +2920,37 @@ export const TokensAndUsage: Story = {
             </div>
             <div class="note ok">
               <div class="row">
+                <span class="ex-name">Deep</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Deep = () =&gt; (
+  &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
+    &lt;PageTitle&gt;Deep&lt;/PageTitle&gt;
+    &lt;Lead&gt;
+      &lt;code&gt;st-backdrop--deep&lt;/code&gt; paints the same mesh with the accent mixed in at 40% instead
+      of about 10%. It still follows light and dark, the active Special and the accent tokens. No
+      text contrast is guaranteed on it, so put text on a Card or another opaque panel.
+    &lt;/Lead&gt;
+
+    &lt;div className=&quot;grid gap-6&quot;&gt;
+      &lt;DeepRegion label=&quot;class=&#39;st-backdrop st-backdrop--deep&#39;&quot; /&gt;
+      &lt;DeepRegion
+        label=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;
+        style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39; }}
+      /&gt;
+      &lt;DeepRegion
+        label=&quot;--st-backdrop-accent: var(--color-indigo)&quot;
+        style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-indigo)&#39; }}
+      /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
                 <span class="ex-name">Tokens and Usage</span>
                 <span class="badge ok">story ok</span>
               </div>
@@ -2879,8 +2960,9 @@ export const TokensAndUsage: Story = {
   &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
     &lt;PageTitle&gt;Backdrop tokens&lt;/PageTitle&gt;
     &lt;Lead&gt;
-      The class &lt;code&gt;st-backdrop&lt;/code&gt; and five custom properties are the whole public surface.
-      It ships in &lt;code&gt;schatten.css&lt;/code&gt; only; there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
+      The class &lt;code&gt;st-backdrop&lt;/code&gt;, its modifier &lt;code&gt;st-backdrop--deep&lt;/code&gt; and five
+      custom properties are the whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only;
+      there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
     &lt;/Lead&gt;
 
     &lt;SectionTitle&gt;Custom properties&lt;/SectionTitle&gt;
@@ -2937,7 +3019,10 @@ export const TokensAndUsage: Story = {
     &lt;Note&gt;
       Not guaranteed: vermillion and indigo together, any other text color (for example{&#39; &#39;}
       &lt;code&gt;--color-foreground-subtle&lt;/code&gt;), or an overridden &lt;code&gt;--st-backdrop-base&lt;/code&gt; or{&#39; &#39;}
-      &lt;code&gt;--color-surface&lt;/code&gt;.
+      &lt;code&gt;--color-surface&lt;/code&gt;. No text contrast is guaranteed on{&#39; &#39;}
+      &lt;code&gt;st-backdrop--deep&lt;/code&gt;: put text on an opaque panel there. The default focus ring
+      keeps 3:1 on it, but the focus ring of an invalid field does not, so put forms on a panel
+      too.
     &lt;/Note&gt;
 
     &lt;SectionTitle&gt;What it does for you&lt;/SectionTitle&gt;
@@ -2949,7 +3034,8 @@ export const TokensAndUsage: Story = {
       &lt;/li&gt;
       &lt;li&gt;
         Follows light and dark, and the active Special, through the theme tokens; the mesh colors
-        are low-percentage mixes of the accent into the base.
+        are mixes of the accent into the base (about 10%, or 40% with{&#39; &#39;}
+        &lt;code&gt;st-backdrop--deep&lt;/code&gt;).
       &lt;/li&gt;
       &lt;li&gt;
         Under &lt;code&gt;forced-colors&lt;/code&gt;, &lt;code&gt;prefers-contrast: more&lt;/code&gt;,{&#39; &#39;}
@@ -29360,7 +29446,7 @@ pnpm test:vrt     # playwright test --grep-invert a11y    → screenshots only`}
       <div class="badges">
         <label for="c-error-1-tokens-backdrop-err" class="badge err as-toggle">API error</label>
         <label for="c-error-1-tokens-backdrop-info" class="badge info as-toggle">1 info</label>
-        <label for="c-error-1-tokens-backdrop-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-error-1-tokens-backdrop-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -29542,14 +29628,60 @@ export const GrainAndSecondHue: Story = {
   ),
 }
 
+const DeepRegion = ({ label, style }: { label: string; style?: Vars }) =&gt; (
+  &lt;figure className=&quot;m-0&quot;&gt;
+    &lt;div className=&quot;st-backdrop st-backdrop--deep rounded-2xl p-8 min-h-60&quot; style={style}&gt;
+      &lt;Card className=&quot;max-w-sm&quot;&gt;
+        &lt;CardHeader&gt;
+          &lt;CardTitle&gt;A quiet place to begin&lt;/CardTitle&gt;
+        &lt;/CardHeader&gt;
+        &lt;CardContent&gt;
+          &lt;p className=&quot;m-0 text-base text-foreground&quot;&gt;Text sits on a Card, not on the backdrop.&lt;/p&gt;
+          &lt;p className=&quot;mt-2 mb-0 text-sm text-foreground-muted&quot;&gt;
+            Muted text carries the supporting detail.
+          &lt;/p&gt;
+        &lt;/CardContent&gt;
+      &lt;/Card&gt;
+    &lt;/div&gt;
+    &lt;figcaption className=&quot;mt-2 text-xs font-mono text-foreground-muted&quot;&gt;{label}&lt;/figcaption&gt;
+  &lt;/figure&gt;
+)
+
+export const Deep: Story = {
+  name: &#39;Deep&#39;,
+  render: () =&gt; (
+    &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
+      &lt;PageTitle&gt;Deep&lt;/PageTitle&gt;
+      &lt;Lead&gt;
+        &lt;code&gt;st-backdrop--deep&lt;/code&gt; paints the same mesh with the accent mixed in at 40% instead
+        of about 10%. It still follows light and dark, the active Special and the accent tokens. No
+        text contrast is guaranteed on it, so put text on a Card or another opaque panel.
+      &lt;/Lead&gt;
+
+      &lt;div className=&quot;grid gap-6&quot;&gt;
+        &lt;DeepRegion label=&quot;class=&#39;st-backdrop st-backdrop--deep&#39;&quot; /&gt;
+        &lt;DeepRegion
+          label=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;
+          style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39; }}
+        /&gt;
+        &lt;DeepRegion
+          label=&quot;--st-backdrop-accent: var(--color-indigo)&quot;
+          style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-indigo)&#39; }}
+        /&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  ),
+}
+
 export const TokensAndUsage: Story = {
   name: &#39;Tokens and Usage&#39;,
   render: () =&gt; (
     &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
       &lt;PageTitle&gt;Backdrop tokens&lt;/PageTitle&gt;
       &lt;Lead&gt;
-        The class &lt;code&gt;st-backdrop&lt;/code&gt; and five custom properties are the whole public surface.
-        It ships in &lt;code&gt;schatten.css&lt;/code&gt; only; there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
+        The class &lt;code&gt;st-backdrop&lt;/code&gt;, its modifier &lt;code&gt;st-backdrop--deep&lt;/code&gt; and five
+        custom properties are the whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only;
+        there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
       &lt;/Lead&gt;
 
       &lt;SectionTitle&gt;Custom properties&lt;/SectionTitle&gt;
@@ -29606,7 +29738,10 @@ export const TokensAndUsage: Story = {
       &lt;Note&gt;
         Not guaranteed: vermillion and indigo together, any other text color (for example{&#39; &#39;}
         &lt;code&gt;--color-foreground-subtle&lt;/code&gt;), or an overridden &lt;code&gt;--st-backdrop-base&lt;/code&gt; or{&#39; &#39;}
-        &lt;code&gt;--color-surface&lt;/code&gt;.
+        &lt;code&gt;--color-surface&lt;/code&gt;. No text contrast is guaranteed on{&#39; &#39;}
+        &lt;code&gt;st-backdrop--deep&lt;/code&gt;: put text on an opaque panel there. The default focus ring
+        keeps 3:1 on it, but the focus ring of an invalid field does not, so put forms on a panel
+        too.
       &lt;/Note&gt;
 
       &lt;SectionTitle&gt;What it does for you&lt;/SectionTitle&gt;
@@ -29618,7 +29753,8 @@ export const TokensAndUsage: Story = {
         &lt;/li&gt;
         &lt;li&gt;
           Follows light and dark, and the active Special, through the theme tokens; the mesh colors
-          are low-percentage mixes of the accent into the base.
+          are mixes of the accent into the base (about 10%, or 40% with{&#39; &#39;}
+          &lt;code&gt;st-backdrop--deep&lt;/code&gt;).
         &lt;/li&gt;
         &lt;li&gt;
           Under &lt;code&gt;forced-colors&lt;/code&gt;, &lt;code&gt;prefers-contrast: more&lt;/code&gt;,{&#39; &#39;}
@@ -29783,6 +29919,37 @@ export const TokensAndUsage: Story = {
             </div>
             <div class="note ok">
               <div class="row">
+                <span class="ex-name">Deep</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Deep = () =&gt; (
+  &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
+    &lt;PageTitle&gt;Deep&lt;/PageTitle&gt;
+    &lt;Lead&gt;
+      &lt;code&gt;st-backdrop--deep&lt;/code&gt; paints the same mesh with the accent mixed in at 40% instead
+      of about 10%. It still follows light and dark, the active Special and the accent tokens. No
+      text contrast is guaranteed on it, so put text on a Card or another opaque panel.
+    &lt;/Lead&gt;
+
+    &lt;div className=&quot;grid gap-6&quot;&gt;
+      &lt;DeepRegion label=&quot;class=&#39;st-backdrop st-backdrop--deep&#39;&quot; /&gt;
+      &lt;DeepRegion
+        label=&quot;--st-backdrop-accent: var(--color-vermillion)&quot;
+        style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-vermillion)&#39; }}
+      /&gt;
+      &lt;DeepRegion
+        label=&quot;--st-backdrop-accent: var(--color-indigo)&quot;
+        style={{ &#39;--st-backdrop-accent&#39;: &#39;var(--color-indigo)&#39; }}
+      /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
                 <span class="ex-name">Tokens and Usage</span>
                 <span class="badge ok">story ok</span>
               </div>
@@ -29792,8 +29959,9 @@ export const TokensAndUsage: Story = {
   &lt;div className=&quot;max-w-3xl mx-auto px-8 py-12&quot;&gt;
     &lt;PageTitle&gt;Backdrop tokens&lt;/PageTitle&gt;
     &lt;Lead&gt;
-      The class &lt;code&gt;st-backdrop&lt;/code&gt; and five custom properties are the whole public surface.
-      It ships in &lt;code&gt;schatten.css&lt;/code&gt; only; there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
+      The class &lt;code&gt;st-backdrop&lt;/code&gt;, its modifier &lt;code&gt;st-backdrop--deep&lt;/code&gt; and five
+      custom properties are the whole public surface. It ships in &lt;code&gt;schatten.css&lt;/code&gt; only;
+      there is no &lt;code&gt;css/backdrop&lt;/code&gt; subpath.
     &lt;/Lead&gt;
 
     &lt;SectionTitle&gt;Custom properties&lt;/SectionTitle&gt;
@@ -29850,7 +30018,10 @@ export const TokensAndUsage: Story = {
     &lt;Note&gt;
       Not guaranteed: vermillion and indigo together, any other text color (for example{&#39; &#39;}
       &lt;code&gt;--color-foreground-subtle&lt;/code&gt;), or an overridden &lt;code&gt;--st-backdrop-base&lt;/code&gt; or{&#39; &#39;}
-      &lt;code&gt;--color-surface&lt;/code&gt;.
+      &lt;code&gt;--color-surface&lt;/code&gt;. No text contrast is guaranteed on{&#39; &#39;}
+      &lt;code&gt;st-backdrop--deep&lt;/code&gt;: put text on an opaque panel there. The default focus ring
+      keeps 3:1 on it, but the focus ring of an invalid field does not, so put forms on a panel
+      too.
     &lt;/Note&gt;
 
     &lt;SectionTitle&gt;What it does for you&lt;/SectionTitle&gt;
@@ -29862,7 +30033,8 @@ export const TokensAndUsage: Story = {
       &lt;/li&gt;
       &lt;li&gt;
         Follows light and dark, and the active Special, through the theme tokens; the mesh colors
-        are low-percentage mixes of the accent into the base.
+        are mixes of the accent into the base (about 10%, or 40% with{&#39; &#39;}
+        &lt;code&gt;st-backdrop--deep&lt;/code&gt;).
       &lt;/li&gt;
       &lt;li&gt;
         Under &lt;code&gt;forced-colors&lt;/code&gt;, &lt;code&gt;prefers-contrast: more&lt;/code&gt;,{&#39; &#39;}

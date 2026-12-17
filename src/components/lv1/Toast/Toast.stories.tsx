@@ -104,14 +104,14 @@ const sampleByVariant: Record<(typeof VARIANTS)[number], { title: string; descri
   info: { title: 'Update available', description: 'A new version is ready to install.' },
 }
 
-const Playground = (args: { position?: Parameters<typeof Toaster>[0]['position'] }) => (
+const Playground = (args: Pick<Parameters<typeof Toaster>[0], 'position' | 'duration'>) => (
   <div className="min-h-screen p-8 flex flex-col gap-6 items-start">
     <div>
       <h2 className="text-base font-semibold mb-1">Toast Playground</h2>
       <p className="text-sm text-foreground-muted">
         Use the matrix below to fire any variant × appearance combination, and the second row to try
-        toasts with an action. Switch the position via Controls. The <code>{'<Toaster />'}</code> is
-        mounted at the bottom of this story.
+        toasts with an action. Switch the position and duration via Controls. The{' '}
+        <code>{'<Toaster />'}</code> is mounted at the bottom of this story.
       </p>
     </div>
 
@@ -214,7 +214,7 @@ const Playground = (args: { position?: Parameters<typeof Toaster>[0]['position']
       </div>
     </div>
 
-    <Toaster position={args.position} />
+    <Toaster position={args.position} duration={args.duration} />
   </div>
 )
 
@@ -237,7 +237,7 @@ export const PlaygroundStory: Story = {
       },
     },
   },
-  render: (args) => <Playground position={args.position} />,
+  render: (args) => <Playground position={args.position} duration={args.duration} />,
 }
 
 const AutoFireDemo = ({

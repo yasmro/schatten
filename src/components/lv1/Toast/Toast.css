@@ -257,11 +257,18 @@
     transition: width var(--schatten-toast-timer-tick, 100ms) linear;
   }
   /* Reduced motion: no continuous movement. The bar drops a quarter at a time,
-   * so the remaining time stays readable. */
+   * so the remaining time stays readable. `round()` is newer than the browser
+   * floor, and a declaration with var() that fails to compute would leave the
+   * bar at width auto (invisible), so it sits behind @supports; without it the
+   * bar follows the timer tick by tick. */
   @media (prefers-reduced-motion: reduce) {
     .st-toast__timer {
-      width: calc(round(up, var(--schatten-toast-timer-remaining, 1), 0.25) * 100%);
       transition: none;
+    }
+    @supports (width: calc(round(up, 0.3, 0.25) * 1px)) {
+      .st-toast__timer {
+        width: calc(round(up, var(--schatten-toast-timer-remaining, 1), 0.25) * 100%);
+      }
     }
   }
 

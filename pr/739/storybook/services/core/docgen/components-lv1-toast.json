@@ -4,7 +4,7 @@
       "id": "components-lv1-toast",
       "path": "./src/components/lv1/Toast/Toast.stories.tsx",
       "name": "Toaster",
-      "description": "Mount once at the app root. Renders Sonner's toast viewport — Sonner owns\nstacking / swipe / enter-exit / auto-dismiss, while each toast's body is\nrendered by Schatten via `toast.custom()` (see Toast.tsx) using real\n`<Icon>` / `<Spinner>` / `<Button>` and the `.st-toast*` class API, mirroring\n`Callout`. `toastOptions.unstyled` strips Sonner's own visual CSS so the\n`.st-toast` skin in Toast.css is the only styling that applies.",
+      "description": "Mount once at the app root. Renders Sonner's toast viewport — Sonner owns\nstacking / swipe / enter-exit (auto-dismiss is Schatten's, see Toast.tsx), while\neach toast's body is rendered by Schatten via `toast.custom()` (see Toast.tsx) using real\n`<Icon>` / `<Spinner>` / `<Button>` and the `.st-toast*` class API, mirroring\n`Callout`. `toastOptions.unstyled` strips Sonner's own visual CSS so the\n`.st-toast` skin in Toast.css is the only styling that applies.",
       "jsDocTags": {
         "example": [
           "<App>\n    ...\n    <Toaster position=\"bottom-center\" />\n  </App>\n\n  // Anywhere in the app:\n  import { toast } from '@yasmro/schatten/components/lv1'\n  toast({ title: 'Saved', variant: 'success' })"

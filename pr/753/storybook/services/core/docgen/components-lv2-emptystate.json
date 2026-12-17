@@ -1,0 +1,295 @@
+{
+  "components": {
+    "components-lv2-emptystate": {
+      "id": "components-lv2-emptystate",
+      "path": "./src/components/lv2/EmptyState/EmptyState.stories.tsx",
+      "name": "EmptyState",
+      "description": "The \"nothing here yet\" pattern: icon, title, description and a next step in\none frozen layout.\n\nShips role-less, like `Callout`: a static empty state needs no role. When it\nappears at runtime (e.g. search results emptying out) and that should be\nannounced, wrap it in an element that carries `role=\"status\"` and stays\nmounted: a status region announces changes to its content, so one that mounts\ntogether with its content is usually not read out. A `role` on EmptyState\nitself only works when EmptyState is already mounted before its text changes.\n\nlv2 — React only. Without React, compose the `.st-icon` / `.st-text` /\n`.st-btn` classes directly.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "EmptyState",
+        "exportName": "EmptyState",
+        "filePath": "src/components/lv2/EmptyState/EmptyState.tsx",
+        "props": {
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "LucideIcon"
+            },
+            "description": "Decorative Lucide icon shown above the title. Pass the component itself\n(`import { Inbox } from 'lucide-react'`). It is rendered `aria-hidden` —\nthe title carries the meaning. Omit for a text-only empty state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Heading text. Rendered as a heading through `Text`; pick the level with\n`headingLevel`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Supporting copy below the title. Rendered inside a `<p>`, so pass inline\ncontent only (no block elements).",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The next step the user can take — usually one `Button`, or several wrapped\nin a fragment (`<><Button /><Button /></>`). Items sit in a wrapping row.",
+            "defaultValue": null,
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "headingLevel": {
+            "name": "headingLevel",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2 | 3 | 4 | 5 | 6",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                }
+              ]
+            },
+            "description": "Heading level of the title. The consumer decides the page outline;\nEmptyState does not.",
+            "defaultValue": {
+              "value": "2"
+            },
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Overall scale — icon size, type size and spacing.\n- `sm` — inside a card or a table body\n- `md` — a panel or a section\n- `lg` — a whole page (first run, zero data)",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "\"center\" | \"start\" | null | undefined"
+            },
+            "description": "Horizontal placement of the content.\n- `center` — a centered column (the common empty state)\n- `start` — aligned to the inline start, for left-aligned layouts",
+            "defaultValue": {
+              "value": "'center'"
+            },
+            "parent": {
+              "name": "EmptyStateProps",
+              "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+            },
+            "declarations": [
+              {
+                "name": "EmptyStateProps",
+                "fileName": "src/components/lv2/EmptyState/EmptyState.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "icon": {
+          "name": "icon",
+          "description": "Decorative Lucide icon shown above the title. Pass the component itself\n(`import { Inbox } from 'lucide-react'`). It is rendered `aria-hidden` —\nthe title carries the meaning. Omit for a text-only empty state.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LucideIcon"
+          },
+          "table": {
+            "type": {
+              "summary": "LucideIcon"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Heading text. Rendered as a heading through `Text`; pick the level with\n`headingLevel`.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Supporting copy below the title. Rendered inside a `<p>`, so pass inline\ncontent only (no block elements).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "The next step the user can take — usually one `Button`, or several wrapped\nin a fragment (`<><Button /><Button /></>`). Items sit in a wrapping row.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "headingLevel": {
+          "name": "headingLevel",
+          "description": "Heading level of the title. The consumer decides the page outline;\nEmptyState does not.",
+          "type": {
+            "required": false,
+            "raw": "1 | 2 | 3 | 4 | 5 | 6",
+            "name": "enum",
+            "value": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2 | 3 | 4 | 5 | 6"
+            },
+            "defaultValue": {
+              "summary": "2"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Overall scale — icon size, type size and spacing.\n- `sm` — inside a card or a table body\n- `md` — a panel or a section\n- `lg` — a whole page (first run, zero data)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Horizontal placement of the content.\n- `center` — a centered column (the common empty state)\n- `start` — aligned to the inline start, for left-aligned layouts",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"center\" | \"start\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"center\" | \"start\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'center'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

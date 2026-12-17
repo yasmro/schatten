@@ -7623,6 +7623,41 @@
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "describes the list with aria-describedby"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "keeps aria-describedby off the outer div"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "ignores a blank aria-describedby"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "puts aria-description on the list"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "puts aria-details on the list"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "ignores a blank aria-description and aria-details"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "role of the group",
+        "title": "does not accept role"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "SidebarItem",
         "title": "renders an li with its class, className and data-testid"
       },

@@ -50,7 +50,7 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
     外側の `<div>` には付けない。見出しを表示しない一覧に、名前を付けられる。
     渡した名前は、`label` から付く名前を置き換える。空文字と空白だけの値は、渡していないものとして扱う。
     ほかの属性・`className`・`ref` は、これまでどおり外側の `<div>` に付く。
-13. **`SidebarGroup` に渡した `aria-describedby` は、`<ul>` に付ける。**
+13. **`SidebarGroup` に渡した `aria-describedby` / `aria-description` / `aria-details` は、`<ul>` に付ける。**
     名前と説明の行き先を、同じ要素にそろえる。空文字と空白だけの値は付けない。
 14. **`SidebarGroup` は `role` を受け付けない。** props の型から外し、型を通さずに渡された値も描かない。
 
@@ -118,10 +118,12 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
 |---|---|---|
 | `label="Settings" aria-describedby="hint"` | list「Settings」、説明なし | list「Settings」、説明あり |
 | `aria-label="Account" aria-describedby="hint"` | list「Account」、説明なし | list「Account」、説明あり |
+| `label="Settings" aria-description="Admins only"` | list「Settings」、説明なし | list「Settings」、説明あり |
+| `label="Settings" aria-details="more"` | details は `<div>` | details は list「Settings」 |
 | `aria-label="Billing" role="group"` | 名前のない group の中に list「Billing」 | list「Billing」 |
 
-- **`aria-describedby` を `<div>` に残さなかった理由。** `<div>` には role がなく、
-  書いた説明は一覧に付かない。
+- **説明の3つの属性を `<div>` に残さなかった理由。** `<div>` には role がなく、
+  書いた説明や詳細は一覧に付かない。書き方によって行き先が分かれないよう、3つをそろえる。
 - **`role` を `<div>` に残さなかった理由。** 名前は `<ul>` に付くので、`role="group"` は
   名前のない階層を一覧の外に1つ足すだけになる。
 - **`role` を `<ul>` に付けなかった理由。** `<ul role="group">` は list でなくなり、

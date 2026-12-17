@@ -80,8 +80,8 @@ export interface SidebarGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 
  * id is not rendered still counts as given: there is no fallback to `label`,
  * so the list ends up without a name.
  *
- * `aria-describedby` goes to the `<ul>` too, so the description belongs to the
- * same element as the name.
+ * `aria-describedby`, `aria-description` and `aria-details` go to the `<ul>`
+ * too, so the description belongs to the same element as the name.
  *
  * `className`, `ref` and other attributes go to the outer `<div>`, which holds
  * the label and the list. `role` is not accepted: the group's semantics are
@@ -99,6 +99,8 @@ export const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
       'aria-describedby': ariaDescribedBy,
+      'aria-description': ariaDescription,
+      'aria-details': ariaDetails,
       // Excluded from the type; dropped here for untyped callers.
       role: _role,
       ...props
@@ -127,6 +129,8 @@ export const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(
           aria-label={listLabel}
           aria-labelledby={listLabelledBy}
           aria-describedby={ariaDescribedBy?.trim() ? ariaDescribedBy : undefined}
+          aria-description={ariaDescription?.trim() ? ariaDescription : undefined}
+          aria-details={ariaDetails?.trim() ? ariaDetails : undefined}
         >
           {children}
         </ul>

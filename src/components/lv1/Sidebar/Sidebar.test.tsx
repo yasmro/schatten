@@ -178,6 +178,25 @@ describe('Sidebar', () => {
       render(<SidebarGroup aria-describedby="  " />)
       expect(screen.getByRole('list')).not.toHaveAttribute('aria-describedby')
     })
+
+    it('puts aria-description on the list', () => {
+      render(<SidebarGroup data-testid="el" aria-description="Admins only" />)
+      expect(screen.getByRole('list')).toHaveAttribute('aria-description', 'Admins only')
+      expect(screen.getByTestId('el')).not.toHaveAttribute('aria-description')
+    })
+
+    it('puts aria-details on the list', () => {
+      render(<SidebarGroup data-testid="el" aria-details="more" />)
+      expect(screen.getByRole('list')).toHaveAttribute('aria-details', 'more')
+      expect(screen.getByTestId('el')).not.toHaveAttribute('aria-details')
+    })
+
+    it('ignores a blank aria-description and aria-details', () => {
+      render(<SidebarGroup aria-description="  " aria-details="  " />)
+      const list = screen.getByRole('list')
+      expect(list).not.toHaveAttribute('aria-description')
+      expect(list).not.toHaveAttribute('aria-details')
+    })
   })
 
   describe('role of the group', () => {

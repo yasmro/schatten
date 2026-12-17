@@ -7638,6 +7638,21 @@
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "puts aria-description on the list"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "puts aria-details on the list"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "ignores a blank aria-description and aria-details"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "role of the group",
         "title": "does not accept role"
       },

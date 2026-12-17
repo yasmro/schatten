@@ -47,3 +47,32 @@ for (const story of stories) {
     })
   }
 }
+
+// Neither of these shows up in the screenshots above or in axe: they render
+// LTR, without forced colors and without focus.
+test('Breadcrumb / a focused link keeps an outline in forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.goto(storyUrl('current-as-link', 'light'))
+
+  const link = page.getByRole('link', { name: 'Home' })
+  await link.waitFor({ state: 'visible', timeout: 10_000 })
+  await page.keyboard.press('Tab')
+
+  await expect(link).toBeFocused()
+  await expect(link).toHaveCSS('outline-style', 'solid')
+  await expect(link).toHaveCSS('outline-width', '2px')
+})
+
+test('Breadcrumb / the separator leans the other way in RTL', async ({ page }) => {
+  await page.goto(storyUrl('current-as-link', 'light'))
+
+  const item = page.locator('.st-breadcrumb__item').nth(1)
+  await item.waitFor({ state: 'visible', timeout: 10_000 })
+  const rotation = () => item.evaluate((el) => getComputedStyle(el, '::before').rotate)
+
+  expect(await rotation()).toBe('20deg')
+  await page.locator('html').evaluate((el) => el.setAttribute('dir', 'rtl'))
+  expect(await rotation()).toBe('-20deg')
+  await item.evaluate((el) => el.closest('nav')?.setAttribute('dir', 'ltr'))
+  expect(await rotation()).toBe('20deg')
+})

@@ -700,7 +700,16 @@
         ]
       }
     ],
-    "interactions": [],
+    "interactions": [
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "title": "Breadcrumb / a focused link keeps an outline in forced colors"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "title": "Breadcrumb / the separator leans the other way in RTL"
+      }
+    ],
     "aspects": {
       "behaviour": {
         "required": [
@@ -732,7 +741,7 @@
       },
       "interaction": {
         "required": false,
-        "status": "na"
+        "status": "prepared"
       },
       "parity": {
         "required": true,

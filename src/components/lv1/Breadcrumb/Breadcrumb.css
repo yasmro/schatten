@@ -50,6 +50,19 @@
     rotate: 20deg;
   }
 
+  /* The margin and border are logical and follow the direction; `rotate` does
+   * not, so the lean is mirrored by hand. Matched on the `dir` attribute, not
+   * `:dir(rtl)`: lightningcss downlevels `:dir()` to a list of `:lang()`s, which
+   * ignores `dir` in the built CSS. The second rule restores an LTR island
+   * inside an RTL page. */
+  :where([dir="rtl"]) .st-breadcrumb__item + .st-breadcrumb__item::before {
+    rotate: -20deg;
+  }
+
+  :where([dir="rtl"] [dir="ltr"]) .st-breadcrumb__item + .st-breadcrumb__item::before {
+    rotate: 20deg;
+  }
+
   .st-breadcrumb__link {
     min-width: 0;
     color: var(--color-foreground-muted);
@@ -68,7 +81,9 @@
   }
 
   .st-breadcrumb__link:focus-visible {
-    outline: none;
+    /* Transparent, not `none`: forced-colors drops the box-shadow ring and
+     * paints this outline in a system color instead. */
+    outline: 2px solid transparent;
     box-shadow:
       0 0 0 2px var(--color-ring-offset),
       0 0 0 4px var(--color-ring);

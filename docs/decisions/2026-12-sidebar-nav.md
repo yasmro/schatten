@@ -4,7 +4,8 @@
 - **Related**: [#729](https://github.com/yasmro/schatten/issues/729) (本判断),
   [component-architecture.md](../../.claude/rules/component-architecture.md) §1–§3,
   [css-api.md](../../.claude/rules/css-api.md),
-  [ADR-0010](ADR-0010-no-layout-primitives.md)
+  [ADR-0010](ADR-0010-no-layout-primitives.md),
+  [#744](https://github.com/yasmro/schatten/issues/744) (決定 12)
 
 ## Context
 
@@ -44,6 +45,10 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
 10. **`notificationCount={0}` は何も描かない。** 件数の枠ごと出さず、リンクの名前にも入れない。
 11. **件数やドットの前に、空白を1つ描く。** CSS を読み込まない環境でも、名前が「Inbox12」に
     ならず「Inbox 12」になる。flex の中なので、見た目には出ない。
+12. **`SidebarGroup` に渡した `aria-label` / `aria-labelledby` は、`<ul>` に付ける。**
+    外側の `<div>` には付けない。見出しを表示しない一覧に、名前を付けられる。
+    渡した名前は、`label` から付く名前を置き換える。空文字と空白だけの値は、渡していないものとして扱う。
+    ほかの属性・`className`・`ref` は、これまでどおり外側の `<div>` に付く。
 
 ## Rationale
 
@@ -83,6 +88,22 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
   公開クラスがなく、HTML の利用者に書き方を別に用意することになる。`role="img"` と `aria-label` は
   属性だけで済み、icon-only の Badge と同じ書き方である（component-architecture §8）。
 - **ドットの色。** 文字色（`currentColor`）にする。意味は `dotLabel` が持ち、色では区別しない。
+
+### 一覧の名前の付け方
+
+#744 で、v1.5.0 のリリース前に決めた。公開後に属性の行き先を変えると、挙動の変更になる。
+
+- **`<div>` に残さなかった理由。** `<div>` には role がなく、名前を持てない
+  （ARIA 1.2 は role `generic` への `aria-label` / `aria-labelledby` を禁止している）。
+  残すと、書いた名前がどこにも使われない。
+- **`listLabel` のような新しい prop にしなかった理由。** `aria-label` は型ですでに受け付けている。
+  新しい prop を足しても、効果のない `aria-label` の書き方が残る。
+- **`<div>` に `role="group"` を付けなかった理由。** 名前を持つのは一覧で足りる。
+  group と list の2階層が、同じ名前で読み上げられることになる。
+- **`label` より `aria-label` を優先した理由。** 明示した名前がコンポーネントの持つ名前に勝つ、
+  という Checkbox / Switch / RadioGroup と同じ順序である。`aria-labelledby` は `aria-label` より
+  優先して計算されるので、`aria-label` があるときは見出しの id を `<ul>` に付けない。
+- **HTML の利用者。** `<ul class="st-sidebar__list">` に属性を直接書く。React と同じ DOM になる。
 
 ## Consequences
 

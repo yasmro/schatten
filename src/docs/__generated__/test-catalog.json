@@ -7593,6 +7593,36 @@
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "names the list with aria-label when there is no label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "names the list with aria-labelledby when there is no label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "does not leave the naming attributes on the outer div"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "prefers aria-label over the visible label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "prefers aria-labelledby over the visible label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "falls back to the visible label when the naming attributes are blank"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "SidebarItem",
         "title": "renders an li with its class, className and data-testid"
       },

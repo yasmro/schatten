@@ -107,8 +107,7 @@
 
   /* The ring is drawn inside the link. An outer ring is clipped on three sides
    * when the sidebar scrolls (`overflow-y: auto` on the nav or a wrapper, #745).
-   * It is an outline, not an inset box-shadow, so it paints over the
-   * current-page bar and survives forced colours. */
+   * It is an outline, not an inset box-shadow, so it survives forced colours. */
   .st-sidebar__link:focus-visible {
     outline: 2px solid var(--color-ring);
     outline-offset: -2px;

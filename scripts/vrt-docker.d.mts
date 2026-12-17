@@ -26,6 +26,9 @@ export function dockerRunArgs(options: {
   name: string
 }): string[]
 
+/** Whether anything answers HTTP on the port; always settles. */
+export function probeServer(port: number, timeoutMs?: number): Promise<boolean>
+
 /** N from Playwright's `Running N tests` line, or undefined when absent. */
 export function parseRunningCount(output: string): number | undefined
 

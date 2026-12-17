@@ -75,7 +75,9 @@ export interface SidebarGroupProps extends HTMLAttributes<HTMLDivElement> {
  * `aria-label` and `aria-labelledby` go to the `<ul>` and name the list, so a
  * group without a visible label can still be named:
  * `<SidebarGroup aria-label="Settings">`. When given, they replace the name
- * from `label`; a blank value counts as not given.
+ * from `label`; a blank value counts as not given. An `aria-labelledby` whose
+ * id is not rendered still counts as given: there is no fallback to `label`,
+ * so the list ends up without a name.
  *
  * `className`, `ref` and other attributes go to the outer `<div>`, which holds
  * the label and the list.

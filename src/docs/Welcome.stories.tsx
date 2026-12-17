@@ -41,6 +41,7 @@ import {
   SelectValue,
 } from '../components/lv1/Select'
 import { Separator } from '../components/lv1/Separator'
+import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from '../components/lv1/Sidebar'
 import { Skeleton } from '../components/lv1/Skeleton'
 import { Spinner } from '../components/lv1/Spinner'
 import { Switch } from '../components/lv1/Switch'
@@ -439,6 +440,23 @@ export const Overview: Story = {
               <Icon icon={Search} size="md" />
               <Icon icon={Search} size="lg" />
             </div>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Sidebar"
+            description="A grouped list of links for moving between pages."
+            storyPath="components-lv1-sidebar"
+          >
+            <Sidebar aria-label="Sidebar preview" className="w-40">
+              <SidebarGroup label="Settings">
+                <SidebarItem>
+                  <SidebarLink href="#profile" aria-current="page" label="Profile" />
+                </SidebarItem>
+                <SidebarItem>
+                  <SidebarLink href="#billing" label="Billing" />
+                </SidebarItem>
+              </SidebarGroup>
+            </Sidebar>
           </ComponentCard>
 
           <ComponentCard

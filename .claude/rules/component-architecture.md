@@ -83,7 +83,7 @@ Used by: `Select`, `Tooltip`, `Popover`, `DropdownMenu`, `Tabs`, `Accordion`,
 `Radio` (`RadioGroup` + `Radio`) — each over a multi-part Radix primitive —
 `Combobox`, whose part names mirror `Select` over a Radix Popover and a
 self-built listbox, and
-`Breadcrumb` / `Card` / `Table`, which mirror a multi-part **native** structure
+`Breadcrumb` / `Card` / `Table` / `Sidebar`, which mirror a multi-part **native** structure
 (`<nav>` / `<ol>` / `<li>`; `<table>` / `<thead>` / `<tr>` / `<td>`; a card's
 header / content / footer regions) instead of a Radix one. `Dialog` is **not** compound — see the
 carved exception below.

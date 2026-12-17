@@ -53,6 +53,10 @@ import {
   Radio,
   RadioGroup,
   Separator,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
   Skeleton,
   Spinner,
   Switch,
@@ -412,6 +416,23 @@ export function ReactSamples() {
             </TableBody>
           </Table>
         </div>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="sidebar">
+        <span className="cssapi-fixture__sample-label">Sidebar — .st-sidebar</span>
+        <Sidebar aria-label="Account" style={{ width: '14rem' }}>
+          <SidebarGroup label="Settings">
+            <SidebarItem>
+              <SidebarLink href="#profile" aria-current="page" label="Profile" />
+            </SidebarItem>
+            <SidebarItem>
+              <SidebarLink href="#billing" label="Billing" notificationCount={12} />
+            </SidebarItem>
+            <SidebarItem>
+              <SidebarLink href="#inbox" label="Inbox" hasDot dotLabel="Unread messages" />
+            </SidebarItem>
+          </SidebarGroup>
+        </Sidebar>
       </section>
     </>
   )

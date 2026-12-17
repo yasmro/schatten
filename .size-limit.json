@@ -94,6 +94,7 @@
     "limit": "1.5 KB",
     "rolldown": false
   },
+  { "name": "css/sidebar", "path": "dist/css/sidebar.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/skeleton", "path": "dist/css/skeleton.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/spinner", "path": "dist/css/spinner.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/switch", "path": "dist/css/switch.css", "limit": "1.5 KB", "rolldown": false },

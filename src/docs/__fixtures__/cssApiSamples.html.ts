@@ -759,6 +759,20 @@ export const vanillaHtml = `
     </table>
   </div>
 </section>
+
+<section class="cssapi-fixture__sample" data-component="sidebar">
+  <span class="cssapi-fixture__sample-label">Sidebar — .st-sidebar</span>
+  <nav class="st-sidebar" aria-label="Account" style="width: 14rem;">
+    <div class="st-sidebar__group">
+      <div class="st-sidebar__group-label" id="fixture-sidebar-settings">Settings</div>
+      <ul class="st-sidebar__list" aria-labelledby="fixture-sidebar-settings">
+        <li class="st-sidebar__item"><a class="st-sidebar__link" href="#profile" aria-current="page">Profile</a></li>
+        <li class="st-sidebar__item"><a class="st-sidebar__link" href="#billing">Billing <span class="st-sidebar__trailing">12</span></a></li>
+        <li class="st-sidebar__item"><a class="st-sidebar__link" href="#inbox">Inbox <span class="st-sidebar__trailing"><span class="st-sidebar__dot" role="img" aria-label="Unread messages"></span></span></a></li>
+      </ul>
+    </div>
+  </nav>
+</section>
 `
 
 /**

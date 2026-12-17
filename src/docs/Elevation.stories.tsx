@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Lead, Note, PageTitle, SectionTitle } from './docs-ui'
+import { Lead, Note, PageTitle, SectionTitle, SiteLink } from './docs-ui'
 
 const meta: Meta = {
   title: 'Tokens/Elevation',
@@ -40,7 +40,7 @@ const SEMANTIC_SHADOWS = [
     name: 'popover',
     alias: 'none',
     status: 'applied',
-    usedBy: 'Popover / Select / Menu / Tooltip (none)',
+    usedBy: 'Popover / Select / Combobox / DropdownMenu / Tooltip (none)',
   },
   { name: 'modal', alias: 'lg', status: 'applied', usedBy: 'Dialog' },
   { name: 'toast', alias: 'md', status: 'applied', usedBy: 'Toast' },
@@ -76,19 +76,15 @@ export const ShadowScale: Story = {
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Elevation</PageTitle>
       <Lead>
-        Schatten expresses elevation with a four-step shadow scale, defined in{' '}
-        <code>src/core/tokens/spacing.css</code> and registered in the public-token registrar (
-        <code>src/styles/public-tokens.css</code>). Every shadow is a translucent black (
-        <code>rgb(0 0 0 / α)</code>); it is mode-agnostic, so the same value reads as a softer
-        shadow against a dark surface (see <strong>Usage guide</strong>).
+        The shadow scale, defined in <code>src/core/tokens/spacing.css</code>. Every shadow is a
+        translucent black, with the same value in light and dark mode.
       </Lead>
+      <SiteLink path="foundations/elevation/">Elevation</SiteLink>
 
       <SectionTitle>Primitive scale</SectionTitle>
       <Note>
-        The raw <code>--shadow-*</code> steps. Reach for a <em>semantic</em> token (see{' '}
-        <strong>Semantic tokens</strong>) in components; the primitives are the underlying values
-        those aliases point at. <code>--shadow-xl</code> ships in the scale but is currently mapped
-        to no semantic alias and used by no component — reserved, not retired.
+        Components use the semantic names, not these steps. No semantic name points at{' '}
+        <code>--shadow-xl</code>, and no component uses it.
       </Note>
 
       <div className="flex flex-wrap gap-8 p-8 bg-background">
@@ -120,11 +116,8 @@ export const SemanticTokens: Story = {
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Semantic tokens</PageTitle>
       <Lead>
-        Components reference these intent-named tokens, not the raw scale. Each is a
-        value-preserving alias over a primitive step (except <code>--shadow-popover</code>, which is{' '}
-        <code>none</code>) — the table reads as{' '}
-        <strong>purpose → which primitive → which component uses it</strong>. Tokens marked{' '}
-        <em>defined only</em> exist for forward use but are not wired to any surface yet.
+        Each name is an alias over a step of the scale, except <code>--shadow-popover</code>, which
+        is <code>none</code>. It is listed with the components that use it.
       </Lead>
 
       <div className="border border-border rounded-xl px-5">
@@ -170,10 +163,7 @@ export const UsageGuide: Story = {
   render: () => (
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Usage guide</PageTitle>
-      <Lead>
-        Pick a shadow by what the surface <em>is</em>, not by how deep you want it to look. The
-        semantic token for each surface type already encodes the right depth.
-      </Lead>
+      <Lead>Which token each kind of surface takes.</Lead>
 
       <SectionTitle>By surface type</SectionTitle>
       <div className="border border-border rounded-xl px-5 mb-8">
@@ -198,23 +188,6 @@ export const UsageGuide: Story = {
           note="Focus-trapping surfaces. Highest elevation in the system today."
         />
       </div>
-
-      <SectionTitle>Don't over-elevate</SectionTitle>
-      <Note>
-        Shadow is a signal, not decoration. A flat surface (no shadow) is the right answer for most
-        in-flow content — reserve elevation for things that genuinely float above the page. Stacking
-        many shadowed surfaces flattens the hierarchy the shadow was meant to create.
-      </Note>
-
-      <SectionTitle>Dark mode</SectionTitle>
-      <Note>
-        Shadows are <strong>mode-agnostic</strong>: there is no dark-specific shadow token, and the{' '}
-        <code>.dark</code> cascade does not override <code>--shadow-*</code>. The same translucent
-        black is applied in both modes, so a shadow reads as softer against a dark surface than
-        against a light one. Toggle the Storybook theme to compare — the muted dark appearance is
-        intended, not a missing token. (Re-tuning depth per mode is a possible future refinement.)
-        The popover tier has no shadow in either mode.
-      </Note>
     </div>
   ),
 }

@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Search } from 'lucide-react'
 import { type ReactNode, useState } from 'react'
 import { Button } from '../components/lv1/Button/Button'
-import { Callout } from '../components/lv1/Callout/Callout'
 import { Checkbox } from '../components/lv1/Checkbox/Checkbox'
 import { Dialog } from '../components/lv1/Dialog/Dialog'
 import { Field } from '../components/lv1/Field/Field'
@@ -17,21 +16,13 @@ import {
 } from '../components/lv1/Select/Select'
 import { Switch } from '../components/lv1/Switch/Switch'
 import { Text } from '../components/lv1/Text/Text'
-import {
-  CodeBlock,
-  DocsTable,
-  Lead,
-  Note,
-  PageTitle,
-  SectionTitle,
-  SubsectionTitle,
-} from './docs-ui'
+import { CodeBlock, DocsTable, Lead, Note, PageTitle, SectionTitle, SiteLink } from './docs-ui'
 
 /*
- * Patterns/Accessibility — narrative + conventions doc for Schatten's a11y
- * contract (target: WCAG 2.1 AA): focus visibility, ARIA conventions, color
- * contrast, keyboard support, screen-reader support, and the automated-testing
- * setup (axe + addon-a11y).
+ * Patterns/Accessibility — live samples for checking Schatten's a11y contract
+ * (target: WCAG 2.1 AA), plus what only contributors need: the contrast
+ * exceptions the CI gate suppresses and the automated-testing setup. How to use
+ * the components accessibly is on the site (`guides/accessibility/`).
  *
  * Intentionally ships WITHOUT a `*.vrt.spec.ts` (and no __snapshots__). The
  * page is prose plus LIVE lv1 components whose own visuals are already
@@ -83,56 +74,18 @@ const Demo = ({ label, children }: { label: string; children: ReactNode }) => (
   </div>
 )
 
-/**
- * §1 — Goal level. Schatten targets WCAG 2.1 AA and ships a stable a11y
- * surface (role + accessible name + keyboard + `aria-*`) on every lv1.
- */
+/** §1 — Entry page: the site link and the contributor contracts. */
 export const Overview: Story = {
   name: 'Overview',
   render: () => (
     <Page>
       <PageTitle>Accessibility</PageTitle>
       <Lead>
-        Schatten targets <strong>WCAG 2.1 AA</strong>. Every lv1 component ships a stable
-        accessibility surface — an explicit role, a queryable accessible name, keyboard operability,
-        and <Code>aria-*</Code> state wiring — so that consuming apps can select components by{' '}
-        <Code>getByRole(role, {'{ name }'})</Code> instead of by class names or DOM structure. This
-        page is the cross-cutting reference for that contract; the per-area detail lives in the
-        sibling sections.
+        Schatten targets <strong>WCAG 2.1 AA</strong>. The pages in this section hold live samples
+        to check that contract on, the contrast exceptions the CI gate suppresses, and the
+        automated-testing setup.
       </Lead>
-
-      <SectionTitle>Principles at a glance</SectionTitle>
-      <Note>
-        Each principle below maps to its own section in this page (see the sidebar under{' '}
-        <Code>Patterns/Accessibility</Code>).
-      </Note>
-      <ul className="list-disc pl-6 text-sm text-foreground-muted flex flex-col gap-2">
-        <li>
-          <strong className="text-foreground">Focus visibility</strong> — every interactive element
-          renders a visible focus ring on keyboard focus.
-        </li>
-        <li>
-          <strong className="text-foreground">ARIA conventions</strong> — error / busy / description
-          state is expressed through standard attributes, often wired automatically by{' '}
-          <Code>Field</Code>.
-        </li>
-        <li>
-          <strong className="text-foreground">Color contrast</strong> — text and UI affordances meet
-          the AA contrast lines in both Modes.
-        </li>
-        <li>
-          <strong className="text-foreground">Keyboard</strong> — all interactive elements are
-          reachable and operable from the keyboard; compound widgets follow their ARIA pattern.
-        </li>
-        <li>
-          <strong className="text-foreground">Screen reader</strong> — decorative icons are hidden;
-          meaning is carried by text and role, never by color alone.
-        </li>
-        <li>
-          <strong className="text-foreground">Automated testing</strong> — axe runs in every VRT
-          spec and in the Storybook a11y panel.
-        </li>
-      </ul>
+      <SiteLink path="guides/accessibility/">Accessibility</SiteLink>
 
       <SectionTitle>Contributor contracts</SectionTitle>
       <Note>
@@ -141,12 +94,6 @@ export const Overview: Story = {
         satisfy), <Code>.claude/rules/field-context-guideline.md</Code> (how form state and
         descriptions are wired), and <Code>.claude/rules/state-token-guideline.md</Code> (the
         contrast-audited state tokens).
-      </Note>
-
-      <SectionTitle>Out of scope</SectionTitle>
-      <Note>
-        WCAG <strong>AAA</strong> and a dedicated high-contrast mode are future work (Phase 5).
-        Internationalization (i18n) of component copy is also out of scope for this page.
       </Note>
     </Page>
   ),
@@ -162,18 +109,10 @@ export const FocusVisibility: Story = {
     <Page>
       <PageTitle>Focus visibility</PageTitle>
       <Lead>
-        Every interactive component renders a visible focus ring when it receives{' '}
-        <strong>keyboard</strong> focus. The ring is keyed to <Code>:focus-visible</Code>, not{' '}
-        <Code>:focus</Code>, so a plain mouse click does not flash a ring — only keyboard navigation
-        (or other non-pointer focus) shows it.
-      </Lead>
-
-      <SectionTitle>Try it</SectionTitle>
-      <Note>
         Press <Code>Tab</Code> to move focus across the row below and watch the ring appear. Toggle
-        the Storybook <strong>Theme</strong> toolbar between light and dark — the ring stays visible
+        the Storybook <strong>Theme</strong> toolbar between light and dark: the ring stays visible
         in both Modes.
-      </Note>
+      </Lead>
       <Demo label="Tab through these">
         <Button>Primary</Button>
         <Button variant="secondary">Secondary</Button>
@@ -191,125 +130,22 @@ export const FocusVisibility: Story = {
           </SelectContent>
         </Select>
       </Demo>
-
-      <SectionTitle>How it is implemented</SectionTitle>
-      <Note>
-        The ring is a <Code>box-shadow</Code> authored in each component&apos;s own{' '}
-        <Code>.st-&#123;block&#125;:focus-visible</Code> rule (not a utility baked into a CVA base
-        class). It reads two semantic tokens: <Code>--color-ring</Code> (ink-black in light,
-        inverted in dark) and <Code>--color-ring-offset</Code> (the surface gap), so the indicator
-        re-colors automatically per Mode.
-      </Note>
-      <CodeBlock>{`/* Button.css */
-.st-btn:focus-visible {
-  box-shadow:
-    0 0 0 2px var(--color-ring-offset),
-    0 0 0 4px var(--color-ring);
-}`}</CodeBlock>
-      <Note>
-        Never strip this ring to fit a layout. If it clashes with a saturated surface, override the
-        ring color for contrast — do not remove the indicator.
-      </Note>
     </Page>
   ),
 }
 
-/**
- * §3 — ARIA conventions. State surfaces through standard attributes; `Field`
- * wires most of them. Note the deliberate `aria-required` gap.
- */
+/** §3 — ARIA conventions. Live controls whose attributes are read in DevTools. */
 export const AriaConventions: Story = {
   name: 'ARIA conventions',
   render: () => (
     <Page>
       <PageTitle>ARIA conventions</PageTitle>
       <Lead>
-        State is expressed through standard ARIA / HTML attributes, not bespoke classes. The same
-        attribute that drives the visual also announces the state to assistive tech, so the two can
-        never drift apart. Inside a <Code>Field</Code>, most of this wiring is automatic.
-      </Lead>
-
-      <SectionTitle>Required attributes by component</SectionTitle>
-      {/*
-       * Hand-maintained mirror of the a11y contract in
-       * `.claude/rules/component-architecture.md §8`. The implementation is the
-       * source of truth — re-verify this table whenever a component's aria-*
-       * wiring changes (this page's own issue body went stale exactly this way).
-       */}
-      <DocsTable
-        headers={['Component', 'Attribute', 'Source']}
-        rows={[
-          {
-            key: 'form-invalid',
-            cells: [
-              'Input / Textarea / Select / Checkbox / Switch / Radio',
-              <Code key="c">aria-invalid</Code>,
-              'Set from isError (or inherited from Field).',
-            ],
-          },
-          {
-            key: 'form-describedby',
-            cells: [
-              'Form inputs',
-              <Code key="c">aria-describedby</Code>,
-              'Field links its description / error ids automatically.',
-            ],
-          },
-          {
-            key: 'btn-label',
-            cells: [
-              'Button (icon-only)',
-              <Code key="c">aria-label</Code>,
-              'Author-supplied — a button with no text needs a name.',
-            ],
-          },
-          {
-            key: 'btn-busy',
-            cells: [
-              'Button (loading)',
-              <Code key="c">aria-busy</Code>,
-              'Set automatically while isLoading is true.',
-            ],
-          },
-          {
-            key: 'dialog',
-            cells: [
-              'Dialog',
-              <span key="c">
-                <Code>role=&quot;dialog&quot;</Code> · <Code>aria-modal</Code> ·{' '}
-                <Code>aria-labelledby</Code> · <Code>aria-describedby</Code>
-              </span>,
-              'Provided by Radix (title → labelledby, description → describedby).',
-            ],
-          },
-          {
-            key: 'tooltip',
-            cells: [
-              'Tooltip',
-              <Code key="c">aria-describedby</Code>,
-              'Radix links the trigger to the tooltip content.',
-            ],
-          },
-        ]}
-      />
-
-      <SectionTitle>Required: announced, not enforced</SectionTitle>
-      <Callout variant="info" title="Field propagates aria-required — announce-only">
-        <Code>Field required</Code> renders the visual marker (<Code>*</Code>) <strong>and</strong>{' '}
-        sets <Code>aria-required</Code> on the wrapped control, so assistive tech announces
-        "required". It does <strong>not</strong> enable native validation — form-submission blocking
-        still comes only from a <Code>required</Code> attribute set directly on the control (the
-        same split as <Code>isError</Code>, which sets <Code>aria-invalid</Code> without forcing
-        native <Code>:invalid</Code>).
-      </Callout>
-
-      <SectionTitle>Live wiring</SectionTitle>
-      <Note>
         Inspect the rendered DOM: the invalid input carries{' '}
         <Code>aria-invalid=&quot;true&quot;</Code> and an <Code>aria-describedby</Code> pointing at
         the error text; the icon-only button exposes its name via <Code>aria-label</Code>; the
-        loading button sets <Code>aria-busy</Code>.
-      </Note>
+        loading button sets <Code>aria-busy</Code>, and its spinner is read as &quot;Loading&quot;.
+      </Lead>
       <Demo label="aria-invalid + aria-describedby (via Field)">
         <Field label="Email" error="Enter a valid email address." className="w-72">
           <Input type="email" defaultValue="not-an-email" />
@@ -329,8 +165,8 @@ export const AriaConventions: Story = {
 }
 
 /**
- * §4 — Color contrast. The AA lines, with a pointer to the audited swatch
- * matrices in Tokens/Color and an honest note about the #344 backlog.
+ * §4 — Color contrast. The foreground tiers rendered live, and the exceptions
+ * the CI a11y gate suppresses.
  */
 export const Contrast: Story = {
   name: 'Contrast',
@@ -344,51 +180,16 @@ export const Contrast: Story = {
     <Page>
       <PageTitle>Color contrast</PageTitle>
       <Lead>
-        Color is never the only signal, and where it carries meaning it meets the WCAG AA contrast
-        lines in both Modes.
+        The swatch matrices that audit every state token, in both Modes, are in{' '}
+        <Code>Tokens/Color</Code>. The measured ratios are on the site.
       </Lead>
 
-      <SectionTitle>The lines</SectionTitle>
-      <DocsTable
-        headers={['Surface', 'Minimum ratio', 'Applies to']}
-        rows={[
-          {
-            key: 'text',
-            cells: ['Body text', '4.5 : 1', 'Normal-size foreground text on its background.'],
-          },
-          {
-            key: 'large',
-            cells: ['Large text', '3 : 1', '18pt+ (or 14pt bold) — headings and lead text.'],
-          },
-          {
-            key: 'ui',
-            cells: [
-              'UI components',
-              '3 : 1',
-              'Borders, focus rings, and other non-text affordances.',
-            ],
-          },
-        ]}
-      />
-
-      <SectionTitle>State tokens</SectionTitle>
+      <SectionTitle>Foreground tiers on a surface</SectionTitle>
       <Note>
-        The semantic state tokens (<Code>error</Code> / <Code>success</Code> / <Code>warning</Code>{' '}
-        / <Code>info</Code>) clear AA against their paired surfaces in light and dark. Non-solid
-        coloured text routes through the <Code>--color-&#123;state&#125;-emphasis</Code> rung (the
-        4→5-token shape from #344 Phase B) so it meets the 4.5 : 1 body-text line; the saturated{' '}
-        <em>solid</em> fills are the one documented exception (below). The full, mode-toggle-able
-        swatch matrices live in <Code>Tokens/Color</Code> under &quot;Filled / Subtle / Disabled vs
-        ReadOnly Treatments (a11y audit)&quot; — treat the audit, not this prose, as ground truth.
-      </Note>
-
-      <SubsectionTitle>Worked example — foreground tiers on a surface</SubsectionTitle>
-      <Note>
-        <Code>text-foreground</Code> (primary) and <Code>text-foreground-muted</Code> (secondary)
-        both clear the 4.5 : 1 body-text line in both Modes — muted was raised to AA in #344 Phase
-        A. <Code>text-foreground-subtle</Code> is the <em>tertiary</em> tier and is intentionally
-        below 4.5 : 1 at small sizes (it clears the 3 : 1 large-text line) — reach for it only on
-        large or incidental text, never body copy.
+        <Code>text-foreground</Code> and <Code>text-foreground-muted</Code> clear 4.5 : 1 on the
+        background and on a surface in both Modes. On <Code>surface-hover</Code> in dark mode, muted
+        is 3.98 : 1. <Code>text-foreground-subtle</Code> clears 3 : 1 only: large or incidental
+        text.
       </Note>
       <div className="rounded-lg border border-border bg-surface p-6 flex flex-col gap-1">
         <p className="text-foreground">
@@ -405,14 +206,13 @@ export const Contrast: Story = {
 
       <SectionTitle>Intentional AA exceptions</SectionTitle>
       <Note>
-        Four patterns are deliberately exempt from the 4.5 : 1 body-text line — three design
-        exceptions plus one portal-testing artifact. These are the <em>only</em>{' '}
-        <Code>color-contrast</Code> findings the CI a11y gate (#346) suppresses — each via a
-        documented, story-scoped <Code>disableRules([&apos;color-contrast&apos;])</Code> in the
-        component&apos;s <Code>*.vrt.spec.ts</Code> (mirrored in the story&apos;s{' '}
-        <Code>parameters.a11y</Code>). A blanket disable is never allowed; anything outside this
-        table must clear AA. See <Code>.claude/rules/state-token-guideline.md</Code> for the token
-        rationale.
+        Four patterns are exempt from the 4.5 : 1 body-text line — three design exceptions plus one
+        portal-testing artifact. These are the <em>only</em> <Code>color-contrast</Code> findings
+        the CI a11y gate (#346) suppresses — each via a documented, story-scoped{' '}
+        <Code>disableRules([&apos;color-contrast&apos;])</Code> in the component&apos;s{' '}
+        <Code>*.vrt.spec.ts</Code> (mirrored in the story&apos;s <Code>parameters.a11y</Code>). A
+        blanket disable is never allowed; anything outside this table must clear AA. See{' '}
+        <Code>.claude/rules/state-token-guideline.md</Code> for the token rationale.
       </Note>
       <DocsTable
         headers={['Exception', 'Where it appears', 'Why it is AA-exempt']}
@@ -421,8 +221,8 @@ export const Contrast: Story = {
             key: 'solid',
             cells: [
               'Solid treatments',
-              'Button primary / destructive; Badge / Callout / Toast appearance="solid"; Dialog action button',
-              'Light foreground on a saturated (or neutral-solid) fill cannot reach 4.5 : 1 — the white-on-vivid trilemma. Meaning is carried by an icon + a visible label (WCAG 1.4.1), not by colour.',
+              'Badge / Callout / Toast appearance="solid" with variant="success" or "info", in light mode',
+              'White text on these two fills is 4.26 : 1 (success) and 4.44 : 1 (info). Darkening the fill would cost its vividness. Every other solid fill clears 4.5 : 1. Use appearance="subtle" where the text has to meet AA.',
             ],
           },
           {
@@ -474,69 +274,18 @@ function KeyboardDialogDemo() {
   )
 }
 
-/**
- * §5 — Keyboard. Reachability + per-widget key maps. Compound widgets delegate
- * to Radix; the contract is "don't break it".
- */
+/** §5 — Keyboard. Widgets to operate without a mouse. */
 export const Keyboard: Story = {
   name: 'Keyboard interaction',
   render: () => (
     <Page>
       <PageTitle>Keyboard interaction</PageTitle>
       <Lead>
-        Every interactive element is reachable with <Code>Tab</Code> / <Code>Shift+Tab</Code> and
-        operable from the keyboard. Compound widgets follow their established ARIA keyboard pattern
-        — implemented by Radix, so the contract on our side is simply{' '}
-        <strong>not to break it</strong> (no swallowing <Code>onKeyDown</Code>, no stealing focus).
-      </Lead>
-
-      <SectionTitle>Key map</SectionTitle>
-      <DocsTable
-        headers={['Widget', 'Keys']}
-        rows={[
-          {
-            key: 'all',
-            cells: ['All interactive elements', <Code key="c">Tab</Code>],
-          },
-          {
-            key: 'dialog',
-            cells: [
-              'Dialog',
-              <span key="c">
-                <Code>Esc</Code> closes · <Code>Tab</Code> cycles focus within (trap)
-              </span>,
-            ],
-          },
-          {
-            key: 'tooltip',
-            cells: ['Tooltip / Popover', <Code key="c">Esc</Code>],
-          },
-          {
-            key: 'select',
-            cells: [
-              'Select / Menu',
-              <span key="c">
-                <Code>↑</Code> <Code>↓</Code> navigate · <Code>Enter</Code> confirm
-              </span>,
-            ],
-          },
-          {
-            key: 'radio',
-            cells: [
-              'Radio group',
-              <span key="c">
-                <Code>←</Code> <Code>→</Code> / <Code>↑</Code> <Code>↓</Code> move selection
-              </span>,
-            ],
-          },
-        ]}
-      />
-
-      <SectionTitle>Try it</SectionTitle>
-      <Note>
         Operate each widget below without a mouse: open the dialog and press <Code>Esc</Code>; arrow
-        through the select and the radio group.
-      </Note>
+        through the select and the radio group. Radix implements the key handling, so the contract
+        on our side is <strong>not to break it</strong> (no swallowing <Code>onKeyDown</Code>, no
+        stealing focus).
+      </Lead>
       <Demo label="Dialog — Esc to close, Tab trap">
         <KeyboardDialogDemo />
       </Demo>
@@ -564,57 +313,7 @@ export const Keyboard: Story = {
 }
 
 /**
- * §6 — Screen reader. Decorative icons are hidden; meaning rides on text + role,
- * never on color alone. Loading uses aria-busy + a polite live region.
- */
-export const ScreenReader: Story = {
-  name: 'Screen reader support',
-  render: () => (
-    <Page>
-      <PageTitle>Screen reader support</PageTitle>
-      <Lead>
-        What a sighted user reads from layout and color, a screen-reader user must get from the
-        accessibility tree. Two rules carry most of the weight: hide decorations, and never let
-        color be the only carrier of meaning.
-      </Lead>
-
-      <SectionTitle>Decorative icons are hidden</SectionTitle>
-      <Note>
-        Every purely-decorative icon (the icon inside a Button, Badge, Callout, the Checkbox mark,
-        the Switch knob, the Spinner) carries <Code>aria-hidden=&quot;true&quot;</Code>, so it is
-        not announced. Do not add a meaningless <Code>aria-label</Code> to a decorative icon — that
-        just adds noise. An icon is only named when it is itself the control (e.g. an icon-only
-        Button, or Field&apos;s info trigger with{' '}
-        <Code>aria-label=&quot;More information&quot;</Code>).
-      </Note>
-
-      <SectionTitle>Meaning is not color alone</SectionTitle>
-      <Note>
-        State surfaces pair a color shift with a non-color signal: a labeled icon and visible text
-        for sighted users, and a role + accessible name for assistive tech. In the callout below the
-        variant icon is <Code>aria-hidden</Code> — the meaning is carried by the title and body
-        text, so it survives even if the color shift is not perceived.
-      </Note>
-      <Callout variant="success" title="Saved" className="mb-4">
-        Your changes were saved. The meaning is in this text, not in the green tint.
-      </Callout>
-
-      <SectionTitle>Loading announces politely</SectionTitle>
-      <Note>
-        Asynchronous progress uses <Code>aria-busy</Code> on the control plus an{' '}
-        <Code>aria-live=&quot;polite&quot;</Code> region so the change is announced without
-        interrupting. The Button below sets <Code>aria-busy</Code> while loading and hides its
-        spinner from the a11y tree.
-      </Note>
-      <Demo label="Loading">
-        <Button isLoading>Submitting</Button>
-      </Demo>
-    </Page>
-  ),
-}
-
-/**
- * §7 — Automated testing. axe in every VRT spec (#147) + the addon-a11y panel
+ * §6 — Automated testing. axe in every VRT spec (#147) + the addon-a11y panel
  * (#148), pinned to the WCAG 2.1 A/AA tag set. The CI gate is blocking (#346).
  */
 export const AutomatedTesting: Story = {
@@ -652,8 +351,8 @@ expect(results.violations).toEqual([])`}</CodeBlock>
       </Note>
 
       <SectionTitle>Run it</SectionTitle>
-      <CodeBlock>{`pnpm test:a11y    # playwright test --grep a11y          → a11y only
-pnpm test:vrt     # playwright test --grep-invert a11y    → screenshots only`}</CodeBlock>
+      <CodeBlock>{`pnpm test:a11y    # a11y scans only, in the local browser
+pnpm test:vrt     # screenshots only, in the Playwright Docker image`}</CodeBlock>
 
       <SectionTitle>Status: blocking gate</SectionTitle>
       <Note>

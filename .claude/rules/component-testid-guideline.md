@@ -12,10 +12,11 @@ Schatten element, including ones that escape into a Portal, without Schatten
 ever choosing a testid on the consumer's behalf.
 
 > **Live examples.** The [`Patterns/Testing`](../../src/docs/Testing.stories.tsx)
-> Storybook page demonstrates every policy below as runnable demos — root
-> pass-through, the compound path (Select), the `asChild` caveat (Tooltip),
-> Portal-rendered content, the curated-props exceptions (Dialog / Toast), the
-> flat-Field form case, naming, and the no-auto-testid rule.
+> Storybook page renders the cases below as demos — root pass-through, the compound
+> path (Select), the trigger caveat (Tooltip), Portal-rendered content, the
+> curated-props exceptions (Dialog / Toast), and the flat-Field form case. How a
+> consumer writes the tests is
+> [on the site](https://yasmro.github.io/schatten-site/guides/testing/).
 
 ## Core policy: direct `...props` pass-through
 

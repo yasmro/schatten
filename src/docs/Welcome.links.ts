@@ -86,7 +86,7 @@ export const WELCOME_DEEP_LINKS: readonly WelcomeDeepLink[] = [
     section: 'patterns',
     title: 'Accessibility',
     description:
-      'Focus visibility, ARIA conventions, contrast, and keyboard support — the contract every primitive satisfies.',
+      'Live samples for focus, ARIA attributes, contrast, and keyboard support, and how CI checks them.',
   },
   {
     slug: 'patterns-composition-with-aschild',
@@ -104,7 +104,7 @@ export const WELCOME_DEEP_LINKS: readonly WelcomeDeepLink[] = [
     section: 'patterns',
     title: 'Data Table',
     description:
-      'Compose lv1 Table with a headless logic layer (TanStack Table) to add sorting, filtering, and pagination — Schatten ships the chrome, you bring the logic.',
+      'lv1 Table sorted by a headless logic layer (TanStack Table) — Schatten ships the chrome, you bring the logic.',
   },
   {
     slug: 'patterns-form-composition',
@@ -120,7 +120,7 @@ export const WELCOME_DEEP_LINKS: readonly WelcomeDeepLink[] = [
     viewMode: 'story',
     section: 'patterns',
     title: 'Form States',
-    description: 'disabled / readOnly / error across every form control, audited side by side.',
+    description: 'Form controls enabled, disabled and in error, audited side by side.',
   },
   {
     slug: 'patterns-layout',
@@ -128,7 +128,7 @@ export const WELCOME_DEEP_LINKS: readonly WelcomeDeepLink[] = [
     viewMode: 'story',
     section: 'patterns',
     title: 'Layout',
-    description: 'Flex and grid recipes for arranging primitives on the page.',
+    description: 'Flex and grid samples in plain CSS with the spacing tokens.',
   },
   {
     slug: 'patterns-testing',
@@ -136,7 +136,7 @@ export const WELCOME_DEEP_LINKS: readonly WelcomeDeepLink[] = [
     viewMode: 'story',
     section: 'patterns',
     title: 'Testing',
-    description: 'data-testid pass-through and role-first queries for consumer test suites.',
+    description: 'Where a data-testid lands on each kind of component.',
   },
 ]
 

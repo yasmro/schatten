@@ -8,7 +8,7 @@ import { Input } from '../components/lv1/Input'
 import { EmptyState } from '../components/lv2/EmptyState'
 import '../styles/backdrop.css'
 import { BACKDROP_TOKENS } from './Backdrop.tokens'
-import { CodeBlock, DocsTable, Lead, Note, PageTitle, SectionTitle } from './docs-ui'
+import { CodeBlock, DocsTable, Lead, Note, PageTitle, SectionTitle, SiteLink } from './docs-ui'
 
 const meta: Meta = {
   title: 'Tokens/Backdrop',
@@ -57,12 +57,10 @@ export const Mesh: Story = {
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Backdrop</PageTitle>
       <Lead>
-        <code>.st-backdrop</code> is a decorative background for large regions — a hero, a sign-in
-        screen, an empty area — and for docs and landing pages. It is a soft mesh gradient with a
-        fine grain over it, made with CSS only: no image file, no script, no{' '}
-        <code>backdrop-filter</code>. It is opt-in; no component uses it. It is not the dimming
-        layer behind a Dialog. Do not put it on the surface of a Card or a Popover.
+        <code>.st-backdrop</code> is a decorative background for large regions, made with CSS only.
+        It is opt-in; no component uses it. It is not the dimming layer behind a Dialog.
       </Lead>
+      <SiteLink path="foundations/backdrop/">Backdrop</SiteLink>
       <Note>
         With no Special active, the ramp is the neutral alabaster scale, so the mesh is nearly
         neutral. Pick a season in the Season toolbar to see the examples take a faint tint of its
@@ -252,9 +250,10 @@ export const TokensAndUsage: Story = {
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Backdrop tokens</PageTitle>
       <Lead>
-        The class <code>st-backdrop</code>, its modifiers <code>st-backdrop--deep</code> and{' '}
-        <code>st-backdrop--vivid</code>, and nine custom properties are the whole public surface. It
-        ships in <code>schatten.css</code> only; there is no <code>css/backdrop</code> subpath.
+        The classes <code>st-backdrop</code>, <code>st-backdrop--deep</code> and{' '}
+        <code>st-backdrop--vivid</code> and these nine custom properties are the whole public
+        surface. How it is built is in{' '}
+        <code>.claude/rules/css-api.md §Non-component blocks — st-backdrop</code>.
       </Lead>
 
       <SectionTitle>Custom properties</SectionTitle>
@@ -266,79 +265,6 @@ export const TokensAndUsage: Story = {
           cells: [<code key="n">{t.name}</code>, <code key="d">{t.default}</code>, t.note],
         }))}
       />
-
-      <SectionTitle>Use</SectionTitle>
-      <Note>HTML. A custom property can be passed inline:</Note>
-      <CodeBlock>{`<section class="st-backdrop" style="padding: 4rem 2rem">
-  <h1>Welcome</h1>
-  <p>Content paints above the mesh and the grain.</p>
-</section>
-
-<section class="st-backdrop"
-  style="--st-backdrop-accent: var(--color-vermillion)">
-  <h2>One vermillion hue</h2>
-</section>`}</CodeBlock>
-      <Note>CSS. Or set the properties in a rule of your own:</Note>
-      <CodeBlock>{`.hero {
-  --st-backdrop-accent: var(--color-vermillion);
-  --st-backdrop-accent-2: var(--color-indigo);
-  --st-backdrop-grain: 0.05;
-}`}</CodeBlock>
-
-      <SectionTitle>Where to put it</SectionTitle>
-      <Note>
-        Put <code>st-backdrop</code> on an outer element, not on a scrolling one. The grain covers
-        the visible box only, so on an element with <code>overflow: auto</code> or{' '}
-        <code>scroll</code> it scrolls away with the content.
-      </Note>
-
-      <SectionTitle>Contrast guarantee</SectionTitle>
-      <Note>
-        Text in <code>--color-foreground</code> and <code>--color-foreground-muted</code> keeps AA
-        (4.5:1) at the lightest and the darkest point, with the grain at its cap, in light and dark,
-        in every theme, when the accent is one of these:
-      </Note>
-      <ul className="text-sm text-foreground-muted leading-relaxed pl-5 list-disc">
-        <li>the default (left unset);</li>
-        <li>
-          a color whose OKLCH lightness is between ramp rungs 400 and 600: L 0.56–0.74 on the
-          seasonal ramps, L 0.48–0.71 on the default ramp, so L 0.56–0.71 holds in every theme;
-        </li>
-        <li>
-          <code>--color-vermillion</code> alone, or <code>--color-indigo</code> alone.
-        </li>
-      </ul>
-      <Note>
-        Not guaranteed: vermillion and indigo together, any other text color (for example{' '}
-        <code>--color-foreground-subtle</code>), or an overridden <code>--st-backdrop-base</code> or{' '}
-        <code>--color-surface</code>. No text contrast is guaranteed on{' '}
-        <code>st-backdrop--deep</code>: put text on an opaque panel there. The default focus ring
-        keeps 3:1 on it, but the focus ring of an invalid field does not, so put forms on a panel
-        too.
-      </Note>
-
-      <SectionTitle>What it does for you</SectionTitle>
-      <ul className="text-sm text-foreground-muted leading-relaxed pl-5 list-disc">
-        <li>
-          Sets <code>position: relative</code> and <code>isolation: isolate</code> on the element,
-          so the grain layer stays inside it. Override <code>position</code> from the{' '}
-          <code>utilities</code> layer if you need another value.
-        </li>
-        <li>
-          Follows light and dark, and the active Special, through the theme tokens; the mesh colors
-          are mixes of the accent into the base (about 10%, or 40% with{' '}
-          <code>st-backdrop--deep</code>).
-        </li>
-        <li>
-          Under <code>forced-colors</code>, <code>prefers-contrast: more</code>,{' '}
-          <code>prefers-reduced-transparency: reduce</code> and print, the gradient and the grain
-          are dropped and the region is the flat <code>--st-backdrop-base</code>.
-        </li>
-        <li>
-          When a Content Security Policy forbids <code>img-src data:</code>, the grain tile does not
-          load and only the gradient shows.
-        </li>
-      </ul>
     </div>
   ),
 }

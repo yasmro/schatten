@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/52 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">41/52 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">1/52 without API description</a><span class="filter-pill ok" aria-disabled="true">334 stories ok</span></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/54 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">43/54 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/54 without API description</a><span class="filter-pill ok" aria-disabled="true">350 stories ok</span></div>
   </div>
 </header>
 <main>
@@ -3587,6 +3587,287 @@ const IconOnly = () =&gt; (
   </div>
 </article>
 <article
+  id="components-lv1-breadcrumb"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="Breadcrumb">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Breadcrumb</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-5-components-lv1-breadcrumb-info" class="badge info as-toggle">1 info</label>
+        <label for="c-5-components-lv1-breadcrumb-stories" class="badge ok as-toggle">5 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/lv1/Breadcrumb/Breadcrumb.stories.tsx">components-lv1-breadcrumb · ./src/components/lv1/Breadcrumb/Breadcrumb.stories.tsx</div>
+    
+    <div class="hint">The trail of links from the top of a hierarchy down to the current page.
+
+Breadcrumb is a **compound primitive** over native elements (no Radix):
+`Breadcrumb` is the `&lt;nav&gt;`, {@link BreadcrumbList} the `&lt;ol&gt;`,
+{@link BreadcrumbItem} each `&lt;li&gt;`, {@link BreadcrumbLink} an ancestor&#39;s
+`&lt;a&gt;`, and {@link BreadcrumbPage} the current page. It has no `variant`,
+`appearance` or `size`.
+
+```tsx
+&lt;Breadcrumb&gt;
+  &lt;BreadcrumbList&gt;
+    &lt;BreadcrumbItem&gt;
+      &lt;BreadcrumbLink href=&quot;/&quot;&gt;Home&lt;/BreadcrumbLink&gt;
+    &lt;/BreadcrumbItem&gt;
+    &lt;BreadcrumbItem&gt;
+      &lt;BreadcrumbPage&gt;Settings&lt;/BreadcrumbPage&gt;
+    &lt;/BreadcrumbItem&gt;
+  &lt;/BreadcrumbList&gt;
+&lt;/Breadcrumb&gt;
+```
+
+**Separators are drawn by CSS** between adjacent items. Do not write them in
+the markup: they have no element and no text, so assistive technology does
+not read them.
+
+**Accessibility.** The `&lt;nav&gt;` is named `&quot;Breadcrumb&quot;` by default. Pass
+`aria-label` to name it in the page&#39;s language, or `aria-labelledby` to name
+it from visible text.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-5-components-lv1-breadcrumb-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-5-components-lv1-breadcrumb-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Breadcrumb } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">React vs Vanilla HTML</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from &#39;@yasmro/schatten&#39;;
+
+const Parity = () =&gt; (
+  &lt;div className=&quot;grid grid-cols-2 gap-12&quot;&gt;
+    &lt;div className=&quot;w-72&quot;&gt;
+      &lt;p className=&quot;text-xs mb-2 text-foreground-muted&quot;&gt;React&lt;/p&gt;
+      &lt;Breadcrumb aria-label=&quot;Breadcrumb (React)&quot;&gt;
+        &lt;BreadcrumbList&gt;
+          &lt;BreadcrumbItem&gt;
+            &lt;BreadcrumbLink href=&quot;#home&quot;&gt;Home&lt;/BreadcrumbLink&gt;
+          &lt;/BreadcrumbItem&gt;
+          &lt;BreadcrumbItem&gt;
+            &lt;BreadcrumbLink href=&quot;#projects&quot;&gt;Projects&lt;/BreadcrumbLink&gt;
+          &lt;/BreadcrumbItem&gt;
+          &lt;BreadcrumbItem&gt;
+            &lt;BreadcrumbPage&gt;Settings&lt;/BreadcrumbPage&gt;
+          &lt;/BreadcrumbItem&gt;
+        &lt;/BreadcrumbList&gt;
+      &lt;/Breadcrumb&gt;
+    &lt;/div&gt;
+    &lt;div className=&quot;w-72&quot;&gt;
+      &lt;p className=&quot;text-xs mb-2 text-foreground-muted&quot;&gt;Vanilla HTML&lt;/p&gt;
+      &lt;nav className=&quot;st-breadcrumb&quot; aria-label=&quot;Breadcrumb (vanilla)&quot;&gt;
+        &lt;ol className=&quot;st-breadcrumb__list&quot;&gt;
+          &lt;li className=&quot;st-breadcrumb__item&quot;&gt;
+            &lt;a className=&quot;st-breadcrumb__link&quot; href=&quot;#home&quot;&gt;
+              Home
+            &lt;/a&gt;
+          &lt;/li&gt;
+          &lt;li className=&quot;st-breadcrumb__item&quot;&gt;
+            &lt;a className=&quot;st-breadcrumb__link&quot; href=&quot;#projects&quot;&gt;
+              Projects
+            &lt;/a&gt;
+          &lt;/li&gt;
+          &lt;li className=&quot;st-breadcrumb__item&quot;&gt;
+            &lt;span className=&quot;st-breadcrumb__page&quot; aria-current=&quot;page&quot;&gt;
+              Settings
+            &lt;/span&gt;
+          &lt;/li&gt;
+        &lt;/ol&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from &#39;@yasmro/schatten&#39;;
+
+const Playground = () =&gt; &lt;Breadcrumb aria-label=&quot;Breadcrumb&quot;&gt;
+  &lt;BreadcrumbList&gt;
+    &lt;BreadcrumbItem&gt;
+      &lt;BreadcrumbLink href=&quot;#home&quot;&gt;Home&lt;/BreadcrumbLink&gt;
+    &lt;/BreadcrumbItem&gt;
+    &lt;BreadcrumbItem&gt;
+      &lt;BreadcrumbLink href=&quot;#projects&quot;&gt;Projects&lt;/BreadcrumbLink&gt;
+    &lt;/BreadcrumbItem&gt;
+    &lt;BreadcrumbItem&gt;
+      &lt;BreadcrumbPage&gt;Settings&lt;/BreadcrumbPage&gt;
+    &lt;/BreadcrumbItem&gt;
+  &lt;/BreadcrumbList&gt;
+&lt;/Breadcrumb&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Levels</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from &#39;@yasmro/schatten&#39;;
+
+const Levels = () =&gt; (
+  &lt;div className=&quot;flex flex-col gap-6&quot;&gt;
+    &lt;Breadcrumb aria-label=&quot;One level&quot;&gt;
+      &lt;BreadcrumbList&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbPage&gt;Home&lt;/BreadcrumbPage&gt;
+        &lt;/BreadcrumbItem&gt;
+      &lt;/BreadcrumbList&gt;
+    &lt;/Breadcrumb&gt;
+    &lt;Breadcrumb aria-label=&quot;Two levels&quot;&gt;
+      &lt;BreadcrumbList&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbLink href=&quot;#home&quot;&gt;Home&lt;/BreadcrumbLink&gt;
+        &lt;/BreadcrumbItem&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbPage&gt;Projects&lt;/BreadcrumbPage&gt;
+        &lt;/BreadcrumbItem&gt;
+      &lt;/BreadcrumbList&gt;
+    &lt;/Breadcrumb&gt;
+    &lt;Breadcrumb aria-label=&quot;Four levels&quot;&gt;
+      &lt;BreadcrumbList&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbLink href=&quot;#home&quot;&gt;Home&lt;/BreadcrumbLink&gt;
+        &lt;/BreadcrumbItem&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbLink href=&quot;#projects&quot;&gt;Projects&lt;/BreadcrumbLink&gt;
+        &lt;/BreadcrumbItem&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbLink href=&quot;#schatten&quot;&gt;Schatten&lt;/BreadcrumbLink&gt;
+        &lt;/BreadcrumbItem&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbPage&gt;Settings&lt;/BreadcrumbPage&gt;
+        &lt;/BreadcrumbItem&gt;
+      &lt;/BreadcrumbList&gt;
+    &lt;/Breadcrumb&gt;
+    &lt;Breadcrumb aria-label=&quot;Japanese&quot;&gt;
+      &lt;BreadcrumbList&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbLink href=&quot;#home&quot;&gt;ホーム&lt;/BreadcrumbLink&gt;
+        &lt;/BreadcrumbItem&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbLink href=&quot;#works&quot;&gt;作品&lt;/BreadcrumbLink&gt;
+        &lt;/BreadcrumbItem&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbPage&gt;書&lt;/BreadcrumbPage&gt;
+        &lt;/BreadcrumbItem&gt;
+      &lt;/BreadcrumbList&gt;
+    &lt;/Breadcrumb&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Wrapping</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from &#39;@yasmro/schatten&#39;;
+
+const Wrapping = () =&gt; (
+  &lt;div className=&quot;w-64&quot;&gt;
+    &lt;Breadcrumb&gt;
+      &lt;BreadcrumbList&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbLink href=&quot;#home&quot;&gt;Home&lt;/BreadcrumbLink&gt;
+        &lt;/BreadcrumbItem&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbLink href=&quot;#documentation&quot;&gt;Documentation&lt;/BreadcrumbLink&gt;
+        &lt;/BreadcrumbItem&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbLink href=&quot;#components&quot;&gt;Components&lt;/BreadcrumbLink&gt;
+        &lt;/BreadcrumbItem&gt;
+        &lt;BreadcrumbItem&gt;
+          &lt;BreadcrumbPage&gt;Accessibility considerations for navigation&lt;/BreadcrumbPage&gt;
+        &lt;/BreadcrumbItem&gt;
+      &lt;/BreadcrumbList&gt;
+    &lt;/Breadcrumb&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Current As Link</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from &#39;@yasmro/schatten&#39;;
+
+const CurrentAsLink = () =&gt; (
+  &lt;Breadcrumb&gt;
+    &lt;BreadcrumbList&gt;
+      &lt;BreadcrumbItem&gt;
+        &lt;BreadcrumbLink href=&quot;#home&quot;&gt;Home&lt;/BreadcrumbLink&gt;
+      &lt;/BreadcrumbItem&gt;
+      &lt;BreadcrumbItem&gt;
+        &lt;BreadcrumbLink href=&quot;#settings&quot; aria-current=&quot;page&quot;&gt;
+          Settings
+        &lt;/BreadcrumbLink&gt;
+      &lt;/BreadcrumbItem&gt;
+    &lt;/BreadcrumbList&gt;
+  &lt;/Breadcrumb&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-lv1-button"
   class="card 
   no-error
@@ -3601,9 +3882,9 @@ const IconOnly = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Button</h2>
       <div class="badges">
-        <label for="c-5-components-lv1-button-props" class="badge ok as-toggle">6 prop types</label>
-        <label for="c-5-components-lv1-button-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-5-components-lv1-button-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-6-components-lv1-button-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-6-components-lv1-button-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-6-components-lv1-button-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -3616,11 +3897,11 @@ const IconOnly = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-5-components-lv1-button-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-5-components-lv1-button-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-6-components-lv1-button-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-6-components-lv1-button-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-5-components-lv1-button-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-6-components-lv1-button-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4116,9 +4397,9 @@ const InvertedOnSaturatedSurfaces = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Callout</h2>
       <div class="badges">
-        <label for="c-6-components-lv1-callout-props" class="badge ok as-toggle">6 prop types</label>
-        <label for="c-6-components-lv1-callout-info" class="badge info as-toggle">1 info</label>
-        <label for="c-6-components-lv1-callout-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-7-components-lv1-callout-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-7-components-lv1-callout-info" class="badge info as-toggle">1 info</label>
+        <label for="c-7-components-lv1-callout-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -4161,11 +4442,11 @@ with its content is usually not read out.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-6-components-lv1-callout-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-6-components-lv1-callout-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-7-components-lv1-callout-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-7-components-lv1-callout-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-6-components-lv1-callout-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-7-components-lv1-callout-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4605,9 +4886,9 @@ const LongContent = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Card</h2>
       <div class="badges">
-        <label for="c-7-components-lv1-card-props" class="badge ok as-toggle">1 prop type</label>
-        <label for="c-7-components-lv1-card-info" class="badge info as-toggle">1 info</label>
-        <label for="c-7-components-lv1-card-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-8-components-lv1-card-props" class="badge ok as-toggle">1 prop type</label>
+        <label for="c-8-components-lv1-card-info" class="badge info as-toggle">1 info</label>
+        <label for="c-8-components-lv1-card-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -4656,11 +4937,11 @@ To apply the surface styling to your own semantic element instead, use
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-7-components-lv1-card-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-7-components-lv1-card-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-8-components-lv1-card-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-8-components-lv1-card-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-7-components-lv1-card-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-8-components-lv1-card-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -4919,9 +5200,9 @@ const OnSurface = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Checkbox</h2>
       <div class="badges">
-        <label for="c-8-components-lv1-checkbox-props" class="badge ok as-toggle">8 prop types</label>
-        <label for="c-8-components-lv1-checkbox-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-8-components-lv1-checkbox-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-9-components-lv1-checkbox-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-9-components-lv1-checkbox-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-9-components-lv1-checkbox-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -4934,11 +5215,11 @@ const OnSurface = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-8-components-lv1-checkbox-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-8-components-lv1-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-9-components-lv1-checkbox-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-9-components-lv1-checkbox-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-8-components-lv1-checkbox-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-9-components-lv1-checkbox-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -5276,9 +5557,9 @@ const DisabledWithError = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Color</h2>
       <div class="badges">
-        <label for="c-9-tokens-color-err" class="badge err as-toggle">API error</label>
-        <label for="c-9-tokens-color-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-9-tokens-color-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-10-tokens-color-err" class="badge err as-toggle">API error</label>
+        <label for="c-10-tokens-color-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-10-tokens-color-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -5290,9 +5571,9 @@ const DisabledWithError = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-9-tokens-color-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-9-tokens-color-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-9-tokens-color-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-10-tokens-color-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-10-tokens-color-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-10-tokens-color-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -6825,9 +7106,9 @@ export const Colors: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ComboboxTrigger</h2>
       <div class="badges">
-        <label for="c-10-components-lv1-combobox-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-10-components-lv1-combobox-info" class="badge info as-toggle">1 info</label>
-        <label for="c-10-components-lv1-combobox-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-11-components-lv1-combobox-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-11-components-lv1-combobox-info" class="badge info as-toggle">1 info</label>
+        <label for="c-11-components-lv1-combobox-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -6840,11 +7121,11 @@ export const Colors: Story = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-10-components-lv1-combobox-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-10-components-lv1-combobox-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-11-components-lv1-combobox-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-11-components-lv1-combobox-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-10-components-lv1-combobox-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-11-components-lv1-combobox-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -7152,9 +7433,9 @@ only for the interaction spec.</div>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> CompositionwithasChild</h2>
       <div class="badges">
-        <label for="c-11-patterns-composition-with-aschild-err" class="badge err as-toggle">API error</label>
-        <label for="c-11-patterns-composition-with-aschild-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-patterns-composition-with-aschild-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-12-patterns-composition-with-aschild-err" class="badge err as-toggle">API error</label>
+        <label for="c-12-patterns-composition-with-aschild-info" class="badge info as-toggle">1 info</label>
+        <label for="c-12-patterns-composition-with-aschild-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -7166,9 +7447,9 @@ only for the interaction spec.</div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-11-patterns-composition-with-aschild-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-11-patterns-composition-with-aschild-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-11-patterns-composition-with-aschild-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-12-patterns-composition-with-aschild-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-12-patterns-composition-with-aschild-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-12-patterns-composition-with-aschild-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -7724,9 +8005,9 @@ Text styling on an arbitrary element. `Text` does **not** expose
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DataTable</h2>
       <div class="badges">
-        <label for="c-12-patterns-data-table-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-13-patterns-data-table-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-12-patterns-data-table-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-13-patterns-data-table-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -7780,10 +8061,10 @@ interactive on its own — if you make rows clickable, put a real control
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-12-patterns-data-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-13-patterns-data-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-12-patterns-data-table-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-13-patterns-data-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -8226,11 +8507,11 @@ Schatten&#39;s.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DateCalendar as ComponentType&lt;CalendarArgs&gt;</h2>
       <div class="badges">
-        <label for="c-13-components-lv1-datecalendar-props" class="badge ok as-toggle">18 prop types</label>
+        <label for="c-14-components-lv1-datecalendar-props" class="badge ok as-toggle">18 prop types</label>
         
-        <label for="c-13-components-lv1-datecalendar-stories" class="badge ok as-toggle">13 stories</label>
+        <label for="c-14-components-lv1-datecalendar-stories" class="badge ok as-toggle">13 stories</label>
         
-        <label for="c-13-components-lv1-datecalendar-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
+        <label for="c-14-components-lv1-datecalendar-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
     </div>
     <div class="meta" title="./src/components/lv1/DateCalendar/DateCalendar.stories.tsx">components-lv1-datecalendar · ./src/components/lv1/DateCalendar/DateCalendar.stories.tsx</div>
@@ -8244,10 +8525,10 @@ a time zone can never shift a date by one day.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-13-components-lv1-datecalendar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-14-components-lv1-datecalendar-stories" class="tg tg-stories" type="checkbox" hidden />
   
-  <input id="c-13-components-lv1-datecalendar-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
-  <input id="c-13-components-lv1-datecalendar-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-14-components-lv1-datecalendar-subcomponents" class="tg tg-subcomponents" type="checkbox" hidden />
+  <input id="c-14-components-lv1-datecalendar-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -8736,9 +9017,9 @@ weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 0</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DatePicker</h2>
       <div class="badges">
-        <label for="c-14-components-lv2-datepicker-props" class="badge ok as-toggle">19 prop types</label>
+        <label for="c-15-components-lv2-datepicker-props" class="badge ok as-toggle">19 prop types</label>
         
-        <label for="c-14-components-lv2-datepicker-stories" class="badge ok as-toggle">14 stories</label>
+        <label for="c-15-components-lv2-datepicker-stories" class="badge ok as-toggle">14 stories</label>
         
         
       </div>
@@ -8772,10 +9053,10 @@ lv2 — React only. Without React, use `&lt;input type=&quot;date&quot;&gt;`, or
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-14-components-lv2-datepicker-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-15-components-lv2-datepicker-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-14-components-lv2-datepicker-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-15-components-lv2-datepicker-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -9270,9 +9551,9 @@ weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 0</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Dialog</h2>
       <div class="badges">
-        <label for="c-15-components-lv1-dialog-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-16-components-lv1-dialog-props" class="badge ok as-toggle">9 prop types</label>
         
-        <label for="c-15-components-lv1-dialog-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-16-components-lv1-dialog-stories" class="badge ok as-toggle">11 stories</label>
         
         
       </div>
@@ -9330,10 +9611,10 @@ Layout:
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-15-components-lv1-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-16-components-lv1-dialog-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-15-components-lv1-dialog-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-16-components-lv1-dialog-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -9799,9 +10080,9 @@ title: string</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DropdownMenuItem</h2>
       <div class="badges">
-        <label for="c-16-components-lv1-dropdownmenu-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-16-components-lv1-dropdownmenu-info" class="badge info as-toggle">1 info</label>
-        <label for="c-16-components-lv1-dropdownmenu-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-17-components-lv1-dropdownmenu-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-17-components-lv1-dropdownmenu-info" class="badge info as-toggle">1 info</label>
+        <label for="c-17-components-lv1-dropdownmenu-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -9814,11 +10095,11 @@ title: string</code></pre>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-16-components-lv1-dropdownmenu-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-16-components-lv1-dropdownmenu-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-17-components-lv1-dropdownmenu-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-17-components-lv1-dropdownmenu-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-16-components-lv1-dropdownmenu-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-17-components-lv1-dropdownmenu-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10101,9 +10382,9 @@ which `defaultOpen` does not reliably reproduce in a static frame).</div>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Elevation</h2>
       <div class="badges">
-        <label for="c-17-tokens-elevation-err" class="badge err as-toggle">API error</label>
-        <label for="c-17-tokens-elevation-info" class="badge info as-toggle">1 info</label>
-        <label for="c-17-tokens-elevation-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-18-tokens-elevation-err" class="badge err as-toggle">API error</label>
+        <label for="c-18-tokens-elevation-info" class="badge info as-toggle">1 info</label>
+        <label for="c-18-tokens-elevation-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -10115,9 +10396,9 @@ which `defaultOpen` does not reliably reproduce in a static frame).</div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-17-tokens-elevation-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-17-tokens-elevation-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-17-tokens-elevation-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-18-tokens-elevation-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-18-tokens-elevation-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-18-tokens-elevation-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -10555,9 +10836,9 @@ export const UsageGuide: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> EmptyState</h2>
       <div class="badges">
-        <label for="c-18-components-lv2-emptystate-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-19-components-lv2-emptystate-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-18-components-lv2-emptystate-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-19-components-lv2-emptystate-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -10582,10 +10863,10 @@ lv2 — React only. Without React, compose the `.st-icon` / `.st-text` /
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-18-components-lv2-emptystate-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-19-components-lv2-emptystate-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-18-components-lv2-emptystate-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-19-components-lv2-emptystate-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -10782,9 +11063,9 @@ description stays at a readable line length.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Field</h2>
       <div class="badges">
-        <label for="c-19-components-lv1-field-props" class="badge ok as-toggle">14 prop types</label>
-        <label for="c-19-components-lv1-field-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-19-components-lv1-field-stories" class="badge ok as-toggle">16 stories</label>
+        <label for="c-20-components-lv1-field-props" class="badge ok as-toggle">14 prop types</label>
+        <label for="c-20-components-lv1-field-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-20-components-lv1-field-stories" class="badge ok as-toggle">16 stories</label>
         
         
       </div>
@@ -10797,11 +11078,11 @@ description stays at a readable line length.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-19-components-lv1-field-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-19-components-lv1-field-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-20-components-lv1-field-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-20-components-lv1-field-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-19-components-lv1-field-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-20-components-lv1-field-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -11644,9 +11925,9 @@ const RequiredAndOptionalBadges = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> FieldSet</h2>
       <div class="badges">
-        <label for="c-20-components-lv1-fieldset-props" class="badge ok as-toggle">9 prop types</label>
-        <label for="c-20-components-lv1-fieldset-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-20-components-lv1-fieldset-stories" class="badge ok as-toggle">13 stories</label>
+        <label for="c-21-components-lv1-fieldset-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-21-components-lv1-fieldset-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-21-components-lv1-fieldset-stories" class="badge ok as-toggle">13 stories</label>
         
         
       </div>
@@ -11659,11 +11940,11 @@ const RequiredAndOptionalBadges = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-20-components-lv1-fieldset-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-20-components-lv1-fieldset-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-21-components-lv1-fieldset-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-21-components-lv1-fieldset-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-20-components-lv1-fieldset-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-21-components-lv1-fieldset-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -12443,9 +12724,9 @@ const FlexPropsPatterns = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> FormComposition</h2>
       <div class="badges">
-        <label for="c-21-patterns-form-composition-err" class="badge err as-toggle">API error</label>
-        <label for="c-21-patterns-form-composition-info" class="badge info as-toggle">1 info</label>
-        <label for="c-21-patterns-form-composition-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-22-patterns-form-composition-err" class="badge err as-toggle">API error</label>
+        <label for="c-22-patterns-form-composition-info" class="badge info as-toggle">1 info</label>
+        <label for="c-22-patterns-form-composition-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -12457,9 +12738,9 @@ const FlexPropsPatterns = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-21-patterns-form-composition-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-21-patterns-form-composition-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-21-patterns-form-composition-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-22-patterns-form-composition-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-22-patterns-form-composition-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-22-patterns-form-composition-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -13046,9 +13327,9 @@ function SignUpForm() {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> FormStates</h2>
       <div class="badges">
-        <label for="c-22-patterns-form-states-err" class="badge err as-toggle">API error</label>
-        <label for="c-22-patterns-form-states-info" class="badge info as-toggle">1 info</label>
-        <label for="c-22-patterns-form-states-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-23-patterns-form-states-err" class="badge err as-toggle">API error</label>
+        <label for="c-23-patterns-form-states-info" class="badge info as-toggle">1 info</label>
+        <label for="c-23-patterns-form-states-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -13060,9 +13341,9 @@ function SignUpForm() {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-22-patterns-form-states-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-22-patterns-form-states-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-22-patterns-form-states-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-23-patterns-form-states-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-23-patterns-form-states-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-23-patterns-form-states-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -13366,9 +13647,9 @@ export const Audit: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Icon</h2>
       <div class="badges">
-        <label for="c-23-components-lv1-icon-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-23-components-lv1-icon-info" class="badge info as-toggle">1 info</label>
-        <label for="c-23-components-lv1-icon-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-24-components-lv1-icon-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-24-components-lv1-icon-info" class="badge info as-toggle">1 info</label>
+        <label for="c-24-components-lv1-icon-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -13393,11 +13674,11 @@ needed):
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-23-components-lv1-icon-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-23-components-lv1-icon-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-24-components-lv1-icon-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-24-components-lv1-icon-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-23-components-lv1-icon-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-24-components-lv1-icon-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -13638,9 +13919,9 @@ const Gallery = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Iconography</h2>
       <div class="badges">
-        <label for="c-24-tokens-iconography-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-25-tokens-iconography-props" class="badge ok as-toggle">4 prop types</label>
         
-        <label for="c-24-tokens-iconography-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-25-tokens-iconography-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -13666,10 +13947,10 @@ needed):
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-24-tokens-iconography-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-25-tokens-iconography-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-24-tokens-iconography-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-25-tokens-iconography-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14025,9 +14306,9 @@ import { Search } from &#39;lucide-react&#39;
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Input</h2>
       <div class="badges">
-        <label for="c-25-components-lv1-input-props" class="badge ok as-toggle">6 prop types</label>
-        <label for="c-25-components-lv1-input-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-25-components-lv1-input-stories" class="badge ok as-toggle">13 stories</label>
+        <label for="c-26-components-lv1-input-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-26-components-lv1-input-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-26-components-lv1-input-stories" class="badge ok as-toggle">13 stories</label>
         
         
       </div>
@@ -14040,11 +14321,11 @@ import { Search } from &#39;lucide-react&#39;
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-25-components-lv1-input-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-25-components-lv1-input-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-26-components-lv1-input-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-26-components-lv1-input-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-25-components-lv1-input-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-26-components-lv1-input-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -14413,9 +14694,9 @@ const ReadOnlyWithError = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Layout</h2>
       <div class="badges">
-        <label for="c-26-patterns-layout-err" class="badge err as-toggle">API error</label>
-        <label for="c-26-patterns-layout-info" class="badge info as-toggle">1 info</label>
-        <label for="c-26-patterns-layout-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-27-patterns-layout-err" class="badge err as-toggle">API error</label>
+        <label for="c-27-patterns-layout-info" class="badge info as-toggle">1 info</label>
+        <label for="c-27-patterns-layout-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -14427,9 +14708,9 @@ const ReadOnlyWithError = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-26-patterns-layout-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-26-patterns-layout-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-26-patterns-layout-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-27-patterns-layout-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-27-patterns-layout-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-27-patterns-layout-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -14922,9 +15203,9 @@ export const Responsive: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Motion</h2>
       <div class="badges">
-        <label for="c-27-tokens-motion-err" class="badge err as-toggle">API error</label>
-        <label for="c-27-tokens-motion-info" class="badge info as-toggle">1 info</label>
-        <label for="c-27-tokens-motion-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-28-tokens-motion-err" class="badge err as-toggle">API error</label>
+        <label for="c-28-tokens-motion-info" class="badge info as-toggle">1 info</label>
+        <label for="c-28-tokens-motion-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -14936,9 +15217,9 @@ export const Responsive: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-27-tokens-motion-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-27-tokens-motion-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-27-tokens-motion-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-28-tokens-motion-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-28-tokens-motion-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-28-tokens-motion-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -15591,9 +15872,9 @@ export const UsageGuide: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Overview</h2>
       <div class="badges">
-        <label for="c-28-css-api-overview-err" class="badge err as-toggle">API error</label>
-        <label for="c-28-css-api-overview-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-28-css-api-overview-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-29-css-api-overview-err" class="badge err as-toggle">API error</label>
+        <label for="c-29-css-api-overview-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-29-css-api-overview-stories" class="badge ok as-toggle">2 stories</label>
         
         
       </div>
@@ -15605,9 +15886,9 @@ export const UsageGuide: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-28-css-api-overview-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-28-css-api-overview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-28-css-api-overview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-29-css-api-overview-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-29-css-api-overview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-29-css-api-overview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -15755,7 +16036,7 @@ export const ParityComparison: Story = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Reference (all 28 lv1 components)</span>
+                <span class="ex-name">Reference (all 30 lv1 components)</span>
                 <span class="badge ok">story ok</span>
               </div>
               
@@ -17639,6 +17920,52 @@ const Reference = () =&gt; (
       &lt;/Section&gt;
 
       &lt;Section
+        id=&quot;breadcrumb&quot;
+        title=&quot;Breadcrumb — .st-breadcrumb__*&quot;
+        intro=&quot;The trail of links down to the current page. No JS. The separator is drawn by CSS on every .st-breadcrumb__item after the first, so do not write one in the markup.&quot;
+        attributes={[
+          {
+            name: &#39;&lt;nav aria-label=&quot;…&quot;&gt;&#39;,
+            meaning: &#39;The navigation landmark and its accessible name&#39;,
+            required: &#39;always (vanilla)&#39;,
+          },
+          {
+            name: &#39;aria-current=&quot;page&quot;&#39;,
+            meaning:
+              &#39;Marks the current page. On a .st-breadcrumb__link it also applies the current-page look&#39;,
+            required: &#39;on the current page&#39;,
+          },
+        ]}
+      &gt;
+        &lt;nav className=&quot;st-breadcrumb&quot; aria-label=&quot;Breadcrumb&quot;&gt;
+          &lt;ol className=&quot;st-breadcrumb__list&quot;&gt;
+            &lt;li className=&quot;st-breadcrumb__item&quot;&gt;
+              &lt;a className=&quot;st-breadcrumb__link&quot; href=&quot;#breadcrumb&quot;&gt;
+                Home
+              &lt;/a&gt;
+            &lt;/li&gt;
+            &lt;li className=&quot;st-breadcrumb__item&quot;&gt;
+              &lt;a className=&quot;st-breadcrumb__link&quot; href=&quot;#breadcrumb&quot;&gt;
+                Projects
+              &lt;/a&gt;
+            &lt;/li&gt;
+            &lt;li className=&quot;st-breadcrumb__item&quot;&gt;
+              &lt;span className=&quot;st-breadcrumb__page&quot; aria-current=&quot;page&quot;&gt;
+                Settings
+              &lt;/span&gt;
+            &lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/nav&gt;
+        &lt;CodeBlock&gt;{`&lt;nav class=&quot;st-breadcrumb&quot; aria-label=&quot;Breadcrumb&quot;&gt;
+  &lt;ol class=&quot;st-breadcrumb__list&quot;&gt;
+    &lt;li class=&quot;st-breadcrumb__item&quot;&gt;&lt;a class=&quot;st-breadcrumb__link&quot; href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;st-breadcrumb__item&quot;&gt;&lt;a class=&quot;st-breadcrumb__link&quot; href=&quot;/projects&quot;&gt;Projects&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;st-breadcrumb__item&quot;&gt;&lt;span class=&quot;st-breadcrumb__page&quot; aria-current=&quot;page&quot;&gt;Settings&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;`}&lt;/CodeBlock&gt;
+      &lt;/Section&gt;
+
+      &lt;Section
         id=&quot;accordion&quot;
         title=&quot;Accordion — .st-accordion__*&quot;
         intro=&quot;Stacked sections, each opened by a heading button (interactive; Radix-driven). The markup below is the static shape — opening, closing, arrow-key focus movement and the height animation need JS. The open item, trigger and panel carry [data-state=&#39;open&#39;]; a disabled trigger is a native :disabled button. The panel&#39;s height animation reads Radix&#39;s --radix-accordion-content-height, so leave data-state off the panel in static markup.&quot;
@@ -17744,6 +18071,66 @@ const Reference = () =&gt; (
 
 &lt;!-- Sub-elements: __item / __header / __trigger / __chevron / __content / __content-inner --&gt;
 &lt;!-- Note: opening, closing and the height animation need JS (Radix). --&gt;`}&lt;/CodeBlock&gt;
+      &lt;/Section&gt;
+
+      &lt;Section
+        id=&quot;sidebar&quot;
+        title=&quot;Sidebar — .st-sidebar&quot;
+        intro=&quot;A list of links for moving between pages, optionally split into labelled groups. No modifiers and no JS. The current page is a state attribute, not a class: put aria-current=&amp;quot;page&amp;quot; on the link. Name the nav with aria-label, and name each list with aria-labelledby pointing at its __group-label. .st-sidebar__link can go on a router&#39;s link element. A count or a dot goes in a __trailing span, the last child of the link, and sits on the right. A __dot has no text, so give it role=&amp;quot;img&amp;quot; and an aria-label that says what it means.&quot;
+      &gt;
+        &lt;div className=&quot;cssapi-doc__row&quot;&gt;
+          &lt;nav className=&quot;st-sidebar&quot; aria-label=&quot;Account&quot; style={{ width: &#39;14rem&#39; }}&gt;
+            &lt;div className=&quot;st-sidebar__group&quot;&gt;
+              &lt;div className=&quot;st-sidebar__group-label&quot; id=&quot;cssapi-doc-sidebar-label&quot;&gt;
+                Settings
+              &lt;/div&gt;
+              &lt;ul className=&quot;st-sidebar__list&quot; aria-labelledby=&quot;cssapi-doc-sidebar-label&quot;&gt;
+                &lt;li className=&quot;st-sidebar__item&quot;&gt;
+                  &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot; aria-current=&quot;page&quot;&gt;
+                    Profile
+                  &lt;/a&gt;
+                &lt;/li&gt;
+                &lt;li className=&quot;st-sidebar__item&quot;&gt;
+                  &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot;&gt;
+                    Billing &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+                  &lt;/a&gt;
+                &lt;/li&gt;
+                &lt;li className=&quot;st-sidebar__item&quot;&gt;
+                  &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot;&gt;
+                    Inbox{&#39; &#39;}
+                    &lt;span className=&quot;st-sidebar__trailing&quot;&gt;
+                      &lt;span className=&quot;st-sidebar__dot&quot; role=&quot;img&quot; aria-label=&quot;Unread messages&quot; /&gt;
+                    &lt;/span&gt;
+                  &lt;/a&gt;
+                &lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+        &lt;CodeBlock&gt;{`&lt;nav class=&quot;st-sidebar&quot; aria-label=&quot;Account&quot;&gt;
+  &lt;div class=&quot;st-sidebar__group&quot;&gt;
+    &lt;div class=&quot;st-sidebar__group-label&quot; id=&quot;settings-label&quot;&gt;Settings&lt;/div&gt;
+    &lt;ul class=&quot;st-sidebar__list&quot; aria-labelledby=&quot;settings-label&quot;&gt;
+      &lt;li class=&quot;st-sidebar__item&quot;&gt;
+        &lt;a class=&quot;st-sidebar__link&quot; href=&quot;/profile&quot; aria-current=&quot;page&quot;&gt;Profile&lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;st-sidebar__item&quot;&gt;
+        &lt;a class=&quot;st-sidebar__link&quot; href=&quot;/billing&quot;&gt;
+          Billing
+          &lt;span class=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;st-sidebar__item&quot;&gt;
+        &lt;a class=&quot;st-sidebar__link&quot; href=&quot;/inbox&quot;&gt;
+          Inbox
+          &lt;span class=&quot;st-sidebar__trailing&quot;&gt;
+            &lt;span class=&quot;st-sidebar__dot&quot; role=&quot;img&quot; aria-label=&quot;Unread messages&quot;&gt;&lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;`}&lt;/CodeBlock&gt;
       &lt;/Section&gt;
 
       &lt;Section
@@ -17966,9 +18353,9 @@ const ParityComparison = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PopoverContent</h2>
       <div class="badges">
-        <label for="c-29-components-lv1-popover-props" class="badge ok as-toggle">7 prop types</label>
-        <label for="c-29-components-lv1-popover-info" class="badge info as-toggle">1 info</label>
-        <label for="c-29-components-lv1-popover-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-30-components-lv1-popover-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-30-components-lv1-popover-info" class="badge info as-toggle">1 info</label>
+        <label for="c-30-components-lv1-popover-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -17981,11 +18368,11 @@ const ParityComparison = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-29-components-lv1-popover-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-29-components-lv1-popover-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-30-components-lv1-popover-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-30-components-lv1-popover-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-29-components-lv1-popover-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-30-components-lv1-popover-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18261,9 +18648,9 @@ roster); the anchor wiring is pinned by the unit test.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Radio</h2>
       <div class="badges">
-        <label for="c-30-components-lv1-radio-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-30-components-lv1-radio-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-30-components-lv1-radio-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-31-components-lv1-radio-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-31-components-lv1-radio-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-31-components-lv1-radio-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -18276,11 +18663,11 @@ roster); the anchor wiring is pinned by the unit test.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-30-components-lv1-radio-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-30-components-lv1-radio-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-31-components-lv1-radio-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-31-components-lv1-radio-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-30-components-lv1-radio-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-31-components-lv1-radio-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18659,9 +19046,9 @@ const DisabledWithError = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Radius</h2>
       <div class="badges">
-        <label for="c-31-tokens-radius-err" class="badge err as-toggle">API error</label>
-        <label for="c-31-tokens-radius-info" class="badge info as-toggle">1 info</label>
-        <label for="c-31-tokens-radius-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-32-tokens-radius-err" class="badge err as-toggle">API error</label>
+        <label for="c-32-tokens-radius-info" class="badge info as-toggle">1 info</label>
+        <label for="c-32-tokens-radius-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -18673,9 +19060,9 @@ const DisabledWithError = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-31-tokens-radius-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-31-tokens-radius-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-31-tokens-radius-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-32-tokens-radius-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-32-tokens-radius-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-32-tokens-radius-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -19094,9 +19481,9 @@ export const RadiusUsage: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> SeasonalShowcase</h2>
       <div class="badges">
-        <label for="c-32-theming-seasonal-showcase-err" class="badge err as-toggle">API error</label>
-        <label for="c-32-theming-seasonal-showcase-info" class="badge info as-toggle">1 info</label>
-        <label for="c-32-theming-seasonal-showcase-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-33-theming-seasonal-showcase-err" class="badge err as-toggle">API error</label>
+        <label for="c-33-theming-seasonal-showcase-info" class="badge info as-toggle">1 info</label>
+        <label for="c-33-theming-seasonal-showcase-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -19108,9 +19495,9 @@ export const RadiusUsage: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-32-theming-seasonal-showcase-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-32-theming-seasonal-showcase-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-32-theming-seasonal-showcase-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-33-theming-seasonal-showcase-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-33-theming-seasonal-showcase-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-33-theming-seasonal-showcase-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -19257,8 +19644,8 @@ type Story = StoryObj
 
 /**
  * One card per season: the 11-rung ramp plus every solid surface, in both
- * Modes. All eight seasons land in a single screen, so this story doubles
- * as the one-snapshot VRT pin for &quot;every season re-tints solid&quot;.
+ * Modes. This story doubles as the VRT pin for &quot;every season re-tints solid&quot;:
+ * the spec shoots each season × Mode cell separately (16 snapshots).
  */
 export const EightSeasons: Story = {
   name: &#39;Eight Seasons&#39;,
@@ -19690,8 +20077,8 @@ applySeasonTheme()
               </div>
               
               <div class="hint">One card per season: the 11-rung ramp plus every solid surface, in both
-Modes. All eight seasons land in a single screen, so this story doubles
-as the one-snapshot VRT pin for &quot;every season re-tints solid&quot;.</div>
+Modes. This story doubles as the VRT pin for &quot;every season re-tints solid&quot;:
+the spec shoots each season × Mode cell separately (16 snapshots).</div>
               <pre><code>const EightSeasons = () =&gt; (
   &lt;div className=&quot;p-6&quot;&gt;
     &lt;ScopedStyles /&gt;
@@ -19900,9 +20287,9 @@ applySeasonTheme()
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SelectTrigger</h2>
       <div class="badges">
-        <label for="c-33-components-lv1-select-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-33-components-lv1-select-info" class="badge info as-toggle">1 info</label>
-        <label for="c-33-components-lv1-select-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-34-components-lv1-select-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-34-components-lv1-select-info" class="badge info as-toggle">1 info</label>
+        <label for="c-34-components-lv1-select-stories" class="badge ok as-toggle">11 stories</label>
         
         
       </div>
@@ -19915,11 +20302,11 @@ applySeasonTheme()
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-33-components-lv1-select-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-33-components-lv1-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-34-components-lv1-select-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-34-components-lv1-select-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-33-components-lv1-select-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-34-components-lv1-select-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20341,9 +20728,9 @@ roster: the page is only for the interaction spec.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Separator</h2>
       <div class="badges">
-        <label for="c-34-components-lv1-separator-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-34-components-lv1-separator-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-34-components-lv1-separator-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-35-components-lv1-separator-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-35-components-lv1-separator-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-35-components-lv1-separator-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -20356,11 +20743,11 @@ roster: the page is only for the interaction spec.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-34-components-lv1-separator-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-34-components-lv1-separator-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-35-components-lv1-separator-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-35-components-lv1-separator-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-34-components-lv1-separator-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-35-components-lv1-separator-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20535,6 +20922,479 @@ const Vertical = () =&gt; (
   </div>
 </article>
 <article
+  id="components-lv1-sidebar"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  missing-api
+  no-doc-error"
+  role="listitem"
+  aria-label="Sidebar">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Sidebar</h2>
+      <div class="badges">
+        <span class="badge">no API description</span>
+        <label for="c-36-components-lv1-sidebar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-36-components-lv1-sidebar-stories" class="badge ok as-toggle">10 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/lv1/Sidebar/Sidebar.stories.tsx">components-lv1-sidebar · ./src/components/lv1/Sidebar/Sidebar.stories.tsx</div>
+    
+    <div class="hint">A vertical list of links for moving between pages, with an optional split
+into labelled groups.
+
+Sidebar is a **compound primitive** (no Radix) that mirrors the native
+structure: {@link Sidebar} is the `&lt;nav&gt;`, {@link SidebarGroup} is one
+`&lt;ul&gt;` with its label, {@link SidebarItem} is an `&lt;li&gt;`, and
+{@link SidebarLink} is the `&lt;a&gt;`.
+
+```tsx
+&lt;Sidebar aria-label=&quot;Docs&quot;&gt;
+  &lt;SidebarGroup label=&quot;Settings&quot;&gt;
+    &lt;SidebarItem&gt;
+      &lt;SidebarLink href=&quot;/profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
+    &lt;/SidebarItem&gt;
+    &lt;SidebarItem&gt;
+      &lt;SidebarLink href=&quot;/billing&quot; label=&quot;Billing&quot; /&gt;
+    &lt;/SidebarItem&gt;
+  &lt;/SidebarGroup&gt;
+&lt;/Sidebar&gt;
+```
+
+**Accessibility.** The root is a `navigation` landmark. Name it with
+`aria-label` or `aria-labelledby` — Sidebar embeds no wording, and a page
+usually has more than one `&lt;nav&gt;`. Mark the link to the current page with
+`aria-current=&quot;page&quot;`; the same attribute draws the current-page style.
+
+**Layout is the consumer&#39;s.** Sidebar sets no width, height or position.
+Place it in your own column (or drawer) and size that.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-36-components-lv1-sidebar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-36-components-lv1-sidebar-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Sidebar } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">React vs Vanilla HTML</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
+
+const Parity = () =&gt; (
+  &lt;div className=&quot;grid grid-cols-2 gap-12&quot;&gt;
+    &lt;div&gt;
+      &lt;p className=&quot;mb-2 text-xs text-foreground-muted&quot;&gt;React&lt;/p&gt;
+      &lt;Sidebar aria-label=&quot;React sample&quot; className=&quot;w-56&quot;&gt;
+        &lt;SidebarGroup label=&quot;Settings&quot;&gt;
+          &lt;SidebarItem&gt;
+            &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
+          &lt;/SidebarItem&gt;
+          &lt;SidebarItem&gt;
+            &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; notificationCount={12} /&gt;
+          &lt;/SidebarItem&gt;
+        &lt;/SidebarGroup&gt;
+        &lt;SidebarGroup&gt;
+          &lt;SidebarItem&gt;
+            &lt;SidebarLink href=&quot;#help&quot; label=&quot;Help&quot; hasDot dotLabel=&quot;New articles&quot; /&gt;
+          &lt;/SidebarItem&gt;
+        &lt;/SidebarGroup&gt;
+      &lt;/Sidebar&gt;
+    &lt;/div&gt;
+    &lt;div&gt;
+      &lt;p className=&quot;mb-2 text-xs text-foreground-muted&quot;&gt;Vanilla HTML&lt;/p&gt;
+      &lt;nav aria-label=&quot;Vanilla sample&quot; className=&quot;st-sidebar w-56&quot;&gt;
+        &lt;div className=&quot;st-sidebar__group&quot;&gt;
+          &lt;div className=&quot;st-sidebar__group-label&quot; id=&quot;sidebar-parity-settings&quot;&gt;
+            Settings
+          &lt;/div&gt;
+          &lt;ul className=&quot;st-sidebar__list&quot; aria-labelledby=&quot;sidebar-parity-settings&quot;&gt;
+            &lt;li className=&quot;st-sidebar__item&quot;&gt;
+              &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#profile&quot; aria-current=&quot;page&quot;&gt;
+                Profile
+              &lt;/a&gt;
+            &lt;/li&gt;
+            &lt;li className=&quot;st-sidebar__item&quot;&gt;
+              &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#billing&quot;&gt;
+                Billing &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+              &lt;/a&gt;
+            &lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+        &lt;div className=&quot;st-sidebar__group&quot;&gt;
+          &lt;ul className=&quot;st-sidebar__list&quot;&gt;
+            &lt;li className=&quot;st-sidebar__item&quot;&gt;
+              &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#help&quot;&gt;
+                Help{&#39; &#39;}
+                &lt;span className=&quot;st-sidebar__trailing&quot;&gt;
+                  &lt;span className=&quot;st-sidebar__dot&quot; role=&quot;img&quot; aria-label=&quot;New articles&quot; /&gt;
+                &lt;/span&gt;
+              &lt;/a&gt;
+            &lt;/li&gt;
+          &lt;/ul&gt;
+        &lt;/div&gt;
+      &lt;/nav&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
+
+const Playground = () =&gt; &lt;Sidebar aria-label=&quot;Account&quot; className=&quot;w-56&quot;&gt;
+  &lt;SidebarGroup label=&quot;Settings&quot;&gt;
+    &lt;SidebarItem&gt;
+      &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
+    &lt;/SidebarItem&gt;
+    &lt;SidebarItem&gt;
+      &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; /&gt;
+    &lt;/SidebarItem&gt;
+    &lt;SidebarItem&gt;
+      &lt;SidebarLink href=&quot;#members&quot; label=&quot;Members&quot; /&gt;
+    &lt;/SidebarItem&gt;
+  &lt;/SidebarGroup&gt;
+&lt;/Sidebar&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Links</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A single unlabelled list. The link to the current page carries `aria-current=&quot;page&quot;`.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
+
+const Links = () =&gt; (
+  &lt;Sidebar aria-label=&quot;Docs&quot; className=&quot;w-56&quot;&gt;
+    &lt;SidebarGroup&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#introduction&quot; label=&quot;Introduction&quot; /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#installation&quot; aria-current=&quot;page&quot; label=&quot;Installation&quot; /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#theming&quot; label=&quot;Theming&quot; /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#migration&quot; label=&quot;Migrating from an earlier major version&quot; /&gt;
+      &lt;/SidebarItem&gt;
+    &lt;/SidebarGroup&gt;
+  &lt;/Sidebar&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Groups</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Links split into groups. Each `label` is also the accessible name of its list.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
+
+const Groups = () =&gt; (
+  &lt;Sidebar aria-label=&quot;Documentation&quot; className=&quot;w-56&quot;&gt;
+    &lt;SidebarGroup label=&quot;Guides&quot;&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#quick-start&quot; label=&quot;Quick start&quot; /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#dark-mode&quot; aria-current=&quot;page&quot; label=&quot;Dark mode&quot; /&gt;
+      &lt;/SidebarItem&gt;
+    &lt;/SidebarGroup&gt;
+    &lt;SidebarGroup label=&quot;Reference&quot;&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#tokens&quot; label=&quot;Tokens&quot; /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#css-api&quot; label=&quot;CSS API&quot; /&gt;
+      &lt;/SidebarItem&gt;
+    &lt;/SidebarGroup&gt;
+  &lt;/Sidebar&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Icons</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`icon` takes a Lucide icon component, rendered before the label.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
+
+const WithIcons = () =&gt; (
+  &lt;Sidebar aria-label=&quot;Workspace&quot; className=&quot;w-56&quot;&gt;
+    &lt;SidebarGroup label=&quot;Workspace&quot;&gt;
+      {iconLinks.map(({ label, href, icon }) =&gt; (
+        &lt;SidebarItem key={href}&gt;
+          &lt;SidebarLink
+            href={href}
+            aria-current={label === &#39;Members&#39; ? &#39;page&#39; : undefined}
+            icon={icon}
+            label={label}
+          /&gt;
+        &lt;/SidebarItem&gt;
+      ))}
+    &lt;/SidebarGroup&gt;
+  &lt;/Sidebar&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Router Links</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">With a router, render its link inside `SidebarItem` and put
+`sidebarLinkVariants()` on it. React Router&#39;s `NavLink` sets
+`aria-current=&quot;page&quot;` itself; with Next.js, compare against `usePathname()`.
+
+A count or a dot is written with the same classes as in plain HTML:
+`.st-sidebar__trailing` as the last child, after a space, and
+`.st-sidebar__dot` with `role=&quot;img&quot;` and `aria-label`.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
+
+const RouterLinks = () =&gt; {
+  const pathname = &#39;#invoices&#39;
+  return (
+    &lt;Sidebar aria-label=&quot;Billing&quot; className=&quot;w-56&quot;&gt;
+      &lt;SidebarGroup label=&quot;Billing&quot;&gt;
+        {[
+          { href: &#39;#plan&#39;, label: &#39;Plan&#39;, trailing: null },
+          {
+            href: &#39;#invoices&#39;,
+            label: &#39;Invoices&#39;,
+            trailing: &lt;span className=&quot;st-sidebar__trailing&quot;&gt;3&lt;/span&gt;,
+          },
+          {
+            href: &#39;#payment&#39;,
+            label: &#39;Payment method&#39;,
+            trailing: (
+              &lt;span className=&quot;st-sidebar__trailing&quot;&gt;
+                &lt;span className=&quot;st-sidebar__dot&quot; role=&quot;img&quot; aria-label=&quot;Card expires soon&quot; /&gt;
+              &lt;/span&gt;
+            ),
+          },
+        ].map(({ href, label, trailing }) =&gt; (
+          &lt;SidebarItem key={href}&gt;
+            &lt;RouterLink
+              href={href}
+              className={sidebarLinkVariants()}
+              aria-current={pathname === href ? &#39;page&#39; : undefined}
+            &gt;
+              {label} {trailing}
+            &lt;/RouterLink&gt;
+          &lt;/SidebarItem&gt;
+        ))}
+      &lt;/SidebarGroup&gt;
+    &lt;/Sidebar&gt;
+  )
+};</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Counts</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`notificationCount` is shown on the right and read as part of the link&#39;s name. `0` shows nothing.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
+
+const Counts = () =&gt; (
+  &lt;Sidebar aria-label=&quot;Mail&quot; className=&quot;w-56&quot;&gt;
+    &lt;SidebarGroup label=&quot;Mail&quot;&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#inbox&quot; label=&quot;Inbox&quot; notificationCount={12} /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#drafts&quot; label=&quot;Drafts&quot; notificationCount={3} /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#archive&quot; label=&quot;Archive&quot; notificationCount={1024} /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#trash&quot; label=&quot;Trash&quot; notificationCount={0} /&gt;
+      &lt;/SidebarItem&gt;
+    &lt;/SidebarGroup&gt;
+  &lt;/Sidebar&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Dots</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A dot has no text, so `hasDot` requires a `dotLabel` that says what it
+means. The label is read as part of the link&#39;s name: &quot;Messages Unread
+messages&quot;.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
+
+const Dots = () =&gt; (
+  &lt;Sidebar aria-label=&quot;Activity&quot; className=&quot;w-56&quot;&gt;
+    &lt;SidebarGroup label=&quot;Activity&quot;&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#messages&quot; label=&quot;Messages&quot; hasDot dotLabel=&quot;Unread messages&quot; /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink
+          href=&quot;#reviews&quot;
+          label=&quot;Reviews&quot;
+          hasDot
+          dotLabel=&quot;New since your last visit&quot;
+        /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink href=&quot;#history&quot; label=&quot;History&quot; /&gt;
+      &lt;/SidebarItem&gt;
+    &lt;/SidebarGroup&gt;
+  &lt;/Sidebar&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Long Labels</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A long label wraps; the count keeps its width and stays on the right.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
+
+const LongLabels = () =&gt; (
+  &lt;Sidebar aria-label=&quot;Projects&quot; className=&quot;w-56&quot;&gt;
+    &lt;SidebarGroup label=&quot;Projects&quot;&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink
+          href=&quot;#migration&quot;
+          label=&quot;Migration of the billing reports to the new pipeline&quot;
+          notificationCount={128}
+        /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink
+          href=&quot;#identifier&quot;
+          label=&quot;internationalization_configuration&quot;
+          notificationCount={7}
+        /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink
+          href=&quot;#quarterly&quot;
+          icon={Inbox}
+          label=&quot;Quarterly planning notes&quot;
+          hasDot
+          dotLabel=&quot;Updated&quot;
+        /&gt;
+      &lt;/SidebarItem&gt;
+    &lt;/SidebarGroup&gt;
+  &lt;/Sidebar&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Current With Trailing</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The current page combined with a count, a dot, and an icon.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
+
+const CurrentWithTrailing = () =&gt; (
+  &lt;div className=&quot;flex gap-10&quot;&gt;
+    &lt;Sidebar aria-label=&quot;Current with a count&quot; className=&quot;w-56&quot;&gt;
+      &lt;SidebarGroup label=&quot;Count&quot;&gt;
+        &lt;SidebarItem&gt;
+          &lt;SidebarLink
+            href=&quot;#count-inbox&quot;
+            aria-current=&quot;page&quot;
+            icon={Inbox}
+            label=&quot;Inbox&quot;
+            notificationCount={12}
+          /&gt;
+        &lt;/SidebarItem&gt;
+        &lt;SidebarItem&gt;
+          &lt;SidebarLink
+            href=&quot;#count-members&quot;
+            icon={Users}
+            label=&quot;Members&quot;
+            notificationCount={48}
+          /&gt;
+        &lt;/SidebarItem&gt;
+      &lt;/SidebarGroup&gt;
+    &lt;/Sidebar&gt;
+    &lt;Sidebar aria-label=&quot;Current with a dot&quot; className=&quot;w-56&quot;&gt;
+      &lt;SidebarGroup label=&quot;Dot&quot;&gt;
+        &lt;SidebarItem&gt;
+          &lt;SidebarLink
+            href=&quot;#dot-inbox&quot;
+            aria-current=&quot;page&quot;
+            icon={Inbox}
+            label=&quot;Inbox&quot;
+            hasDot
+            dotLabel=&quot;Unread messages&quot;
+          /&gt;
+        &lt;/SidebarItem&gt;
+        &lt;SidebarItem&gt;
+          &lt;SidebarLink href=&quot;#dot-members&quot; icon={Users} label=&quot;Members&quot; /&gt;
+        &lt;/SidebarItem&gt;
+      &lt;/SidebarGroup&gt;
+    &lt;/Sidebar&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="components-lv1-skeleton"
   class="card 
   no-error
@@ -20550,8 +21410,8 @@ const Vertical = () =&gt; (
       <h2><span class="status-dot dot-ok"></span> Skeleton</h2>
       <div class="badges">
         <span class="badge">no API description</span>
-        <label for="c-35-components-lv1-skeleton-info" class="badge info as-toggle">1 info</label>
-        <label for="c-35-components-lv1-skeleton-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-37-components-lv1-skeleton-info" class="badge info as-toggle">1 info</label>
+        <label for="c-37-components-lv1-skeleton-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -20576,8 +21436,8 @@ The shimmer animation is disabled automatically under
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-35-components-lv1-skeleton-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-35-components-lv1-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-37-components-lv1-skeleton-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-37-components-lv1-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -20732,9 +21592,9 @@ const Card = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Spacing</h2>
       <div class="badges">
-        <label for="c-36-tokens-spacing-err" class="badge err as-toggle">API error</label>
-        <label for="c-36-tokens-spacing-info" class="badge info as-toggle">1 info</label>
-        <label for="c-36-tokens-spacing-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-38-tokens-spacing-err" class="badge err as-toggle">API error</label>
+        <label for="c-38-tokens-spacing-info" class="badge info as-toggle">1 info</label>
+        <label for="c-38-tokens-spacing-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -20746,9 +21606,9 @@ const Card = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-36-tokens-spacing-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-36-tokens-spacing-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-36-tokens-spacing-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-38-tokens-spacing-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-38-tokens-spacing-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-38-tokens-spacing-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -21398,9 +22258,9 @@ export const HalfSteps: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Spinner</h2>
       <div class="badges">
-        <label for="c-37-components-lv1-spinner-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-37-components-lv1-spinner-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-37-components-lv1-spinner-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-39-components-lv1-spinner-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-39-components-lv1-spinner-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-39-components-lv1-spinner-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -21413,11 +22273,11 @@ export const HalfSteps: Story = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-37-components-lv1-spinner-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-37-components-lv1-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-39-components-lv1-spinner-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-39-components-lv1-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-37-components-lv1-spinner-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-39-components-lv1-spinner-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -21606,9 +22466,9 @@ const OnDarkBackground = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-38-components-lv1-switch-props" class="badge ok as-toggle">8 prop types</label>
-        <label for="c-38-components-lv1-switch-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-38-components-lv1-switch-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-40-components-lv1-switch-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-40-components-lv1-switch-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-40-components-lv1-switch-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -21621,11 +22481,11 @@ const OnDarkBackground = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-38-components-lv1-switch-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-38-components-lv1-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-40-components-lv1-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-40-components-lv1-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-38-components-lv1-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-40-components-lv1-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -21946,9 +22806,9 @@ const AllStates = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Table</h2>
       <div class="badges">
-        <label for="c-39-components-lv1-table-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-39-components-lv1-table-info" class="badge info as-toggle">1 info</label>
-        <label for="c-39-components-lv1-table-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-41-components-lv1-table-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-41-components-lv1-table-info" class="badge info as-toggle">1 info</label>
+        <label for="c-41-components-lv1-table-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -22001,11 +22861,11 @@ interactive on its own — if you make rows clickable, put a real control
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-39-components-lv1-table-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-39-components-lv1-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-41-components-lv1-table-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-41-components-lv1-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-39-components-lv1-table-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-41-components-lv1-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -22294,9 +23154,9 @@ const SelectedRow = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-40-components-lv1-tabs-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-40-components-lv1-tabs-info" class="badge info as-toggle">1 info</label>
-        <label for="c-40-components-lv1-tabs-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-42-components-lv1-tabs-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-42-components-lv1-tabs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-42-components-lv1-tabs-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -22309,11 +23169,11 @@ const SelectedRow = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-40-components-lv1-tabs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-40-components-lv1-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-42-components-lv1-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-42-components-lv1-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-40-components-lv1-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-42-components-lv1-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -22547,9 +23407,9 @@ selected tab as the list scrolls.</div>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Testing</h2>
       <div class="badges">
-        <label for="c-41-patterns-testing-err" class="badge err as-toggle">API error</label>
-        <label for="c-41-patterns-testing-info" class="badge info as-toggle">1 info</label>
-        <label for="c-41-patterns-testing-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-43-patterns-testing-err" class="badge err as-toggle">API error</label>
+        <label for="c-43-patterns-testing-info" class="badge info as-toggle">1 info</label>
+        <label for="c-43-patterns-testing-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -22561,9 +23421,9 @@ selected tab as the list scrolls.</div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-41-patterns-testing-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-41-patterns-testing-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-41-patterns-testing-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-43-patterns-testing-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-43-patterns-testing-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-43-patterns-testing-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -23657,9 +24517,9 @@ React Testing Library, with role-first as the default.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Text</h2>
       <div class="badges">
-        <label for="c-42-components-lv1-text-props" class="badge ok as-toggle">8 prop types</label>
-        <label for="c-42-components-lv1-text-info" class="badge info as-toggle">1 info</label>
-        <label for="c-42-components-lv1-text-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-44-components-lv1-text-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-44-components-lv1-text-info" class="badge info as-toggle">1 info</label>
+        <label for="c-44-components-lv1-text-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -23701,11 +24561,11 @@ to an arbitrary element (e.g. a framework `&lt;Link&gt;`), use
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-42-components-lv1-text-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-42-components-lv1-text-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-44-components-lv1-text-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-44-components-lv1-text-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-42-components-lv1-text-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-44-components-lv1-text-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -24160,9 +25020,9 @@ const Truncated = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Textarea</h2>
       <div class="badges">
-        <label for="c-43-components-lv1-textarea-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-43-components-lv1-textarea-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-43-components-lv1-textarea-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-45-components-lv1-textarea-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-45-components-lv1-textarea-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-45-components-lv1-textarea-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -24175,11 +25035,11 @@ const Truncated = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-43-components-lv1-textarea-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-43-components-lv1-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-45-components-lv1-textarea-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-45-components-lv1-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-43-components-lv1-textarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-45-components-lv1-textarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -24456,9 +25316,9 @@ const ReadOnlyWithError = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ThemeAudit</h2>
       <div class="badges">
-        <label for="c-44-theming-theme-audit-err" class="badge err as-toggle">API error</label>
-        <label for="c-44-theming-theme-audit-info" class="badge info as-toggle">1 info</label>
-        <label for="c-44-theming-theme-audit-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-46-theming-theme-audit-err" class="badge err as-toggle">API error</label>
+        <label for="c-46-theming-theme-audit-info" class="badge info as-toggle">1 info</label>
+        <label for="c-46-theming-theme-audit-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -24470,9 +25330,9 @@ const ReadOnlyWithError = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-44-theming-theme-audit-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-44-theming-theme-audit-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-44-theming-theme-audit-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-46-theming-theme-audit-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-46-theming-theme-audit-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-46-theming-theme-audit-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -24949,9 +25809,9 @@ between the light and dark columns; `--color-info` stays pinned to blue.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ThemeInitScript</h2>
       <div class="badges">
-        <label for="c-45-theming-themeinitscript-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-47-theming-themeinitscript-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-45-theming-themeinitscript-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-47-theming-themeinitscript-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -24974,10 +25834,10 @@ instead of rendering this component.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-45-theming-themeinitscript-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-47-theming-themeinitscript-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-45-theming-themeinitscript-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-47-theming-themeinitscript-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25054,9 +25914,9 @@ storageKey?: string = &#39;schatten-theme&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ThemeProvider</h2>
       <div class="badges">
-        <label for="c-46-theming-themeprovider-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-48-theming-themeprovider-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-46-theming-themeprovider-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-48-theming-themeprovider-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -25090,10 +25950,10 @@ export default function RootLayout({ children }) {
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-46-theming-themeprovider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-48-theming-themeprovider-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-46-theming-themeprovider-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-48-theming-themeprovider-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25253,9 +26113,9 @@ with the new tokens with no React reconciliation.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toaster</h2>
       <div class="badges">
-        <label for="c-47-components-lv1-toast-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-49-components-lv1-toast-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-47-components-lv1-toast-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-49-components-lv1-toast-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -25263,8 +26123,8 @@ with the new tokens with no React reconciliation.</div>
     <div class="meta" title="./src/components/lv1/Toast/Toast.stories.tsx">components-lv1-toast · ./src/components/lv1/Toast/Toast.stories.tsx</div>
     
     <div class="hint">Mount once at the app root. Renders Sonner&#39;s toast viewport — Sonner owns
-stacking / swipe / enter-exit / auto-dismiss, while each toast&#39;s body is
-rendered by Schatten via `toast.custom()` (see Toast.tsx) using real
+stacking / swipe / enter-exit (auto-dismiss is Schatten&#39;s, see Toast.tsx), while
+each toast&#39;s body is rendered by Schatten via `toast.custom()` (see Toast.tsx) using real
 `&lt;Icon&gt;` / `&lt;Spinner&gt;` / `&lt;Button&gt;` and the `.st-toast*` class API, mirroring
 `Callout`. `toastOptions.unstyled` strips Sonner&#39;s own visual CSS so the
 `.st-toast` skin in Toast.css is the only styling that applies.</div>
@@ -25281,10 +26141,10 @@ rendered by Schatten via `toast.custom()` (see Toast.tsx) using real
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-47-components-lv1-toast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-49-components-lv1-toast-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-47-components-lv1-toast-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-49-components-lv1-toast-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25294,7 +26154,7 @@ rendered by Schatten via `toast.custom()` (see Toast.tsx) using real
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="badge ok">6 prop types</span>
             </div>
             <pre><code>Component: src/components/lv1/Toast/Toaster.tsx::Toaster</code></pre>
             <pre><code>Props:</code></pre>
@@ -25305,7 +26165,8 @@ className?: string
 
 /**
  * Default auto-dismiss duration in ms applied when a toast does not
- * specify its own. Per-toast `duration` always wins.
+ * specify its own. Per-toast `duration` always wins. Does not apply to a
+ * loading toast until `update()` or `toast.promise()` resolves it.
  */
 duration?: number = 5000
 
@@ -25322,6 +26183,15 @@ expand?: boolean = true
  * Where the toast viewport sits on screen.
  */
 position?: &quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot; = &#39;bottom-center&#39;
+
+/**
+ * Show the remaining time until auto-dismiss as a thin bar along the bottom
+ * edge of each toast. The bar stops while the timer is paused (hover, focus,
+ * swipe, hidden document) and is not rendered on a toast that does not
+ * auto-dismiss. Under `prefers-reduced-motion: reduce` it shrinks in four
+ * steps instead of continuously. It is hidden from assistive technology.
+ */
+showTimer?: boolean = true
 
 /**
  * Maximum number of toasts visible at once; older toasts collapse behind.
@@ -25350,7 +26220,7 @@ import { Fragment } from 'react';</code></pre>
               </div>
               
               
-              <pre><code>const PlaygroundStory = () =&gt; &lt;Playground position=&quot;bottom-center&quot; /&gt;;</code></pre>
+              <pre><code>const PlaygroundStory = (args) =&gt; &lt;Playground position=&quot;bottom-center&quot; duration={args.duration} showTimer={args.showTimer} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -25607,6 +26477,18 @@ Interactive — not captured by VRT.</div>
 );</code></pre>
               
             </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Remaining Time</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A toast that auto-dismisses shows its remaining time as a bar on its bottom
+edge. Fire one and try to pause it: hover, keyboard focus, a drag, or a tab
+switch. Turn the bar off with `&lt;Toaster showTimer={false}&gt;`.</div>
+              <pre><code>const RemainingTime = () =&gt; &lt;RemainingTimeDemo showTimer /&gt;;</code></pre>
+              
+            </div>
         </div>
     
     
@@ -25627,9 +26509,9 @@ Interactive — not captured by VRT.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TooltipContent</h2>
       <div class="badges">
-        <label for="c-48-components-lv1-tooltip-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-48-components-lv1-tooltip-info" class="badge info as-toggle">1 info</label>
-        <label for="c-48-components-lv1-tooltip-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-50-components-lv1-tooltip-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-50-components-lv1-tooltip-info" class="badge info as-toggle">1 info</label>
+        <label for="c-50-components-lv1-tooltip-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -25642,11 +26524,11 @@ Interactive — not captured by VRT.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-48-components-lv1-tooltip-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-48-components-lv1-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-50-components-lv1-tooltip-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-50-components-lv1-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-48-components-lv1-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-50-components-lv1-tooltip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25867,9 +26749,9 @@ hover / focus behavior interactively.</div>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Typography</h2>
       <div class="badges">
-        <label for="c-49-tokens-typography-err" class="badge err as-toggle">API error</label>
-        <label for="c-49-tokens-typography-info" class="badge info as-toggle">1 info</label>
-        <label for="c-49-tokens-typography-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-51-tokens-typography-err" class="badge err as-toggle">API error</label>
+        <label for="c-51-tokens-typography-info" class="badge info as-toggle">1 info</label>
+        <label for="c-51-tokens-typography-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -25881,9 +26763,9 @@ hover / focus behavior interactively.</div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-49-tokens-typography-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-49-tokens-typography-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-49-tokens-typography-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-51-tokens-typography-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-51-tokens-typography-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-51-tokens-typography-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -26584,9 +27466,9 @@ export const Typography: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Welcome</h2>
       <div class="badges">
-        <label for="c-50-welcome-err" class="badge err as-toggle">API error</label>
-        <label for="c-50-welcome-info" class="badge info as-toggle">1 info</label>
-        <label for="c-50-welcome-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-52-welcome-err" class="badge err as-toggle">API error</label>
+        <label for="c-52-welcome-info" class="badge info as-toggle">1 info</label>
+        <label for="c-52-welcome-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -26598,9 +27480,9 @@ export const Typography: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-50-welcome-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-50-welcome-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-50-welcome-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-52-welcome-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-52-welcome-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-52-welcome-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -26612,8 +27494,8 @@ export const Typography: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Welcome.stories.tsx: (56:0)
-&gt; 56 | const meta: Meta = {
+src/docs/Welcome.stories.tsx: (64:0)
+&gt; 64 | const meta: Meta = {
      | ^
 
 ./src/docs/Welcome.stories.tsx:
@@ -26627,6 +27509,13 @@ import {
 } from &#39;../components/lv1/Accordion&#39;
 import { Avatar } from &#39;../components/lv1/Avatar&#39;
 import { Badge } from &#39;../components/lv1/Badge&#39;
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from &#39;../components/lv1/Breadcrumb&#39;
 import { Button } from &#39;../components/lv1/Button&#39;
 import { Callout } from &#39;../components/lv1/Callout&#39;
 import { Card, CardDescription, CardHeader, CardTitle } from &#39;../components/lv1/Card&#39;
@@ -26653,6 +27542,7 @@ import {
   SelectValue,
 } from &#39;../components/lv1/Select&#39;
 import { Separator } from &#39;../components/lv1/Separator&#39;
+import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;../components/lv1/Sidebar&#39;
 import { Skeleton } from &#39;../components/lv1/Skeleton&#39;
 import { Spinner } from &#39;../components/lv1/Spinner&#39;
 import { Switch } from &#39;../components/lv1/Switch&#39;
@@ -27054,6 +27944,23 @@ export const Overview: Story = {
           &lt;/ComponentCard&gt;
 
           &lt;ComponentCard
+            name=&quot;Sidebar&quot;
+            description=&quot;A grouped list of links for moving between pages.&quot;
+            storyPath=&quot;components-lv1-sidebar&quot;
+          &gt;
+            &lt;Sidebar aria-label=&quot;Sidebar preview&quot; className=&quot;w-40&quot;&gt;
+              &lt;SidebarGroup label=&quot;Settings&quot;&gt;
+                &lt;SidebarItem&gt;
+                  &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
+                &lt;/SidebarItem&gt;
+                &lt;SidebarItem&gt;
+                  &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; /&gt;
+                &lt;/SidebarItem&gt;
+              &lt;/SidebarGroup&gt;
+            &lt;/Sidebar&gt;
+          &lt;/ComponentCard&gt;
+
+          &lt;ComponentCard
             name=&quot;Separator&quot;
             description=&quot;Divides content visually.&quot;
             storyPath=&quot;components-lv1-separator&quot;
@@ -27118,6 +28025,23 @@ export const Overview: Story = {
                 Account settings.
               &lt;/TabsContent&gt;
             &lt;/Tabs&gt;
+          &lt;/ComponentCard&gt;
+
+          &lt;ComponentCard
+            name=&quot;Breadcrumb&quot;
+            description=&quot;Shows where the current page sits.&quot;
+            storyPath=&quot;components-lv1-breadcrumb&quot;
+          &gt;
+            &lt;Breadcrumb&gt;
+              &lt;BreadcrumbList&gt;
+                &lt;BreadcrumbItem&gt;
+                  &lt;BreadcrumbLink href=&quot;#home&quot;&gt;Home&lt;/BreadcrumbLink&gt;
+                &lt;/BreadcrumbItem&gt;
+                &lt;BreadcrumbItem&gt;
+                  &lt;BreadcrumbPage&gt;Settings&lt;/BreadcrumbPage&gt;
+                &lt;/BreadcrumbItem&gt;
+              &lt;/BreadcrumbList&gt;
+            &lt;/Breadcrumb&gt;
           &lt;/ComponentCard&gt;
 
           &lt;ComponentCard
@@ -27325,6 +28249,11 @@ export const Overview: Story = {
   AccordionTrigger,
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Button,
   Callout,
   Card,
@@ -27353,6 +28282,10 @@ export const Overview: Story = {
   SelectTrigger,
   SelectValue,
   Separator,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
   Skeleton,
   Spinner,
   Switch,
@@ -27613,6 +28546,23 @@ import { CircleCheck } from 'lucide-react';</code></pre>
         &lt;/ComponentCard&gt;
 
         &lt;ComponentCard
+          name=&quot;Sidebar&quot;
+          description=&quot;A grouped list of links for moving between pages.&quot;
+          storyPath=&quot;components-lv1-sidebar&quot;
+        &gt;
+          &lt;Sidebar aria-label=&quot;Sidebar preview&quot; className=&quot;w-40&quot;&gt;
+            &lt;SidebarGroup label=&quot;Settings&quot;&gt;
+              &lt;SidebarItem&gt;
+                &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
+              &lt;/SidebarItem&gt;
+              &lt;SidebarItem&gt;
+                &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; /&gt;
+              &lt;/SidebarItem&gt;
+            &lt;/SidebarGroup&gt;
+          &lt;/Sidebar&gt;
+        &lt;/ComponentCard&gt;
+
+        &lt;ComponentCard
           name=&quot;Separator&quot;
           description=&quot;Divides content visually.&quot;
           storyPath=&quot;components-lv1-separator&quot;
@@ -27677,6 +28627,23 @@ import { CircleCheck } from 'lucide-react';</code></pre>
               Account settings.
             &lt;/TabsContent&gt;
           &lt;/Tabs&gt;
+        &lt;/ComponentCard&gt;
+
+        &lt;ComponentCard
+          name=&quot;Breadcrumb&quot;
+          description=&quot;Shows where the current page sits.&quot;
+          storyPath=&quot;components-lv1-breadcrumb&quot;
+        &gt;
+          &lt;Breadcrumb&gt;
+            &lt;BreadcrumbList&gt;
+              &lt;BreadcrumbItem&gt;
+                &lt;BreadcrumbLink href=&quot;#home&quot;&gt;Home&lt;/BreadcrumbLink&gt;
+              &lt;/BreadcrumbItem&gt;
+              &lt;BreadcrumbItem&gt;
+                &lt;BreadcrumbPage&gt;Settings&lt;/BreadcrumbPage&gt;
+              &lt;/BreadcrumbItem&gt;
+            &lt;/BreadcrumbList&gt;
+          &lt;/Breadcrumb&gt;
         &lt;/ComponentCard&gt;
 
         &lt;ComponentCard
@@ -27877,9 +28844,9 @@ import { CircleCheck } from 'lucide-react';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Z-Index</h2>
       <div class="badges">
-        <label for="c-51-tokens-z-index-err" class="badge err as-toggle">API error</label>
-        <label for="c-51-tokens-z-index-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-51-tokens-z-index-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-53-tokens-z-index-err" class="badge err as-toggle">API error</label>
+        <label for="c-53-tokens-z-index-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-53-tokens-z-index-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -27891,9 +28858,9 @@ import { CircleCheck } from 'lucide-react';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-51-tokens-z-index-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-51-tokens-z-index-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-51-tokens-z-index-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-53-tokens-z-index-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-53-tokens-z-index-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-53-tokens-z-index-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -35104,7 +36071,7 @@ export const ParityComparison: Story = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Reference (all 28 lv1 components)</span>
+                <span class="ex-name">Reference (all 30 lv1 components)</span>
                 <span class="badge ok">story ok</span>
               </div>
               
@@ -36988,6 +37955,52 @@ const Reference = () =&gt; (
       &lt;/Section&gt;
 
       &lt;Section
+        id=&quot;breadcrumb&quot;
+        title=&quot;Breadcrumb — .st-breadcrumb__*&quot;
+        intro=&quot;The trail of links down to the current page. No JS. The separator is drawn by CSS on every .st-breadcrumb__item after the first, so do not write one in the markup.&quot;
+        attributes={[
+          {
+            name: &#39;&lt;nav aria-label=&quot;…&quot;&gt;&#39;,
+            meaning: &#39;The navigation landmark and its accessible name&#39;,
+            required: &#39;always (vanilla)&#39;,
+          },
+          {
+            name: &#39;aria-current=&quot;page&quot;&#39;,
+            meaning:
+              &#39;Marks the current page. On a .st-breadcrumb__link it also applies the current-page look&#39;,
+            required: &#39;on the current page&#39;,
+          },
+        ]}
+      &gt;
+        &lt;nav className=&quot;st-breadcrumb&quot; aria-label=&quot;Breadcrumb&quot;&gt;
+          &lt;ol className=&quot;st-breadcrumb__list&quot;&gt;
+            &lt;li className=&quot;st-breadcrumb__item&quot;&gt;
+              &lt;a className=&quot;st-breadcrumb__link&quot; href=&quot;#breadcrumb&quot;&gt;
+                Home
+              &lt;/a&gt;
+            &lt;/li&gt;
+            &lt;li className=&quot;st-breadcrumb__item&quot;&gt;
+              &lt;a className=&quot;st-breadcrumb__link&quot; href=&quot;#breadcrumb&quot;&gt;
+                Projects
+              &lt;/a&gt;
+            &lt;/li&gt;
+            &lt;li className=&quot;st-breadcrumb__item&quot;&gt;
+              &lt;span className=&quot;st-breadcrumb__page&quot; aria-current=&quot;page&quot;&gt;
+                Settings
+              &lt;/span&gt;
+            &lt;/li&gt;
+          &lt;/ol&gt;
+        &lt;/nav&gt;
+        &lt;CodeBlock&gt;{`&lt;nav class=&quot;st-breadcrumb&quot; aria-label=&quot;Breadcrumb&quot;&gt;
+  &lt;ol class=&quot;st-breadcrumb__list&quot;&gt;
+    &lt;li class=&quot;st-breadcrumb__item&quot;&gt;&lt;a class=&quot;st-breadcrumb__link&quot; href=&quot;/&quot;&gt;Home&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;st-breadcrumb__item&quot;&gt;&lt;a class=&quot;st-breadcrumb__link&quot; href=&quot;/projects&quot;&gt;Projects&lt;/a&gt;&lt;/li&gt;
+    &lt;li class=&quot;st-breadcrumb__item&quot;&gt;&lt;span class=&quot;st-breadcrumb__page&quot; aria-current=&quot;page&quot;&gt;Settings&lt;/span&gt;&lt;/li&gt;
+  &lt;/ol&gt;
+&lt;/nav&gt;`}&lt;/CodeBlock&gt;
+      &lt;/Section&gt;
+
+      &lt;Section
         id=&quot;accordion&quot;
         title=&quot;Accordion — .st-accordion__*&quot;
         intro=&quot;Stacked sections, each opened by a heading button (interactive; Radix-driven). The markup below is the static shape — opening, closing, arrow-key focus movement and the height animation need JS. The open item, trigger and panel carry [data-state=&#39;open&#39;]; a disabled trigger is a native :disabled button. The panel&#39;s height animation reads Radix&#39;s --radix-accordion-content-height, so leave data-state off the panel in static markup.&quot;
@@ -37093,6 +38106,66 @@ const Reference = () =&gt; (
 
 &lt;!-- Sub-elements: __item / __header / __trigger / __chevron / __content / __content-inner --&gt;
 &lt;!-- Note: opening, closing and the height animation need JS (Radix). --&gt;`}&lt;/CodeBlock&gt;
+      &lt;/Section&gt;
+
+      &lt;Section
+        id=&quot;sidebar&quot;
+        title=&quot;Sidebar — .st-sidebar&quot;
+        intro=&quot;A list of links for moving between pages, optionally split into labelled groups. No modifiers and no JS. The current page is a state attribute, not a class: put aria-current=&amp;quot;page&amp;quot; on the link. Name the nav with aria-label, and name each list with aria-labelledby pointing at its __group-label. .st-sidebar__link can go on a router&#39;s link element. A count or a dot goes in a __trailing span, the last child of the link, and sits on the right. A __dot has no text, so give it role=&amp;quot;img&amp;quot; and an aria-label that says what it means.&quot;
+      &gt;
+        &lt;div className=&quot;cssapi-doc__row&quot;&gt;
+          &lt;nav className=&quot;st-sidebar&quot; aria-label=&quot;Account&quot; style={{ width: &#39;14rem&#39; }}&gt;
+            &lt;div className=&quot;st-sidebar__group&quot;&gt;
+              &lt;div className=&quot;st-sidebar__group-label&quot; id=&quot;cssapi-doc-sidebar-label&quot;&gt;
+                Settings
+              &lt;/div&gt;
+              &lt;ul className=&quot;st-sidebar__list&quot; aria-labelledby=&quot;cssapi-doc-sidebar-label&quot;&gt;
+                &lt;li className=&quot;st-sidebar__item&quot;&gt;
+                  &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot; aria-current=&quot;page&quot;&gt;
+                    Profile
+                  &lt;/a&gt;
+                &lt;/li&gt;
+                &lt;li className=&quot;st-sidebar__item&quot;&gt;
+                  &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot;&gt;
+                    Billing &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+                  &lt;/a&gt;
+                &lt;/li&gt;
+                &lt;li className=&quot;st-sidebar__item&quot;&gt;
+                  &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot;&gt;
+                    Inbox{&#39; &#39;}
+                    &lt;span className=&quot;st-sidebar__trailing&quot;&gt;
+                      &lt;span className=&quot;st-sidebar__dot&quot; role=&quot;img&quot; aria-label=&quot;Unread messages&quot; /&gt;
+                    &lt;/span&gt;
+                  &lt;/a&gt;
+                &lt;/li&gt;
+              &lt;/ul&gt;
+            &lt;/div&gt;
+          &lt;/nav&gt;
+        &lt;/div&gt;
+        &lt;CodeBlock&gt;{`&lt;nav class=&quot;st-sidebar&quot; aria-label=&quot;Account&quot;&gt;
+  &lt;div class=&quot;st-sidebar__group&quot;&gt;
+    &lt;div class=&quot;st-sidebar__group-label&quot; id=&quot;settings-label&quot;&gt;Settings&lt;/div&gt;
+    &lt;ul class=&quot;st-sidebar__list&quot; aria-labelledby=&quot;settings-label&quot;&gt;
+      &lt;li class=&quot;st-sidebar__item&quot;&gt;
+        &lt;a class=&quot;st-sidebar__link&quot; href=&quot;/profile&quot; aria-current=&quot;page&quot;&gt;Profile&lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;st-sidebar__item&quot;&gt;
+        &lt;a class=&quot;st-sidebar__link&quot; href=&quot;/billing&quot;&gt;
+          Billing
+          &lt;span class=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/li&gt;
+      &lt;li class=&quot;st-sidebar__item&quot;&gt;
+        &lt;a class=&quot;st-sidebar__link&quot; href=&quot;/inbox&quot;&gt;
+          Inbox
+          &lt;span class=&quot;st-sidebar__trailing&quot;&gt;
+            &lt;span class=&quot;st-sidebar__dot&quot; role=&quot;img&quot; aria-label=&quot;Unread messages&quot;&gt;&lt;/span&gt;
+          &lt;/span&gt;
+        &lt;/a&gt;
+      &lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/div&gt;
+&lt;/nav&gt;`}&lt;/CodeBlock&gt;
       &lt;/Section&gt;
 
       &lt;Section
@@ -37913,8 +38986,8 @@ type Story = StoryObj
 
 /**
  * One card per season: the 11-rung ramp plus every solid surface, in both
- * Modes. All eight seasons land in a single screen, so this story doubles
- * as the one-snapshot VRT pin for &quot;every season re-tints solid&quot;.
+ * Modes. This story doubles as the VRT pin for &quot;every season re-tints solid&quot;:
+ * the spec shoots each season × Mode cell separately (16 snapshots).
  */
 export const EightSeasons: Story = {
   name: &#39;Eight Seasons&#39;,
@@ -38346,8 +39419,8 @@ applySeasonTheme()
               </div>
               
               <div class="hint">One card per season: the 11-rung ramp plus every solid surface, in both
-Modes. All eight seasons land in a single screen, so this story doubles
-as the one-snapshot VRT pin for &quot;every season re-tints solid&quot;.</div>
+Modes. This story doubles as the VRT pin for &quot;every season re-tints solid&quot;:
+the spec shoots each season × Mode cell separately (16 snapshots).</div>
               <pre><code>const EightSeasons = () =&gt; (
   &lt;div className=&quot;p-6&quot;&gt;
     &lt;ScopedStyles /&gt;
@@ -41570,8 +42643,8 @@ export const Typography: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Welcome.stories.tsx: (56:0)
-&gt; 56 | const meta: Meta = {
+src/docs/Welcome.stories.tsx: (64:0)
+&gt; 64 | const meta: Meta = {
      | ^
 
 ./src/docs/Welcome.stories.tsx:
@@ -41585,6 +42658,13 @@ import {
 } from &#39;../components/lv1/Accordion&#39;
 import { Avatar } from &#39;../components/lv1/Avatar&#39;
 import { Badge } from &#39;../components/lv1/Badge&#39;
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from &#39;../components/lv1/Breadcrumb&#39;
 import { Button } from &#39;../components/lv1/Button&#39;
 import { Callout } from &#39;../components/lv1/Callout&#39;
 import { Card, CardDescription, CardHeader, CardTitle } from &#39;../components/lv1/Card&#39;
@@ -41611,6 +42691,7 @@ import {
   SelectValue,
 } from &#39;../components/lv1/Select&#39;
 import { Separator } from &#39;../components/lv1/Separator&#39;
+import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;../components/lv1/Sidebar&#39;
 import { Skeleton } from &#39;../components/lv1/Skeleton&#39;
 import { Spinner } from &#39;../components/lv1/Spinner&#39;
 import { Switch } from &#39;../components/lv1/Switch&#39;
@@ -42012,6 +43093,23 @@ export const Overview: Story = {
           &lt;/ComponentCard&gt;
 
           &lt;ComponentCard
+            name=&quot;Sidebar&quot;
+            description=&quot;A grouped list of links for moving between pages.&quot;
+            storyPath=&quot;components-lv1-sidebar&quot;
+          &gt;
+            &lt;Sidebar aria-label=&quot;Sidebar preview&quot; className=&quot;w-40&quot;&gt;
+              &lt;SidebarGroup label=&quot;Settings&quot;&gt;
+                &lt;SidebarItem&gt;
+                  &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
+                &lt;/SidebarItem&gt;
+                &lt;SidebarItem&gt;
+                  &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; /&gt;
+                &lt;/SidebarItem&gt;
+              &lt;/SidebarGroup&gt;
+            &lt;/Sidebar&gt;
+          &lt;/ComponentCard&gt;
+
+          &lt;ComponentCard
             name=&quot;Separator&quot;
             description=&quot;Divides content visually.&quot;
             storyPath=&quot;components-lv1-separator&quot;
@@ -42076,6 +43174,23 @@ export const Overview: Story = {
                 Account settings.
               &lt;/TabsContent&gt;
             &lt;/Tabs&gt;
+          &lt;/ComponentCard&gt;
+
+          &lt;ComponentCard
+            name=&quot;Breadcrumb&quot;
+            description=&quot;Shows where the current page sits.&quot;
+            storyPath=&quot;components-lv1-breadcrumb&quot;
+          &gt;
+            &lt;Breadcrumb&gt;
+              &lt;BreadcrumbList&gt;
+                &lt;BreadcrumbItem&gt;
+                  &lt;BreadcrumbLink href=&quot;#home&quot;&gt;Home&lt;/BreadcrumbLink&gt;
+                &lt;/BreadcrumbItem&gt;
+                &lt;BreadcrumbItem&gt;
+                  &lt;BreadcrumbPage&gt;Settings&lt;/BreadcrumbPage&gt;
+                &lt;/BreadcrumbItem&gt;
+              &lt;/BreadcrumbList&gt;
+            &lt;/Breadcrumb&gt;
           &lt;/ComponentCard&gt;
 
           &lt;ComponentCard
@@ -42283,6 +43398,11 @@ export const Overview: Story = {
   AccordionTrigger,
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Button,
   Callout,
   Card,
@@ -42311,6 +43431,10 @@ export const Overview: Story = {
   SelectTrigger,
   SelectValue,
   Separator,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
   Skeleton,
   Spinner,
   Switch,
@@ -42571,6 +43695,23 @@ import { CircleCheck } from 'lucide-react';</code></pre>
         &lt;/ComponentCard&gt;
 
         &lt;ComponentCard
+          name=&quot;Sidebar&quot;
+          description=&quot;A grouped list of links for moving between pages.&quot;
+          storyPath=&quot;components-lv1-sidebar&quot;
+        &gt;
+          &lt;Sidebar aria-label=&quot;Sidebar preview&quot; className=&quot;w-40&quot;&gt;
+            &lt;SidebarGroup label=&quot;Settings&quot;&gt;
+              &lt;SidebarItem&gt;
+                &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
+              &lt;/SidebarItem&gt;
+              &lt;SidebarItem&gt;
+                &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; /&gt;
+              &lt;/SidebarItem&gt;
+            &lt;/SidebarGroup&gt;
+          &lt;/Sidebar&gt;
+        &lt;/ComponentCard&gt;
+
+        &lt;ComponentCard
           name=&quot;Separator&quot;
           description=&quot;Divides content visually.&quot;
           storyPath=&quot;components-lv1-separator&quot;
@@ -42635,6 +43776,23 @@ import { CircleCheck } from 'lucide-react';</code></pre>
               Account settings.
             &lt;/TabsContent&gt;
           &lt;/Tabs&gt;
+        &lt;/ComponentCard&gt;
+
+        &lt;ComponentCard
+          name=&quot;Breadcrumb&quot;
+          description=&quot;Shows where the current page sits.&quot;
+          storyPath=&quot;components-lv1-breadcrumb&quot;
+        &gt;
+          &lt;Breadcrumb&gt;
+            &lt;BreadcrumbList&gt;
+              &lt;BreadcrumbItem&gt;
+                &lt;BreadcrumbLink href=&quot;#home&quot;&gt;Home&lt;/BreadcrumbLink&gt;
+              &lt;/BreadcrumbItem&gt;
+              &lt;BreadcrumbItem&gt;
+                &lt;BreadcrumbPage&gt;Settings&lt;/BreadcrumbPage&gt;
+              &lt;/BreadcrumbItem&gt;
+            &lt;/BreadcrumbList&gt;
+          &lt;/Breadcrumb&gt;
         &lt;/ComponentCard&gt;
 
         &lt;ComponentCard

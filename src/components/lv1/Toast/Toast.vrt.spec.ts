@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 
 const STORY_ID_PREFIX = 'components-lv1-toast'
 
@@ -124,4 +124,71 @@ test('Toast / action button dismisses on real click', async ({ page }) => {
   const before = await toasts.count()
   await page.getByRole('button', { name: 'Undo' }).click()
   await expect(toasts).toHaveCount(before - 1)
+})
+
+// Interaction: the auto-dismiss timer pauses while focus is inside the toast
+// viewport (#719). Time is driven by Playwright's clock, so the 5s default
+// duration costs no real time.
+async function fireToastWithFakeClock(page: Page, buttonName: string) {
+  await page.clock.install()
+  await page.goto(storyUrl('playground-story', 'light'))
+  await page.waitForLoadState('networkidle')
+  await page.getByRole('button', { name: buttonName }).focus()
+  await page.keyboard.press('Enter')
+  const toastItem = page.locator('li[data-sonner-toast]')
+  // Sonner mounts the toast through setTimeout, which the fake clock owns.
+  await expect
+    .poll(async () => {
+      await page.clock.runFor(100)
+      return toastItem.count()
+    })
+    .toBe(1)
+  return toastItem
+}
+
+// Plain Tab, deliberately not Sonner's Alt+T hotkey: the hotkey also sets
+// Sonner's own `expanded` state, so it would pass without our pause.
+async function tabToCloseButton(page: Page, toastItem: Locator) {
+  await page.keyboard.press('Tab') // → 'Long content', the last demo button
+  await page.keyboard.press('Tab')
+  await expect(toastItem).toBeFocused()
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Close' })).toBeFocused()
+}
+
+test('Toast / does not auto-dismiss while the close button has keyboard focus', async ({
+  page,
+}) => {
+  const toastItem = await fireToastWithFakeClock(page, 'Title only')
+  await tabToCloseButton(page, toastItem)
+
+  await page.clock.runFor(20_000)
+  await expect(toastItem).toHaveCount(1)
+})
+
+test('Toast / auto-dismisses after keyboard focus leaves the toast', async ({ page }) => {
+  const toastItem = await fireToastWithFakeClock(page, 'Title only')
+  await tabToCloseButton(page, toastItem)
+  await page.clock.runFor(20_000)
+  await expect(toastItem).toHaveCount(1)
+
+  await page.keyboard.press('Shift+Tab')
+  await expect(toastItem).toBeFocused()
+  await page.keyboard.press('Shift+Tab')
+  await expect(page.getByRole('button', { name: 'Long content' })).toBeFocused()
+
+  await page.clock.runFor(8_000)
+  await expect(toastItem).toHaveCount(0)
+})
+
+test('Toast / does not auto-dismiss while hovered', async ({ page }) => {
+  const toastItem = await fireToastWithFakeClock(page, 'Title only')
+  await page.clock.runFor(1_000)
+  await toastItem.hover()
+  await page.clock.runFor(20_000)
+  await expect(toastItem).toHaveCount(1)
+
+  await page.mouse.move(5, 5, { steps: 5 })
+  await page.clock.runFor(8_000)
+  await expect(toastItem).toHaveCount(0)
 })

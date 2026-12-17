@@ -34,8 +34,8 @@ export interface ToasterProps {
 
 /**
  * Mount once at the app root. Renders Sonner's toast viewport — Sonner owns
- * stacking / swipe / enter-exit / auto-dismiss, while each toast's body is
- * rendered by Schatten via `toast.custom()` (see Toast.tsx) using real
+ * stacking / swipe / enter-exit (auto-dismiss is Schatten's, see Toast.tsx), while
+ * each toast's body is rendered by Schatten via `toast.custom()` (see Toast.tsx) using real
  * `<Icon>` / `<Spinner>` / `<Button>` and the `.st-toast*` class API, mirroring
  * `Callout`. `toastOptions.unstyled` strips Sonner's own visual CSS so the
  * `.st-toast` skin in Toast.css is the only styling that applies.

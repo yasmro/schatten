@@ -220,6 +220,11 @@ describe('auto-dismiss', () => {
   const waitUntilGone = (title: string) =>
     waitFor(() => expect(screen.queryByText(title)).not.toBeInTheDocument(), { timeout: 2000 })
 
+  // "Still there" is asserted on the dismiss call, not on the DOM: React holds
+  // the removal until `act()` returns, so a DOM assertion right after `wait()`
+  // passes even when the timer has fired.
+  const spyOnDismiss = () => vi.spyOn(sonnerToast, 'dismiss')
+
   afterEach(() => {
     vi.restoreAllMocks()
   })
@@ -242,12 +247,13 @@ describe('auto-dismiss', () => {
 
   describe('while focus is inside the viewport', () => {
     it('keeps the toast past its duration', async () => {
+      const dismissSpy = spyOnDismiss()
       render(<Toaster />)
       toast({ title: 'auto-focus', duration: DURATION })
       const el = await toastByTitle('auto-focus')
       act(() => within(el).getByRole('button', { name: 'Close' }).focus())
       await wait(DURATION * 3)
-      expect(screen.getByText('auto-focus')).toBeInTheDocument()
+      expect(dismissSpy).not.toHaveBeenCalled()
     })
 
     it('dismisses the toast after focus leaves', async () => {
@@ -261,6 +267,7 @@ describe('auto-dismiss', () => {
     })
 
     it('keeps the other toasts in the same viewport', async () => {
+      const dismissSpy = spyOnDismiss()
       render(<Toaster />)
       toast({ title: 'auto-holder', duration: DURATION })
       toast({ title: 'auto-sibling', duration: DURATION })
@@ -268,18 +275,41 @@ describe('auto-dismiss', () => {
       await screen.findByText('auto-sibling')
       act(() => within(el).getByRole('button', { name: 'Close' }).focus())
       await wait(DURATION * 3)
-      expect(screen.getByText('auto-sibling')).toBeInTheDocument()
+      expect(dismissSpy).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('when the Toaster is inside a shadow root', () => {
+    it('keeps the toast past its duration while focus is inside', async () => {
+      const host = document.body.appendChild(document.createElement('div'))
+      const container = host
+        .attachShadow({ mode: 'open' })
+        .appendChild(document.createElement('div'))
+      const dismissSpy = spyOnDismiss()
+      const { unmount } = render(<Toaster />, { container })
+      try {
+        toast({ title: 'auto-shadow', duration: DURATION })
+        const close = await waitFor(() => within(container).getByRole('button', { name: 'Close' }))
+        act(() => close.focus())
+        expect(document.activeElement).toBe(host)
+        await wait(DURATION * 3)
+        expect(dismissSpy).not.toHaveBeenCalled()
+      } finally {
+        unmount()
+        host.remove()
+      }
     })
   })
 
   describe('while the document is hidden', () => {
     it('keeps the toast past its duration', async () => {
       vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+      const dismissSpy = spyOnDismiss()
       render(<Toaster />)
       toast({ title: 'auto-hidden', duration: DURATION })
       await screen.findByText('auto-hidden')
       await wait(DURATION * 3)
-      expect(screen.getByText('auto-hidden')).toBeInTheDocument()
+      expect(dismissSpy).not.toHaveBeenCalled()
     })
   })
 

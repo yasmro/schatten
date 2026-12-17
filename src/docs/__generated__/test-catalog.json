@@ -9137,6 +9137,11 @@
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "when the Toaster is inside a shadow root",
+        "title": "keeps the toast past its duration while focus is inside"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "while the document is hidden",
         "title": "keeps the toast past its duration"
       },

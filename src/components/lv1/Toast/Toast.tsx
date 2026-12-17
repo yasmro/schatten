@@ -143,7 +143,9 @@ function useAutoDismiss(
       const paused =
         document.hidden ||
         viewport?.matches(':hover') ||
-        viewport?.contains(document.activeElement) ||
+        // Read from the viewport's own root: inside a shadow root,
+        // `document.activeElement` is the shadow host.
+        viewport?.contains((viewport.getRootNode() as Document | ShadowRoot).activeElement) ||
         node?.closest('[data-sonner-toast]')?.getAttribute('data-swiping') === 'true'
       if (paused) return
       remaining -= elapsed

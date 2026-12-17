@@ -25632,7 +25632,8 @@ className?: string
 
 /**
  * Default auto-dismiss duration in ms applied when a toast does not
- * specify its own. Per-toast `duration` always wins.
+ * specify its own. Per-toast `duration` always wins. Does not apply to a
+ * loading toast until `update()` or `toast.promise()` resolves it.
  */
 duration?: number = 5000
 
@@ -25677,7 +25678,7 @@ import { Fragment } from 'react';</code></pre>
               </div>
               
               
-              <pre><code>const PlaygroundStory = () =&gt; &lt;Playground position=&quot;bottom-center&quot; /&gt;;</code></pre>
+              <pre><code>const PlaygroundStory = (args) =&gt; &lt;Playground position=&quot;bottom-center&quot; duration={args.duration} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">

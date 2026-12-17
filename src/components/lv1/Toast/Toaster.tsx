@@ -1,6 +1,7 @@
 import { Toaster as SonnerToaster } from 'sonner'
 import './Toast.css'
 import type { ToastPosition } from '../../../variants/toast'
+import { ToasterDurationContext } from './Toast'
 
 export interface ToasterProps {
   /**
@@ -10,7 +11,8 @@ export interface ToasterProps {
   position?: ToastPosition
   /**
    * Default auto-dismiss duration in ms applied when a toast does not
-   * specify its own. Per-toast `duration` always wins.
+   * specify its own. Per-toast `duration` always wins. Does not apply to a
+   * loading toast until `update()` or `toast.promise()` resolves it.
    * @default 5000
    */
   duration?: number
@@ -58,14 +60,16 @@ export function Toaster({
   visibleToasts,
 }: ToasterProps) {
   return (
-    <SonnerToaster
-      position={position}
-      duration={duration}
-      className={className}
-      expand={expand}
-      visibleToasts={visibleToasts}
-      toastOptions={{ unstyled: true }}
-    />
+    <ToasterDurationContext.Provider value={duration}>
+      <SonnerToaster
+        position={position}
+        duration={duration}
+        className={className}
+        expand={expand}
+        visibleToasts={visibleToasts}
+        toastOptions={{ unstyled: true }}
+      />
+    </ToasterDurationContext.Provider>
   )
 }
 

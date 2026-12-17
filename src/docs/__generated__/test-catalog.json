@@ -9322,6 +9322,31 @@
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "dismisses a toast without its own duration after the Toaster duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "prefers a shorter per-toast duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "prefers a longer per-toast duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "does not time out a loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "applies once update() resolves a loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "loading",
         "title": "starts the timer when update() resolves a loading toast"
       },

@@ -8,6 +8,13 @@ import {
 } from '../components/lv1/Accordion'
 import { Avatar } from '../components/lv1/Avatar'
 import { Badge } from '../components/lv1/Badge'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from '../components/lv1/Breadcrumb'
 import { Button } from '../components/lv1/Button'
 import { Callout } from '../components/lv1/Callout'
 import { Card, CardDescription, CardHeader, CardTitle } from '../components/lv1/Card'
@@ -499,6 +506,23 @@ export const Overview: Story = {
                 Account settings.
               </TabsContent>
             </Tabs>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Breadcrumb"
+            description="Shows where the current page sits."
+            storyPath="components-lv1-breadcrumb"
+          >
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="#home">Home</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Settings</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
           </ComponentCard>
 
           <ComponentCard

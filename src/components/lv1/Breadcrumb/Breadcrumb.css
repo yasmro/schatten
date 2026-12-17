@@ -1,0 +1,83 @@
+/*
+ * Breadcrumb — `.st-breadcrumb__*` class API.
+ *
+ * Compound block over native elements:
+ *
+ * - `.st-breadcrumb`        the <nav>. Name it with `aria-label`.
+ * - `.st-breadcrumb__list`  the <ol>.
+ * - `.st-breadcrumb__item`  an <li>. Every item after the first draws the
+ *                           separator on its `::before`.
+ * - `.st-breadcrumb__link`  an ancestor's <a>. State: `[aria-current="page"]`.
+ * - `.st-breadcrumb__page`  the current page, a <span aria-current="page">.
+ *
+ * The separator is a border on an empty pseudo-element: there is no glyph and
+ * no element, so nothing reaches the accessibility tree, and a border is still
+ * painted in forced-colors mode. It belongs to the item that follows it, so a
+ * wrapped trail never ends a line with a dangling separator.
+ *
+ * See: .claude/rules/css-api.md, #728.
+ */
+
+@layer components {
+  .st-breadcrumb {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .st-breadcrumb__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-wrap: anywhere;
+  }
+
+  .st-breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .st-breadcrumb__item + .st-breadcrumb__item::before {
+    content: "";
+    flex-shrink: 0;
+    height: 0.875em;
+    margin-inline: 0.625rem;
+    border-inline-start: 1px solid var(--color-border-strong);
+    rotate: 20deg;
+  }
+
+  .st-breadcrumb__link {
+    min-width: 0;
+    color: var(--color-foreground-muted);
+    text-decoration-line: underline;
+    text-decoration-color: transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition:
+      color var(--motion-feedback, 200ms),
+      text-decoration-color var(--motion-feedback, 200ms);
+  }
+
+  .st-breadcrumb__link:hover {
+    color: var(--color-foreground);
+    text-decoration-color: currentColor;
+  }
+
+  .st-breadcrumb__link:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--color-ring-offset),
+      0 0 0 4px var(--color-ring);
+  }
+
+  .st-breadcrumb__page,
+  .st-breadcrumb__link[aria-current="page"] {
+    min-width: 0;
+    color: var(--color-foreground);
+    font-weight: 500;
+  }
+}

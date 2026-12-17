@@ -1,5 +1,5 @@
 // Component CSS for vanilla examples — loaded for the side-effect.
-// All 28 lv1 components are listed explicitly. Tooltip and Select
+// All lv1 components are listed explicitly. Tooltip and Select
 // were missing from this list pre-#313 and rendered correctly by
 // accident (Field transitively imports Tooltip; Select.css happened
 // to be in adjacent story chunks at dev time). In the Storybook
@@ -10,6 +10,7 @@
 import '../components/lv1/Accordion/Accordion.css'
 import '../components/lv1/Avatar/Avatar.css'
 import '../components/lv1/Badge/Badge.css'
+import '../components/lv1/Breadcrumb/Breadcrumb.css'
 import '../components/lv1/Button/Button.css'
 import '../components/lv1/Callout/Callout.css'
 import '../components/lv1/Card/Card.css'
@@ -216,7 +217,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 28 lv1 components)',
+  name: 'Reference (all 29 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -2098,6 +2099,52 @@ export const Reference: Story = {
 
 <!-- Sub-elements: __list / __trigger / __trigger-icon / __indicator / __content -->
 <!-- Note: keyboard nav, selection, and the indicator animation need JS (Radix). -->`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="breadcrumb"
+          title="Breadcrumb — .st-breadcrumb__*"
+          intro="The trail of links down to the current page. No JS. The separator is drawn by CSS on every .st-breadcrumb__item after the first, so do not write one in the markup."
+          attributes={[
+            {
+              name: '<nav aria-label="…">',
+              meaning: 'The navigation landmark and its accessible name',
+              required: 'always (vanilla)',
+            },
+            {
+              name: 'aria-current="page"',
+              meaning:
+                'Marks the current page. On a .st-breadcrumb__link it also applies the current-page look',
+              required: 'on the current page',
+            },
+          ]}
+        >
+          <nav className="st-breadcrumb" aria-label="Breadcrumb">
+            <ol className="st-breadcrumb__list">
+              <li className="st-breadcrumb__item">
+                <a className="st-breadcrumb__link" href="#breadcrumb">
+                  Home
+                </a>
+              </li>
+              <li className="st-breadcrumb__item">
+                <a className="st-breadcrumb__link" href="#breadcrumb">
+                  Projects
+                </a>
+              </li>
+              <li className="st-breadcrumb__item">
+                <span className="st-breadcrumb__page" aria-current="page">
+                  Settings
+                </span>
+              </li>
+            </ol>
+          </nav>
+          <CodeBlock>{`<nav class="st-breadcrumb" aria-label="Breadcrumb">
+  <ol class="st-breadcrumb__list">
+    <li class="st-breadcrumb__item"><a class="st-breadcrumb__link" href="/">Home</a></li>
+    <li class="st-breadcrumb__item"><a class="st-breadcrumb__link" href="/projects">Projects</a></li>
+    <li class="st-breadcrumb__item"><span class="st-breadcrumb__page" aria-current="page">Settings</span></li>
+  </ol>
+</nav>`}</CodeBlock>
         </Section>
 
         <Section

@@ -6,7 +6,62 @@ import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { createStaticServer, prepareOutDir, resolveRequestPath } from '../vrt-storybook-server.mjs'
+import {
+  createStaticServer,
+  prepareOutDir,
+  pruneResultDirs,
+  READY_LINE,
+  READY_PATTERN,
+  resolveRequestPath,
+} from '../vrt-storybook-server.mjs'
+
+describe('READY_PATTERN', () => {
+  it('matches the line the server prints', () => {
+    expect(READY_PATTERN.test(`${READY_LINE}\n`)).toBe(true)
+  })
+})
+
+describe('pruneResultDirs', () => {
+  function withRoot(run: (root: string, deadPid: number) => void) {
+    const root = mkdtempSync(join(tmpdir(), 'vrt-results-'))
+    try {
+      run(root, spawnSync(process.execPath, ['-e', '']).pid)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  }
+
+  it('keeps the newest finished runs and removes the older ones', () => {
+    withRoot((root, pid) => {
+      for (const time of [900, 1000, 1100]) mkdirSync(join(root, `run-${time}-${pid}`))
+      pruneResultDirs(root, 2)
+      expect(readdirSync(root).sort()).toEqual([`run-1000-${pid}`, `run-1100-${pid}`])
+    })
+  })
+
+  it('keeps the directory of a run that is still going, however old', () => {
+    withRoot((root) => {
+      mkdirSync(join(root, `run-1-${process.pid}`))
+      pruneResultDirs(root, 0)
+      expect(readdirSync(root)).toEqual([`run-1-${process.pid}`])
+    })
+  })
+
+  it('leaves entries that are not run directories', () => {
+    withRoot((root) => {
+      mkdirSync(join(root, 'Button-all-variants-light'))
+      writeFileSync(join(root, '.last-run.json'), '{}')
+      pruneResultDirs(root, 0)
+      expect(readdirSync(root).sort()).toEqual(['.last-run.json', 'Button-all-variants-light'])
+    })
+  })
+
+  it('does nothing when the root does not exist', () => {
+    withRoot((root) => {
+      expect(() => pruneResultDirs(join(root, 'missing'), 5)).not.toThrow()
+    })
+  })
+})
 
 describe('resolveRequestPath', () => {
   const root = join('/srv', 'storybook')

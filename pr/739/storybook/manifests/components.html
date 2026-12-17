@@ -18092,13 +18092,12 @@ const Reference = () =&gt; (
                 &lt;/li&gt;
                 &lt;li className=&quot;st-sidebar__item&quot;&gt;
                   &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot;&gt;
-                    Billing
-                    &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+                    Billing &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
                   &lt;/a&gt;
                 &lt;/li&gt;
                 &lt;li className=&quot;st-sidebar__item&quot;&gt;
                   &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot;&gt;
-                    Inbox
+                    Inbox{&#39; &#39;}
                     &lt;span className=&quot;st-sidebar__trailing&quot;&gt;
                       &lt;span className=&quot;st-sidebar__dot&quot; role=&quot;img&quot; aria-label=&quot;Unread messages&quot; /&gt;
                     &lt;/span&gt;
@@ -20958,10 +20957,10 @@ structure: {@link Sidebar} is the `&lt;nav&gt;`, {@link SidebarGroup} is one
 &lt;Sidebar aria-label=&quot;Docs&quot;&gt;
   &lt;SidebarGroup label=&quot;Settings&quot;&gt;
     &lt;SidebarItem&gt;
-      &lt;SidebarLink href=&quot;/profile&quot; aria-current=&quot;page&quot;&gt;Profile&lt;/SidebarLink&gt;
+      &lt;SidebarLink href=&quot;/profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
     &lt;/SidebarItem&gt;
     &lt;SidebarItem&gt;
-      &lt;SidebarLink href=&quot;/billing&quot;&gt;Billing&lt;/SidebarLink&gt;
+      &lt;SidebarLink href=&quot;/billing&quot; label=&quot;Billing&quot; /&gt;
     &lt;/SidebarItem&gt;
   &lt;/SidebarGroup&gt;
 &lt;/Sidebar&gt;
@@ -21011,7 +21010,7 @@ Place it in your own column (or drawer) and size that.</div>
               </div>
               
               
-              <pre><code>import { Sidebar, SidebarDot, SidebarGroup, SidebarItem, SidebarLink, SidebarTrailing } from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
 
 const Parity = () =&gt; (
   &lt;div className=&quot;grid grid-cols-2 gap-12&quot;&gt;
@@ -21020,25 +21019,15 @@ const Parity = () =&gt; (
       &lt;Sidebar aria-label=&quot;React sample&quot; className=&quot;w-56&quot;&gt;
         &lt;SidebarGroup label=&quot;Settings&quot;&gt;
           &lt;SidebarItem&gt;
-            &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot;&gt;
-              Profile
-            &lt;/SidebarLink&gt;
+            &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
           &lt;/SidebarItem&gt;
           &lt;SidebarItem&gt;
-            &lt;SidebarLink href=&quot;#billing&quot;&gt;
-              Billing
-              &lt;SidebarTrailing&gt;12&lt;/SidebarTrailing&gt;
-            &lt;/SidebarLink&gt;
+            &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; notificationCount={12} /&gt;
           &lt;/SidebarItem&gt;
         &lt;/SidebarGroup&gt;
         &lt;SidebarGroup&gt;
           &lt;SidebarItem&gt;
-            &lt;SidebarLink href=&quot;#help&quot;&gt;
-              Help
-              &lt;SidebarTrailing&gt;
-                &lt;SidebarDot label=&quot;New articles&quot; /&gt;
-              &lt;/SidebarTrailing&gt;
-            &lt;/SidebarLink&gt;
+            &lt;SidebarLink href=&quot;#help&quot; label=&quot;Help&quot; hasDot dotLabel=&quot;New articles&quot; /&gt;
           &lt;/SidebarItem&gt;
         &lt;/SidebarGroup&gt;
       &lt;/Sidebar&gt;
@@ -21058,8 +21047,7 @@ const Parity = () =&gt; (
             &lt;/li&gt;
             &lt;li className=&quot;st-sidebar__item&quot;&gt;
               &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#billing&quot;&gt;
-                Billing
-                &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+                Billing &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
               &lt;/a&gt;
             &lt;/li&gt;
           &lt;/ul&gt;
@@ -21068,7 +21056,7 @@ const Parity = () =&gt; (
           &lt;ul className=&quot;st-sidebar__list&quot;&gt;
             &lt;li className=&quot;st-sidebar__item&quot;&gt;
               &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#help&quot;&gt;
-                Help
+                Help{&#39; &#39;}
                 &lt;span className=&quot;st-sidebar__trailing&quot;&gt;
                   &lt;span className=&quot;st-sidebar__dot&quot; role=&quot;img&quot; aria-label=&quot;New articles&quot; /&gt;
                 &lt;/span&gt;
@@ -21089,28 +21077,18 @@ const Parity = () =&gt; (
               </div>
               
               
-              <pre><code>import {
-  Icon,
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
 
 const Playground = () =&gt; &lt;Sidebar aria-label=&quot;Account&quot; className=&quot;w-56&quot;&gt;
   &lt;SidebarGroup label=&quot;Settings&quot;&gt;
     &lt;SidebarItem&gt;
-      &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot;&gt;
-        Profile
-      &lt;/SidebarLink&gt;
+      &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
     &lt;/SidebarItem&gt;
     &lt;SidebarItem&gt;
-      &lt;SidebarLink href=&quot;#billing&quot;&gt;Billing&lt;/SidebarLink&gt;
+      &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; /&gt;
     &lt;/SidebarItem&gt;
     &lt;SidebarItem&gt;
-      &lt;SidebarLink href=&quot;#members&quot;&gt;Members&lt;/SidebarLink&gt;
+      &lt;SidebarLink href=&quot;#members&quot; label=&quot;Members&quot; /&gt;
     &lt;/SidebarItem&gt;
   &lt;/SidebarGroup&gt;
 &lt;/Sidebar&gt;;</code></pre>
@@ -21123,32 +21101,22 @@ const Playground = () =&gt; &lt;Sidebar aria-label=&quot;Account&quot; className
               </div>
               
               <div class="hint">A single unlabelled list. The link to the current page carries `aria-current=&quot;page&quot;`.</div>
-              <pre><code>import {
-  Icon,
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
 
 const Links = () =&gt; (
   &lt;Sidebar aria-label=&quot;Docs&quot; className=&quot;w-56&quot;&gt;
     &lt;SidebarGroup&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#introduction&quot;&gt;Introduction&lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#introduction&quot; label=&quot;Introduction&quot; /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#installation&quot; aria-current=&quot;page&quot;&gt;
-          Installation
-        &lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#installation&quot; aria-current=&quot;page&quot; label=&quot;Installation&quot; /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#theming&quot;&gt;Theming&lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#theming&quot; label=&quot;Theming&quot; /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#migration&quot;&gt;Migrating from an earlier major version&lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#migration&quot; label=&quot;Migrating from an earlier major version&quot; /&gt;
       &lt;/SidebarItem&gt;
     &lt;/SidebarGroup&gt;
   &lt;/Sidebar&gt;
@@ -21162,34 +21130,24 @@ const Links = () =&gt; (
               </div>
               
               <div class="hint">Links split into groups. Each `label` is also the accessible name of its list.</div>
-              <pre><code>import {
-  Icon,
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
 
 const Groups = () =&gt; (
   &lt;Sidebar aria-label=&quot;Documentation&quot; className=&quot;w-56&quot;&gt;
     &lt;SidebarGroup label=&quot;Guides&quot;&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#quick-start&quot;&gt;Quick start&lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#quick-start&quot; label=&quot;Quick start&quot; /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#dark-mode&quot; aria-current=&quot;page&quot;&gt;
-          Dark mode
-        &lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#dark-mode&quot; aria-current=&quot;page&quot; label=&quot;Dark mode&quot; /&gt;
       &lt;/SidebarItem&gt;
     &lt;/SidebarGroup&gt;
     &lt;SidebarGroup label=&quot;Reference&quot;&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#tokens&quot;&gt;Tokens&lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#tokens&quot; label=&quot;Tokens&quot; /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#css-api&quot;&gt;CSS API&lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#css-api&quot; label=&quot;CSS API&quot; /&gt;
       &lt;/SidebarItem&gt;
     &lt;/SidebarGroup&gt;
   &lt;/Sidebar&gt;
@@ -21202,26 +21160,20 @@ const Groups = () =&gt; (
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">An icon goes in the link&#39;s children, before the text.</div>
-              <pre><code>import {
-  Icon,
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from &#39;@yasmro/schatten&#39;;
+              <div class="hint">`icon` takes a Lucide icon component, rendered before the label.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
 
 const WithIcons = () =&gt; (
   &lt;Sidebar aria-label=&quot;Workspace&quot; className=&quot;w-56&quot;&gt;
     &lt;SidebarGroup label=&quot;Workspace&quot;&gt;
       {iconLinks.map(({ label, href, icon }) =&gt; (
         &lt;SidebarItem key={href}&gt;
-          &lt;SidebarLink href={href} aria-current={label === &#39;Members&#39; ? &#39;page&#39; : undefined}&gt;
-            &lt;Icon icon={icon} size=&quot;sm&quot; /&gt;
-            {label}
-          &lt;/SidebarLink&gt;
+          &lt;SidebarLink
+            href={href}
+            aria-current={label === &#39;Members&#39; ? &#39;page&#39; : undefined}
+            icon={icon}
+            label={label}
+          /&gt;
         &lt;/SidebarItem&gt;
       ))}
     &lt;/SidebarGroup&gt;
@@ -21237,16 +21189,12 @@ const WithIcons = () =&gt; (
               
               <div class="hint">With a router, render its link inside `SidebarItem` and put
 `sidebarLinkVariants()` on it. React Router&#39;s `NavLink` sets
-`aria-current=&quot;page&quot;` itself; with Next.js, compare against `usePathname()`.</div>
-              <pre><code>import {
-  Icon,
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from &#39;@yasmro/schatten&#39;;
+`aria-current=&quot;page&quot;` itself; with Next.js, compare against `usePathname()`.
+
+A count or a dot is written with the same classes as in plain HTML:
+`.st-sidebar__trailing` as the last child, after a space, and
+`.st-sidebar__dot` with `role=&quot;img&quot;` and `aria-label`.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
 
 const RouterLinks = () =&gt; {
   const pathname = &#39;#invoices&#39;
@@ -21254,17 +21202,29 @@ const RouterLinks = () =&gt; {
     &lt;Sidebar aria-label=&quot;Billing&quot; className=&quot;w-56&quot;&gt;
       &lt;SidebarGroup label=&quot;Billing&quot;&gt;
         {[
-          [&#39;#plan&#39;, &#39;Plan&#39;],
-          [&#39;#invoices&#39;, &#39;Invoices&#39;],
-          [&#39;#payment&#39;, &#39;Payment method&#39;],
-        ].map(([href, label]) =&gt; (
+          { href: &#39;#plan&#39;, label: &#39;Plan&#39;, trailing: null },
+          {
+            href: &#39;#invoices&#39;,
+            label: &#39;Invoices&#39;,
+            trailing: &lt;span className=&quot;st-sidebar__trailing&quot;&gt;3&lt;/span&gt;,
+          },
+          {
+            href: &#39;#payment&#39;,
+            label: &#39;Payment method&#39;,
+            trailing: (
+              &lt;span className=&quot;st-sidebar__trailing&quot;&gt;
+                &lt;span className=&quot;st-sidebar__dot&quot; role=&quot;img&quot; aria-label=&quot;Card expires soon&quot; /&gt;
+              &lt;/span&gt;
+            ),
+          },
+        ].map(({ href, label, trailing }) =&gt; (
           &lt;SidebarItem key={href}&gt;
             &lt;RouterLink
               href={href}
               className={sidebarLinkVariants()}
               aria-current={pathname === href ? &#39;page&#39; : undefined}
             &gt;
-              {label}
+              {label} {trailing}
             &lt;/RouterLink&gt;
           &lt;/SidebarItem&gt;
         ))}
@@ -21280,40 +21240,23 @@ const RouterLinks = () =&gt; {
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A count goes in `SidebarTrailing`, the last child of the link. It is read as part of the link&#39;s name.</div>
-              <pre><code>import {
-  Icon,
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from &#39;@yasmro/schatten&#39;;
+              <div class="hint">`notificationCount` is shown on the right and read as part of the link&#39;s name. `0` shows nothing.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
 
 const Counts = () =&gt; (
   &lt;Sidebar aria-label=&quot;Mail&quot; className=&quot;w-56&quot;&gt;
     &lt;SidebarGroup label=&quot;Mail&quot;&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#inbox&quot;&gt;
-          Inbox
-          &lt;SidebarTrailing&gt;12&lt;/SidebarTrailing&gt;
-        &lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#inbox&quot; label=&quot;Inbox&quot; notificationCount={12} /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#drafts&quot;&gt;
-          Drafts
-          &lt;SidebarTrailing&gt;3&lt;/SidebarTrailing&gt;
-        &lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#drafts&quot; label=&quot;Drafts&quot; notificationCount={3} /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#archive&quot;&gt;
-          Archive
-          &lt;SidebarTrailing&gt;1,024&lt;/SidebarTrailing&gt;
-        &lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#archive&quot; label=&quot;Archive&quot; notificationCount={1024} /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#trash&quot;&gt;Trash&lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#trash&quot; label=&quot;Trash&quot; notificationCount={0} /&gt;
       &lt;/SidebarItem&gt;
     &lt;/SidebarGroup&gt;
   &lt;/Sidebar&gt;
@@ -21326,41 +21269,27 @@ const Counts = () =&gt; (
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A dot has no text, so `SidebarDot` requires a `label` that says what it
+              <div class="hint">A dot has no text, so `hasDot` requires a `dotLabel` that says what it
 means. The label is read as part of the link&#39;s name: &quot;Messages Unread
-messages&quot;. Never signal state with the dot&#39;s colour alone.</div>
-              <pre><code>import {
-  Icon,
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from &#39;@yasmro/schatten&#39;;
+messages&quot;.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
 
 const Dots = () =&gt; (
   &lt;Sidebar aria-label=&quot;Activity&quot; className=&quot;w-56&quot;&gt;
     &lt;SidebarGroup label=&quot;Activity&quot;&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#messages&quot;&gt;
-          Messages
-          &lt;SidebarTrailing&gt;
-            &lt;SidebarDot label=&quot;Unread messages&quot; /&gt;
-          &lt;/SidebarTrailing&gt;
-        &lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#messages&quot; label=&quot;Messages&quot; hasDot dotLabel=&quot;Unread messages&quot; /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#reviews&quot;&gt;
-          Reviews
-          &lt;SidebarTrailing&gt;
-            5
-            &lt;SidebarDot label=&quot;New since your last visit&quot; /&gt;
-          &lt;/SidebarTrailing&gt;
-        &lt;/SidebarLink&gt;
+        &lt;SidebarLink
+          href=&quot;#reviews&quot;
+          label=&quot;Reviews&quot;
+          hasDot
+          dotLabel=&quot;New since your last visit&quot;
+        /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#history&quot;&gt;History&lt;/SidebarLink&gt;
+        &lt;SidebarLink href=&quot;#history&quot; label=&quot;History&quot; /&gt;
       &lt;/SidebarItem&gt;
     &lt;/SidebarGroup&gt;
   &lt;/Sidebar&gt;
@@ -21374,39 +21303,33 @@ const Dots = () =&gt; (
               </div>
               
               <div class="hint">A long label wraps; the count keeps its width and stays on the right.</div>
-              <pre><code>import {
-  Icon,
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
 
 const LongLabels = () =&gt; (
   &lt;Sidebar aria-label=&quot;Projects&quot; className=&quot;w-56&quot;&gt;
     &lt;SidebarGroup label=&quot;Projects&quot;&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#migration&quot;&gt;
-          Migration of the billing reports to the new pipeline
-          &lt;SidebarTrailing&gt;128&lt;/SidebarTrailing&gt;
-        &lt;/SidebarLink&gt;
+        &lt;SidebarLink
+          href=&quot;#migration&quot;
+          label=&quot;Migration of the billing reports to the new pipeline&quot;
+          notificationCount={128}
+        /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#identifier&quot;&gt;
-          internationalization_configuration
-          &lt;SidebarTrailing&gt;7&lt;/SidebarTrailing&gt;
-        &lt;/SidebarLink&gt;
+        &lt;SidebarLink
+          href=&quot;#identifier&quot;
+          label=&quot;internationalization_configuration&quot;
+          notificationCount={7}
+        /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#quarterly&quot;&gt;
-          &lt;Icon icon={Inbox} size=&quot;sm&quot; /&gt;
-          Quarterly planning notes
-          &lt;SidebarTrailing&gt;
-            &lt;SidebarDot label=&quot;Updated&quot; /&gt;
-          &lt;/SidebarTrailing&gt;
-        &lt;/SidebarLink&gt;
+        &lt;SidebarLink
+          href=&quot;#quarterly&quot;
+          icon={Inbox}
+          label=&quot;Quarterly planning notes&quot;
+          hasDot
+          dotLabel=&quot;Updated&quot;
+        /&gt;
       &lt;/SidebarItem&gt;
     &lt;/SidebarGroup&gt;
   &lt;/Sidebar&gt;
@@ -21420,52 +21343,45 @@ const LongLabels = () =&gt; (
               </div>
               
               <div class="hint">The current page combined with a count, a dot, and an icon.</div>
-              <pre><code>import {
-  Icon,
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
 
 const CurrentWithTrailing = () =&gt; (
   &lt;div className=&quot;flex gap-10&quot;&gt;
     &lt;Sidebar aria-label=&quot;Current with a count&quot; className=&quot;w-56&quot;&gt;
       &lt;SidebarGroup label=&quot;Count&quot;&gt;
         &lt;SidebarItem&gt;
-          &lt;SidebarLink href=&quot;#count-inbox&quot; aria-current=&quot;page&quot;&gt;
-            &lt;Icon icon={Inbox} size=&quot;sm&quot; /&gt;
-            Inbox
-            &lt;SidebarTrailing&gt;12&lt;/SidebarTrailing&gt;
-          &lt;/SidebarLink&gt;
+          &lt;SidebarLink
+            href=&quot;#count-inbox&quot;
+            aria-current=&quot;page&quot;
+            icon={Inbox}
+            label=&quot;Inbox&quot;
+            notificationCount={12}
+          /&gt;
         &lt;/SidebarItem&gt;
         &lt;SidebarItem&gt;
-          &lt;SidebarLink href=&quot;#count-members&quot;&gt;
-            &lt;Icon icon={Users} size=&quot;sm&quot; /&gt;
-            Members
-            &lt;SidebarTrailing&gt;48&lt;/SidebarTrailing&gt;
-          &lt;/SidebarLink&gt;
+          &lt;SidebarLink
+            href=&quot;#count-members&quot;
+            icon={Users}
+            label=&quot;Members&quot;
+            notificationCount={48}
+          /&gt;
         &lt;/SidebarItem&gt;
       &lt;/SidebarGroup&gt;
     &lt;/Sidebar&gt;
     &lt;Sidebar aria-label=&quot;Current with a dot&quot; className=&quot;w-56&quot;&gt;
       &lt;SidebarGroup label=&quot;Dot&quot;&gt;
         &lt;SidebarItem&gt;
-          &lt;SidebarLink href=&quot;#dot-inbox&quot; aria-current=&quot;page&quot;&gt;
-            &lt;Icon icon={Inbox} size=&quot;sm&quot; /&gt;
-            Inbox
-            &lt;SidebarTrailing&gt;
-              &lt;SidebarDot label=&quot;Unread messages&quot; /&gt;
-            &lt;/SidebarTrailing&gt;
-          &lt;/SidebarLink&gt;
+          &lt;SidebarLink
+            href=&quot;#dot-inbox&quot;
+            aria-current=&quot;page&quot;
+            icon={Inbox}
+            label=&quot;Inbox&quot;
+            hasDot
+            dotLabel=&quot;Unread messages&quot;
+          /&gt;
         &lt;/SidebarItem&gt;
         &lt;SidebarItem&gt;
-          &lt;SidebarLink href=&quot;#dot-members&quot;&gt;
-            &lt;Icon icon={Users} size=&quot;sm&quot; /&gt;
-            Members
-          &lt;/SidebarLink&gt;
+          &lt;SidebarLink href=&quot;#dot-members&quot; icon={Users} label=&quot;Members&quot; /&gt;
         &lt;/SidebarItem&gt;
       &lt;/SidebarGroup&gt;
     &lt;/Sidebar&gt;
@@ -28014,12 +27930,10 @@ export const Overview: Story = {
             &lt;Sidebar aria-label=&quot;Sidebar preview&quot; className=&quot;w-40&quot;&gt;
               &lt;SidebarGroup label=&quot;Settings&quot;&gt;
                 &lt;SidebarItem&gt;
-                  &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot;&gt;
-                    Profile
-                  &lt;/SidebarLink&gt;
+                  &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
                 &lt;/SidebarItem&gt;
                 &lt;SidebarItem&gt;
-                  &lt;SidebarLink href=&quot;#billing&quot;&gt;Billing&lt;/SidebarLink&gt;
+                  &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; /&gt;
                 &lt;/SidebarItem&gt;
               &lt;/SidebarGroup&gt;
             &lt;/Sidebar&gt;
@@ -28618,12 +28532,10 @@ import { CircleCheck } from 'lucide-react';</code></pre>
           &lt;Sidebar aria-label=&quot;Sidebar preview&quot; className=&quot;w-40&quot;&gt;
             &lt;SidebarGroup label=&quot;Settings&quot;&gt;
               &lt;SidebarItem&gt;
-                &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot;&gt;
-                  Profile
-                &lt;/SidebarLink&gt;
+                &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
               &lt;/SidebarItem&gt;
               &lt;SidebarItem&gt;
-                &lt;SidebarLink href=&quot;#billing&quot;&gt;Billing&lt;/SidebarLink&gt;
+                &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; /&gt;
               &lt;/SidebarItem&gt;
             &lt;/SidebarGroup&gt;
           &lt;/Sidebar&gt;
@@ -38194,13 +38106,12 @@ const Reference = () =&gt; (
                 &lt;/li&gt;
                 &lt;li className=&quot;st-sidebar__item&quot;&gt;
                   &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot;&gt;
-                    Billing
-                    &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+                    Billing &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
                   &lt;/a&gt;
                 &lt;/li&gt;
                 &lt;li className=&quot;st-sidebar__item&quot;&gt;
                   &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot;&gt;
-                    Inbox
+                    Inbox{&#39; &#39;}
                     &lt;span className=&quot;st-sidebar__trailing&quot;&gt;
                       &lt;span className=&quot;st-sidebar__dot&quot; role=&quot;img&quot; aria-label=&quot;Unread messages&quot; /&gt;
                     &lt;/span&gt;
@@ -43168,12 +43079,10 @@ export const Overview: Story = {
             &lt;Sidebar aria-label=&quot;Sidebar preview&quot; className=&quot;w-40&quot;&gt;
               &lt;SidebarGroup label=&quot;Settings&quot;&gt;
                 &lt;SidebarItem&gt;
-                  &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot;&gt;
-                    Profile
-                  &lt;/SidebarLink&gt;
+                  &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
                 &lt;/SidebarItem&gt;
                 &lt;SidebarItem&gt;
-                  &lt;SidebarLink href=&quot;#billing&quot;&gt;Billing&lt;/SidebarLink&gt;
+                  &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; /&gt;
                 &lt;/SidebarItem&gt;
               &lt;/SidebarGroup&gt;
             &lt;/Sidebar&gt;
@@ -43772,12 +43681,10 @@ import { CircleCheck } from 'lucide-react';</code></pre>
           &lt;Sidebar aria-label=&quot;Sidebar preview&quot; className=&quot;w-40&quot;&gt;
             &lt;SidebarGroup label=&quot;Settings&quot;&gt;
               &lt;SidebarItem&gt;
-                &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot;&gt;
-                  Profile
-                &lt;/SidebarLink&gt;
+                &lt;SidebarLink href=&quot;#profile&quot; aria-current=&quot;page&quot; label=&quot;Profile&quot; /&gt;
               &lt;/SidebarItem&gt;
               &lt;SidebarItem&gt;
-                &lt;SidebarLink href=&quot;#billing&quot;&gt;Billing&lt;/SidebarLink&gt;
+                &lt;SidebarLink href=&quot;#billing&quot; label=&quot;Billing&quot; /&gt;
               &lt;/SidebarItem&gt;
             &lt;/SidebarGroup&gt;
           &lt;/Sidebar&gt;

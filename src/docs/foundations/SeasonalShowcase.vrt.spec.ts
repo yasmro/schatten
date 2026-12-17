@@ -7,7 +7,7 @@ const STORY_ID_PREFIX = 'theming-seasonal-showcase'
  * already pinned by ThemeAudit's 16 per-special snapshots, and #376 (the
  * seasonal chroma retune) will re-baseline everything here; the showcase
  * pins only what those don't:
- *   - 'eight-seasons'    — all 8 seasons × both Modes in ONE fullPage shot
+ *   - 'eight-seasons'    — all 8 seasons × both Modes, one shot per cell
  *   - 'dashboard-mockup' — page-scale composition at the two most contrasting
  *                          seasons (hue 12 vs 255), both Modes
  *   - 'side-by-side'     — SKIPPED: its seasons and Modes are cells of
@@ -35,13 +35,27 @@ async function waitForStoryRoot(page: import('@playwright/test').Page) {
   return root
 }
 
-// All 8 seasons × 2 Modes live inside per-cell scopes on one screen — a
-// single fullPage shot pins every season's solid rendering at once.
-test('SeasonalShowcase / eight-seasons', async ({ page }) => {
-  await page.goto(storyUrl('eight-seasons', 'globals=theme:light'))
-  await waitForStoryRoot(page)
-  await expect(page).toHaveScreenshot('eight-seasons.png', { fullPage: true })
-})
+// One shot per season × Mode, clipped to the cell. `maxDiffPixelRatio` is a
+// share of the image, so in one fullPage shot a regression in a single season
+// stays under it (#756). The ratio is half the default because one rung of
+// the ramp strip is under 1% of a cell. One page load per Mode; the
+// assertions are soft so a failure names every season that moved.
+for (const mode of ['light', 'dark'] as const) {
+  test(`SeasonalShowcase / eight-seasons / ${mode}`, async ({ page }) => {
+    await page.goto(storyUrl('eight-seasons', 'globals=theme:light'))
+    const root = await waitForStoryRoot(page)
+    const selector = mode === 'dark' ? '.dark' : ':not(.dark)'
+    const cells = root.locator(`.seasonal-showcase-cell${selector}`)
+    await expect(cells).toHaveCount(8)
+    for (const cell of await cells.all()) {
+      const theme = await cell.getAttribute('data-theme')
+      const season = theme?.replace('season--', '')
+      await expect.soft(cell).toHaveScreenshot(`eight-seasons-${season}-${mode}.png`, {
+        maxDiffPixelRatio: 0.005,
+      })
+    }
+  })
+}
 
 // Args (not toolbar globals) drive the season and mode, matching the story's
 // toolbar-bypass design — the URL is the single source of theming.

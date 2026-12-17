@@ -9,13 +9,19 @@
         "components-lv1-toast--playground-story": {
           "id": "components-lv1-toast--playground-story",
           "name": "Playground",
-          "snippet": "const PlaygroundStory = () => <Playground position=\"bottom-center\" />;",
+          "snippet": "const PlaygroundStory = (args) => <Playground position=\"bottom-center\" duration={args.duration} />;",
           "template": [
-            "const PlaygroundStory = () => <Playground",
+            "const PlaygroundStory = (args) => <Playground",
             {
               "kind": "attr",
               "arg": "position",
               "text": " position=\"bottom-center\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "duration",
+              "text": " duration={args.duration}",
               "space": " "
             },
             " />;"

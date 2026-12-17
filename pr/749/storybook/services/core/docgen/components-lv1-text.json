@@ -1,0 +1,346 @@
+{
+  "components": {
+    "components-lv1-text": {
+      "id": "components-lv1-text",
+      "path": "./src/components/lv1/Text/Text.stories.tsx",
+      "name": "Text",
+      "description": "Text renders semantic typography (`body` / `label` / `heading`) at\npredefined sizes, with color, alignment, and truncation as\northogonal axes.\n\n## `color` is grouped into three parallel hierarchies\n\n- **Foreground** (most → least prominent): `default` / `muted` /\n  `subtle` — primary, secondary/helper, and tertiary text. Reach for\n  these for ordinary on-page typography.\n- **State**: `error` / `success` / `warning` / `info` — inline\n  status text such as form errors, success notes, or beta callouts.\n  References the same state semantic tokens as Toast / Callout /\n  Badge.\n- **Inverted** (most → least prominent): `inverted` / `inverted-muted`\n  / `inverted-subtle` — for text placed on saturated surfaces (a\n  solid Toast or Callout, a primary-colored fill, …). Mirrors the\n  foreground hierarchy.\n\n- **Brand**: `vermillion` (朱) / `indigo` (藍) — the two Schatten\n  brand colors, for deliberate brand emphasis where neither a state\n  color nor a foreground tier is the right fit.\n\nPlus `inherit` (delegates to the parent's color).\n\n## Element selection\n\n`as` controls the rendered tag. By default `body` and `heading`\nrender `<p>`, and `label` renders `<label>`. To apply Text's classes\nto an arbitrary element (e.g. a framework `<Link>`), use\n`textVariants(...)` on that element directly.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Text",
+        "exportName": "Text",
+        "filePath": "src/components/lv1/Text/Text.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"body\" | \"label\" | \"heading\" | null | undefined"
+            },
+            "description": "Semantic role of the text.\n- `body` — paragraph copy\n- `label` — form labels and inline metadata\n- `heading` — headings (use `as` to pick `h1`–`h6`)",
+            "defaultValue": {
+              "value": "'body'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/lv1/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/lv1/Text/Text.tsx"
+              }
+            ]
+          },
+          "family": {
+            "name": "family",
+            "required": false,
+            "type": {
+              "name": "\"sans\" | \"serif\" | null | undefined"
+            },
+            "description": "Font family.\n- `sans` — UI default (Hanken Grotesk / LINE Seed JP stack)\n- `serif` — editorial serif (EB Garamond / Noto Serif JP stack), for\n  long-form or display copy. Consumers must load the serif webfonts\n  themselves; otherwise it falls back to the system serif stack.",
+            "defaultValue": {
+              "value": "'sans'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/lv1/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/lv1/Text/Text.tsx"
+              }
+            ]
+          },
+          "leading": {
+            "name": "leading",
+            "required": false,
+            "type": {
+              "name": "\"none\" | \"tight\" | \"snug\" | \"normal\" | \"relaxed\" | \"loose\" | null | undefined"
+            },
+            "description": "Line-height override. When unset, the line-height baked into the\n`variant × size` pairing applies. Values mirror the `--leading-*`\ntoken scale (`none` 1.0 … `loose` 2.0); `relaxed` (1.625) suits\nserif long-form copy.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/lv1/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/lv1/Text/Text.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\" | \"2xl\" | null | undefined"
+            },
+            "description": "Size of the text. Available sizes depend on the variant.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/lv1/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/lv1/Text/Text.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+            },
+            "description": "Color of the text. Three parallel hierarchies plus state colors:\n- Foreground: `default` / `muted` / `subtle` (most → least prominent)\n- State: `error` / `success` / `warning` / `info` (inline status text)\n- Inverted: `inverted` / `inverted-muted` / `inverted-subtle` (for saturated surfaces)\n- Brand: `vermillion` (朱) / `indigo` (藍) — the brand colors for deliberate emphasis\n- Plus: `inherit` (delegates to the parent)",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/lv1/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/lv1/Text/Text.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "\"center\" | \"right\" | \"left\" | null | undefined"
+            },
+            "description": "Text alignment.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/lv1/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/lv1/Text/Text.tsx"
+              }
+            ]
+          },
+          "truncate": {
+            "name": "truncate",
+            "required": false,
+            "type": {
+              "name": "boolean | null | undefined"
+            },
+            "description": "Truncate text with ellipsis on overflow.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/lv1/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/lv1/Text/Text.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"p\" | \"span\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+              "value": [
+                {
+                  "value": "\"p\""
+                },
+                {
+                  "value": "\"span\""
+                },
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                },
+                {
+                  "value": "\"h5\""
+                },
+                {
+                  "value": "\"h6\""
+                }
+              ]
+            },
+            "description": "HTML element to render.\nDefaults to `<p>` for `body` and `heading`, and `<label>` for `label`.\n\nTo render Text styling on an arbitrary element (e.g. a framework\n`<Link>`), apply `textVariants(...)` to that element directly — Text\ndoes not expose `asChild`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/lv1/Text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/lv1/Text/Text.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "Semantic role of the text.\n- `body` — paragraph copy\n- `label` — form labels and inline metadata\n- `heading` — headings (use `as` to pick `h1`–`h6`)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"body\" | \"label\" | \"heading\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"body\" | \"label\" | \"heading\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'body'"
+            }
+          }
+        },
+        "family": {
+          "name": "family",
+          "description": "Font family.\n- `sans` — UI default (Hanken Grotesk / LINE Seed JP stack)\n- `serif` — editorial serif (EB Garamond / Noto Serif JP stack), for\n  long-form or display copy. Consumers must load the serif webfonts\n  themselves; otherwise it falls back to the system serif stack.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sans\" | \"serif\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sans\" | \"serif\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'sans'"
+            }
+          }
+        },
+        "leading": {
+          "name": "leading",
+          "description": "Line-height override. When unset, the line-height baked into the\n`variant × size` pairing applies. Values mirror the `--leading-*`\ntoken scale (`none` 1.0 … `loose` 2.0); `relaxed` (1.625) suits\nserif long-form copy.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"none\" | \"tight\" | \"snug\" | \"normal\" | \"relaxed\" | \"loose\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"tight\" | \"snug\" | \"normal\" | \"relaxed\" | \"loose\" | null | undefined"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the text. Available sizes depend on the variant.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\" | \"2xl\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\" | \"2xl\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Color of the text. Three parallel hierarchies plus state colors:\n- Foreground: `default` / `muted` / `subtle` (most → least prominent)\n- State: `error` / `success` / `warning` / `info` (inline status text)\n- Inverted: `inverted` / `inverted-muted` / `inverted-subtle` (for saturated surfaces)\n- Brand: `vermillion` (朱) / `indigo` (藍) — the brand colors for deliberate emphasis\n- Plus: `inherit` (delegates to the parent)",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Text alignment.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"center\" | \"right\" | \"left\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"center\" | \"right\" | \"left\" | null | undefined"
+            }
+          }
+        },
+        "truncate": {
+          "name": "truncate",
+          "description": "Truncate text with ellipsis on overflow.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "HTML element to render.\nDefaults to `<p>` for `body` and `heading`, and `<label>` for `label`.\n\nTo render Text styling on an arbitrary element (e.g. a framework\n`<Link>`), apply `textVariants(...)` to that element directly — Text\ndoes not expose `asChild`.",
+          "type": {
+            "required": false,
+            "raw": "\"p\" | \"span\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\"",
+            "name": "enum",
+            "value": [
+              "p",
+              "span",
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"p\" | \"span\" | \"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\""
+            }
+          }
+        }
+      }
+    }
+  }
+}

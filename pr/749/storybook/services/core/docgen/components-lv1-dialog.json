@@ -1,0 +1,318 @@
+{
+  "components": {
+    "components-lv1-dialog": {
+      "id": "components-lv1-dialog",
+      "path": "./src/components/lv1/Dialog/Dialog.stories.tsx",
+      "name": "Dialog",
+      "description": "Dialog renders a modal overlay for important content or actions —\nconfirmations, form input, detail views. The API is **flat**: all\nstate and footer slots are passed as props; only the body is `children`.\n\n## Open state is controlled\n\nThe parent owns `isOpen` / `onOpenChange`. There is no `<DialogTrigger>` —\nany button can open the dialog.\n\n```tsx\nconst [isOpen, setIsOpen] = useState(false)\n\n<Button onClick={() => setIsOpen(true)}>Open</Button>\n<Dialog\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  title=\"...\"\n  actionButton={{ label: 'Confirm', onClick: handleConfirm }}\n  cancelButton={{ label: 'Cancel' }}\n/>\n```\n\n## Async actions\n\nSet `isLoading: true` on the slot whose handler is in flight\n(`actionButton` or `subActionButton`). While any footer button is\nloading:\n- That button shows a spinner\n- The other footer buttons (and close ✕) are disabled\n- ESC, overlay click, and the close ✕ are blocked\n\nFlip `isLoading` true before awaiting and back to false (or close the\ndialog) when the promise settles. Errors are the parent's\nresponsibility — the dialog stays open on rejection.\n\n## Footer slots\n\n- `actionButton` (required) — primary action. `variant: 'primary' | 'destructive'`\n- `cancelButton` (optional) — closes the dialog. `variant: secondary` (fixed)\n- `subActionButton` (optional) — tertiary alternative. `variant: tertiary` (fixed)\n\nLayout:\n- Desktop: `[SubAction] ────── [Cancel] [Action]`\n- Mobile:  `[Action] / [Cancel] / ── ── ── / [SubAction]`\n  (separator only when `subActionButton` is provided)",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Dialog",
+        "exportName": "Dialog",
+        "filePath": "src/components/lv1/Dialog/Dialog.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlled open state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": true,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Called when the open state changes (close ✕, ESC, overlay click, cancel button).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Dialog heading. Rendered as the accessible name via Radix `aria-labelledby`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Optional supporting text rendered below the title.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "isCloseButtonVisible": {
+            "name": "isCloseButtonVisible",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the close (✕) button in the top-right is rendered.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "actionButton": {
+            "name": "actionButton",
+            "required": true,
+            "type": {
+              "name": "DialogActionButton"
+            },
+            "description": "Required primary action. Set `isLoading: true` on the slot to show\na spinner (Dialog will also disable cancel / sub-action and block\ndismissal while any footer button is loading).\n\nOn open, Radix focuses the first tabbable element inside Content;\nthe footer is structured so that the action button is the first\ntabbable in the footer region. If the body (`children`) contains\nfocusable elements (e.g. form inputs), those will be focused first.\n\nAsync-handler errors are the parent's responsibility — `onClick`\nrejections are not caught by Dialog. Wrap your handler in\n`try/catch` (or `.catch`) and reset `isLoading` in the failure path\nto avoid the dialog getting stuck.\n\nNote: if `onClick` is omitted the action button is a no-op — the\ndialog will not close. A development-mode warning is logged in this\ncase.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "cancelButton": {
+            "name": "cancelButton",
+            "required": false,
+            "type": {
+              "name": "DialogCancelButton"
+            },
+            "description": "Optional cancel button (secondary variant). Clicking it closes the\ndialog automatically — the parent does *not* need to call\n`onOpenChange(false)`. If `onClick` is provided, it's invoked\nalongside the close (useful for cleanup / analytics). Cancel is\nalways synchronous; for a \"going back\" path that needs awaiting,\nuse `subActionButton` instead.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "subActionButton": {
+            "name": "subActionButton",
+            "required": false,
+            "type": {
+              "name": "DialogSubActionButton"
+            },
+            "description": "Optional tertiary alternative — typically \"Save as draft\" or a\nnon-primary commit path. Placed at the far left on desktop, below\na separator on mobile. Like `actionButton`, set `isLoading: true`\nfor async sub-action handlers; the same dismissal-blocking and\nsibling-disabling rules apply.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Body content. Long content scrolls inside the dialog automatically\n(the dialog caps its height to the viewport).\n\nNote on tab order: footer DOM order is\n`Action → Cancel → SubAction` so that Radix's default focus\n(first tabbable) lands on the action button.\n- Mobile (vertical stack): visual order is also\n  `Action / Cancel / SubAction` ✓ tab order matches visual.\n- Desktop (horizontal): visual order is `SubAction … Cancel Action`\n  (left-to-right) so tab order is the reverse of left-to-right\n  reading order. This is a deliberate trade-off — keyboard\n  confirmation lands on the primary action immediately.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Controlled open state.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the open state changes (close ✕, ESC, overlay click, cancel button).",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Dialog heading. Rendered as the accessible name via Radix `aria-labelledby`.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Optional supporting text rendered below the title.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "isCloseButtonVisible": {
+          "name": "isCloseButtonVisible",
+          "description": "Whether the close (✕) button in the top-right is rendered.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "actionButton": {
+          "name": "actionButton",
+          "description": "Required primary action. Set `isLoading: true` on the slot to show\na spinner (Dialog will also disable cancel / sub-action and block\ndismissal while any footer button is loading).\n\nOn open, Radix focuses the first tabbable element inside Content;\nthe footer is structured so that the action button is the first\ntabbable in the footer region. If the body (`children`) contains\nfocusable elements (e.g. form inputs), those will be focused first.\n\nAsync-handler errors are the parent's responsibility — `onClick`\nrejections are not caught by Dialog. Wrap your handler in\n`try/catch` (or `.catch`) and reset `isLoading` in the failure path\nto avoid the dialog getting stuck.\n\nNote: if `onClick` is omitted the action button is a no-op — the\ndialog will not close. A development-mode warning is logged in this\ncase.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "DialogActionButton"
+          },
+          "table": {
+            "type": {
+              "summary": "DialogActionButton"
+            }
+          }
+        },
+        "cancelButton": {
+          "name": "cancelButton",
+          "description": "Optional cancel button (secondary variant). Clicking it closes the\ndialog automatically — the parent does *not* need to call\n`onOpenChange(false)`. If `onClick` is provided, it's invoked\nalongside the close (useful for cleanup / analytics). Cancel is\nalways synchronous; for a \"going back\" path that needs awaiting,\nuse `subActionButton` instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DialogCancelButton"
+          },
+          "table": {
+            "type": {
+              "summary": "DialogCancelButton"
+            }
+          }
+        },
+        "subActionButton": {
+          "name": "subActionButton",
+          "description": "Optional tertiary alternative — typically \"Save as draft\" or a\nnon-primary commit path. Placed at the far left on desktop, below\na separator on mobile. Like `actionButton`, set `isLoading: true`\nfor async sub-action handlers; the same dismissal-blocking and\nsibling-disabling rules apply.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DialogSubActionButton"
+          },
+          "table": {
+            "type": {
+              "summary": "DialogSubActionButton"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "Body content. Long content scrolls inside the dialog automatically\n(the dialog caps its height to the viewport).\n\nNote on tab order: footer DOM order is\n`Action → Cancel → SubAction` so that Radix's default focus\n(first tabbable) lands on the action button.\n- Mobile (vertical stack): visual order is also\n  `Action / Cancel / SubAction` ✓ tab order matches visual.\n- Desktop (horizontal): visual order is `SubAction … Cancel Action`\n  (left-to-right) so tab order is the reverse of left-to-right\n  reading order. This is a deliberate trade-off — keyboard\n  confirmation lands on the primary action immediately.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

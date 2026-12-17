@@ -34,6 +34,17 @@
         "$ref": "../services/core/story-docs/components-lv1-badge.json#/components/components-lv1-badge"
       }
     },
+    "components-lv1-breadcrumb": {
+      "id": "components-lv1-breadcrumb",
+      "name": "Breadcrumb",
+      "description": "The trail of links from the top of a hierarchy down to the current page.\n\nBreadcrumb is a **compound primitive** over native elements (no Radix):\n`Breadcrumb` is the `<nav>`, {@link BreadcrumbList} the `<ol>`,\n{@link BreadcrumbItem} each `<li>`, {@link BreadcrumbLink} an ancestor's\n`<a>`, and {@link BreadcrumbPage} the current page. It has no `variant`,\n`appearance` or `size`.\n\n```tsx\n<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"/\">Home</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbItem>\n      <BreadcrumbPage>Settings</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>\n```\n\n**Separators are drawn by CSS** between adjacent items. Do not write them in\nthe markup: they have no element and no text, so assistive technology does\nnot read them.\n\n**Accessibility.** The `<nav>` is named `\"Breadcrumb\"` by default. Pass\n`aria-label` to name it in the page's language, or `aria-labelledby` to name\nit from visible text.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-breadcrumb.json#/components/components-lv1-breadcrumb"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-breadcrumb.json#/components/components-lv1-breadcrumb"
+      }
+    },
     "components-lv1-button": {
       "id": "components-lv1-button",
       "name": "Button",
@@ -275,7 +286,7 @@
     "components-lv1-toast": {
       "id": "components-lv1-toast",
       "name": "Toaster",
-      "description": "Mount once at the app root. Renders Sonner's toast viewport — Sonner owns\nstacking / swipe / enter-exit / auto-dismiss, while each toast's body is\nrendered by Schatten via `toast.custom()` (see Toast.tsx) using real\n`<Icon>` / `<Spinner>` / `<Button>` and the `.st-toast*` class API, mirroring\n`Callout`. `toastOptions.unstyled` strips Sonner's own visual CSS so the\n`.st-toast` skin in Toast.css is the only styling that applies.",
+      "description": "Mount once at the app root. Renders Sonner's toast viewport — Sonner owns\nstacking / swipe / enter-exit (auto-dismiss is Schatten's, see Toast.tsx), while\neach toast's body is rendered by Schatten via `toast.custom()` (see Toast.tsx) using real\n`<Icon>` / `<Spinner>` / `<Button>` and the `.st-toast*` class API, mirroring\n`Callout`. `toastOptions.unstyled` strips Sonner's own visual CSS so the\n`.st-toast` skin in Toast.css is the only styling that applies.",
       "docgen": {
         "$ref": "../services/core/docgen/components-lv1-toast.json#/components/components-lv1-toast"
       },

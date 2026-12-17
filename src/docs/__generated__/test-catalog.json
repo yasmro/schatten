@@ -9737,6 +9737,16 @@
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "",
+        "title": "never draws the bar past empty when the duration is negative"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "draws the paused remaining time when showTimer is turned on while paused"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
         "title": "returns to full when update() restarts the timer"
       }
     ],

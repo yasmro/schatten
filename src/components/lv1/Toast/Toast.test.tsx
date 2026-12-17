@@ -430,6 +430,34 @@ describe('remaining-time bar', () => {
     expect(remainingOf(el)).toBeGreaterThan(0)
   })
 
+  it('never draws the bar past empty when the duration is negative', async () => {
+    render(<Toaster />)
+    toast({ title: 'bar-negative', duration: -1 })
+    const el = await toastByTitle('bar-negative')
+    const bar = el.querySelector<HTMLElement>('.st-toast__timer')
+    const written = () => bar?.style.getPropertyValue('--schatten-toast-timer-remaining')
+    await waitFor(() => expect(written()).toBe('0'))
+  })
+
+  it('draws the paused remaining time when showTimer is turned on while paused', async () => {
+    const { rerender } = render(<Toaster />)
+    toast({ title: 'bar-late', duration: 3000 })
+    const el = await toastByTitle('bar-late')
+    await waitFor(() => expect(remainingOf(el)).toBeLessThan(0.9))
+    const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+    try {
+      rerender(<Toaster showTimer={false} />)
+      await waitFor(() => expect(el.querySelector('.st-toast__timer')).toBeNull())
+      rerender(<Toaster showTimer />)
+      await waitFor(() => {
+        expect(remainingOf(el)).toBeGreaterThan(0)
+        expect(remainingOf(el)).toBeLessThan(0.9)
+      })
+    } finally {
+      hidden.mockRestore()
+    }
+  })
+
   it('returns to full when update() restarts the timer', async () => {
     render(<Toaster />)
     const handle = toast({ title: 'bar-restart', duration: 3000 })

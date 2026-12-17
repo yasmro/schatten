@@ -172,12 +172,15 @@ function useAutoDismiss(
         // `document.activeElement` is the shadow host.
         viewport?.contains((viewport.getRootNode() as Document | ShadowRoot).activeElement) ||
         node?.closest('[data-sonner-toast]')?.getAttribute('data-swiping') === 'true'
-      if (paused) return
-      remaining -= elapsed
+      if (!paused) remaining -= elapsed
+      // Written while paused too: a bar mounted by `showTimer` turning on has no
+      // value yet and would show full. A negative duration would give a ratio
+      // above 1, so an expired timer is empty whatever the division says.
       timerRef.current?.style.setProperty(
         '--schatten-toast-timer-remaining',
-        String(Math.max(remaining / duration, 0)),
+        String(remaining <= 0 ? 0 : Math.min(remaining / duration, 1)),
       )
+      if (paused) return
       if (remaining <= 0) {
         clearInterval(interval)
         sonnerToast.dismiss(id)

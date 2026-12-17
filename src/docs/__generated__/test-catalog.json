@@ -7841,6 +7841,14 @@
       {
         "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
         "title": "Sidebar / a dot label is part of the link name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "title": "Sidebar / the focus ring is not clipped by a scroll container (light)"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "title": "Sidebar / the focus ring is not clipped by a scroll container (dark)"
       }
     ],
     "aspects": {

@@ -5,10 +5,15 @@ on:
     branches: [main, develop]
     # `edited` fires when a stacked PR's base is changed to develop / main.
     # Without it no event starts the job after the retarget, and the PR could
-    # merge with VRT never run (#342). It also fires on title / body edits;
-    # those re-run the whole job on purpose. A job-level `if` that skipped
-    # them would cancel the running job (concurrency below) and leave a
-    # skipped check, which a required check counts as passed.
+    # merge with VRT never run (#342).
+    #
+    # It also fires on title / body edits, which must not run VRT (#726).
+    # `edited` without `changes.base` is such an edit, and it is told apart in
+    # three places that only work together:
+    # - `concurrency.group` — its own group, so it does not cancel the running job
+    # - the job's `name` — not `vrt`, because a skipped check counts as passed
+    #   for a required check, and would hide a `vrt` that is running or failed
+    # - the job's `if` — skips it
     types: [opened, synchronize, reopened, edited]
   # Captures every baseline with the browser in the Playwright Docker image
   # (scripts/vrt-docker.mjs) and uploads them as the `vrt-snapshots` artifact
@@ -27,12 +32,13 @@ on:
 # event is part of the key, so a manual snapshot run never cancels the PR run
 # on the same branch, or the other way round.
 concurrency:
-  group: vrt-${{ github.event_name }}-${{ github.ref }}
+  group: vrt-${{ github.event_name }}-${{ github.ref }}${{ github.event.action == 'edited' && !github.event.changes.base && format('-text-edit-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 jobs:
   vrt:
-    if: github.event_name == 'pull_request'
+    name: ${{ github.event.action == 'edited' && !github.event.changes.base && 'vrt (title or body edit)' || 'vrt' }}
+    if: github.event_name == 'pull_request' && (github.event.action != 'edited' || github.event.changes.base)
     # Same runner and image as the `snapshots` job below: the baselines were
     # captured with the browser in the Playwright Docker image on arm64 (#633).
     runs-on: ubuntu-24.04-arm

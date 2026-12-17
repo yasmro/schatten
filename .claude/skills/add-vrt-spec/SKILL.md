@@ -318,10 +318,9 @@ await page.waitForSelector('[role="dialog"]', { timeout: 10_000 })
 
 ## Recovery on failure
 
-- **`pnpm test:vrt` fails for every test**: the dev server may not be
-  running. `playwright.config.ts`'s `webServer` starts `pnpm dev`, but if
-  the Storybook build is slow it can time out. Start `pnpm dev` separately
-  and re-run.
+- **`pnpm test:vrt` fails for every test**: `playwright.config.ts`'s
+  `webServer` builds Storybook and serves it. A build error is printed with a
+  `[WebServer]` prefix; `pnpm build:storybook` reproduces it on its own.
 - **Story not found (blank screenshot)**: `STORY_ID_PREFIX` or the
   kebab-casing of a story is wrong. Open `pnpm storybook` and check the
   actual `id=` in the URL.

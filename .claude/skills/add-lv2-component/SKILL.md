@@ -196,8 +196,7 @@ pnpm update:test-catalog  # commit src/docs/__generated__/test-catalog.json —
 `css/*`. Bundling lv1s adds a lot: #568 took the first from 3 KB to 32 KB. A
 raise is an additive surface change, so name it in the changeset.
 
-**VRT.** Check that nothing else serves port 6006 (`lsof -ti:6006`), then run
-`pnpm test:vrt --grep '<Name>'`. Baselines do not exist yet, and CI never
+**VRT.** Run `pnpm test:vrt --grep '<Name>'`. Baselines do not exist yet, and CI never
 generates them. Tell the user to open each new PNG before committing. Unlike an
 lv1, an lv2 shifts no docs baseline, because it adds no fixture section. A docs
 diff is a regression. Run `pnpm test:a11y --grep '<Name>'` too.

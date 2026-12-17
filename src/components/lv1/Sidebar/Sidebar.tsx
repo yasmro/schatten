@@ -4,6 +4,7 @@ import {
   type HTMLAttributes,
   type LiHTMLAttributes,
   type ReactNode,
+  useEffect,
   useId,
 } from 'react'
 import { cn } from '../../../lib/utils'
@@ -150,12 +151,15 @@ export type SidebarTrailingProps = HTMLAttributes<HTMLSpanElement>
  *
  * ```tsx
  * <SidebarLink href="/inbox">
- *   Inbox
+ *   Inbox{' '}
  *   <SidebarTrailing>12</SidebarTrailing>
  * </SidebarLink>
  * ```
  *
- * Its text is part of the link's accessible name ("Inbox 12").
+ * Its text is part of the link's accessible name ("Inbox 12"). Write the space
+ * before it (`{' '}`, as above): without it, the space comes only from the
+ * stylesheet's flex layout, and the name is "Inbox12" where no CSS is loaded
+ * (jsdom tests, for example).
  */
 export const SidebarTrailing = forwardRef<HTMLSpanElement, SidebarTrailingProps>(
   ({ className, ...props }, ref) => (
@@ -173,7 +177,8 @@ export interface SidebarDotProps
   /**
    * What the dot means, e.g. `"Unread messages"`. A dot carries no text, so
    * this is the only thing assistive technology gets; it becomes part of the
-   * link's accessible name ("Inbox Unread messages").
+   * link's accessible name ("Inbox Unread messages"). It must not be empty:
+   * an empty string leaves the dot with no name, and warns outside production.
    */
   label: string
 }
@@ -184,7 +189,7 @@ export interface SidebarDotProps
  *
  * ```tsx
  * <SidebarLink href="/inbox">
- *   Inbox
+ *   Inbox{' '}
  *   <SidebarTrailing>
  *     <SidebarDot label="Unread messages" />
  *   </SidebarTrailing>
@@ -192,14 +197,26 @@ export interface SidebarDotProps
  * ```
  */
 export const SidebarDot = forwardRef<HTMLSpanElement, SidebarDotProps>(
-  ({ label, className, ...props }, ref) => (
-    <span
-      ref={ref}
-      {...props}
-      role="img"
-      aria-label={label}
-      className={cn('st-sidebar__dot', className)}
-    />
-  ),
+  ({ label, className, ...props }, ref) => {
+    // The type cannot rule out '' (an empty translation, for example).
+    const isEmptyLabel = label.trim() === ''
+    useEffect(() => {
+      if (process.env.NODE_ENV !== 'production' && isEmptyLabel) {
+        console.warn(
+          'SidebarDot: `label` is empty. A dot carries no text, so assistive technology gets nothing. ' +
+            'Pass what the dot means, e.g. `label="Unread messages"`.',
+        )
+      }
+    }, [isEmptyLabel])
+    return (
+      <span
+        ref={ref}
+        {...props}
+        role="img"
+        aria-label={label}
+        className={cn('st-sidebar__dot', className)}
+      />
+    )
+  },
 )
 SidebarDot.displayName = 'SidebarDot'

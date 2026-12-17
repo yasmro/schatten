@@ -7652,6 +7652,16 @@
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "SidebarDot",
+        "title": "warns when the label is empty"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarDot",
+        "title": "does not warn when the label has text"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarDot",
         "title": "forwards className and data-testid"
       },
       {

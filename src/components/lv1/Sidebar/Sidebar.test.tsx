@@ -218,6 +218,20 @@ describe('Sidebar', () => {
       expect(screen.getByRole('link', { name: 'Inbox Unread messages' })).toBeInTheDocument()
     })
 
+    it('warns when the label is empty', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<SidebarDot label="" />)
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('SidebarDot: `label` is empty'))
+      warn.mockRestore()
+    })
+
+    it('does not warn when the label has text', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<SidebarDot label="New" />)
+      expect(warn).not.toHaveBeenCalled()
+      warn.mockRestore()
+    })
+
     it('forwards className and data-testid', () => {
       render(<SidebarDot label="New" className="custom" data-testid="el" />)
       expect(screen.getByTestId('el')).toHaveClass('st-sidebar__dot', 'custom')

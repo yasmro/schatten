@@ -60,7 +60,7 @@ export interface SidebarGroupProps extends HTMLAttributes<HTMLDivElement> {
   /**
    * Visible label of the group. It also becomes the accessible name of the
    * group's list, through `aria-labelledby`. Omit it for a list that needs no
-   * label.
+   * label, and name it with `aria-label` or `aria-labelledby` instead.
    *
    * It is not rendered as a heading element, so it does not change the page's
    * heading outline.
@@ -72,16 +72,39 @@ export interface SidebarGroupProps extends HTMLAttributes<HTMLDivElement> {
  * One list of links inside a {@link Sidebar}, optionally labelled. Children
  * are {@link SidebarItem}s: the group renders the `<ul>` around them.
  *
+ * `aria-label` and `aria-labelledby` go to the `<ul>` and name the list, so a
+ * group without a visible label can still be named:
+ * `<SidebarGroup aria-label="Settings">`. When given, they replace the name
+ * from `label`; a blank value counts as not given. An `aria-labelledby` whose
+ * id is not rendered still counts as given: there is no fallback to `label`,
+ * so the list ends up without a name.
+ *
  * `className`, `ref` and other attributes go to the outer `<div>`, which holds
  * the label and the list.
  */
 export const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(
-  ({ label, className, children, ...props }, ref) => {
+  (
+    {
+      label,
+      className,
+      children,
+      // Taken off the `<div>`: it has no role, so it cannot hold a name.
+      'aria-label': ariaLabel,
+      'aria-labelledby': ariaLabelledBy,
+      ...props
+    },
+    ref,
+  ) => {
     const labelId = useId()
     // Values React renders as nothing must not leave an empty label behind,
     // or the list would point at a node with no text.
     const hasLabel =
       label !== undefined && label !== null && label !== '' && typeof label !== 'boolean'
+    const listLabel = ariaLabel?.trim() ? ariaLabel : undefined
+    let listLabelledBy = ariaLabelledBy?.trim() ? ariaLabelledBy : undefined
+    // An explicit name replaces the visible label. `aria-labelledby` outranks
+    // `aria-label`, so the label's id must not be set next to `aria-label`.
+    if (!listLabel && !listLabelledBy && hasLabel) listLabelledBy = labelId
     return (
       <div ref={ref} className={cn('st-sidebar__group', className)} {...props}>
         {hasLabel && (
@@ -89,7 +112,7 @@ export const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(
             {label}
           </div>
         )}
-        <ul className="st-sidebar__list" aria-labelledby={hasLabel ? labelId : undefined}>
+        <ul className="st-sidebar__list" aria-label={listLabel} aria-labelledby={listLabelledBy}>
           {children}
         </ul>
       </div>

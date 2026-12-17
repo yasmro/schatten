@@ -108,6 +108,54 @@ describe('Sidebar', () => {
     })
   })
 
+  describe('name of the group list', () => {
+    it('names the list with aria-label when there is no label', () => {
+      render(<SidebarGroup aria-label="Settings" />)
+      expect(screen.getByRole('list', { name: 'Settings' })).toBeInTheDocument()
+    })
+
+    it('names the list with aria-labelledby when there is no label', () => {
+      render(
+        <>
+          <span id="outside">Account</span>
+          <SidebarGroup aria-labelledby="outside" />
+        </>,
+      )
+      expect(screen.getByRole('list', { name: 'Account' })).toBeInTheDocument()
+    })
+
+    it('does not leave the naming attributes on the outer div', () => {
+      render(<SidebarGroup data-testid="el" aria-label="Settings" aria-labelledby="outside" />)
+      expect(screen.getByTestId('el')).not.toHaveAttribute('aria-label')
+      expect(screen.getByTestId('el')).not.toHaveAttribute('aria-labelledby')
+    })
+
+    it('prefers aria-label over the visible label', () => {
+      render(<SidebarGroup label="Guides" aria-label="Product guides" />)
+      expect(screen.getByRole('list', { name: 'Product guides' })).not.toHaveAttribute(
+        'aria-labelledby',
+      )
+    })
+
+    it('prefers aria-labelledby over the visible label', () => {
+      render(
+        <>
+          <span id="outside">Account</span>
+          <SidebarGroup label="Guides" aria-labelledby="outside" />
+        </>,
+      )
+      expect(screen.getByRole('list', { name: 'Account' })).toBeInTheDocument()
+    })
+
+    it('falls back to the visible label when the naming attributes are blank', () => {
+      // An empty id list, e.g. built from ids that are not rendered.
+      const noIds = [].join(' ')
+      render(<SidebarGroup label="Guides" aria-label="  " aria-labelledby={noIds} />)
+      const list = screen.getByRole('list', { name: 'Guides' })
+      expect(list).not.toHaveAttribute('aria-label')
+    })
+  })
+
   describe('SidebarItem', () => {
     it('renders an li with its class, className and data-testid', () => {
       render(

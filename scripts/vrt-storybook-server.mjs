@@ -70,8 +70,9 @@ export function prepareOutDir(root, port, pid) {
 /**
  * Remove the output directories of old local runs, `<root>/run-<time>-<pid>`
  * (see `outputDir` in playwright.config.ts). A directory whose process is
- * running is kept, and so are the newest `keep` of the finished ones, whose
- * diff images may still be unread. Other entries are left alone.
+ * running is kept, and so are the `keep` finished ones that ended last (by
+ * mtime, which playwright.config.ts stamps when a run exits), whose diff images
+ * may still be unread. Other entries are left alone.
  *
  * @param {string} root
  * @param {number} keep
@@ -87,7 +88,11 @@ export function pruneResultDirs(root, keep) {
   const finished = names
     .map((name) => ({ name, match: /^run-(\d+)-(\d+)$/.exec(name) }))
     .filter(({ match }) => match && !isRunning(Number(match[2])))
-    .sort((a, b) => Number(b.match[1]) - Number(a.match[1]))
+    .map((entry) => ({
+      ...entry,
+      endedAt: statSync(join(root, entry.name), { throwIfNoEntry: false })?.mtimeMs ?? 0,
+    }))
+    .sort((a, b) => b.endedAt - a.endedAt)
   for (const { name } of finished.slice(keep)) {
     rmSync(join(root, name), { recursive: true, force: true })
   }

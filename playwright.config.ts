@@ -1,4 +1,5 @@
 import { execFileSync } from 'node:child_process'
+import { utimesSync } from 'node:fs'
 import { defineConfig } from '@playwright/test'
 import { READY_PATTERN } from './scripts/vrt-storybook-server.mjs'
 
@@ -15,7 +16,24 @@ const storybookUrl = `http://127.0.0.1:${process.env.VRT_STORYBOOK_PORT}`
 // directory of its own, so a second run in the same worktree keeps the first
 // run's diff images (#734). CI has one run per job, and vrt.yml reads
 // `test-results/` directly. The workers inherit the id through the environment.
-process.env.VRT_RUN_ID ||= `run-${Date.now()}-${process.pid}`
+if (!process.env.VRT_RUN_ID) {
+  process.env.VRT_RUN_ID = `run-${Date.now()}-${process.pid}`
+  if (!process.env.CI) {
+    // `--last-failed` reads this file. Its default place is inside the output
+    // directory, where the next run would not find it.
+    process.env.PLAYWRIGHT_LAST_RUN_OUTPUT_FILE ||= 'test-results/.last-run.json'
+    // Old directories are pruned by mtime, so stamp the end of the run: a long
+    // run that failed early must not look older than the runs that overlapped it.
+    const runDir = `test-results/${process.env.VRT_RUN_ID}`
+    process.once('exit', () => {
+      try {
+        utimesSync(runDir, new Date(), new Date())
+      } catch {
+        // The run wrote no output.
+      }
+    })
+  }
+}
 
 export default defineConfig({
   testDir: './src',

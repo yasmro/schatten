@@ -623,7 +623,9 @@ Playwright waits for the line the server prints once it holds the port, not for
 a response on the port, so a run whose port was taken during the build fails
 (#734). Each local run also writes its results to its own
 `test-results/run-<time>-<pid>/`, because Playwright empties the output
-directory at the start of a run. The newest five finished runs are kept.
+directory at the start of a run. The five runs that finished last are kept.
+`--last-failed` still works: its `.last-run.json` stays at
+`test-results/.last-run.json`, shared by the runs of the worktree.
 
 `--update-snapshots` exits 0 whatever it captured, so open the written PNG
 before committing it.

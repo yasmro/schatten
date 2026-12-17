@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { spawnSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import type { Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -31,11 +31,28 @@ describe('pruneResultDirs', () => {
     }
   }
 
-  it('keeps the newest finished runs and removes the older ones', () => {
+  function makeRunDir(root: string, name: string, endedAtSeconds: number) {
+    mkdirSync(join(root, name))
+    utimesSync(join(root, name), endedAtSeconds, endedAtSeconds)
+  }
+
+  it('keeps the runs that ended last and removes the others', () => {
     withRoot((root, pid) => {
-      for (const time of [900, 1000, 1100]) mkdirSync(join(root, `run-${time}-${pid}`))
+      makeRunDir(root, `run-900-${pid}`, 1_000)
+      makeRunDir(root, `run-1000-${pid}`, 2_000)
+      makeRunDir(root, `run-1100-${pid}`, 3_000)
       pruneResultDirs(root, 2)
       expect(readdirSync(root).sort()).toEqual([`run-1000-${pid}`, `run-1100-${pid}`])
+    })
+  })
+
+  it('keeps a long run that started first and ended last', () => {
+    withRoot((root, pid) => {
+      makeRunDir(root, `run-100-${pid}`, 9_000)
+      for (const i of [1, 2, 3, 4, 5]) makeRunDir(root, `run-20${i}-${pid}`, 1_000 + i)
+      pruneResultDirs(root, 5)
+      expect(readdirSync(root)).toContain(`run-100-${pid}`)
+      expect(readdirSync(root)).not.toContain(`run-201-${pid}`)
     })
   })
 

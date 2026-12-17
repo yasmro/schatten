@@ -5,7 +5,8 @@
   [component-architecture.md](../../.claude/rules/component-architecture.md) §1–§3,
   [css-api.md](../../.claude/rules/css-api.md),
   [ADR-0010](ADR-0010-no-layout-primitives.md),
-  [#744](https://github.com/yasmro/schatten/issues/744) (決定 12)
+  [#744](https://github.com/yasmro/schatten/issues/744) (決定 12),
+  [#764](https://github.com/yasmro/schatten/issues/764) (決定 13・14)
 
 ## Context
 
@@ -49,6 +50,9 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
     外側の `<div>` には付けない。見出しを表示しない一覧に、名前を付けられる。
     渡した名前は、`label` から付く名前を置き換える。空文字と空白だけの値は、渡していないものとして扱う。
     ほかの属性・`className`・`ref` は、これまでどおり外側の `<div>` に付く。
+13. **`SidebarGroup` に渡した `aria-describedby` は、`<ul>` に付ける。**
+    名前と説明の行き先を、同じ要素にそろえる。空文字と空白だけの値は付けない。
+14. **`SidebarGroup` は `role` を受け付けない。** props の型から外し、型を通さずに渡された値も描かない。
 
 ## Rationale
 
@@ -104,6 +108,28 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
   という Checkbox / Switch / RadioGroup と同じ順序である。`aria-labelledby` は `aria-label` より
   優先して計算されるので、`aria-label` があるときは見出しの id を `<ul>` に付けない。
 - **HTML の利用者。** `<ul class="st-sidebar__list">` に属性を直接書く。React と同じ DOM になる。
+
+### 説明と role の行き先
+
+#764 で、v1.5.0 のリリース前に決めた。決める前後の Chromium 159 のアクセシビリティツリー
+（CDP の `Accessibility.getFullAXTree`）は、次のとおりである。
+
+| 書き方 | 決める前 | 決めた後 |
+|---|---|---|
+| `label="Settings" aria-describedby="hint"` | list「Settings」、説明なし | list「Settings」、説明あり |
+| `aria-label="Account" aria-describedby="hint"` | list「Account」、説明なし | list「Account」、説明あり |
+| `aria-label="Billing" role="group"` | 名前のない group の中に list「Billing」 | list「Billing」 |
+
+- **`aria-describedby` を `<div>` に残さなかった理由。** `<div>` には role がなく、
+  書いた説明は一覧に付かない。
+- **`role` を `<div>` に残さなかった理由。** 名前は `<ul>` に付くので、`role="group"` は
+  名前のない階層を一覧の外に1つ足すだけになる。
+- **`role` を `<ul>` に付けなかった理由。** `<ul role="group">` は list でなくなり、
+  項目の数などの一覧の情報が失われる。
+- **`role` があるときだけ名前を `<div>` に付ける、としなかった理由。** `aria-label` の行き先が
+  別の属性の値で変わる。また、group と list のどちらに `label` の名前を付けるかも決め直しになる。
+- **型から外した理由。** 渡せるのに描かれない prop を残さないためである。
+  需要が出たとき、受け付けるようにするのは `minor` でできる。逆に、公開後に外すのは `major` になる。
 
 ## Consequences
 

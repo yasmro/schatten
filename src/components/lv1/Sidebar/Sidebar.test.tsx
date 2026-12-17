@@ -156,6 +156,42 @@ describe('Sidebar', () => {
     })
   })
 
+  describe('description of the group list', () => {
+    it('describes the list with aria-describedby', () => {
+      render(
+        <>
+          <p id="hint">Visible to admins only</p>
+          <SidebarGroup label="Settings" aria-describedby="hint" />
+        </>,
+      )
+      expect(screen.getByRole('list', { name: 'Settings' })).toHaveAccessibleDescription(
+        'Visible to admins only',
+      )
+    })
+
+    it('keeps aria-describedby off the outer div', () => {
+      render(<SidebarGroup data-testid="el" aria-describedby="hint" />)
+      expect(screen.getByTestId('el')).not.toHaveAttribute('aria-describedby')
+    })
+
+    it('ignores a blank aria-describedby', () => {
+      render(<SidebarGroup aria-describedby="  " />)
+      expect(screen.getByRole('list')).not.toHaveAttribute('aria-describedby')
+    })
+  })
+
+  describe('role of the group', () => {
+    it('does not accept role', () => {
+      render(
+        // @ts-expect-error role is excluded from SidebarGroupProps
+        <SidebarGroup data-testid="el" role="group" aria-label="Billing" />,
+      )
+      expect(screen.getByTestId('el')).not.toHaveAttribute('role')
+      expect(screen.queryByRole('group')).not.toBeInTheDocument()
+      expect(screen.getByRole('list', { name: 'Billing' })).not.toHaveAttribute('role')
+    })
+  })
+
   describe('SidebarItem', () => {
     it('renders an li with its class, className and data-testid', () => {
       render(

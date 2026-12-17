@@ -54,9 +54,10 @@ export const Sidebar = forwardRef<HTMLElement, SidebarProps>(({ className, ...pr
 Sidebar.displayName = 'Sidebar'
 
 /**
- * Props for {@link SidebarGroup} — native `<div>` attributes plus `label`.
+ * Props for {@link SidebarGroup} — native `<div>` attributes (without `role`)
+ * plus `label`.
  */
-export interface SidebarGroupProps extends HTMLAttributes<HTMLDivElement> {
+export interface SidebarGroupProps extends Omit<HTMLAttributes<HTMLDivElement>, 'role'> {
   /**
    * Visible label of the group. It also becomes the accessible name of the
    * group's list, through `aria-labelledby`. Omit it for a list that needs no
@@ -79,8 +80,13 @@ export interface SidebarGroupProps extends HTMLAttributes<HTMLDivElement> {
  * id is not rendered still counts as given: there is no fallback to `label`,
  * so the list ends up without a name.
  *
+ * `aria-describedby` goes to the `<ul>` too, so the description belongs to the
+ * same element as the name.
+ *
  * `className`, `ref` and other attributes go to the outer `<div>`, which holds
- * the label and the list.
+ * the label and the list. `role` is not accepted: the group's semantics are
+ * the list's. On the `<div>` it would add a second, unnamed level, and on the
+ * `<ul>` it would replace the `list` role.
  */
 export const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(
   (
@@ -88,11 +94,15 @@ export const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(
       label,
       className,
       children,
-      // Taken off the `<div>`: it has no role, so it cannot hold a name.
+      // Taken off the `<div>`: it has no role, so a name or a description on
+      // it never reaches the list.
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
+      'aria-describedby': ariaDescribedBy,
+      // Excluded from the type; dropped here for untyped callers.
+      role: _role,
       ...props
-    },
+    }: SidebarGroupProps & { role?: unknown },
     ref,
   ) => {
     const labelId = useId()
@@ -112,7 +122,12 @@ export const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(
             {label}
           </div>
         )}
-        <ul className="st-sidebar__list" aria-label={listLabel} aria-labelledby={listLabelledBy}>
+        <ul
+          className="st-sidebar__list"
+          aria-label={listLabel}
+          aria-labelledby={listLabelledBy}
+          aria-describedby={ariaDescribedBy?.trim() ? ariaDescribedBy : undefined}
+        >
           {children}
         </ul>
       </div>

@@ -6365,10 +6365,7 @@
       {
         "file": "src/components/lv1/Input/Input.vrt.spec.ts",
         "story": "disabled-vs-read-only",
-        "screenshot": [
-          "light",
-          "dark"
-        ],
+        "screenshot": [],
         "a11y": [
           "light",
           "dark"
@@ -8010,10 +8007,7 @@
       {
         "file": "src/components/lv1/Switch/Switch.vrt.spec.ts",
         "story": "all-states",
-        "screenshot": [
-          "light",
-          "dark"
-        ],
+        "screenshot": [],
         "a11y": [
           "light",
           "dark"
@@ -8944,10 +8938,7 @@
       {
         "file": "src/components/lv1/Textarea/Textarea.vrt.spec.ts",
         "story": "disabled-vs-read-only",
-        "screenshot": [
-          "light",
-          "dark"
-        ],
+        "screenshot": [],
         "a11y": [
           "light",
           "dark"

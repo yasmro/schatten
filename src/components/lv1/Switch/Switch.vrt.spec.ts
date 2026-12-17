@@ -13,6 +13,12 @@ const stories = [
   'all-states',
 ] as const
 
+// Stories that get the axe scan but no screenshot (#732).
+const noScreenshot = new Set<(typeof stories)[number]>([
+  // 'all-states' — visual covered by 'states' and 'disabled'
+  'all-states',
+])
+
 const themes = ['light', 'dark'] as const
 
 function storyUrl(storyId: string, theme: string) {
@@ -21,22 +27,24 @@ function storyUrl(storyId: string, theme: string) {
 
 for (const story of stories) {
   for (const theme of themes) {
-    test(`Switch / ${story} / ${theme}`, async ({ page }) => {
-      await page.goto(storyUrl(story, theme))
-      await page.waitForLoadState('networkidle')
+    if (!noScreenshot.has(story)) {
+      test(`Switch / ${story} / ${theme}`, async ({ page }) => {
+        await page.goto(storyUrl(story, theme))
+        await page.waitForLoadState('networkidle')
 
-      const root = page.locator('#storybook-root')
-      await root.waitFor({ state: 'visible', timeout: 10_000 })
-      await page.waitForFunction(
-        () => {
-          const el = document.querySelector('#storybook-root')
-          return el && el.children.length > 0
-        },
-        { timeout: 10_000 },
-      )
+        const root = page.locator('#storybook-root')
+        await root.waitFor({ state: 'visible', timeout: 10_000 })
+        await page.waitForFunction(
+          () => {
+            const el = document.querySelector('#storybook-root')
+            return el && el.children.length > 0
+          },
+          { timeout: 10_000 },
+        )
 
-      await expect(root).toHaveScreenshot(`${story}-${theme}.png`)
-    })
+        await expect(root).toHaveScreenshot(`${story}-${theme}.png`)
+      })
+    }
 
     test(`Switch / ${story} / ${theme} / a11y`, async ({ page }) => {
       await page.goto(storyUrl(story, theme))

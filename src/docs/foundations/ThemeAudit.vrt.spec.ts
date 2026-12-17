@@ -33,13 +33,8 @@ async function waitForStoryRoot(page: import('@playwright/test').Page) {
   return root
 }
 
-// Single canonical snapshot of the full 8 × 2 grid. Any regression in any of
-// the 16 patterns surfaces here.
-test('ThemeAudit / overview', async ({ page }) => {
-  await page.goto(storyUrl('overview', 'globals=theme:light'))
-  await waitForStoryRoot(page)
-  await expect(page).toHaveScreenshot('overview.png', { fullPage: true })
-})
+// 'overview' — no screenshot: the same 8 seasons × 2 Modes are captured by
+// SeasonalShowcase's 'eight-seasons' (#732).
 
 // Per-Special × per-Mode snapshots driven by URL args (not toolbar globals),
 // so the rendered cell's local `data-theme` is the only source of theming and

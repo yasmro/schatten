@@ -18,7 +18,13 @@ describe('cssApiSamples', () => {
     const missing = lv1
       .map(({ name }) => name)
       .filter((name) => !rendered.has(name))
-      .filter((name) => !source.includes(`import '../../components/lv1/${name}/${name}.css'`))
+      // Anchored to the line start, so a commented-out import does not count.
+      .filter(
+        (name) =>
+          !new RegExp(`^import '\\.\\./\\.\\./components/lv1/${name}/${name}\\.css'`, 'm').test(
+            source,
+          ),
+      )
 
     expect(lv1.length).toBeGreaterThan(0)
     expect(missing).toEqual([])

@@ -602,8 +602,9 @@ pulls the image and `npx -y playwright@<version>`, so it needs network access.
 Since [#85](https://github.com/yasmro/schatten/issues/85) the specs do not run
 against `pnpm dev`. The `webServer` in `playwright.config.ts` runs
 [`scripts/vrt-storybook-server.mjs`](../../scripts/vrt-storybook-server.mjs),
-which runs `storybook build` into `.vrt-storybook/` (a few seconds) and serves
-the result. Three consequences:
+which runs `storybook build` into `.vrt-storybook/<port>-<pid>/` (a few seconds)
+and serves the result. Each run has its own directory, and the next run removes
+the ones whose process is gone. Three consequences:
 
 - **Every run picks a free port and never reuses a running server.** A
   `pnpm dev` on 6006, in this worktree or another, has no effect on the run, so

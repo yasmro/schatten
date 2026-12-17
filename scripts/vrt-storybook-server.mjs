@@ -14,12 +14,46 @@
 // the build succeeded, so Playwright's readiness check also waits for the build.
 
 import { spawnSync } from 'node:child_process'
-import { createReadStream, statSync } from 'node:fs'
+import { createReadStream, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, resolve, sep } from 'node:path'
 import { isCliEntry } from './is-cli-entry.mjs'
 
-export const OUT_DIR = '.vrt-storybook'
+export const OUT_ROOT = '.vrt-storybook'
+
+function isRunning(pid) {
+  try {
+    process.kill(pid, 0)
+    return true
+  } catch (error) {
+    // EPERM: the process exists but belongs to someone else.
+    return error.code === 'EPERM'
+  }
+}
+
+/**
+ * Create the output directory of one run, `<root>/<port>-<pid>`, and remove
+ * what earlier runs left behind. Runs in the same worktree can overlap, so each
+ * builds into its own directory, and only a directory whose process is gone is
+ * removed. Cleaning happens here rather than on exit because Playwright stops
+ * the server with SIGKILL.
+ *
+ * @param {string} root
+ * @param {number} port
+ * @param {number} pid
+ * @returns {string}
+ */
+export function prepareOutDir(root, port, pid) {
+  mkdirSync(root, { recursive: true })
+  for (const name of readdirSync(root)) {
+    const owner = /^\d+-(\d+)$/.exec(name)
+    if (owner && isRunning(Number(owner[1]))) continue
+    rmSync(join(root, name), { recursive: true, force: true })
+  }
+  const dir = join(root, `${port}-${pid}`)
+  mkdirSync(dir)
+  return dir
+}
 
 const MIME_TYPES = {
   '.css': 'text/css; charset=utf-8',
@@ -91,12 +125,14 @@ function main(argv) {
     process.exit(1)
   }
 
+  const outDir = prepareOutDir(OUT_ROOT, port, process.pid)
+
   // Only the preview iframe is loaded by the specs, so the manager is skipped.
   // STORYBOOK_BASE is forced: on GitHub Actions `.storybook/main.ts` otherwise
   // builds for the Pages path `/schatten/`, and no asset would resolve here.
   const build = spawnSync(
     'pnpm',
-    ['exec', 'storybook', 'build', '--preview-only', '--quiet', '--output-dir', OUT_DIR],
+    ['exec', 'storybook', 'build', '--preview-only', '--quiet', '--output-dir', outDir],
     {
       // A successful build prints thousands of lines of warnings, so the output
       // is shown only when the build fails.
@@ -110,7 +146,7 @@ function main(argv) {
     process.exit(build.status || 1)
   }
 
-  createStaticServer(OUT_DIR).listen(port, '127.0.0.1')
+  createStaticServer(outDir).listen(port, '127.0.0.1')
 }
 
 if (isCliEntry(import.meta.url)) main(process.argv.slice(2))

@@ -1,11 +1,12 @@
 // @vitest-environment node
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import type { Server } from 'node:http'
 import type { AddressInfo } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
-import { createStaticServer, resolveRequestPath } from '../vrt-storybook-server.mjs'
+import { createStaticServer, prepareOutDir, resolveRequestPath } from '../vrt-storybook-server.mjs'
 
 describe('resolveRequestPath', () => {
   const root = join('/srv', 'storybook')
@@ -32,6 +33,51 @@ describe('resolveRequestPath', () => {
 
   it('refuses a malformed escape', () => {
     expect(resolveRequestPath(root, '/%zz')).toBeNull()
+  })
+})
+
+describe('prepareOutDir', () => {
+  function withRoot(run: (root: string) => void) {
+    const root = mkdtempSync(join(tmpdir(), 'vrt-storybook-out-'))
+    try {
+      run(root)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  }
+
+  it('gives each port its own directory', () => {
+    withRoot((root) => {
+      const first = prepareOutDir(root, 4001, process.pid)
+      const second = prepareOutDir(root, 4002, process.pid)
+      expect(first).not.toBe(second)
+    })
+  })
+
+  it('keeps the directory of a run that is still going', () => {
+    withRoot((root) => {
+      mkdirSync(join(root, `4001-${process.pid}`))
+      prepareOutDir(root, 4002, process.pid)
+      expect(readdirSync(root).sort()).toEqual([`4001-${process.pid}`, `4002-${process.pid}`])
+    })
+  })
+
+  it('removes the directory of a run whose process is gone', () => {
+    withRoot((root) => {
+      const { pid } = spawnSync(process.execPath, ['-e', ''])
+      mkdirSync(join(root, `4001-${pid}`))
+      prepareOutDir(root, 4002, process.pid)
+      expect(readdirSync(root)).toEqual([`4002-${process.pid}`])
+    })
+  })
+
+  it('removes entries that no run owns', () => {
+    withRoot((root) => {
+      mkdirSync(join(root, 'assets'))
+      writeFileSync(join(root, 'iframe.html'), '')
+      prepareOutDir(root, 4002, process.pid)
+      expect(readdirSync(root)).toEqual([`4002-${process.pid}`])
+    })
   })
 })
 

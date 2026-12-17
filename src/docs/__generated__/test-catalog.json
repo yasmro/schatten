@@ -9109,6 +9109,51 @@
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "",
         "title": "renders the Sonner viewport region once a toast is fired"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "dismisses the toast once its duration has elapsed"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "leaves Sonner with no timer of its own"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "while focus is inside the viewport",
+        "title": "keeps the toast past its duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "while focus is inside the viewport",
+        "title": "dismisses the toast after focus leaves"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "while focus is inside the viewport",
+        "title": "keeps the other toasts in the same viewport"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "when the Toaster is inside a shadow root",
+        "title": "keeps the toast past its duration while focus is inside"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "while the document is hidden",
+        "title": "keeps the toast past its duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "loading",
+        "title": "starts the timer when update() resolves a loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "loading",
+        "title": "honours an explicit duration on the loading toast"
       }
     ],
     "screenshots": [
@@ -9205,6 +9250,18 @@
       {
         "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
         "title": "Toast / action button dismisses on real click"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / does not auto-dismiss while the close button has keyboard focus"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / auto-dismisses after keyboard focus leaves the toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / does not auto-dismiss while hovered"
       }
     ],
     "aspects": {

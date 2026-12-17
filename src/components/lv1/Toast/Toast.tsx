@@ -1,5 +1,5 @@
 import { CircleAlert, CircleCheck, Info, type LucideIcon, TriangleAlert, X } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
 import { toast as sonnerToast } from 'sonner'
 import { cn } from '../../../lib/utils'
 import { toastVariants } from '../../../variants/toast'
@@ -36,7 +36,8 @@ export interface ToastInput {
    */
   appearance?: ToastAppearance
   /**
-   * Auto-dismiss after this many milliseconds.
+   * Auto-dismiss after this many milliseconds. The timer pauses while the toast
+   * viewport is hovered or contains focus, and while the document is hidden.
    * @default 5000
    */
   duration?: number
@@ -105,6 +106,58 @@ export interface ToastFn {
 
 const DEFAULT_DURATION = 5000
 
+/** How often a running auto-dismiss timer samples the pause conditions. */
+const TIMER_TICK_MS = 100
+
+/**
+ * Dismiss the toast after `duration` ms of unpaused time (#719).
+ *
+ * Schatten owns this timer and hands Sonner `duration: Infinity`: Sonner's own
+ * timer pauses on hover but not on focus, and it has no API to pause it. The
+ * conditions are read from the DOM on each tick rather than tracked through
+ * events, because a focused element that is removed (another toast's close
+ * button) fires no `focusout` in every browser. As with Sonner's hover pause,
+ * hovering or focusing one toast pauses every toast in the same viewport.
+ *
+ * `revision` changes on every `toast()` / `update()`, which restarts the timer.
+ */
+function useAutoDismiss(
+  ref: RefObject<HTMLElement | null>,
+  id: string | number,
+  duration: number,
+  revision: object,
+) {
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `revision` is not read; it restarts the timer on update()
+  useEffect(() => {
+    if (!Number.isFinite(duration)) return
+    let remaining = duration
+    let last = Date.now()
+    const interval = setInterval(() => {
+      const now = Date.now()
+      // Capped, so time spent in a throttled background tab is not counted
+      // against the toast on the first tick after the tab becomes visible.
+      const elapsed = Math.min(now - last, TIMER_TICK_MS * 2)
+      last = now
+      const node = ref.current
+      const viewport = node?.closest('[data-sonner-toaster]')
+      const paused =
+        document.hidden ||
+        viewport?.matches(':hover') ||
+        // Read from the viewport's own root: inside a shadow root,
+        // `document.activeElement` is the shadow host.
+        viewport?.contains((viewport.getRootNode() as Document | ShadowRoot).activeElement) ||
+        node?.closest('[data-sonner-toast]')?.getAttribute('data-swiping') === 'true'
+      if (paused) return
+      remaining -= elapsed
+      if (remaining <= 0) {
+        clearInterval(interval)
+        sonnerToast.dismiss(id)
+      }
+    }, TIMER_TICK_MS)
+    return () => clearInterval(interval)
+  }, [ref, id, duration, revision])
+}
+
 const iconByVariant: Record<ToastVariant, LucideIcon> = {
   neutral: Info,
   info: Info,
@@ -116,6 +169,7 @@ const iconByVariant: Record<ToastVariant, LucideIcon> = {
 interface ToastItemProps extends ToastInput {
   id: string | number
   loading?: boolean
+  revision: object
 }
 
 /**
@@ -135,13 +189,24 @@ function ToastBody({
   appearance = 'subtle',
   action,
   closeLabel,
+  duration,
   loading,
+  revision,
 }: ToastItemProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  // `||`, not `??`: a duration of 0 has never meant "dismiss immediately".
+  useAutoDismiss(
+    ref,
+    id,
+    duration || (loading ? Number.POSITIVE_INFINITY : DEFAULT_DURATION),
+    revision,
+  )
+
   const Icon = iconByVariant[variant]
   const buttonVariant = appearance === 'solid' ? 'inverted' : 'tertiary'
 
   return (
-    <div className={cn(toastVariants({ variant, appearance }))}>
+    <div ref={ref} className={cn(toastVariants({ variant, appearance }))}>
       {loading ? (
         <Spinner
           size="sm"
@@ -189,18 +254,21 @@ function ToastBody({
 /** Render (or re-render, when `id` is given) a toast via Sonner's custom renderer. */
 function render(input: ToastInput, opts: { id?: string | number; loading?: boolean } = {}) {
   const { id, loading } = opts
-  return sonnerToast.custom((sid) => <ToastBody id={sid} loading={loading} {...input} />, {
-    // Only include `id` when re-rendering. Sonner computes `data?.id || counter++`
-    // then spreads `...data` over it — so passing `id: undefined` for a NEW toast
-    // would clobber the computed id back to undefined, and dismiss(id) would never
-    // match. Omitting it lets Sonner keep its generated id.
-    ...(id !== undefined ? { id } : {}),
-    duration: loading
-      ? (input.duration ?? Number.POSITIVE_INFINITY)
-      : (input.duration ?? DEFAULT_DURATION),
-    // Sonner's content wrapper should fill the toast width so our block does too.
-    style: { width: '100%' },
-  })
+  const revision = {}
+  return sonnerToast.custom(
+    (sid) => <ToastBody id={sid} loading={loading} revision={revision} {...input} />,
+    {
+      // Only include `id` when re-rendering. Sonner computes `data?.id || counter++`
+      // then spreads `...data` over it — so passing `id: undefined` for a NEW toast
+      // would clobber the computed id back to undefined, and dismiss(id) would never
+      // match. Omitting it lets Sonner keep its generated id.
+      ...(id !== undefined ? { id } : {}),
+      // Auto-dismiss is run by `useAutoDismiss` in the body; Sonner's timer stays off.
+      duration: Number.POSITIVE_INFINITY,
+      // Sonner's content wrapper should fill the toast width so our block does too.
+      style: { width: '100%' },
+    },
+  )
 }
 
 function makeHandle(id: string | number, initial: ToastInput): ToastHandle {

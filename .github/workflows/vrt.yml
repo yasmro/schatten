@@ -7,15 +7,14 @@ on:
     # Without it no event starts the job after the retarget, and the PR could
     # merge with VRT never run (#342).
     #
-    # It also fires on title / body edits, which must not run VRT (#726).
-    # `edited` without `changes.base` is such an edit, and it is told apart in
-    # three places that only work together:
-    # - `concurrency.group` — its own group, so it does not cancel the running job
-    # - the job's `name` — not `vrt`, because a skipped check counts as passed
-    #   for a required check, and would hide a `vrt` that is running or failed
-    # - `TEXT_EDIT` — skips the job's steps. Not a job-level `if`: GitHub does
-    #   not evaluate the `name` of a skipped job, so the checks list would show
-    #   the raw expression. A new step in the job needs the condition too.
+    # It also fires on title / body edits, which should not repeat VRT (#726).
+    # Such a run still has to report a job named `vrt`: GitHub takes a required
+    # check from the workflow's latest run, so a run without that job leaves
+    # the PR blocked, and a skipped one counts as passed. So an `edited` event
+    # without `changes.base` gets its own concurrency group (it must not cancel
+    # the running job), and its first step waits for the previous run on the
+    # same commit. The job passes on that run's `vrt` only if it succeeded;
+    # in every other case it runs VRT itself.
     types: [opened, synchronize, reopened, edited]
   # Captures every baseline with the browser in the Playwright Docker image
   # (scripts/vrt-docker.mjs) and uploads them as the `vrt-snapshots` artifact
@@ -39,7 +38,6 @@ concurrency:
 
 jobs:
   vrt:
-    name: ${{ github.event.action == 'edited' && !github.event.changes.base && 'vrt (title or body edit)' || 'vrt' }}
     if: github.event_name == 'pull_request'
     env:
       TEXT_EDIT: ${{ github.event.action == 'edited' && !github.event.changes.base }}
@@ -50,25 +48,65 @@ jobs:
     # #storybook-root) makes every test burn its full timeout × retries and
     # can otherwise occupy the runner for 2h+ — fail fast instead.
     timeout-minutes: 20
-    # `pull-requests: write` is for the failure comment below (#683).
+    # `pull-requests: write` is for the failure comment below (#683);
+    # `actions: read` is for reading the previous run (#726).
     permissions:
+      actions: read
       contents: read
       pull-requests: write
     steps:
+      # A re-run (attempt 2+) always runs VRT, so it stays a way to get a fresh result.
+      - name: Reuse the previous result for this commit
+        id: reuse
+        if: env.TEXT_EDIT == 'true' && github.run_attempt == 1
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { head } = context.payload.pull_request
+            const { data } = await github.rest.actions.listWorkflowRuns({
+              ...context.repo,
+              workflow_id: 'vrt.yml',
+              event: 'pull_request',
+              head_sha: head.sha,
+              per_page: 100,
+            })
+            let previous = data.workflow_runs
+              .filter(r => r.head_branch === head.ref && r.run_number < context.runNumber)
+              .sort((a, b) => b.run_number - a.run_number)[0]
+            if (!previous) return core.info('No previous run for this commit. Running VRT.')
+
+            // Leaves time to run VRT here if the previous run never finishes.
+            const deadline = Date.now() + 12 * 60_000
+            while (previous.status !== 'completed') {
+              if (Date.now() > deadline) return core.info(`${previous.html_url} is still running. Running VRT.`)
+              await new Promise(resolve => setTimeout(resolve, 15_000))
+              previous = (await github.rest.actions.getWorkflowRun({ ...context.repo, run_id: previous.id })).data
+            }
+
+            const { data: { jobs } } = await github.rest.actions.listJobsForWorkflowRun({
+              ...context.repo,
+              run_id: previous.id,
+            })
+            const vrt = jobs.find(j => j.name === 'vrt')
+            if (vrt?.conclusion !== 'success') return core.info(`No passing vrt in ${previous.html_url}. Running VRT.`)
+            core.info(`vrt passed in ${previous.html_url}.`)
+            core.setOutput('passed', 'true')
+
+      # Every step below that does or reports VRT work needs this condition.
       - uses: actions/checkout@v7
-        if: env.TEXT_EDIT != 'true'
+        if: steps.reuse.outputs.passed != 'true'
 
       - uses: pnpm/action-setup@v6
-        if: env.TEXT_EDIT != 'true'
+        if: steps.reuse.outputs.passed != 'true'
 
       - uses: actions/setup-node@v7
-        if: env.TEXT_EDIT != 'true'
+        if: steps.reuse.outputs.passed != 'true'
         with:
           node-version: 22
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-        if: env.TEXT_EDIT != 'true'
+        if: steps.reuse.outputs.passed != 'true'
 
       # CSSApiDist.vrt.spec.ts reads `dist/schatten.css` and the
       # per-component `dist/css/*.css` subpaths directly via
@@ -78,14 +116,14 @@ jobs:
       # here means the dist is always current and we never ship a
       # stale-dist false-positive. See #277.
       - run: pnpm build
-        if: env.TEXT_EDIT != 'true'
+        if: steps.reuse.outputs.passed != 'true'
 
       # `test:vrt` runs the browser in the Playwright Docker image
       # (scripts/vrt-docker.mjs), so there is no `playwright install` step. It
       # excludes the `… / a11y` tests (`--grep-invert a11y` in the script);
       # those run in the `a11y` job in ci.yml, without Docker.
       - run: pnpm test:vrt
-        if: env.TEXT_EDIT != 'true'
+        if: steps.reuse.outputs.passed != 'true'
         id: vrt
 
       - uses: actions/upload-artifact@v7
@@ -161,7 +199,7 @@ jobs:
             }
 
       - uses: actions/github-script@v9
-        if: success() && env.TEXT_EDIT != 'true'
+        if: success() && steps.reuse.outputs.passed != 'true'
         with:
           script: |
             // Remove previous failure comment if VRT now passes

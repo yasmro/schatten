@@ -179,6 +179,7 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
   FieldSet: 'group',
   Input: 'textbox',
   Radio: 'radio',
+  Sidebar: 'navigation',
   Switch: 'switch',
   Text: 'heading',
   Textarea: 'textbox',

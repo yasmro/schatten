@@ -150,6 +150,16 @@ export {
   type SelectValueProps,
 } from './Select'
 export { Separator, type SeparatorProps } from './Separator'
+export {
+  Sidebar,
+  SidebarGroup,
+  type SidebarGroupProps,
+  SidebarItem,
+  type SidebarItemProps,
+  SidebarLink,
+  type SidebarLinkProps,
+  type SidebarProps,
+} from './Sidebar'
 export { Skeleton, type SkeletonProps } from './Skeleton'
 export { Spinner, type SpinnerProps } from './Spinner'
 export { Switch, type SwitchProps } from './Switch'

@@ -27,6 +27,7 @@ import '../components/lv1/Popover/Popover.css'
 import '../components/lv1/Radio/Radio.css'
 import '../components/lv1/Select/Select.css'
 import '../components/lv1/Separator/Separator.css'
+import '../components/lv1/Sidebar/Sidebar.css'
 import '../components/lv1/Skeleton/Skeleton.css'
 import '../components/lv1/Spinner/Spinner.css'
 import '../components/lv1/Switch/Switch.css'
@@ -2253,6 +2254,47 @@ export const Reference: Story = {
 
 <!-- Sub-elements: __item / __header / __trigger / __chevron / __content / __content-inner -->
 <!-- Note: opening, closing and the height animation need JS (Radix). -->`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="sidebar"
+          title="Sidebar — .st-sidebar"
+          intro="A list of links for moving between pages, optionally split into labelled groups. No modifiers and no JS. The current page is a state attribute, not a class: put aria-current=&quot;page&quot; on the link. Name the nav with aria-label, and name each list with aria-labelledby pointing at its __group-label. .st-sidebar__link can go on a router's link element."
+        >
+          <div className="cssapi-doc__row">
+            <nav className="st-sidebar" aria-label="Account" style={{ width: '14rem' }}>
+              <div className="st-sidebar__group">
+                <div className="st-sidebar__group-label" id="cssapi-doc-sidebar-label">
+                  Settings
+                </div>
+                <ul className="st-sidebar__list" aria-labelledby="cssapi-doc-sidebar-label">
+                  <li className="st-sidebar__item">
+                    <a className="st-sidebar__link" href="#sidebar" aria-current="page">
+                      Profile
+                    </a>
+                  </li>
+                  <li className="st-sidebar__item">
+                    <a className="st-sidebar__link" href="#sidebar">
+                      Billing
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+          <CodeBlock>{`<nav class="st-sidebar" aria-label="Account">
+  <div class="st-sidebar__group">
+    <div class="st-sidebar__group-label" id="settings-label">Settings</div>
+    <ul class="st-sidebar__list" aria-labelledby="settings-label">
+      <li class="st-sidebar__item">
+        <a class="st-sidebar__link" href="/profile" aria-current="page">Profile</a>
+      </li>
+      <li class="st-sidebar__item">
+        <a class="st-sidebar__link" href="/billing">Billing</a>
+      </li>
+    </ul>
+  </div>
+</nav>`}</CodeBlock>
         </Section>
 
         <Section

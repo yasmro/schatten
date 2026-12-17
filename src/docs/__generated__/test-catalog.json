@@ -7536,6 +7536,199 @@
       }
     }
   },
+  "Sidebar": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "root",
+        "title": "is a navigation landmark named by aria-label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "root",
+        "title": "forwards className, children and data-testid"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "root",
+        "title": "forwards ref to the nav element"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "names the list with its label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "renders an unnamed list and no label element without a label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "treats an empty string as no label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "gives each group its own label id"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "does not add a heading to the page outline"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "forwards className and data-testid to the outer div"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "forwards ref to the outer div"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarItem",
+        "title": "renders an li with its class, className and data-testid"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarItem",
+        "title": "forwards ref to the li"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarLink",
+        "title": "is a link with its text as the accessible name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarLink",
+        "title": "forwards className and data-testid"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarLink",
+        "title": "forwards ref to the anchor"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarLink",
+        "title": "forwards onClick"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "current page",
+        "title": "exposes aria-current=\\\"page\\\" on the current link only"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "router links",
+        "title": "exposes the link class for a consumer-owned element"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "links",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "groups",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "with-icons",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "router-links",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "navigation",
+        "roleTest": true,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "na"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
   "Skeleton": {
     "level": "lv1",
     "unit": [

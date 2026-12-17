@@ -139,6 +139,9 @@
  * listbox; authors only its own block rules, so layer placement is not
  * order-sensitive. */
 @import "../components/lv1/Combobox/Combobox.css";
+/* #729 — Sidebar (`.st-sidebar*` class API). Compound of native elements; authors
+ * only its own block rules, so layer placement is not order-sensitive. */
+@import "../components/lv1/Sidebar/Sidebar.css";
 /* #125 — EmptyState (`.st-empty-state*` class API, lv2). Its size modifiers
  * override `.st-icon--lg`, and inside `@layer components` source order breaks
  * specificity ties, so an lv2 stylesheet comes after every lv1 it composes

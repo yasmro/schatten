@@ -1,0 +1,102 @@
+/*
+ * Sidebar — `.st-sidebar` class API.
+ *
+ * A compound of native elements (no Radix), no variant or size axis.
+ *
+ * - `.st-sidebar`              — root `<nav>`, a column of groups
+ * - `.st-sidebar__group`       — `<div>` holding a label and its list
+ * - `.st-sidebar__group-label` — muted label; name the list with it
+ *                                (`aria-labelledby`)
+ * - `.st-sidebar__list`        — `<ul>`
+ * - `.st-sidebar__item`        — `<li>`
+ * - `.st-sidebar__link`        — `<a>`, or a router's link element
+ *
+ * State: the current page is `[aria-current="page"]` on the link. There is no
+ * state class. It is marked by a bar on the inline-start edge, a surface fill
+ * and a heavier weight, so it does not depend on colour. The bar is a border,
+ * not a background or a shadow, so it survives forced colours.
+ *
+ * No width, height or position: placing the sidebar is the consumer's layout
+ * (ADR-0010).
+ *
+ * See: .claude/rules/css-api.md, docs/decisions/2026-12-sidebar-nav.md, #729.
+ */
+@layer components {
+  .st-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    color: var(--color-foreground);
+  }
+
+  .st-sidebar__group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .st-sidebar__group-label {
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--color-foreground-muted);
+  }
+
+  .st-sidebar__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .st-sidebar__item {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .st-sidebar__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--color-foreground);
+    text-decoration: none;
+    transition: background-color var(--motion-feedback, 200ms);
+  }
+
+  .st-sidebar__link:hover {
+    background-color: var(--color-surface-hover);
+  }
+
+  .st-sidebar__link:focus-visible {
+    outline: none;
+    box-shadow:
+      0 0 0 2px var(--color-ring-offset),
+      0 0 0 4px var(--color-ring);
+  }
+
+  .st-sidebar__link[aria-current="page"] {
+    font-weight: 600;
+    background-color: var(--color-surface-hover);
+  }
+
+  .st-sidebar__link[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-inline-start: 2px solid currentColor;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .st-sidebar__link {
+      transition: none;
+    }
+  }
+}

@@ -11,7 +11,10 @@
 // and serving files from one directory needs no dependency.
 //
 // Run as `node scripts/vrt-storybook-server.mjs <port>`. It listens only after
-// the build succeeded, so Playwright's readiness check also waits for the build.
+// the build succeeded, and prints READY_LINE only after it holds the port.
+// Playwright waits for that line rather than for a response on the port: when
+// another server took the port during the build, this process exits with an
+// error instead, and the run fails (#734).
 
 import { spawnSync } from 'node:child_process'
 import { createReadStream, mkdirSync, readdirSync, rmSync, statSync } from 'node:fs'
@@ -20,6 +23,15 @@ import { extname, join, resolve, sep } from 'node:path'
 import { isCliEntry } from './is-cli-entry.mjs'
 
 export const OUT_ROOT = '.vrt-storybook'
+
+/** Printed to stdout once this server listens. */
+export const READY_LINE = 'vrt-storybook-server: listening'
+
+/** Matches READY_LINE; `playwright.config.ts` passes it as `webServer.wait.stdout`. */
+export const READY_PATTERN = /vrt-storybook-server: listening/
+
+/** How many finished runs keep their `test-results/` directory. */
+const KEPT_RESULT_DIRS = 5
 
 function isRunning(pid) {
   try {
@@ -53,6 +65,37 @@ export function prepareOutDir(root, port, pid) {
   const dir = join(root, `${port}-${pid}`)
   mkdirSync(dir)
   return dir
+}
+
+/**
+ * Remove the output directories of old local runs, `<root>/run-<time>-<pid>`
+ * (see `outputDir` in playwright.config.ts). A directory whose process is
+ * running is kept, and so are the `keep` finished ones that ended last (by
+ * mtime, which playwright.config.ts stamps when a run exits), whose diff images
+ * may still be unread. Other entries are left alone.
+ *
+ * @param {string} root
+ * @param {number} keep
+ */
+export function pruneResultDirs(root, keep) {
+  let names
+  try {
+    names = readdirSync(root)
+  } catch (error) {
+    if (error.code === 'ENOENT') return
+    throw error
+  }
+  const finished = names
+    .map((name) => ({ name, match: /^run-(\d+)-(\d+)$/.exec(name) }))
+    .filter(({ match }) => match && !isRunning(Number(match[2])))
+    .map((entry) => ({
+      ...entry,
+      endedAt: statSync(join(root, entry.name), { throwIfNoEntry: false })?.mtimeMs ?? 0,
+    }))
+    .sort((a, b) => b.endedAt - a.endedAt)
+  for (const { name } of finished.slice(keep)) {
+    rmSync(join(root, name), { recursive: true, force: true })
+  }
 }
 
 const MIME_TYPES = {
@@ -125,6 +168,7 @@ function main(argv) {
     process.exit(1)
   }
 
+  pruneResultDirs('test-results', KEPT_RESULT_DIRS)
   const outDir = prepareOutDir(OUT_ROOT, port, process.pid)
 
   // Only the preview iframe is loaded by the specs, so the manager is skipped.
@@ -146,7 +190,12 @@ function main(argv) {
     process.exit(build.status || 1)
   }
 
-  createStaticServer(outDir).listen(port, '127.0.0.1')
+  createStaticServer(outDir)
+    .once('error', (error) => {
+      console.error(`vrt-storybook-server: cannot listen on port ${port}: ${error.message}`)
+      process.exit(1)
+    })
+    .listen(port, '127.0.0.1', () => console.log(READY_LINE))
 }
 
 if (isCliEntry(import.meta.url)) main(process.argv.slice(2))

@@ -4,6 +4,15 @@ import type { Server } from 'node:http'
 /** The parent of the per-run Storybook build directories. */
 export const OUT_ROOT: string
 
+/** Printed to stdout once the server listens. */
+export const READY_LINE: string
+
+/** Matches READY_LINE; passed as `webServer.wait.stdout`. */
+export const READY_PATTERN: RegExp
+
+/** Remove old `<root>/run-<time>-<pid>` directories, keeping running ones and the newest `keep`. */
+export function pruneResultDirs(root: string, keep: number): void
+
 /** Create `<root>/<port>-<pid>` and remove directories whose process is gone. */
 export function prepareOutDir(root: string, port: number, pid: number): string
 

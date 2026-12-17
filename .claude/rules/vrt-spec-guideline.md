@@ -619,6 +619,14 @@ the ones whose process is gone. Three consequences:
   points here; re-baselining it would be wrong.
 - **A story edit needs a new run**, not a reload. There is no HMR.
 
+Playwright waits for the line the server prints once it holds the port, not for
+a response on the port, so a run whose port was taken during the build fails
+(#734). Each local run also writes its results to its own
+`test-results/run-<time>-<pid>/`, because Playwright empties the output
+directory at the start of a run. The five runs that finished last are kept.
+`--last-failed` still works: its `.last-run.json` stays at
+`test-results/.last-run.json`, shared by the runs of the worktree.
+
 `--update-snapshots` exits 0 whatever it captured, so open the written PNG
 before committing it.
 
@@ -654,7 +662,7 @@ line of defense.
 
 1. **Run plain `pnpm test:vrt` first** and let the affected tests fail.
 2. **Open the diff artifacts** Playwright writes under
-   `test-results/<test>/` — each failure has `*-actual.png`,
+   `test-results/run-<time>-<pid>/<test>/` (`test-results/<test>/` on CI) — each failure has `*-actual.png`,
    `*-expected.png`, and `*-diff.png`.
 3. **Confirm the `-diff.png` highlights *only* the pixels you intended to
    change.** If anything else lit up, that is a regression — fix it (or

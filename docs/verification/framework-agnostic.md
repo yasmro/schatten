@@ -51,7 +51,7 @@ CDN 版は lightningcss 産 dist が npm に載った最初のリリース（v0.
 
 `scripts/audit-coverage.mjs` の `PARITY_EXEMPT` と parity story の有無が正典。
 
-### 区分 A/B — vanilla 完全可（17 個）
+### 区分 A/B — vanilla 完全可（18 個）
 
 Badge, Button, Callout, Card, Checkbox, Field, FieldSet, Icon, Input, Radio,
 Separator, Sidebar, Skeleton, Spinner, Switch, Table, Text, Textarea。

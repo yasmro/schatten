@@ -7572,6 +7572,11 @@
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "SidebarGroup",
+        "title": "treats a boolean as no label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
         "title": "gives each group its own label id"
       },
       {

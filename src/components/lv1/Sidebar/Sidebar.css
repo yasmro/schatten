@@ -75,6 +75,9 @@
   }
 
   .st-sidebar__link:focus-visible {
+    /* The ring reaches 4px out and links sit 2px apart: without this, the fill
+     * of the next link (hover or current) paints over its bottom edge. */
+    z-index: 1;
     outline: none;
     box-shadow:
       0 0 0 2px var(--color-ring-offset),

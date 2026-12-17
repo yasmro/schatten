@@ -71,6 +71,12 @@ describe('Sidebar', () => {
       expect(container.querySelector('.st-sidebar__group-label')).toBeNull()
     })
 
+    it('treats a boolean as no label', () => {
+      const { container } = render(<SidebarGroup label={true} />)
+      expect(screen.getByRole('list')).not.toHaveAttribute('aria-labelledby')
+      expect(container.querySelector('.st-sidebar__group-label')).toBeNull()
+    })
+
     it('gives each group its own label id', () => {
       render(
         <Sidebar aria-label="Docs">

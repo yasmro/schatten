@@ -77,7 +77,8 @@ export const SidebarGroup = forwardRef<HTMLDivElement, SidebarGroupProps>(
     const labelId = useId()
     // Values React renders as nothing must not leave an empty label behind,
     // or the list would point at a node with no text.
-    const hasLabel = label !== undefined && label !== null && label !== '' && label !== false
+    const hasLabel =
+      label !== undefined && label !== null && label !== '' && typeof label !== 'boolean'
     return (
       <div ref={ref} className={cn('st-sidebar__group', className)} {...props}>
         {hasLabel && (

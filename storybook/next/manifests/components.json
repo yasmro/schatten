@@ -210,6 +210,17 @@
         "$ref": "../services/core/story-docs/components-lv1-separator.json#/components/components-lv1-separator"
       }
     },
+    "components-lv1-sidebar": {
+      "id": "components-lv1-sidebar",
+      "name": "Sidebar",
+      "description": "A vertical list of links for moving between pages, with an optional split\ninto labelled groups.\n\nSidebar is a **compound primitive** (no Radix) that mirrors the native\nstructure: {@link Sidebar} is the `<nav>`, {@link SidebarGroup} is one\n`<ul>` with its label, {@link SidebarItem} is an `<li>`, and\n{@link SidebarLink} is the `<a>`.\n\n```tsx\n<Sidebar aria-label=\"Docs\">\n  <SidebarGroup label=\"Settings\">\n    <SidebarItem>\n      <SidebarLink href=\"/profile\" aria-current=\"page\" label=\"Profile\" />\n    </SidebarItem>\n    <SidebarItem>\n      <SidebarLink href=\"/billing\" label=\"Billing\" />\n    </SidebarItem>\n  </SidebarGroup>\n</Sidebar>\n```\n\n**Accessibility.** The root is a `navigation` landmark. Name it with\n`aria-label` or `aria-labelledby` — Sidebar embeds no wording, and a page\nusually has more than one `<nav>`. Mark the link to the current page with\n`aria-current=\"page\"`; the same attribute draws the current-page style.\n\n**Layout is the consumer's.** Sidebar sets no width, height or position.\nPlace it in your own column (or drawer) and size that.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-sidebar.json#/components/components-lv1-sidebar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-sidebar.json#/components/components-lv1-sidebar"
+      }
+    },
     "components-lv1-skeleton": {
       "id": "components-lv1-skeleton",
       "name": "Skeleton",

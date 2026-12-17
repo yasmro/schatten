@@ -105,14 +105,13 @@
     background-color: var(--color-surface-hover);
   }
 
+  /* The ring is drawn inside the link. An outer ring is clipped on three sides
+   * when the sidebar scrolls (`overflow-y: auto` on the nav or a wrapper, #745).
+   * It is an outline, not an inset box-shadow, so it paints over the
+   * current-page bar and survives forced colours. */
   .st-sidebar__link:focus-visible {
-    /* The ring reaches 4px out and links sit 2px apart: without this, the fill
-     * of the next link (hover or current) paints over its bottom edge. */
-    z-index: 1;
-    outline: none;
-    box-shadow:
-      0 0 0 2px var(--color-ring-offset),
-      0 0 0 4px var(--color-ring);
+    outline: 2px solid var(--color-ring);
+    outline-offset: -2px;
   }
 
   .st-sidebar__link[aria-current="page"] {

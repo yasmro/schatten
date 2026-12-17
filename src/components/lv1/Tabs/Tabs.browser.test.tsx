@@ -14,6 +14,9 @@ async function expectHoverAsTallAsFocusRing(orientation: 'horizontal' | 'vertica
       </TabsList>
     </Tabs>,
   )
+  // Without it the `z-index: -1` hover surface paints behind an opaque ancestor.
+  expect(getComputedStyle(screen.getByRole('tablist')).isolation).toBe('isolate')
+
   const active = screen.getByRole('tab', { name: 'One' })
   const tab = screen.getByRole('tab', { name: 'Two' })
 

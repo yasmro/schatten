@@ -63,7 +63,7 @@
             "type": {
               "name": "number"
             },
-            "description": "Default auto-dismiss duration in ms applied when a toast does not\nspecify its own. Per-toast `duration` always wins.",
+            "description": "Default auto-dismiss duration in ms applied when a toast does not\nspecify its own. Per-toast `duration` always wins. Does not apply to a\nloading toast until `update()` or `toast.promise()` resolves it.",
             "defaultValue": {
               "value": "5000"
             },
@@ -169,7 +169,7 @@
         },
         "duration": {
           "name": "duration",
-          "description": "Default auto-dismiss duration in ms applied when a toast does not\nspecify its own. Per-toast `duration` always wins.",
+          "description": "Default auto-dismiss duration in ms applied when a toast does not\nspecify its own. Per-toast `duration` always wins. Does not apply to a\nloading toast until `update()` or `toast.promise()` resolves it.",
           "type": {
             "required": false,
             "name": "number"

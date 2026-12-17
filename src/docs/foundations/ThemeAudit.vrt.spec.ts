@@ -33,8 +33,8 @@ async function waitForStoryRoot(page: import('@playwright/test').Page) {
   return root
 }
 
-// 'overview' — no screenshot: the same 8 seasons × 2 Modes are captured by
-// SeasonalShowcase's 'eight-seasons' (#732).
+// 'overview' — no screenshot: the same 16 ThemeCells are captured by the
+// per-special tests below (#732).
 
 // Per-Special × per-Mode snapshots driven by URL args (not toolbar globals),
 // so the rendered cell's local `data-theme` is the only source of theming and

@@ -128,8 +128,8 @@ type Story = StoryObj
 
 /**
  * One card per season: the 11-rung ramp plus every solid surface, in both
- * Modes. All eight seasons land in a single screen, so this story doubles
- * as the one-snapshot VRT pin for "every season re-tints solid".
+ * Modes. This story doubles as the VRT pin for "every season re-tints solid":
+ * the spec shoots each season × Mode cell separately (16 snapshots).
  */
 export const EightSeasons: Story = {
   name: 'Eight Seasons',

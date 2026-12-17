@@ -8768,6 +8768,21 @@
     "level": "lv1",
     "unit": [
       {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "hover surface",
+        "title": "stays as tall as the focus ring when a tab is hovered and focused at once"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "hover surface",
+        "title": "is as tall as the focus ring when horizontal"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "hover surface",
+        "title": "is as tall as the focus ring when vertical"
+      },
+      {
         "file": "src/components/lv1/Tabs/Tabs.test.tsx",
         "group": "",
         "title": "renders without crashing and shows the default panel"

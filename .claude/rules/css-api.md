@@ -1143,6 +1143,10 @@ Component CSS times every transition and animation through the semantic
 - **Loops are exempt.** Continuous `infinite` animations (Spinner, Skeleton)
   keep their component-local cadence
   ([component-architecture.md §7](component-architecture.md#7-lv1-local-css-files)).
+- **A display that follows a JS timer is exempt.** `.st-toast__timer` smooths
+  its width over one tick of Toast's auto-dismiss timer, so its duration is the
+  tick (`--schatten-toast-timer-tick`, written by Toast.tsx), not a `--motion-*`
+  token.
 
 The mechanical rules — no literal time, no direct scale reference, fallback
 equals the token value, reduced-motion present and keyed on `[data-state]` —

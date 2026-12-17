@@ -9718,6 +9718,51 @@
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "loading",
         "title": "honours an explicit duration on the loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "renders a bar hidden from assistive technology on an auto-dismissing toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "renders no bar when duration is Infinity"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "renders no bar on a loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "renders the bar once update() resolves a loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "renders no bar when <Toaster showTimer={false}>"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "shrinks as the timer runs"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "never draws the bar past empty when the duration is negative"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "draws the paused remaining time when showTimer is turned on while paused"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "returns to full when update() restarts the timer"
       }
     ],
     "screenshots": [
@@ -9826,6 +9871,34 @@
       {
         "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
         "title": "Toast / does not auto-dismiss while hovered"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar shrinks as time passes"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar stops while hovered and resumes after"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar stops while focused and resumes after"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar stops while the document is hidden and resumes after"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar stops while being swiped and resumes after"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar returns to full when update() restarts the timer"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / reduced motion shrinks the remaining-time bar in quarter steps"
       }
     ],
     "aspects": {
@@ -9849,6 +9922,10 @@
           },
           {
             "story": "promise-demo",
+            "skip": "documented"
+          },
+          {
+            "story": "remaining-time",
             "skip": "documented"
           }
         ],

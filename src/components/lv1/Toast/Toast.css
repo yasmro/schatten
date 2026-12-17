@@ -31,6 +31,9 @@
  * - `.st-toast__action`  — action `<Button>`, below the description (self-start)
  * - `.st-toast__close`   — dedicated bare close (X) button, top-right.
  *                           NOT `<Button>` — see the rule comment below.
+ * - `.st-toast__timer`   — remaining time until auto-dismiss, a bar on the
+ *                           bottom edge. Rendered only when the toast
+ *                           auto-dismisses; `aria-hidden`.
  *
  * action XOR close: Toast.tsx renders an action `<Button>` when `action` is
  * given, otherwise a dedicated `.st-toast__close` button — never both.
@@ -236,6 +239,39 @@
   .st-toast:has(.st-toast__title):has(.st-toast__description) .st-toast__close {
     margin-top: -0.25rem;
   }
+  /* Remaining time until auto-dismiss (#765): a 2px line of the toast's own ink
+   * on its bottom edge, running out toward the inline start. Toast.tsx writes the two
+   * inputs inline: the remaining ratio (1 → 0) on every timer tick, and the tick
+   * length, which is how long one step is smoothed over — the timing belongs to
+   * the JS timer, not to the `--motion-*` scale. A paused timer stops writing,
+   * so the bar stops. */
+  .st-toast__timer {
+    position: absolute;
+    inset-inline-start: 0;
+    bottom: 0;
+    width: calc(var(--schatten-toast-timer-remaining, 1) * 100%);
+    height: 2px;
+    background-color: currentColor;
+    opacity: 0.35;
+    pointer-events: none;
+    transition: width var(--schatten-toast-timer-tick, 100ms) linear;
+  }
+  /* Reduced motion: no continuous movement. The bar drops a quarter at a time,
+   * so the remaining time stays readable. `round()` is newer than the browser
+   * floor, and a declaration with var() that fails to compute would leave the
+   * bar at width auto (invisible), so it sits behind @supports; without it the
+   * bar follows the timer tick by tick. */
+  @media (prefers-reduced-motion: reduce) {
+    .st-toast__timer {
+      transition: none;
+    }
+    @supports (width: calc(round(up, 0.3, 0.25) * 1px)) {
+      .st-toast__timer {
+        width: calc(round(up, var(--schatten-toast-timer-remaining, 1), 0.25) * 100%);
+      }
+    }
+  }
+
   /* Sonner's swipe handler starts a drag on pointerdown unless
    * `event.target.tagName === 'BUTTON'`. An icon button's inner `<svg>` would
    * otherwise be the target (tagName "svg"), so Sonner captures the pointer and

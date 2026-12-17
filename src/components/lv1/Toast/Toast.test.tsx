@@ -376,3 +376,95 @@ describe('auto-dismiss', () => {
     })
   })
 })
+
+describe('remaining-time bar', () => {
+  const remainingOf = (el: HTMLElement) =>
+    Number(
+      el
+        .querySelector<HTMLElement>('.st-toast__timer')
+        ?.style.getPropertyValue('--schatten-toast-timer-remaining'),
+    )
+
+  it('renders a bar hidden from assistive technology on an auto-dismissing toast', async () => {
+    render(<Toaster />)
+    toast({ title: 'bar-default' })
+    const el = await toastByTitle('bar-default')
+    expect(el.querySelector('.st-toast__timer')).toHaveAttribute('aria-hidden', 'true')
+  })
+
+  it('renders no bar when duration is Infinity', async () => {
+    render(<Toaster />)
+    toast({ title: 'bar-infinite', duration: Number.POSITIVE_INFINITY })
+    const el = await toastByTitle('bar-infinite')
+    expect(el.querySelector('.st-toast__timer')).toBeNull()
+  })
+
+  it('renders no bar on a loading toast', async () => {
+    render(<Toaster />)
+    toast.loading({ title: 'bar-loading' })
+    const el = await toastByTitle('bar-loading')
+    expect(el.querySelector('.st-toast__timer')).toBeNull()
+  })
+
+  it('renders the bar once update() resolves a loading toast', async () => {
+    render(<Toaster />)
+    const handle = toast.loading({ title: 'bar-pending' })
+    await screen.findByText('bar-pending')
+    handle.update({ title: 'bar-resolved' })
+    const el = await toastByTitle('bar-resolved')
+    expect(el.querySelector('.st-toast__timer')).not.toBeNull()
+  })
+
+  it('renders no bar when <Toaster showTimer={false}>', async () => {
+    render(<Toaster showTimer={false} />)
+    toast({ title: 'bar-off' })
+    const el = await toastByTitle('bar-off')
+    expect(el.querySelector('.st-toast__timer')).toBeNull()
+  })
+
+  it('shrinks as the timer runs', async () => {
+    render(<Toaster />)
+    toast({ title: 'bar-shrink', duration: 3000 })
+    const el = await toastByTitle('bar-shrink')
+    await waitFor(() => expect(remainingOf(el)).toBeLessThan(0.95))
+    expect(remainingOf(el)).toBeGreaterThan(0)
+  })
+
+  it('never draws the bar past empty when the duration is negative', async () => {
+    render(<Toaster />)
+    toast({ title: 'bar-negative', duration: -1 })
+    const el = await toastByTitle('bar-negative')
+    const bar = el.querySelector<HTMLElement>('.st-toast__timer')
+    const written = () => bar?.style.getPropertyValue('--schatten-toast-timer-remaining')
+    await waitFor(() => expect(written()).toBe('0'))
+  })
+
+  it('draws the paused remaining time when showTimer is turned on while paused', async () => {
+    const { rerender } = render(<Toaster />)
+    toast({ title: 'bar-late', duration: 3000 })
+    const el = await toastByTitle('bar-late')
+    await waitFor(() => expect(remainingOf(el)).toBeLessThan(0.9))
+    const hidden = vi.spyOn(document, 'hidden', 'get').mockReturnValue(true)
+    try {
+      rerender(<Toaster showTimer={false} />)
+      await waitFor(() => expect(el.querySelector('.st-toast__timer')).toBeNull())
+      rerender(<Toaster showTimer />)
+      await waitFor(() => {
+        expect(remainingOf(el)).toBeGreaterThan(0)
+        expect(remainingOf(el)).toBeLessThan(0.9)
+      })
+    } finally {
+      hidden.mockRestore()
+    }
+  })
+
+  it('returns to full when update() restarts the timer', async () => {
+    render(<Toaster />)
+    const handle = toast({ title: 'bar-restart', duration: 3000 })
+    const el = await toastByTitle('bar-restart')
+    await waitFor(() => expect(remainingOf(el)).toBeLessThan(0.9))
+    handle.update({ title: 'bar-restarted', duration: 600_000 })
+    const next = await toastByTitle('bar-restarted')
+    await waitFor(() => expect(remainingOf(next)).toBeGreaterThan(0.99))
+  })
+})

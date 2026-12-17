@@ -109,10 +109,13 @@ export interface ToastFn {
 const DEFAULT_DURATION = 5000
 
 /**
- * `<Toaster duration>`, read by the toast bodies Sonner renders inside it.
- * The value cannot go through Sonner: its timer is off (see `useAutoDismiss`).
+ * `<Toaster duration>` / `<Toaster showTimer>`, read by the toast bodies Sonner
+ * renders inside it. They cannot go through Sonner: its timer is off (see
+ * `useAutoDismiss`), and the remaining-time bar is ours.
  */
-export const ToasterDurationContext = createContext<number | undefined>(undefined)
+export const ToasterContext = createContext<{ duration?: number; showTimer: boolean }>({
+  showTimer: true,
+})
 
 /** How often a running auto-dismiss timer samples the pause conditions. */
 const TIMER_TICK_MS = 100
@@ -128,9 +131,14 @@ const TIMER_TICK_MS = 100
  * hovering or focusing one toast pauses every toast in the same viewport.
  *
  * `revision` changes on every `toast()` / `update()`, which restarts the timer.
+ *
+ * The remaining-time bar (`timerRef`, #765) is drawn from the same `remaining`
+ * the dismissal is decided by, so it stops and restarts with the timer. Only the
+ * ratio is written here; Toast.css turns it into a width and smooths one tick.
  */
 function useAutoDismiss(
   ref: RefObject<HTMLElement | null>,
+  timerRef: RefObject<HTMLElement | null>,
   id: string | number,
   duration: number,
   revision: object,
@@ -140,6 +148,15 @@ function useAutoDismiss(
     if (!Number.isFinite(duration)) return
     let remaining = duration
     let last = Date.now()
+    const bar = timerRef.current
+    if (bar) {
+      // A restart jumps back to full: without this the bar would visibly refill.
+      bar.style.transition = 'none'
+      bar.style.setProperty('--schatten-toast-timer-remaining', '1')
+      void bar.offsetWidth
+      bar.style.removeProperty('transition')
+      bar.style.setProperty('--schatten-toast-timer-tick', `${TIMER_TICK_MS}ms`)
+    }
     const interval = setInterval(() => {
       const now = Date.now()
       // Capped, so time spent in a throttled background tab is not counted
@@ -155,15 +172,22 @@ function useAutoDismiss(
         // `document.activeElement` is the shadow host.
         viewport?.contains((viewport.getRootNode() as Document | ShadowRoot).activeElement) ||
         node?.closest('[data-sonner-toast]')?.getAttribute('data-swiping') === 'true'
+      if (!paused) remaining -= elapsed
+      // Written while paused too: a bar mounted by `showTimer` turning on has no
+      // value yet and would show full. A negative duration would give a ratio
+      // above 1, so an expired timer is empty whatever the division says.
+      timerRef.current?.style.setProperty(
+        '--schatten-toast-timer-remaining',
+        String(remaining <= 0 ? 0 : Math.min(remaining / duration, 1)),
+      )
       if (paused) return
-      remaining -= elapsed
       if (remaining <= 0) {
         clearInterval(interval)
         sonnerToast.dismiss(id)
       }
     }, TIMER_TICK_MS)
     return () => clearInterval(interval)
-  }, [ref, id, duration, revision])
+  }, [ref, timerRef, id, duration, revision])
 }
 
 const iconByVariant: Record<ToastVariant, LucideIcon> = {
@@ -202,14 +226,12 @@ function ToastBody({
   revision,
 }: ToastItemProps) {
   const ref = useRef<HTMLDivElement>(null)
-  const toasterDuration = useContext(ToasterDurationContext)
+  const timerRef = useRef<HTMLSpanElement>(null)
+  const toaster = useContext(ToasterContext)
   // `||`, not `??`: a duration of 0 has never meant "dismiss immediately".
-  useAutoDismiss(
-    ref,
-    id,
-    duration || (loading ? Number.POSITIVE_INFINITY : toasterDuration || DEFAULT_DURATION),
-    revision,
-  )
+  const autoDismissAfter =
+    duration || (loading ? Number.POSITIVE_INFINITY : toaster.duration || DEFAULT_DURATION)
+  useAutoDismiss(ref, timerRef, id, autoDismissAfter, revision)
 
   const Icon = iconByVariant[variant]
   const buttonVariant = appearance === 'solid' ? 'inverted' : 'tertiary'
@@ -255,6 +277,10 @@ function ToastBody({
         >
           <X aria-hidden="true" />
         </button>
+      )}
+
+      {toaster.showTimer && Number.isFinite(autoDismissAfter) && (
+        <span ref={timerRef} className="st-toast__timer" aria-hidden="true" />
       )}
     </div>
   )

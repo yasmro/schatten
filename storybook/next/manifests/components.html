@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/54 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">43/54 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/54 without API description</a><span class="filter-pill ok" aria-disabled="true">349 stories ok</span></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/54 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">43/54 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/54 without API description</a><span class="filter-pill ok" aria-disabled="true">350 stories ok</span></div>
   </div>
 </header>
 <main>
@@ -26113,9 +26113,9 @@ with the new tokens with no React reconciliation.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toaster</h2>
       <div class="badges">
-        <label for="c-49-components-lv1-toast-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-49-components-lv1-toast-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-49-components-lv1-toast-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-49-components-lv1-toast-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -26154,7 +26154,7 @@ each toast&#39;s body is rendered by Schatten via `toast.custom()` (see Toast.ts
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="badge ok">6 prop types</span>
             </div>
             <pre><code>Component: src/components/lv1/Toast/Toaster.tsx::Toaster</code></pre>
             <pre><code>Props:</code></pre>
@@ -26185,6 +26185,15 @@ expand?: boolean = true
 position?: &quot;top-left&quot; | &quot;top-center&quot; | &quot;top-right&quot; | &quot;bottom-left&quot; | &quot;bottom-center&quot; | &quot;bottom-right&quot; = &#39;bottom-center&#39;
 
 /**
+ * Show the remaining time until auto-dismiss as a thin bar along the bottom
+ * edge of each toast. The bar stops while the timer is paused (hover, focus,
+ * swipe, hidden document) and is not rendered on a toast that does not
+ * auto-dismiss. Under `prefers-reduced-motion: reduce` it shrinks in four
+ * steps instead of continuously. It is hidden from assistive technology.
+ */
+showTimer?: boolean = true
+
+/**
  * Maximum number of toasts visible at once; older toasts collapse behind.
  */
 visibleToasts?: number = 3</code></pre>
@@ -26211,7 +26220,7 @@ import { Fragment } from 'react';</code></pre>
               </div>
               
               
-              <pre><code>const PlaygroundStory = (args) =&gt; &lt;Playground position=&quot;bottom-center&quot; duration={args.duration} /&gt;;</code></pre>
+              <pre><code>const PlaygroundStory = (args) =&gt; &lt;Playground position=&quot;bottom-center&quot; duration={args.duration} showTimer={args.showTimer} /&gt;;</code></pre>
               
             </div>
             <div class="note ok">
@@ -26466,6 +26475,18 @@ Interactive — not captured by VRT.</div>
     &lt;Toaster position=&quot;bottom-center&quot; expand visibleToasts={10} /&gt;
   &lt;/div&gt;
 );</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Remaining Time</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A toast that auto-dismisses shows its remaining time as a bar on its bottom
+edge. Fire one and try to pause it: hover, keyboard focus, a drag, or a tab
+switch. Turn the bar off with `&lt;Toaster showTimer={false}&gt;`.</div>
+              <pre><code>const RemainingTime = () =&gt; &lt;RemainingTimeDemo showTimer /&gt;;</code></pre>
               
             </div>
         </div>

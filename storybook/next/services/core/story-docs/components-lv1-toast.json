@@ -9,7 +9,7 @@
         "components-lv1-toast--playground-story": {
           "id": "components-lv1-toast--playground-story",
           "name": "Playground",
-          "snippet": "const PlaygroundStory = (args) => <Playground position=\"bottom-center\" duration={args.duration} />;",
+          "snippet": "const PlaygroundStory = (args) => <Playground position=\"bottom-center\" duration={args.duration} showTimer={args.showTimer} />;",
           "template": [
             "const PlaygroundStory = (args) => <Playground",
             {
@@ -22,6 +22,12 @@
               "kind": "attr",
               "arg": "duration",
               "text": " duration={args.duration}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTimer",
+              "text": " showTimer={args.showTimer}",
               "space": " "
             },
             " />;"
@@ -92,6 +98,22 @@
             "const PromiseDemo = () => (\n  <div className=\"min-h-screen p-8 flex flex-col gap-4 items-start\">\n    <p className=\"text-sm text-foreground-muted\">\n      Click to fire a promise toast (loading → success). Reject variant transitions to error.\n    </p>\n    <div className=\"flex gap-2\">\n      <Button\n        variant=\"secondary\"\n        size=\"sm\"\n        onClick={() =>\n          toast.promise(new globalThis.Promise((resolve) => setTimeout(resolve, 1500)), {\n            loading: 'Saving…',\n            success: { title: 'Saved', variant: 'success' },\n            error: { title: 'Save failed', variant: 'error' },\n          })\n        }\n      >\n        Resolve\n      </Button>\n      <Button\n        variant=\"secondary\"\n        size=\"sm\"\n        onClick={() =>\n          toast.promise(\n            new globalThis.Promise((_, reject) =>\n              setTimeout(() => reject(new Error('nope')), 1500),\n            ),\n            {\n              loading: 'Saving…',\n              success: 'Saved',\n              error: (err) => ({\n                title: 'Save failed',\n                description: String(err),\n                variant: 'error',\n              }),\n            },\n          )\n        }\n      >\n        Reject\n      </Button>\n    </div>\n    <Toaster position=\"bottom-center\" expand visibleToasts={10} />\n  </div>\n);"
           ],
           "description": "`toast.promise()` drives a toast from a promise. The button below fires a\npromise that resolves after ~1.5s, transitioning loading → success.\nInteractive — not captured by VRT."
+        },
+        "components-lv1-toast--remaining-time": {
+          "id": "components-lv1-toast--remaining-time",
+          "name": "Remaining Time",
+          "snippet": "const RemainingTime = () => <RemainingTimeDemo showTimer />;",
+          "template": [
+            "const RemainingTime = () => <RemainingTimeDemo",
+            {
+              "kind": "attr",
+              "arg": "showTimer",
+              "text": " showTimer",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "A toast that auto-dismisses shows its remaining time as a bar on its bottom\nedge. Fire one and try to pause it: hover, keyboard focus, a drag, or a tab\nswitch. Turn the bar off with `<Toaster showTimer={false}>`."
         }
       }
     }

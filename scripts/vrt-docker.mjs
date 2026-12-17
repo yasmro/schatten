@@ -12,7 +12,7 @@
 // 2. Run `playwright test` on the host with PW_TEST_CONNECT_WS_ENDPOINT set, so
 //    every worker opens its browser in the container.
 // 3. PW_TEST_CONNECT_EXPOSE_NETWORK='<loopback>' lets that browser reach the
-//    host's localhost, where the `pnpm dev` webServer serves Storybook.
+//    host's localhost, where the Playwright webServer serves Storybook.
 // 4. Remove the container when the run ends, passed or failed.
 //
 // The image tag follows the installed @playwright/test, so the browser and the
@@ -25,6 +25,7 @@
 // forwards it and Playwright then ignores the options after it.
 
 import { spawn, spawnSync } from 'node:child_process'
+import { request } from 'node:http'
 import { createRequire } from 'node:module'
 import { createServer } from 'node:net'
 import { isCliEntry } from './is-cli-entry.mjs'
@@ -119,7 +120,39 @@ function findFreePort() {
   })
 }
 
-const FETCH_TIMEOUT_MS = 5_000
+const PROBE_TIMEOUT_MS = 5_000
+
+/**
+ * Whether anything answers HTTP on the port. Always settles: a response is
+ * true; a refused or dropped connection, or no answer within `timeoutMs`, is
+ * false.
+ *
+ * Not `fetch`: the first fetch of a process waits for undici's WASM parser to
+ * compile after the socket connected, and misses a close that arrives
+ * meanwhile. Docker's port proxy closes exactly then, so the fetch never
+ * settled, the event loop emptied, and Node exited before any test ran (#730).
+ * The timer is a plain `setTimeout` because `AbortSignal.timeout` is unref'd
+ * and does not keep the process alive.
+ *
+ * @param {number} port
+ * @param {number} [timeoutMs]
+ * @returns {Promise<boolean>}
+ */
+export function probeServer(port, timeoutMs = PROBE_TIMEOUT_MS) {
+  return new Promise((resolveProbe) => {
+    const probe = request({ host: '127.0.0.1', port, agent: false })
+    const settle = (answered) => {
+      clearTimeout(timer)
+      probe.destroy()
+      resolveProbe(answered)
+    }
+    const timer = setTimeout(() => settle(false), timeoutMs)
+    probe.once('response', () => settle(true))
+    probe.on('error', () => settle(false))
+    probe.once('close', () => settle(false))
+    probe.end()
+  })
+}
 
 /**
  * How many tests Playwright said it would run, from its `Running N tests`
@@ -155,18 +188,11 @@ export function resolveExitCode({ code, signal, output, argv }) {
 }
 
 // `run-server` answers plain HTTP once it listens. Before that, Docker's port
-// proxy accepts the connection and drops it, so fetch rejects.
+// proxy accepts the connection and drops it.
 async function waitForServer(port, name, timeoutMs = 180_000) {
   const deadline = Date.now() + timeoutMs
   while (Date.now() < deadline) {
-    try {
-      // Without a timeout a fetch that never settles leaves nothing in the
-      // event loop, and Node exits with code 0 before any test runs (#708).
-      await fetch(`http://127.0.0.1:${port}/`, { signal: AbortSignal.timeout(FETCH_TIMEOUT_MS) })
-      return
-    } catch {
-      // Not listening yet.
-    }
+    if (await probeServer(port)) return
     const running = spawnSync('docker', ['inspect', '-f', '{{.State.Running}}', name], {
       encoding: 'utf8',
     })

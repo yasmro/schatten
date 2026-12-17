@@ -302,7 +302,13 @@ jobs:
           set -o pipefail
           pnpm audit:coverage --check | tee -a "$GITHUB_STEP_SUMMARY"
 
-  a11y:
+  a11y-shard:
+    strategy:
+      fail-fast: false
+      matrix:
+        # Two shards: measured in #725. More did not shorten the PR's wait,
+        # because the vrt shards take longer.
+        shard: [1, 2]
     runs-on: ubuntu-latest
     # Phase 2 (#346): blocking. The a11y assertions in *.vrt.spec.ts run axe
     # (WCAG 2.1 A/AA) against every lv1 story × theme and must report zero
@@ -333,8 +339,8 @@ jobs:
 
       - run: pnpm exec playwright install chromium
 
-      # No `pnpm build` step: the a11y tests target Storybook (the `pnpm dev`
-      # webServer in playwright.config.ts), not dist/ — only CSSApiDist (a VRT
+      # No `pnpm build` step: the a11y tests target Storybook (a static build
+      # made by the webServer in playwright.config.ts), not dist/ — only CSSApiDist (a VRT
       # spec, excluded by the `a11y` grep) reads dist directly. axe runs on a
       # natively installed Chromium, not in the Docker image the `vrt` job uses
       # (vrt.yml), because contrast/role checks derive from CSS, not from font /
@@ -351,13 +357,27 @@ jobs:
         shell: bash
         run: |
           {
-            echo '## a11y (axe) — WCAG 2.1 A/AA'
+            echo '## a11y (axe) — WCAG 2.1 A/AA, shard ${{ matrix.shard }}/${{ strategy.job-total }}'
             echo
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
           set +e
-          pnpm test:a11y 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          pnpm test:a11y --shard=${{ matrix.shard }}/${{ strategy.job-total }} 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
           status=${PIPESTATUS[0]}
           set -e
           echo '```' >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
+
+  # The required check. `always()`: a job skipped because a shard failed would
+  # count as passed.
+  a11y:
+    needs: a11y-shard
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report the result
+        env:
+          SHARDS: ${{ needs.a11y-shard.result }}
+        run: |
+          echo "a11y-shard: $SHARDS"
+          [[ "$SHARDS" == success ]]

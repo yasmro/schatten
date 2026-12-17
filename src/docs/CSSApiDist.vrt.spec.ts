@@ -163,6 +163,18 @@ function buildHtml(theme: 'light' | 'dark', cssBlocks: string[], body: string): 
 </html>`
 }
 
+/*
+ * One worker runs this file's tests in order, despite `fullyParallel` (#731).
+ * The file opens with two full-page captures of the whole stylesheet
+ * (1280x4462 each). In parallel they start together with the first
+ * per-component tests, in the same browser container, and on a 4-core runner a
+ * 1280x720 capture of one of those then sometimes did not finish within the 5s
+ * `toHaveScreenshot` timeout. A longer timeout would leave the overlap in place.
+ *
+ * `default` rather than `serial`: a failing slug must not skip the others.
+ */
+test.describe.configure({ mode: 'default' })
+
 const themes = ['light', 'dark'] as const
 
 /**

@@ -8,6 +8,13 @@ import {
 } from '../components/lv1/Accordion'
 import { Avatar } from '../components/lv1/Avatar'
 import { Badge } from '../components/lv1/Badge'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from '../components/lv1/Breadcrumb'
 import { Button } from '../components/lv1/Button'
 import { Callout } from '../components/lv1/Callout'
 import { Card, CardDescription, CardHeader, CardTitle } from '../components/lv1/Card'
@@ -34,6 +41,7 @@ import {
   SelectValue,
 } from '../components/lv1/Select'
 import { Separator } from '../components/lv1/Separator'
+import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from '../components/lv1/Sidebar'
 import { Skeleton } from '../components/lv1/Skeleton'
 import { Spinner } from '../components/lv1/Spinner'
 import { Switch } from '../components/lv1/Switch'
@@ -435,6 +443,23 @@ export const Overview: Story = {
           </ComponentCard>
 
           <ComponentCard
+            name="Sidebar"
+            description="A grouped list of links for moving between pages."
+            storyPath="components-lv1-sidebar"
+          >
+            <Sidebar aria-label="Sidebar preview" className="w-40">
+              <SidebarGroup label="Settings">
+                <SidebarItem>
+                  <SidebarLink href="#profile" aria-current="page" label="Profile" />
+                </SidebarItem>
+                <SidebarItem>
+                  <SidebarLink href="#billing" label="Billing" />
+                </SidebarItem>
+              </SidebarGroup>
+            </Sidebar>
+          </ComponentCard>
+
+          <ComponentCard
             name="Separator"
             description="Divides content visually."
             storyPath="components-lv1-separator"
@@ -499,6 +524,23 @@ export const Overview: Story = {
                 Account settings.
               </TabsContent>
             </Tabs>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Breadcrumb"
+            description="Shows where the current page sits."
+            storyPath="components-lv1-breadcrumb"
+          >
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="#home">Home</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Settings</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
           </ComponentCard>
 
           <ComponentCard

@@ -1,5 +1,33 @@
 # @yasmro/schatten
 
+## 1.5.0
+
+### Minor Changes
+
+- [#743](https://github.com/yasmro/schatten/pull/743) [`ddb690c`](https://github.com/yasmro/schatten/commit/ddb690c0eac3e566b5cb9f6f797c965d9409c9eb) Thanks [@yasmro](https://github.com/yasmro)! - Add Breadcrumb component (`Breadcrumb` / `BreadcrumbList` / `BreadcrumbItem` / `BreadcrumbLink` / `BreadcrumbPage`), plus `breadcrumbVariants` / `breadcrumbLinkVariants` in `@yasmro/schatten/variants`.
+  
+  CSS API: adds `.st-breadcrumb`, `.st-breadcrumb__list`, `.st-breadcrumb__item`, `.st-breadcrumb__link`, `.st-breadcrumb__page`, and the per-component subpath `@yasmro/schatten/css/breadcrumb` (1.5 KB budget).
+
+- [#739](https://github.com/yasmro/schatten/pull/739) [`dbaec8e`](https://github.com/yasmro/schatten/commit/dbaec8e8d9be0b4aa49f3eaaf139d2d8be4c8e0b) Thanks [@yasmro](https://github.com/yasmro)! - Add `Sidebar` component: a list of links for moving between pages, with labelled groups and a current-page style driven by `aria-current="page"` (`Sidebar` / `SidebarGroup` / `SidebarItem` / `SidebarLink`, `SidebarLink` takes `label`, `icon`, and a `notificationCount` or a `hasDot` with `dotLabel` for a count or a dot on the right, plus `sidebarLinkVariants()` for router links). `aria-label` / `aria-labelledby` on `SidebarGroup` name the group's `<ul>`, `aria-describedby` / `aria-description` / `aria-details` go to the same `<ul>`, and `SidebarGroup` does not accept `role`.
+  
+  CSS API: adds `.st-sidebar`, `.st-sidebar__group`, `.st-sidebar__group-label`, `.st-sidebar__list`, `.st-sidebar__item`, `.st-sidebar__link`, `.st-sidebar__trailing`, `.st-sidebar__dot`, and a `dist/css/sidebar.css` subpath with a 1.5 KB size budget.
+
+- [#768](https://github.com/yasmro/schatten/pull/768) [`b8fdedd`](https://github.com/yasmro/schatten/commit/b8fdedd355879639c7a0616102168ace06171580) Thanks [@yasmro](https://github.com/yasmro)! - Toast shows the time left until it auto-dismisses as a thin bar on its bottom edge. The bar stops while the timer is paused, is not rendered on toasts that do not auto-dismiss, and shrinks in four steps under `prefers-reduced-motion: reduce`. Turn it off with `<Toaster showTimer={false}>`.
+  
+  CSS API: adds `.st-toast__timer`.
+
+### Patch Changes
+
+- [#763](https://github.com/yasmro/schatten/pull/763) [`3a2dd90`](https://github.com/yasmro/schatten/commit/3a2dd90374e710894bef0a8774e68457eb6ee8f8) Thanks [@yasmro](https://github.com/yasmro)! - CSS API: `.st-sidebar__link` のフォーカスリングを、リンクの内側に描くようにした。これまでは、`overflow-y: auto` などでスクロールする枠に Sidebar を置くと、リングの上・左・右が切れていた。
+
+- [#769](https://github.com/yasmro/schatten/pull/769) [`1b6283f`](https://github.com/yasmro/schatten/commit/1b6283f1f910f76347a184e2432d38410acccab2) Thanks [@yasmro](https://github.com/yasmro)! - CSS API: `.st-tabs__trigger` の hover の背景色の高さを、フォーカスリングの外側の高さにそろえた。背景色は `.st-tabs__trigger::before` で描くようにした。`.st-tabs__trigger` の `background-color` に当たる hover の色を前提にした上書きをしている場合は、`::before` に当てる。
+
+- [#737](https://github.com/yasmro/schatten/pull/737) [`ba515e1`](https://github.com/yasmro/schatten/commit/ba515e1b5d3ddc05de50f1cf4da5ff246a5a9e25) Thanks [@yasmro](https://github.com/yasmro)! - Toast の自動で閉じるタイマーが、Toast にフォーカスがある間も止まるようになりました。これまではホバー中だけ止まり、キーボードで操作している途中に Toast が閉じることがありました。タイマーは Sonner ではなく Schatten が管理します。API の変更はありません。
+  
+  マウスで Toast 本体をクリックした場合も Toast にフォーカスが入るため、フォーカスがほかへ移るまで Toast は閉じません。また `duration: 0` の Toast は 5000ms で閉じ（これまでは `<Toaster duration>` の値か 4000ms）、`toast.loading()` に `duration: 0` を渡した場合は自動では閉じません。
+
+- [#749](https://github.com/yasmro/schatten/pull/749) [`1e779d0`](https://github.com/yasmro/schatten/commit/1e779d0345656b81709b9aed93a2b3751af019f8) Thanks [@yasmro](https://github.com/yasmro)! - Fix `<Toaster duration>` being ignored. A toast without its own `duration` now auto-dismisses after the `<Toaster>` value (5000 ms when that is not set). A per-toast `duration` still wins, and a loading toast still does not auto-dismiss.
+
 ## 1.4.0
 
 ### Minor Changes

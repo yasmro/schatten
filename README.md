@@ -60,6 +60,7 @@ size**, exactly the chain the React layer emits.
 | `Accordion` | ✅ | ⚠️ |
 | `Avatar` | ✅ | ⚠️ |
 | `Badge` | ✅ | ✅ |
+| `Breadcrumb` | ✅ | ✅ |
 | `Button` | ✅ | ✅ |
 | `Callout` | ✅ | ✅ |
 | `Card` | ✅ | ✅ |
@@ -76,6 +77,7 @@ size**, exactly the chain the React layer emits.
 | `Radio` | ✅ | ✅ |
 | `Select` | ✅ | ⚠️ |
 | `Separator` | ✅ | ✅ |
+| `Sidebar` | ✅ | ✅ |
 | `Skeleton` | ✅ | ✅ |
 | `Spinner` | ✅ | ✅ |
 | `Switch` | ✅ | ✅ |
@@ -902,12 +904,12 @@ import '@yasmro/schatten/css/button'
 
 Available components (one subpath per lv1, plus each lv2 that ships CSS of its own):
 <!-- generated:lv1-components:start -->
-`accordion` · `avatar` · `badge` · `button` · `callout` · `card` ·
-`checkbox` · `combobox` · `datecalendar` · `datepicker` · `dialog` ·
-`dropdownmenu` · `emptystate` · `field` · `fieldset` · `icon` ·
-`input` · `popover` · `radio` · `select` · `separator` · `skeleton` ·
-`spinner` · `switch` · `table` · `tabs` · `text` · `textarea` ·
-`toast` · `tooltip`.
+`accordion` · `avatar` · `badge` · `breadcrumb` · `button` ·
+`callout` · `card` · `checkbox` · `combobox` · `datecalendar` ·
+`datepicker` · `dialog` · `dropdownmenu` · `emptystate` · `field` ·
+`fieldset` · `icon` · `input` · `popover` · `radio` · `select` ·
+`separator` · `sidebar` · `skeleton` · `spinner` · `switch` ·
+`table` · `tabs` · `text` · `textarea` · `toast` · `tooltip`.
 <!-- generated:lv1-components:end -->
 
 Tokens must be imported separately — the per-component files reference

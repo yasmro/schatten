@@ -1,5 +1,5 @@
 import { CircleAlert, CircleCheck, Info, type LucideIcon, TriangleAlert, X } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { createContext, type ReactNode, type RefObject, useContext, useEffect, useRef } from 'react'
 import { toast as sonnerToast } from 'sonner'
 import { cn } from '../../../lib/utils'
 import { toastVariants } from '../../../variants/toast'
@@ -36,7 +36,10 @@ export interface ToastInput {
    */
   appearance?: ToastAppearance
   /**
-   * Auto-dismiss after this many milliseconds.
+   * Auto-dismiss after this many milliseconds. The timer pauses while the toast
+   * viewport is hovered or contains focus, and while the document is hidden.
+   * Defaults to `<Toaster duration>`, or 5000 when that is not set either. A
+   * loading toast does not auto-dismiss unless it sets its own `duration`.
    * @default 5000
    */
   duration?: number
@@ -105,6 +108,88 @@ export interface ToastFn {
 
 const DEFAULT_DURATION = 5000
 
+/**
+ * `<Toaster duration>` / `<Toaster showTimer>`, read by the toast bodies Sonner
+ * renders inside it. They cannot go through Sonner: its timer is off (see
+ * `useAutoDismiss`), and the remaining-time bar is ours.
+ */
+export const ToasterContext = createContext<{ duration?: number; showTimer: boolean }>({
+  showTimer: true,
+})
+
+/** How often a running auto-dismiss timer samples the pause conditions. */
+const TIMER_TICK_MS = 100
+
+/**
+ * Dismiss the toast after `duration` ms of unpaused time (#719).
+ *
+ * Schatten owns this timer and hands Sonner `duration: Infinity`: Sonner's own
+ * timer pauses on hover but not on focus, and it has no API to pause it. The
+ * conditions are read from the DOM on each tick rather than tracked through
+ * events, because a focused element that is removed (another toast's close
+ * button) fires no `focusout` in every browser. As with Sonner's hover pause,
+ * hovering or focusing one toast pauses every toast in the same viewport.
+ *
+ * `revision` changes on every `toast()` / `update()`, which restarts the timer.
+ *
+ * The remaining-time bar (`timerRef`, #765) is drawn from the same `remaining`
+ * the dismissal is decided by, so it stops and restarts with the timer. Only the
+ * ratio is written here; Toast.css turns it into a width and smooths one tick.
+ */
+function useAutoDismiss(
+  ref: RefObject<HTMLElement | null>,
+  timerRef: RefObject<HTMLElement | null>,
+  id: string | number,
+  duration: number,
+  revision: object,
+) {
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `revision` is not read; it restarts the timer on update()
+  useEffect(() => {
+    if (!Number.isFinite(duration)) return
+    let remaining = duration
+    let last = Date.now()
+    const bar = timerRef.current
+    if (bar) {
+      // A restart jumps back to full: without this the bar would visibly refill.
+      bar.style.transition = 'none'
+      bar.style.setProperty('--schatten-toast-timer-remaining', '1')
+      void bar.offsetWidth
+      bar.style.removeProperty('transition')
+      bar.style.setProperty('--schatten-toast-timer-tick', `${TIMER_TICK_MS}ms`)
+    }
+    const interval = setInterval(() => {
+      const now = Date.now()
+      // Capped, so time spent in a throttled background tab is not counted
+      // against the toast on the first tick after the tab becomes visible.
+      const elapsed = Math.min(now - last, TIMER_TICK_MS * 2)
+      last = now
+      const node = ref.current
+      const viewport = node?.closest('[data-sonner-toaster]')
+      const paused =
+        document.hidden ||
+        viewport?.matches(':hover') ||
+        // Read from the viewport's own root: inside a shadow root,
+        // `document.activeElement` is the shadow host.
+        viewport?.contains((viewport.getRootNode() as Document | ShadowRoot).activeElement) ||
+        node?.closest('[data-sonner-toast]')?.getAttribute('data-swiping') === 'true'
+      if (!paused) remaining -= elapsed
+      // Written while paused too: a bar mounted by `showTimer` turning on has no
+      // value yet and would show full. A negative duration would give a ratio
+      // above 1, so an expired timer is empty whatever the division says.
+      timerRef.current?.style.setProperty(
+        '--schatten-toast-timer-remaining',
+        String(remaining <= 0 ? 0 : Math.min(remaining / duration, 1)),
+      )
+      if (paused) return
+      if (remaining <= 0) {
+        clearInterval(interval)
+        sonnerToast.dismiss(id)
+      }
+    }, TIMER_TICK_MS)
+    return () => clearInterval(interval)
+  }, [ref, timerRef, id, duration, revision])
+}
+
 const iconByVariant: Record<ToastVariant, LucideIcon> = {
   neutral: Info,
   info: Info,
@@ -116,6 +201,7 @@ const iconByVariant: Record<ToastVariant, LucideIcon> = {
 interface ToastItemProps extends ToastInput {
   id: string | number
   loading?: boolean
+  revision: object
 }
 
 /**
@@ -135,13 +221,23 @@ function ToastBody({
   appearance = 'subtle',
   action,
   closeLabel,
+  duration,
   loading,
+  revision,
 }: ToastItemProps) {
+  const ref = useRef<HTMLDivElement>(null)
+  const timerRef = useRef<HTMLSpanElement>(null)
+  const toaster = useContext(ToasterContext)
+  // `||`, not `??`: a duration of 0 has never meant "dismiss immediately".
+  const autoDismissAfter =
+    duration || (loading ? Number.POSITIVE_INFINITY : toaster.duration || DEFAULT_DURATION)
+  useAutoDismiss(ref, timerRef, id, autoDismissAfter, revision)
+
   const Icon = iconByVariant[variant]
   const buttonVariant = appearance === 'solid' ? 'inverted' : 'tertiary'
 
   return (
-    <div className={cn(toastVariants({ variant, appearance }))}>
+    <div ref={ref} className={cn(toastVariants({ variant, appearance }))}>
       {loading ? (
         <Spinner
           size="sm"
@@ -182,6 +278,10 @@ function ToastBody({
           <X aria-hidden="true" />
         </button>
       )}
+
+      {toaster.showTimer && Number.isFinite(autoDismissAfter) && (
+        <span ref={timerRef} className="st-toast__timer" aria-hidden="true" />
+      )}
     </div>
   )
 }
@@ -189,18 +289,21 @@ function ToastBody({
 /** Render (or re-render, when `id` is given) a toast via Sonner's custom renderer. */
 function render(input: ToastInput, opts: { id?: string | number; loading?: boolean } = {}) {
   const { id, loading } = opts
-  return sonnerToast.custom((sid) => <ToastBody id={sid} loading={loading} {...input} />, {
-    // Only include `id` when re-rendering. Sonner computes `data?.id || counter++`
-    // then spreads `...data` over it — so passing `id: undefined` for a NEW toast
-    // would clobber the computed id back to undefined, and dismiss(id) would never
-    // match. Omitting it lets Sonner keep its generated id.
-    ...(id !== undefined ? { id } : {}),
-    duration: loading
-      ? (input.duration ?? Number.POSITIVE_INFINITY)
-      : (input.duration ?? DEFAULT_DURATION),
-    // Sonner's content wrapper should fill the toast width so our block does too.
-    style: { width: '100%' },
-  })
+  const revision = {}
+  return sonnerToast.custom(
+    (sid) => <ToastBody id={sid} loading={loading} revision={revision} {...input} />,
+    {
+      // Only include `id` when re-rendering. Sonner computes `data?.id || counter++`
+      // then spreads `...data` over it — so passing `id: undefined` for a NEW toast
+      // would clobber the computed id back to undefined, and dismiss(id) would never
+      // match. Omitting it lets Sonner keep its generated id.
+      ...(id !== undefined ? { id } : {}),
+      // Auto-dismiss is run by `useAutoDismiss` in the body; Sonner's timer stays off.
+      duration: Number.POSITIVE_INFINITY,
+      // Sonner's content wrapper should fill the toast width so our block does too.
+      style: { width: '100%' },
+    },
+  )
 }
 
 function makeHandle(id: string | number, initial: ToastInput): ToastHandle {

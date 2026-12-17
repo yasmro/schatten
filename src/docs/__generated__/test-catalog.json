@@ -575,6 +575,181 @@
       }
     }
   },
+  "Breadcrumb": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "accessible name",
+        "title": "is a navigation landmark named \\\"Breadcrumb\\\" by default"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "accessible name",
+        "title": "takes its name from aria-label when given"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "accessible name",
+        "title": "drops the default aria-label when aria-labelledby is given"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "structure",
+        "title": "renders the levels as items of an ordered list"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "structure",
+        "title": "renders no separator element or text between the items"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "current page",
+        "title": "marks BreadcrumbPage with aria-current=\\\"page\\\""
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "current page",
+        "title": "does not mark ancestor links as current"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "current page",
+        "title": "does not render the current page as a link"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "current page",
+        "title": "lets a link be the current page"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "BreadcrumbLink",
+        "title": "renders a native link with its href"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "BreadcrumbLink",
+        "title": "forwards onClick"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "pass-through",
+        "title": "forwards ref to each part"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "pass-through",
+        "title": "forwards data-testid and children to each part"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "pass-through",
+        "title": "merges className with the class API on each part"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "breadcrumbLinkVariants",
+        "title": "returns the link class for a consumer-owned element"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "story": "levels",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "story": "wrapping",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "story": "current-as-link",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "title": "Breadcrumb / a focused link keeps an outline in forced colors"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "title": "Breadcrumb / the separator leans the other way in RTL"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": null,
+        "roleTest": null,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
   "Button": {
     "level": "lv1",
     "unit": [
@@ -6365,10 +6540,7 @@
       {
         "file": "src/components/lv1/Input/Input.vrt.spec.ts",
         "story": "disabled-vs-read-only",
-        "screenshot": [
-          "light",
-          "dark"
-        ],
+        "screenshot": [],
         "a11y": [
           "light",
           "dark"
@@ -7361,6 +7533,399 @@
       }
     }
   },
+  "Sidebar": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "root",
+        "title": "is a navigation landmark named by aria-label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "root",
+        "title": "forwards className, children and data-testid"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "root",
+        "title": "forwards ref to the nav element"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "names the list with its label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "renders an unnamed list and no label element without a label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "treats an empty string as no label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "treats a boolean as no label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "gives each group its own label id"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "does not add a heading to the page outline"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "forwards className and data-testid to the outer div"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarGroup",
+        "title": "forwards ref to the outer div"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "names the list with aria-label when there is no label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "names the list with aria-labelledby when there is no label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "does not leave the naming attributes on the outer div"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "prefers aria-label over the visible label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "prefers aria-labelledby over the visible label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "name of the group list",
+        "title": "falls back to the visible label when the naming attributes are blank"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "describes the list with aria-describedby"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "keeps aria-describedby off the outer div"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "ignores a blank aria-describedby"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "puts aria-description on the list"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "puts aria-details on the list"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "description of the group list",
+        "title": "ignores a blank aria-description and aria-details"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "role of the group",
+        "title": "does not accept role"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarItem",
+        "title": "renders an li with its class, className and data-testid"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarItem",
+        "title": "forwards ref to the li"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarLink",
+        "title": "is a link with its text as the accessible name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarLink",
+        "title": "forwards className and data-testid"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarLink",
+        "title": "forwards ref to the anchor"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarLink",
+        "title": "forwards onClick"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "current page",
+        "title": "exposes aria-current=\\\"page\\\" on the current link only"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "label",
+        "title": "warns when the label is empty and nothing else names the link"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "label",
+        "title": "does not warn when aria-label names the link"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "icon",
+        "title": "renders the icon hidden from assistive technology, before the label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "notificationCount",
+        "title": "shows the count in the trailing slot, as the last child of the link"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "notificationCount",
+        "title": "is part of the link name, with a space and without any stylesheet"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "notificationCount",
+        "title": "shows nothing for 0"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "notificationCount",
+        "title": "cannot be combined with hasDot"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "hasDot",
+        "title": "shows an image named by dotLabel"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "hasDot",
+        "title": "adds dotLabel to the name of the link"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "hasDot",
+        "title": "shows nothing when hasDot is false"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "hasDot",
+        "title": "requires dotLabel"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "hasDot",
+        "title": "warns and hides the dot from assistive technology when dotLabel is empty"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "hasDot",
+        "title": "does not warn when dotLabel has text"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "router links",
+        "title": "exposes the link class for a consumer-owned element"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "links",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "groups",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "with-icons",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "router-links",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "counts",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "dots",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "long-labels",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "current-with-trailing",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "title": "Sidebar / a trailing count is part of the link name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "title": "Sidebar / a dot label is part of the link name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "title": "Sidebar / the focus ring is not clipped by a scroll container (light)"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "title": "Sidebar / the focus ring is not clipped by a scroll container (dark)"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "navigation",
+        "roleTest": true,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
   "Skeleton": {
     "level": "lv1",
     "unit": [
@@ -8010,10 +8575,7 @@
       {
         "file": "src/components/lv1/Switch/Switch.vrt.spec.ts",
         "story": "all-states",
-        "screenshot": [
-          "light",
-          "dark"
-        ],
+        "screenshot": [],
         "a11y": [
           "light",
           "dark"
@@ -8240,6 +8802,21 @@
   "Tabs": {
     "level": "lv1",
     "unit": [
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "hover surface",
+        "title": "stays as tall as the focus ring when a tab is hovered and focused at once"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "hover surface",
+        "title": "is as tall as the focus ring when horizontal"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "hover surface",
+        "title": "is as tall as the focus ring when vertical"
+      },
       {
         "file": "src/components/lv1/Tabs/Tabs.test.tsx",
         "group": "",
@@ -8944,10 +9521,7 @@
       {
         "file": "src/components/lv1/Textarea/Textarea.vrt.spec.ts",
         "story": "disabled-vs-read-only",
-        "screenshot": [
-          "light",
-          "dark"
-        ],
+        "screenshot": [],
         "a11y": [
           "light",
           "dark"
@@ -9109,6 +9683,121 @@
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "",
         "title": "renders the Sonner viewport region once a toast is fired"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "dismisses the toast once its duration has elapsed"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "leaves Sonner with no timer of its own"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "while focus is inside the viewport",
+        "title": "keeps the toast past its duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "while focus is inside the viewport",
+        "title": "dismisses the toast after focus leaves"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "while focus is inside the viewport",
+        "title": "keeps the other toasts in the same viewport"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "when the Toaster is inside a shadow root",
+        "title": "keeps the toast past its duration while focus is inside"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "while the document is hidden",
+        "title": "keeps the toast past its duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "dismisses a toast without its own duration after the Toaster duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "prefers a shorter per-toast duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "prefers a longer per-toast duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "does not time out a loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "applies once update() resolves a loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "loading",
+        "title": "starts the timer when update() resolves a loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "loading",
+        "title": "honours an explicit duration on the loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "renders a bar hidden from assistive technology on an auto-dismissing toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "renders no bar when duration is Infinity"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "renders no bar on a loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "renders the bar once update() resolves a loading toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "renders no bar when <Toaster showTimer={false}>"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "shrinks as the timer runs"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "never draws the bar past empty when the duration is negative"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "draws the paused remaining time when showTimer is turned on while paused"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "",
+        "title": "returns to full when update() restarts the timer"
       }
     ],
     "screenshots": [
@@ -9205,6 +9894,46 @@
       {
         "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
         "title": "Toast / action button dismisses on real click"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / does not auto-dismiss while the close button has keyboard focus"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / auto-dismisses after keyboard focus leaves the toast"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / does not auto-dismiss while hovered"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar shrinks as time passes"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar stops while hovered and resumes after"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar stops while focused and resumes after"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar stops while the document is hidden and resumes after"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar stops while being swiped and resumes after"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / remaining-time bar returns to full when update() restarts the timer"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.vrt.spec.ts",
+        "title": "Toast / reduced motion shrinks the remaining-time bar in quarter steps"
       }
     ],
     "aspects": {
@@ -9228,6 +9957,10 @@
           },
           {
             "story": "promise-demo",
+            "skip": "documented"
+          },
+          {
+            "story": "remaining-time",
             "skip": "documented"
           }
         ],

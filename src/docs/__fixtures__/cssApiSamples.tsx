@@ -54,9 +54,11 @@ import {
   RadioGroup,
   Separator,
   Sidebar,
+  SidebarDot,
   SidebarGroup,
   SidebarItem,
   SidebarLink,
+  SidebarTrailing,
   Skeleton,
   Spinner,
   Switch,
@@ -428,7 +430,18 @@ export function ReactSamples() {
               </SidebarLink>
             </SidebarItem>
             <SidebarItem>
-              <SidebarLink href="#billing">Billing</SidebarLink>
+              <SidebarLink href="#billing">
+                Billing
+                <SidebarTrailing>12</SidebarTrailing>
+              </SidebarLink>
+            </SidebarItem>
+            <SidebarItem>
+              <SidebarLink href="#inbox">
+                Inbox
+                <SidebarTrailing>
+                  <SidebarDot label="Unread messages" />
+                </SidebarTrailing>
+              </SidebarLink>
             </SidebarItem>
           </SidebarGroup>
         </Sidebar>

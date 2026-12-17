@@ -1,9 +1,16 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CreditCard, type LucideIcon, Settings, User, Users } from 'lucide-react'
+import { CreditCard, Inbox, type LucideIcon, Settings, User, Users } from 'lucide-react'
 import type { AnchorHTMLAttributes } from 'react'
 import { sidebarLinkVariants } from '../../../variants/sidebar'
 import { Icon } from '../Icon'
-import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from './Sidebar'
+import {
+  Sidebar,
+  SidebarDot,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
+  SidebarTrailing,
+} from './Sidebar'
 
 const meta: Meta<typeof Sidebar> = {
   title: 'Components/lv1/Sidebar',
@@ -160,4 +167,149 @@ export const RouterLinks: Story = {
       </Sidebar>
     )
   },
+}
+
+/** A count goes in `SidebarTrailing`, the last child of the link. It is read as part of the link's name. */
+export const Counts: Story = {
+  name: 'Counts',
+  render: () => (
+    <Sidebar aria-label="Mail" className="w-56">
+      <SidebarGroup label="Mail">
+        <SidebarItem>
+          <SidebarLink href="#inbox">
+            Inbox
+            <SidebarTrailing>12</SidebarTrailing>
+          </SidebarLink>
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink href="#drafts">
+            Drafts
+            <SidebarTrailing>3</SidebarTrailing>
+          </SidebarLink>
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink href="#archive">
+            Archive
+            <SidebarTrailing>1,024</SidebarTrailing>
+          </SidebarLink>
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink href="#trash">Trash</SidebarLink>
+        </SidebarItem>
+      </SidebarGroup>
+    </Sidebar>
+  ),
+}
+
+/**
+ * A dot has no text, so `SidebarDot` requires a `label` that says what it
+ * means. The label is read as part of the link's name: "Messages Unread
+ * messages". Never signal state with the dot's colour alone.
+ */
+export const Dots: Story = {
+  name: 'Dots',
+  render: () => (
+    <Sidebar aria-label="Activity" className="w-56">
+      <SidebarGroup label="Activity">
+        <SidebarItem>
+          <SidebarLink href="#messages">
+            Messages
+            <SidebarTrailing>
+              <SidebarDot label="Unread messages" />
+            </SidebarTrailing>
+          </SidebarLink>
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink href="#reviews">
+            Reviews
+            <SidebarTrailing>
+              5
+              <SidebarDot label="New since your last visit" />
+            </SidebarTrailing>
+          </SidebarLink>
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink href="#history">History</SidebarLink>
+        </SidebarItem>
+      </SidebarGroup>
+    </Sidebar>
+  ),
+}
+
+/** A long label wraps; the count keeps its width and stays on the right. */
+export const LongLabels: Story = {
+  name: 'Long Labels',
+  render: () => (
+    <Sidebar aria-label="Projects" className="w-56">
+      <SidebarGroup label="Projects">
+        <SidebarItem>
+          <SidebarLink href="#migration">
+            Migration of the billing reports to the new pipeline
+            <SidebarTrailing>128</SidebarTrailing>
+          </SidebarLink>
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink href="#identifier">
+            internationalization_configuration
+            <SidebarTrailing>7</SidebarTrailing>
+          </SidebarLink>
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink href="#quarterly">
+            <Icon icon={Inbox} size="sm" />
+            Quarterly planning notes
+            <SidebarTrailing>
+              <SidebarDot label="Updated" />
+            </SidebarTrailing>
+          </SidebarLink>
+        </SidebarItem>
+      </SidebarGroup>
+    </Sidebar>
+  ),
+}
+
+/** The current page combined with a count, a dot, and an icon. */
+export const CurrentWithTrailing: Story = {
+  name: 'Current With Trailing',
+  render: () => (
+    <div className="flex gap-10">
+      <Sidebar aria-label="Current with a count" className="w-56">
+        <SidebarGroup label="Count">
+          <SidebarItem>
+            <SidebarLink href="#count-inbox" aria-current="page">
+              <Icon icon={Inbox} size="sm" />
+              Inbox
+              <SidebarTrailing>12</SidebarTrailing>
+            </SidebarLink>
+          </SidebarItem>
+          <SidebarItem>
+            <SidebarLink href="#count-members">
+              <Icon icon={Users} size="sm" />
+              Members
+              <SidebarTrailing>48</SidebarTrailing>
+            </SidebarLink>
+          </SidebarItem>
+        </SidebarGroup>
+      </Sidebar>
+      <Sidebar aria-label="Current with a dot" className="w-56">
+        <SidebarGroup label="Dot">
+          <SidebarItem>
+            <SidebarLink href="#dot-inbox" aria-current="page">
+              <Icon icon={Inbox} size="sm" />
+              Inbox
+              <SidebarTrailing>
+                <SidebarDot label="Unread messages" />
+              </SidebarTrailing>
+            </SidebarLink>
+          </SidebarItem>
+          <SidebarItem>
+            <SidebarLink href="#dot-members">
+              <Icon icon={Users} size="sm" />
+              Members
+            </SidebarLink>
+          </SidebarItem>
+        </SidebarGroup>
+      </Sidebar>
+    </div>
+  ),
 }

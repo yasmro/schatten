@@ -1,5 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from './Sidebar'
+import {
+  Sidebar,
+  SidebarDot,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
+  SidebarTrailing,
+} from './Sidebar'
 
 /**
  * Parity story — the React `<Sidebar>` compound and a hand-written vanilla
@@ -31,12 +38,20 @@ export const Parity: Story = {
               </SidebarLink>
             </SidebarItem>
             <SidebarItem>
-              <SidebarLink href="#billing">Billing</SidebarLink>
+              <SidebarLink href="#billing">
+                Billing
+                <SidebarTrailing>12</SidebarTrailing>
+              </SidebarLink>
             </SidebarItem>
           </SidebarGroup>
           <SidebarGroup>
             <SidebarItem>
-              <SidebarLink href="#help">Help</SidebarLink>
+              <SidebarLink href="#help">
+                Help
+                <SidebarTrailing>
+                  <SidebarDot label="New articles" />
+                </SidebarTrailing>
+              </SidebarLink>
             </SidebarItem>
           </SidebarGroup>
         </Sidebar>
@@ -57,6 +72,7 @@ export const Parity: Story = {
               <li className="st-sidebar__item">
                 <a className="st-sidebar__link" href="#billing">
                   Billing
+                  <span className="st-sidebar__trailing">12</span>
                 </a>
               </li>
             </ul>
@@ -66,6 +82,9 @@ export const Parity: Story = {
               <li className="st-sidebar__item">
                 <a className="st-sidebar__link" href="#help">
                   Help
+                  <span className="st-sidebar__trailing">
+                    <span className="st-sidebar__dot" role="img" aria-label="New articles" />
+                  </span>
                 </a>
               </li>
             </ul>

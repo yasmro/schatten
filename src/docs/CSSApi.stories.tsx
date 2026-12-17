@@ -2259,7 +2259,7 @@ export const Reference: Story = {
         <Section
           id="sidebar"
           title="Sidebar — .st-sidebar"
-          intro="A list of links for moving between pages, optionally split into labelled groups. No modifiers and no JS. The current page is a state attribute, not a class: put aria-current=&quot;page&quot; on the link. Name the nav with aria-label, and name each list with aria-labelledby pointing at its __group-label. .st-sidebar__link can go on a router's link element."
+          intro="A list of links for moving between pages, optionally split into labelled groups. No modifiers and no JS. The current page is a state attribute, not a class: put aria-current=&quot;page&quot; on the link. Name the nav with aria-label, and name each list with aria-labelledby pointing at its __group-label. .st-sidebar__link can go on a router's link element. A count or a dot goes in a __trailing span, the last child of the link, and sits on the right. A __dot has no text, so give it role=&quot;img&quot; and an aria-label that says what it means."
         >
           <div className="cssapi-doc__row">
             <nav className="st-sidebar" aria-label="Account" style={{ width: '14rem' }}>
@@ -2276,6 +2276,15 @@ export const Reference: Story = {
                   <li className="st-sidebar__item">
                     <a className="st-sidebar__link" href="#sidebar">
                       Billing
+                      <span className="st-sidebar__trailing">12</span>
+                    </a>
+                  </li>
+                  <li className="st-sidebar__item">
+                    <a className="st-sidebar__link" href="#sidebar">
+                      Inbox
+                      <span className="st-sidebar__trailing">
+                        <span className="st-sidebar__dot" role="img" aria-label="Unread messages" />
+                      </span>
                     </a>
                   </li>
                 </ul>
@@ -2290,7 +2299,18 @@ export const Reference: Story = {
         <a class="st-sidebar__link" href="/profile" aria-current="page">Profile</a>
       </li>
       <li class="st-sidebar__item">
-        <a class="st-sidebar__link" href="/billing">Billing</a>
+        <a class="st-sidebar__link" href="/billing">
+          Billing
+          <span class="st-sidebar__trailing">12</span>
+        </a>
+      </li>
+      <li class="st-sidebar__item">
+        <a class="st-sidebar__link" href="/inbox">
+          Inbox
+          <span class="st-sidebar__trailing">
+            <span class="st-sidebar__dot" role="img" aria-label="Unread messages"></span>
+          </span>
+        </a>
       </li>
     </ul>
   </div>

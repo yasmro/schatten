@@ -152,6 +152,8 @@ export {
 export { Separator, type SeparatorProps } from './Separator'
 export {
   Sidebar,
+  SidebarDot,
+  type SidebarDotProps,
   SidebarGroup,
   type SidebarGroupProps,
   SidebarItem,
@@ -159,6 +161,8 @@ export {
   SidebarLink,
   type SidebarLinkProps,
   type SidebarProps,
+  SidebarTrailing,
+  type SidebarTrailingProps,
 } from './Sidebar'
 export { Skeleton, type SkeletonProps } from './Skeleton'
 export { Spinner, type SpinnerProps } from './Spinner'

@@ -10,6 +10,9 @@
  * - `.st-sidebar__list`        — `<ul>`
  * - `.st-sidebar__item`        — `<li>`
  * - `.st-sidebar__link`        — `<a>`, or a router's link element
+ * - `.st-sidebar__trailing`    — right-hand slot, the last child of a link
+ *                                (a count, a dot, or both)
+ * - `.st-sidebar__dot`         — a dot; needs `role="img"` + `aria-label`
  *
  * State: the current page is `[aria-current="page"]` on the link. There is no
  * state class. It is marked by a bar on the inline-start edge, a surface fill
@@ -67,7 +70,34 @@
     line-height: 1.4;
     color: var(--color-foreground);
     text-decoration: none;
+    overflow-wrap: anywhere;
     transition: background-color var(--motion-feedback, 200ms);
+  }
+
+  /* The auto margin takes all the free space, so the label (and its icon) stay
+   * together on the left and this slot sits on the right. `justify-content:
+   * space-between` on the link would pull an icon and its label apart. */
+  .st-sidebar__trailing {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.375rem;
+    margin-inline-start: auto;
+    padding-inline-start: 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: normal;
+  }
+
+  /* Drawn with a border, so it survives forced colours like the current-page
+   * bar. It takes the text colour. */
+  .st-sidebar__dot {
+    box-sizing: border-box;
+    width: 0.5rem;
+    height: 0.5rem;
+    border: 0.25rem solid currentColor;
+    border-radius: 9999px;
   }
 
   .st-sidebar__link:hover {

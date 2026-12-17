@@ -3,7 +3,14 @@ import userEvent from '@testing-library/user-event'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { sidebarLinkVariants } from '../../../variants/sidebar'
-import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from './Sidebar'
+import {
+  Sidebar,
+  SidebarDot,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
+  SidebarTrailing,
+} from './Sidebar'
 
 function BasicSidebar(props: { label?: string; current?: string }) {
   const links = ['Profile', 'Billing']
@@ -168,6 +175,58 @@ describe('Sidebar', () => {
       render(<BasicSidebar current="Billing" />)
       expect(screen.getByRole('link', { current: 'page' })).toHaveAccessibleName('Billing')
       expect(screen.getByRole('link', { name: 'Profile' })).not.toHaveAttribute('aria-current')
+    })
+  })
+
+  describe('SidebarTrailing', () => {
+    it('renders as the last child of the link, with className and data-testid', () => {
+      render(
+        <SidebarLink href="/inbox">
+          Inbox
+          <SidebarTrailing className="custom" data-testid="el">
+            12
+          </SidebarTrailing>
+        </SidebarLink>,
+      )
+      const el = screen.getByTestId('el')
+      expect(el).toHaveClass('st-sidebar__trailing', 'custom')
+      expect(screen.getByRole('link').lastElementChild).toBe(el)
+    })
+
+    it('forwards ref to the span', () => {
+      const ref = createRef<HTMLSpanElement>()
+      render(<SidebarTrailing ref={ref} data-testid="el" />)
+      expect(ref.current).toBe(screen.getByTestId('el'))
+    })
+  })
+
+  describe('SidebarDot', () => {
+    it('is an image named by its label', () => {
+      render(<SidebarDot label="Unread messages" />)
+      expect(screen.getByRole('img', { name: 'Unread messages' })).toHaveClass('st-sidebar__dot')
+    })
+
+    it('adds its label to the accessible name of the link', () => {
+      render(
+        <SidebarLink href="/inbox">
+          Inbox{' '}
+          <SidebarTrailing>
+            <SidebarDot label="Unread messages" />
+          </SidebarTrailing>
+        </SidebarLink>,
+      )
+      expect(screen.getByRole('link', { name: 'Inbox Unread messages' })).toBeInTheDocument()
+    })
+
+    it('forwards className and data-testid', () => {
+      render(<SidebarDot label="New" className="custom" data-testid="el" />)
+      expect(screen.getByTestId('el')).toHaveClass('st-sidebar__dot', 'custom')
+    })
+
+    it('forwards ref to the span', () => {
+      const ref = createRef<HTMLSpanElement>()
+      render(<SidebarDot ref={ref} label="New" data-testid="el" />)
+      expect(ref.current).toBe(screen.getByTestId('el'))
     })
   })
 

@@ -4,7 +4,16 @@ import { expect, test } from '@playwright/test'
 const STORY_ID_PREFIX = 'components-lv1-sidebar'
 
 // 'playground' — interactive only; visual covered by 'groups'.
-const stories = ['links', 'groups', 'with-icons', 'router-links'] as const
+const stories = [
+  'links',
+  'groups',
+  'with-icons',
+  'router-links',
+  'counts',
+  'dots',
+  'long-labels',
+  'current-with-trailing',
+] as const
 
 const themes = ['light', 'dark'] as const
 
@@ -47,3 +56,17 @@ for (const story of stories) {
     })
   }
 }
+
+// jsdom loads no stylesheet and computes names differently; the name a screen
+// reader gets from a label plus a trailing count or dot is checked in Chromium.
+test('Sidebar / a trailing count is part of the link name', async ({ page }) => {
+  await page.goto(storyUrl('counts', 'light'))
+  await expect(page.getByRole('link', { name: 'Inbox 12', exact: true })).toBeVisible()
+})
+
+test('Sidebar / a dot label is part of the link name', async ({ page }) => {
+  await page.goto(storyUrl('dots', 'light'))
+  await expect(
+    page.getByRole('link', { name: 'Messages Unread messages', exact: true }),
+  ).toBeVisible()
+})

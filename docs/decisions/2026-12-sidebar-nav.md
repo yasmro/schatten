@@ -15,7 +15,7 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
 ## Decision
 
 1. **lv1 にする。** `<nav>`・`<ul>`・`<li>`・`<a>` を自分で持ち、ほかの lv1 を組み合わせない。
-2. **compound にする。** 公開するのは次の4つのコンポーネントで、variant と size の軸は持たない。
+2. **compound にする。** 公開するのは次の6つのコンポーネントで、variant と size の軸は持たない。
 
    | コンポーネント | 描く要素 | クラス |
    |---|---|---|
@@ -23,6 +23,8 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
    | `SidebarGroup` | `<div>` + 見出しの `<div>` + `<ul>` | `.st-sidebar__group` / `__group-label` / `__list` |
    | `SidebarItem` | `<li>` | `.st-sidebar__item` |
    | `SidebarLink` | `<a>` | `.st-sidebar__link` |
+   | `SidebarTrailing` | `<span>` | `.st-sidebar__trailing` |
+   | `SidebarDot` | `<span role="img">` | `.st-sidebar__dot` |
 
 3. **ルーターのリンクは、利用者が自分の Link を描き、`sidebarLinkVariants()` を付ける。**
    `asChild` も、`linkComponent` のような prop も足さない。
@@ -31,6 +33,10 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
 5. **グループの見出しは `SidebarGroup` の prop `label` にする。** 見出しの id を作り、
    `<ul aria-labelledby>` で一覧の名前にする。見出し要素（`<h2>` など）は描かない。
 6. **幅・高さ・位置を持たない。** 置く場所と大きさは、利用者のレイアウトが決める。
+7. **件数やドットは、リンクの最後の子 `SidebarTrailing` に置く。** `SidebarLink` の prop にはしない。
+   右寄せは、`SidebarTrailing` の `margin-inline-start: auto` で行う。
+8. **ドットは `SidebarDot` で描き、意味を表す `label` を必須にする。** `role="img"` と
+   `aria-label` を付けるので、リンクの名前に意味が入る（例: 「Messages Unread messages」）。
 
 ## Rationale
 
@@ -49,6 +55,23 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
 - **`SidebarGroupLabel` を別のコンポーネントにしなかった理由。** 見出しと一覧の id の受け渡しに
   context か利用者の手書きが要る。また、折りたたみでは見出しが開閉のボタンになるので、
   見出しの要素は `SidebarGroup` が持っておくほうがよい。
+
+### 件数とドットの置き方
+
+リンクの左にラベル、右に件数やドットを置きたい、という要望が PR #739 で出た。
+
+- **prop（`trailing`）にしなかった理由。** ルーターのリンクは利用者が描くので、
+  `SidebarLink` の prop は届かない。子要素なら、どちらのリンクでも同じに書ける。
+- **リンクに `justify-content: space-between` を付けなかった理由。** アイコン付きのリンクは
+  子が「アイコン・ラベル・件数」の3つになり、ラベルが中央に離れる。件数のないリンクでも、
+  アイコンとラベルが両端に分かれる。`margin-inline-start: auto` なら、左右に分かれる見た目は同じで、
+  この2つが起きない。
+- **件数に専用のコンポーネントを作らなかった理由。** 件数は文字であり、slot に直接書ける。
+  件数とドットを並べることもできる。
+- **ドットの意味を、非表示のテキストにしなかった理由。** Schatten には visually-hidden の
+  公開クラスがなく、HTML の利用者に書き方を別に用意することになる。`role="img"` と `aria-label` は
+  属性だけで済み、icon-only の Badge と同じ書き方である（component-architecture §8）。
+- **ドットの色。** 文字色（`currentColor`）にする。意味は `label` が持ち、色では区別しない。
 
 ## Consequences
 

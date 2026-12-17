@@ -137,3 +137,69 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
   ),
 )
 SidebarLink.displayName = 'SidebarLink'
+
+/**
+ * Props for {@link SidebarTrailing} — native `<span>` attributes.
+ */
+export type SidebarTrailingProps = HTMLAttributes<HTMLSpanElement>
+
+/**
+ * The right-hand slot of a link: a count, a {@link SidebarDot}, or both. Put it
+ * last inside {@link SidebarLink} (or your router's link); everything before it
+ * stays on the left.
+ *
+ * ```tsx
+ * <SidebarLink href="/inbox">
+ *   Inbox
+ *   <SidebarTrailing>12</SidebarTrailing>
+ * </SidebarLink>
+ * ```
+ *
+ * Its text is part of the link's accessible name ("Inbox 12").
+ */
+export const SidebarTrailing = forwardRef<HTMLSpanElement, SidebarTrailingProps>(
+  ({ className, ...props }, ref) => (
+    <span ref={ref} className={cn('st-sidebar__trailing', className)} {...props} />
+  ),
+)
+SidebarTrailing.displayName = 'SidebarTrailing'
+
+/**
+ * Props for {@link SidebarDot} — native `<span>` attributes plus a required
+ * `label`.
+ */
+export interface SidebarDotProps
+  extends Omit<HTMLAttributes<HTMLSpanElement>, 'children' | 'role' | 'aria-label'> {
+  /**
+   * What the dot means, e.g. `"Unread messages"`. A dot carries no text, so
+   * this is the only thing assistive technology gets; it becomes part of the
+   * link's accessible name ("Inbox Unread messages").
+   */
+  label: string
+}
+
+/**
+ * A dot that marks a link as having something to look at. Put it inside a
+ * {@link SidebarTrailing}. Rendered as `role="img"` named by `label`.
+ *
+ * ```tsx
+ * <SidebarLink href="/inbox">
+ *   Inbox
+ *   <SidebarTrailing>
+ *     <SidebarDot label="Unread messages" />
+ *   </SidebarTrailing>
+ * </SidebarLink>
+ * ```
+ */
+export const SidebarDot = forwardRef<HTMLSpanElement, SidebarDotProps>(
+  ({ label, className, ...props }, ref) => (
+    <span
+      ref={ref}
+      {...props}
+      role="img"
+      aria-label={label}
+      className={cn('st-sidebar__dot', className)}
+    />
+  ),
+)
+SidebarDot.displayName = 'SidebarDot'

@@ -7631,6 +7631,36 @@
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarTrailing",
+        "title": "renders as the last child of the link, with className and data-testid"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarTrailing",
+        "title": "forwards ref to the span"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarDot",
+        "title": "is an image named by its label"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarDot",
+        "title": "adds its label to the accessible name of the link"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarDot",
+        "title": "forwards className and data-testid"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "SidebarDot",
+        "title": "forwards ref to the span"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "router links",
         "title": "exposes the link class for a consumer-owned element"
       }
@@ -7691,9 +7721,66 @@
           "light",
           "dark"
         ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "counts",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "dots",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "long-labels",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "current-with-trailing",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
       }
     ],
-    "interactions": [],
+    "interactions": [
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "title": "Sidebar / a trailing count is part of the link name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "title": "Sidebar / a dot label is part of the link name"
+      }
+    ],
     "aspects": {
       "behaviour": {
         "required": [
@@ -7725,7 +7812,7 @@
       },
       "interaction": {
         "required": false,
-        "status": "na"
+        "status": "prepared"
       },
       "parity": {
         "required": true,

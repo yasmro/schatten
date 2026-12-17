@@ -326,6 +326,7 @@
     "st-toast__content",
     "st-toast__description",
     "st-toast__icon",
+    "st-toast__timer",
     "st-toast__title",
     "st-tooltip__arrow",
     "st-tooltip__content"

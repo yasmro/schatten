@@ -1,7 +1,8 @@
+import { useMemo } from 'react'
 import { Toaster as SonnerToaster } from 'sonner'
 import './Toast.css'
 import type { ToastPosition } from '../../../variants/toast'
-import { ToasterDurationContext } from './Toast'
+import { ToasterContext } from './Toast'
 
 export interface ToasterProps {
   /**
@@ -16,6 +17,15 @@ export interface ToasterProps {
    * @default 5000
    */
   duration?: number
+  /**
+   * Show the remaining time until auto-dismiss as a thin bar along the bottom
+   * edge of each toast. The bar stops while the timer is paused (hover, focus,
+   * swipe, hidden document) and is not rendered on a toast that does not
+   * auto-dismiss. Under `prefers-reduced-motion: reduce` it shrinks in four
+   * steps instead of continuously. It is hidden from assistive technology.
+   * @default true
+   */
+  showTimer?: boolean
   /** Optional class applied to the viewport container. */
   className?: string
   /**
@@ -55,12 +65,14 @@ export interface ToasterProps {
 export function Toaster({
   position = 'bottom-center',
   duration,
+  showTimer = true,
   className,
   expand = true,
   visibleToasts,
 }: ToasterProps) {
+  const context = useMemo(() => ({ duration, showTimer }), [duration, showTimer])
   return (
-    <ToasterDurationContext.Provider value={duration}>
+    <ToasterContext.Provider value={context}>
       <SonnerToaster
         position={position}
         duration={duration}
@@ -69,7 +81,7 @@ export function Toaster({
         visibleToasts={visibleToasts}
         toastOptions={{ unstyled: true }}
       />
-    </ToasterDurationContext.Provider>
+    </ToasterContext.Provider>
   )
 }
 

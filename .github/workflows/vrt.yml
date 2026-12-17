@@ -13,7 +13,9 @@ on:
     # - `concurrency.group` — its own group, so it does not cancel the running job
     # - the job's `name` — not `vrt`, because a skipped check counts as passed
     #   for a required check, and would hide a `vrt` that is running or failed
-    # - the job's `if` — skips it
+    # - `TEXT_EDIT` — skips the job's steps. Not a job-level `if`: GitHub does
+    #   not evaluate the `name` of a skipped job, so the checks list would show
+    #   the raw expression. A new step in the job needs the condition too.
     types: [opened, synchronize, reopened, edited]
   # Captures every baseline with the browser in the Playwright Docker image
   # (scripts/vrt-docker.mjs) and uploads them as the `vrt-snapshots` artifact
@@ -38,7 +40,9 @@ concurrency:
 jobs:
   vrt:
     name: ${{ github.event.action == 'edited' && !github.event.changes.base && 'vrt (title or body edit)' || 'vrt' }}
-    if: github.event_name == 'pull_request' && (github.event.action != 'edited' || github.event.changes.base)
+    if: github.event_name == 'pull_request'
+    env:
+      TEXT_EDIT: ${{ github.event.action == 'edited' && !github.event.changes.base }}
     # Same runner and image as the `snapshots` job below: the baselines were
     # captured with the browser in the Playwright Docker image on arm64 (#633).
     runs-on: ubuntu-24.04-arm
@@ -52,15 +56,19 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
+        if: env.TEXT_EDIT != 'true'
 
       - uses: pnpm/action-setup@v6
+        if: env.TEXT_EDIT != 'true'
 
       - uses: actions/setup-node@v7
+        if: env.TEXT_EDIT != 'true'
         with:
           node-version: 22
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
+        if: env.TEXT_EDIT != 'true'
 
       # CSSApiDist.vrt.spec.ts reads `dist/schatten.css` and the
       # per-component `dist/css/*.css` subpaths directly via
@@ -70,12 +78,14 @@ jobs:
       # here means the dist is always current and we never ship a
       # stale-dist false-positive. See #277.
       - run: pnpm build
+        if: env.TEXT_EDIT != 'true'
 
       # `test:vrt` runs the browser in the Playwright Docker image
       # (scripts/vrt-docker.mjs), so there is no `playwright install` step. It
       # excludes the `… / a11y` tests (`--grep-invert a11y` in the script);
       # those run in the `a11y` job in ci.yml, without Docker.
       - run: pnpm test:vrt
+        if: env.TEXT_EDIT != 'true'
         id: vrt
 
       - uses: actions/upload-artifact@v7
@@ -151,7 +161,7 @@ jobs:
             }
 
       - uses: actions/github-script@v9
-        if: success()
+        if: success() && env.TEXT_EDIT != 'true'
         with:
           script: |
             // Remove previous failure comment if VRT now passes

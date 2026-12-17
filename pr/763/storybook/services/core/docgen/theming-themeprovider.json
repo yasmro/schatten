@@ -1,0 +1,222 @@
+{
+  "components": {
+    "theming-themeprovider": {
+      "id": "theming-themeprovider",
+      "path": "./src/providers/ThemeProvider/ThemeProvider.stories.tsx",
+      "name": "ThemeProvider",
+      "description": "Declarative manager for the Mode (light/dark) and Special\n(`data-theme`) axes. Wrap your app root once and consume state with\n`useTheme()`.\n\nThe provider is client-only — Server Component imports work because\nthe package banner injects `'use client'` at build time.",
+      "jsDocTags": {
+        "example": [
+          "```tsx\n// app/layout.tsx\nimport { ThemeProvider } from '@yasmro/schatten/providers'\n\nexport default function RootLayout({ children }) {\n  return (\n    <html>\n      <body>\n        <ThemeProvider defaultMode=\"system\" defaultSpecial=\"auto-seasonal\">\n          {children}\n        </ThemeProvider>\n      </body>\n    </html>\n  )\n}\n```"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ThemeProvider",
+        "exportName": "ThemeProvider",
+        "filePath": "src/providers/ThemeProvider/ThemeProvider.tsx",
+        "props": {
+          "defaultMode": {
+            "name": "defaultMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"light\" | \"dark\" | \"system\"",
+              "value": [
+                {
+                  "value": "\"light\""
+                },
+                {
+                  "value": "\"dark\""
+                },
+                {
+                  "value": "\"system\""
+                }
+              ]
+            },
+            "description": "Initial color-mode setting.\n- `'light'` / `'dark'` — explicit.\n- `'system'` — follow `prefers-color-scheme` (subscribed at runtime).",
+            "defaultValue": {
+              "value": "'system'"
+            },
+            "parent": {
+              "name": "ThemeProviderProps",
+              "fileName": "src/providers/ThemeProvider/ThemeProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeProviderProps",
+                "fileName": "src/providers/ThemeProvider/ThemeProvider.tsx"
+              }
+            ]
+          },
+          "defaultSpecial": {
+            "name": "defaultSpecial",
+            "required": false,
+            "type": {
+              "name": "ThemeProviderInitialSpecial | undefined"
+            },
+            "description": "Initial Special theme.\n- `null` / `undefined` — no Special applied (default).\n- `'auto-seasonal'` — resolve via `getCurrentSeason()` at mount.\n- A `SpecialThemeId` — pin to that Special.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "ThemeProviderProps",
+              "fileName": "src/providers/ThemeProvider/ThemeProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeProviderProps",
+                "fileName": "src/providers/ThemeProvider/ThemeProvider.tsx"
+              }
+            ]
+          },
+          "storageKey": {
+            "name": "storageKey",
+            "required": false,
+            "type": {
+              "name": "string | null | undefined"
+            },
+            "description": "`localStorage` key used to persist mode + special. Pass `null` to\ndisable persistence (useful in tests and embedded multi-app\nscenarios).",
+            "defaultValue": {
+              "value": "'schatten-theme'"
+            },
+            "parent": {
+              "name": "ThemeProviderProps",
+              "fileName": "src/providers/ThemeProvider/ThemeProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeProviderProps",
+                "fileName": "src/providers/ThemeProvider/ThemeProvider.tsx"
+              }
+            ]
+          },
+          "disableTransitionOnChange": {
+            "name": "disableTransitionOnChange",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Temporarily strip CSS transitions while applying a mode/special\nchange, so the swap is instantaneous instead of fading through\nintermediate colors.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ThemeProviderProps",
+              "fileName": "src/providers/ThemeProvider/ThemeProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeProviderProps",
+                "fileName": "src/providers/ThemeProvider/ThemeProvider.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "ThemeProviderProps",
+              "fileName": "src/providers/ThemeProvider/ThemeProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ThemeProviderProps",
+                "fileName": "src/providers/ThemeProvider/ThemeProvider.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "defaultMode": {
+          "name": "defaultMode",
+          "description": "Initial color-mode setting.\n- `'light'` / `'dark'` — explicit.\n- `'system'` — follow `prefers-color-scheme` (subscribed at runtime).",
+          "type": {
+            "required": false,
+            "raw": "\"light\" | \"dark\" | \"system\"",
+            "name": "enum",
+            "value": [
+              "light",
+              "dark",
+              "system"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"light\" | \"dark\" | \"system\""
+            },
+            "defaultValue": {
+              "summary": "'system'"
+            }
+          }
+        },
+        "defaultSpecial": {
+          "name": "defaultSpecial",
+          "description": "Initial Special theme.\n- `null` / `undefined` — no Special applied (default).\n- `'auto-seasonal'` — resolve via `getCurrentSeason()` at mount.\n- A `SpecialThemeId` — pin to that Special.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeProviderInitialSpecial | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeProviderInitialSpecial | undefined"
+            }
+          }
+        },
+        "storageKey": {
+          "name": "storageKey",
+          "description": "`localStorage` key used to persist mode + special. Pass `null` to\ndisable persistence (useful in tests and embedded multi-app\nscenarios).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'schatten-theme'"
+            }
+          }
+        },
+        "disableTransitionOnChange": {
+          "name": "disableTransitionOnChange",
+          "description": "Temporarily strip CSS transitions while applying a mode/special\nchange, so the swap is instantaneous instead of fading through\nintermediate colors.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

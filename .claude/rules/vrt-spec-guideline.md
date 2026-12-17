@@ -216,12 +216,13 @@ pnpm test:vrt     # vrt-docker.mjs → playwright test --grep-invert a11y → sc
 
 The two scripts are mutually exclusive by `--grep` / `--grep-invert a11y`,
 so a local `pnpm test:vrt` never drags in the a11y suite (and vice versa).
-CI splits them into two jobs: the `vrt` job (vrt.yml, `ubuntu-24.04-arm`)
-runs `pnpm test:vrt` with the browser in the Playwright Docker image, and the
-`a11y` job (ci.yml, ubuntu) runs `pnpm test:a11y` with a natively installed
-Chromium. axe's contrast / role checks derive from CSS, not from font /
-sub-pixel rendering, so the a11y job needs neither Docker nor the pinned
-image.
+CI runs them separately, each split with Playwright's `--shard` (#725): the
+`vrt-shard` jobs (vrt.yml, `ubuntu-24.04-arm`) run `pnpm test:vrt` with the
+browser in the Playwright Docker image, and the `a11y-shard` jobs (ci.yml,
+ubuntu) run `pnpm test:a11y` with a natively installed Chromium. The required
+checks `vrt` and `a11y` are jobs that only report their shards' result. axe's
+contrast / role checks derive from CSS, not from font / sub-pixel rendering,
+so the a11y shards need neither Docker nor the pinned image.
 
 > **Phase 2 (blocking, #346).** The Phase 1 backlog is cleared — the
 > systemic color-contrast violations on state tokens (#344, fixed by the

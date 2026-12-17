@@ -163,6 +163,22 @@ describe('Sidebar', () => {
     })
   })
 
+  describe('label', () => {
+    it('warns when the label is empty and nothing else names the link', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<SidebarLink href="/inbox" icon={Inbox} label="" />)
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('SidebarLink: `label` is empty'))
+      warn.mockRestore()
+    })
+
+    it('does not warn when aria-label names the link', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<SidebarLink href="/inbox" icon={Inbox} label="" aria-label="Inbox" />)
+      expect(warn).not.toHaveBeenCalled()
+      warn.mockRestore()
+    })
+  })
+
   describe('icon', () => {
     it('renders the icon hidden from assistive technology, before the label', () => {
       render(<SidebarLink href="/inbox" icon={Inbox} label="Inbox" />)

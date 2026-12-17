@@ -7631,6 +7631,16 @@
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "label",
+        "title": "warns when the label is empty and nothing else names the link"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "label",
+        "title": "does not warn when aria-label names the link"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "icon",
         "title": "renders the icon hidden from assistive technology, before the label"
       },

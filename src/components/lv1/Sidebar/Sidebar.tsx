@@ -115,7 +115,11 @@ export const SidebarItem = forwardRef<HTMLLIElement, SidebarItemProps>(
 SidebarItem.displayName = 'SidebarItem'
 
 interface SidebarLinkBaseProps extends Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children'> {
-  /** Text of the link. */
+  /**
+   * Text of the link, and its accessible name. Must not be empty: an empty
+   * string leaves the link with no name, and warns outside production unless
+   * `aria-label` or `aria-labelledby` names it.
+   */
   label: string
   /**
    * Leading Lucide icon component, rendered `aria-hidden` before the label.
@@ -199,6 +203,17 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
         )
       }
     }, [isDotUnnamed])
+
+    const isLinkUnnamed =
+      !label.trim() && !props['aria-label']?.trim() && !props['aria-labelledby']?.trim()
+    useEffect(() => {
+      if (process.env.NODE_ENV !== 'production' && isLinkUnnamed) {
+        console.warn(
+          'SidebarLink: `label` is empty, so the link has no accessible name. ' +
+            'Pass the text of the link, e.g. `label="Inbox"`.',
+        )
+      }
+    }, [isLinkUnnamed])
 
     let indicator: ReactNode = null
     if (hasDot) {

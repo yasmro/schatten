@@ -1,5 +1,5 @@
 import { CircleAlert, CircleCheck, Info, type LucideIcon, TriangleAlert, X } from 'lucide-react'
-import { type ReactNode, type RefObject, useEffect, useRef } from 'react'
+import { createContext, type ReactNode, type RefObject, useContext, useEffect, useRef } from 'react'
 import { toast as sonnerToast } from 'sonner'
 import { cn } from '../../../lib/utils'
 import { toastVariants } from '../../../variants/toast'
@@ -38,6 +38,8 @@ export interface ToastInput {
   /**
    * Auto-dismiss after this many milliseconds. The timer pauses while the toast
    * viewport is hovered or contains focus, and while the document is hidden.
+   * Defaults to `<Toaster duration>`, or 5000 when that is not set either. A
+   * loading toast does not auto-dismiss unless it sets its own `duration`.
    * @default 5000
    */
   duration?: number
@@ -105,6 +107,12 @@ export interface ToastFn {
 }
 
 const DEFAULT_DURATION = 5000
+
+/**
+ * `<Toaster duration>`, read by the toast bodies Sonner renders inside it.
+ * The value cannot go through Sonner: its timer is off (see `useAutoDismiss`).
+ */
+export const ToasterDurationContext = createContext<number | undefined>(undefined)
 
 /** How often a running auto-dismiss timer samples the pause conditions. */
 const TIMER_TICK_MS = 100
@@ -194,11 +202,12 @@ function ToastBody({
   revision,
 }: ToastItemProps) {
   const ref = useRef<HTMLDivElement>(null)
+  const toasterDuration = useContext(ToasterDurationContext)
   // `||`, not `??`: a duration of 0 has never meant "dismiss immediately".
   useAutoDismiss(
     ref,
     id,
-    duration || (loading ? Number.POSITIVE_INFINITY : DEFAULT_DURATION),
+    duration || (loading ? Number.POSITIVE_INFINITY : toasterDuration || DEFAULT_DURATION),
     revision,
   )
 

@@ -313,6 +313,51 @@ describe('auto-dismiss', () => {
     })
   })
 
+  describe('<Toaster duration>', () => {
+    const LONG = 60_000
+
+    it('dismisses a toast without its own duration after the Toaster duration', async () => {
+      render(<Toaster duration={DURATION} />)
+      toast({ title: 'auto-toaster' })
+      await screen.findByText('auto-toaster')
+      await waitUntilGone('auto-toaster')
+    })
+
+    it('prefers a shorter per-toast duration', async () => {
+      render(<Toaster duration={LONG} />)
+      toast({ title: 'auto-toaster-shorter', duration: DURATION })
+      await screen.findByText('auto-toaster-shorter')
+      await waitUntilGone('auto-toaster-shorter')
+    })
+
+    it('prefers a longer per-toast duration', async () => {
+      const dismissSpy = spyOnDismiss()
+      render(<Toaster duration={DURATION} />)
+      toast({ title: 'auto-toaster-longer', duration: LONG })
+      await screen.findByText('auto-toaster-longer')
+      await wait(DURATION * 3)
+      expect(dismissSpy).not.toHaveBeenCalled()
+    })
+
+    it('does not time out a loading toast', async () => {
+      const dismissSpy = spyOnDismiss()
+      render(<Toaster duration={DURATION} />)
+      toast.loading({ title: 'auto-toaster-loading' })
+      await screen.findByText('auto-toaster-loading')
+      await wait(DURATION * 3)
+      expect(dismissSpy).not.toHaveBeenCalled()
+    })
+
+    it('applies once update() resolves a loading toast', async () => {
+      render(<Toaster duration={DURATION} />)
+      const handle = toast.loading({ title: 'auto-toaster-pending' })
+      await screen.findByText('auto-toaster-pending')
+      handle.update({ title: 'auto-toaster-done' })
+      await screen.findByText('auto-toaster-done')
+      await waitUntilGone('auto-toaster-done')
+    })
+  })
+
   describe('loading', () => {
     it('starts the timer when update() resolves a loading toast', async () => {
       render(<Toaster />)

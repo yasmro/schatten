@@ -1,7 +1,5 @@
 export {
   Sidebar,
-  SidebarDot,
-  type SidebarDotProps,
   SidebarGroup,
   type SidebarGroupProps,
   SidebarItem,
@@ -9,6 +7,4 @@ export {
   SidebarLink,
   type SidebarLinkProps,
   type SidebarProps,
-  SidebarTrailing,
-  type SidebarTrailingProps,
 } from './Sidebar'

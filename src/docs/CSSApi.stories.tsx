@@ -2275,13 +2275,12 @@ export const Reference: Story = {
                   </li>
                   <li className="st-sidebar__item">
                     <a className="st-sidebar__link" href="#sidebar">
-                      Billing
-                      <span className="st-sidebar__trailing">12</span>
+                      Billing <span className="st-sidebar__trailing">12</span>
                     </a>
                   </li>
                   <li className="st-sidebar__item">
                     <a className="st-sidebar__link" href="#sidebar">
-                      Inbox
+                      Inbox{' '}
                       <span className="st-sidebar__trailing">
                         <span className="st-sidebar__dot" role="img" aria-label="Unread messages" />
                       </span>

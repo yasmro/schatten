@@ -1,16 +1,10 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
+import { Inbox } from 'lucide-react'
 import { createRef } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { sidebarLinkVariants } from '../../../variants/sidebar'
-import {
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from './Sidebar'
+import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from './Sidebar'
 
 function BasicSidebar(props: { label?: string; current?: string }) {
   const links = ['Profile', 'Billing']
@@ -22,9 +16,8 @@ function BasicSidebar(props: { label?: string; current?: string }) {
             <SidebarLink
               href={`/${text.toLowerCase()}`}
               aria-current={props.current === text ? 'page' : undefined}
-            >
-              {text}
-            </SidebarLink>
+              label={text}
+            />
           </SidebarItem>
         ))}
       </SidebarGroup>
@@ -144,27 +137,19 @@ describe('Sidebar', () => {
     })
 
     it('forwards className and data-testid', () => {
-      render(
-        <SidebarLink href="/a" className="custom" data-testid="el">
-          A
-        </SidebarLink>,
-      )
+      render(<SidebarLink href="/a" className="custom" data-testid="el" label="A" />)
       expect(screen.getByTestId('el')).toHaveClass('st-sidebar__link', 'custom')
     })
 
     it('forwards ref to the anchor', () => {
       const ref = createRef<HTMLAnchorElement>()
-      render(<SidebarLink ref={ref} href="/a" data-testid="el" />)
+      render(<SidebarLink ref={ref} href="/a" label="A" data-testid="el" />)
       expect(ref.current).toBe(screen.getByTestId('el'))
     })
 
     it('forwards onClick', async () => {
       const onClick = vi.fn((event: { preventDefault: () => void }) => event.preventDefault())
-      render(
-        <SidebarLink href="/a" onClick={onClick}>
-          A
-        </SidebarLink>,
-      )
+      render(<SidebarLink href="/a" onClick={onClick} label="A" />)
       await userEvent.setup().click(screen.getByRole('link', { name: 'A' }))
       expect(onClick).toHaveBeenCalledTimes(1)
     })
@@ -178,69 +163,83 @@ describe('Sidebar', () => {
     })
   })
 
-  describe('SidebarTrailing', () => {
-    it('renders as the last child of the link, with className and data-testid', () => {
-      render(
-        <SidebarLink href="/inbox">
-          Inbox
-          <SidebarTrailing className="custom" data-testid="el">
-            12
-          </SidebarTrailing>
-        </SidebarLink>,
-      )
-      const el = screen.getByTestId('el')
-      expect(el).toHaveClass('st-sidebar__trailing', 'custom')
-      expect(screen.getByRole('link').lastElementChild).toBe(el)
-    })
-
-    it('forwards ref to the span', () => {
-      const ref = createRef<HTMLSpanElement>()
-      render(<SidebarTrailing ref={ref} data-testid="el" />)
-      expect(ref.current).toBe(screen.getByTestId('el'))
+  describe('icon', () => {
+    it('renders the icon hidden from assistive technology, before the label', () => {
+      render(<SidebarLink href="/inbox" icon={Inbox} label="Inbox" />)
+      const link = screen.getByRole('link', { name: 'Inbox' })
+      expect(link.firstElementChild).toHaveClass('st-icon')
+      expect(link.firstElementChild).toHaveAttribute('aria-hidden', 'true')
     })
   })
 
-  describe('SidebarDot', () => {
-    it('is an image named by its label', () => {
-      render(<SidebarDot label="Unread messages" />)
-      expect(screen.getByRole('img', { name: 'Unread messages' })).toHaveClass('st-sidebar__dot')
+  describe('notificationCount', () => {
+    it('shows the count in the trailing slot, as the last child of the link', () => {
+      render(<SidebarLink href="/inbox" label="Inbox" notificationCount={12} />)
+      const last = screen.getByRole('link').lastElementChild
+      expect(last).toHaveClass('st-sidebar__trailing')
+      expect(last).toHaveTextContent('12')
     })
 
-    it('adds its label to the accessible name of the link', () => {
-      render(
-        <SidebarLink href="/inbox">
-          Inbox{' '}
-          <SidebarTrailing>
-            <SidebarDot label="Unread messages" />
-          </SidebarTrailing>
-        </SidebarLink>,
+    it('is part of the link name, with a space and without any stylesheet', () => {
+      render(<SidebarLink href="/inbox" label="Inbox" notificationCount={12} />)
+      expect(screen.getByRole('link', { name: 'Inbox 12' })).toBeInTheDocument()
+    })
+
+    it('shows nothing for 0', () => {
+      const { container } = render(
+        <SidebarLink href="/inbox" label="Inbox" notificationCount={0} />,
       )
-      expect(screen.getByRole('link', { name: 'Inbox Unread messages' })).toBeInTheDocument()
+      expect(screen.getByRole('link')).toHaveAccessibleName('Inbox')
+      expect(container.querySelector('.st-sidebar__trailing')).toBeNull()
     })
 
-    it('warns when the label is empty', () => {
+    it('cannot be combined with hasDot', () => {
+      const combined = (
+        // @ts-expect-error — a link takes a count or a dot, not both
+        <SidebarLink href="/a" label="A" notificationCount={3} hasDot dotLabel="New" />
+      )
+      expect(combined).toBeTruthy()
+    })
+  })
+
+  describe('hasDot', () => {
+    it('shows an image named by dotLabel', () => {
+      render(<SidebarLink href="/news" label="News" hasDot dotLabel="New articles" />)
+      expect(screen.getByRole('img', { name: 'New articles' })).toHaveClass('st-sidebar__dot')
+    })
+
+    it('adds dotLabel to the name of the link', () => {
+      render(<SidebarLink href="/news" label="News" hasDot dotLabel="New articles" />)
+      expect(screen.getByRole('link', { name: 'News New articles' })).toBeInTheDocument()
+    })
+
+    it('shows nothing when hasDot is false', () => {
+      const { container } = render(
+        <SidebarLink href="/news" label="News" hasDot={false} dotLabel="New articles" />,
+      )
+      expect(container.querySelector('.st-sidebar__trailing')).toBeNull()
+    })
+
+    it('requires dotLabel', () => {
+      // @ts-expect-error — a dot without dotLabel would mean nothing to a screen reader
+      const unnamed = <SidebarLink href="/a" label="A" hasDot />
+      expect(unnamed).toBeTruthy()
+    })
+
+    it('warns and hides the dot from assistive technology when dotLabel is empty', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-      render(<SidebarDot label="" />)
-      expect(warn).toHaveBeenCalledWith(expect.stringContaining('SidebarDot: `label` is empty'))
+      const { container } = render(<SidebarLink href="/a" label="A" hasDot dotLabel="" />)
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('SidebarLink: `dotLabel` is empty'))
+      expect(screen.queryByRole('img')).not.toBeInTheDocument()
+      expect(container.querySelector('.st-sidebar__dot')).toHaveAttribute('aria-hidden', 'true')
       warn.mockRestore()
     })
 
-    it('does not warn when the label has text', () => {
+    it('does not warn when dotLabel has text', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
-      render(<SidebarDot label="New" />)
+      render(<SidebarLink href="/a" label="A" hasDot dotLabel="New" />)
       expect(warn).not.toHaveBeenCalled()
       warn.mockRestore()
-    })
-
-    it('forwards className and data-testid', () => {
-      render(<SidebarDot label="New" className="custom" data-testid="el" />)
-      expect(screen.getByTestId('el')).toHaveClass('st-sidebar__dot', 'custom')
-    })
-
-    it('forwards ref to the span', () => {
-      const ref = createRef<HTMLSpanElement>()
-      render(<SidebarDot ref={ref} label="New" data-testid="el" />)
-      expect(ref.current).toBe(screen.getByTestId('el'))
     })
   })
 

@@ -7631,43 +7631,58 @@
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
-        "group": "SidebarTrailing",
-        "title": "renders as the last child of the link, with className and data-testid"
+        "group": "icon",
+        "title": "renders the icon hidden from assistive technology, before the label"
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
-        "group": "SidebarTrailing",
-        "title": "forwards ref to the span"
+        "group": "notificationCount",
+        "title": "shows the count in the trailing slot, as the last child of the link"
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
-        "group": "SidebarDot",
-        "title": "is an image named by its label"
+        "group": "notificationCount",
+        "title": "is part of the link name, with a space and without any stylesheet"
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
-        "group": "SidebarDot",
-        "title": "adds its label to the accessible name of the link"
+        "group": "notificationCount",
+        "title": "shows nothing for 0"
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
-        "group": "SidebarDot",
-        "title": "warns when the label is empty"
+        "group": "notificationCount",
+        "title": "cannot be combined with hasDot"
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
-        "group": "SidebarDot",
-        "title": "does not warn when the label has text"
+        "group": "hasDot",
+        "title": "shows an image named by dotLabel"
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
-        "group": "SidebarDot",
-        "title": "forwards className and data-testid"
+        "group": "hasDot",
+        "title": "adds dotLabel to the name of the link"
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
-        "group": "SidebarDot",
-        "title": "forwards ref to the span"
+        "group": "hasDot",
+        "title": "shows nothing when hasDot is false"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "hasDot",
+        "title": "requires dotLabel"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "hasDot",
+        "title": "warns and hides the dot from assistive technology when dotLabel is empty"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "hasDot",
+        "title": "does not warn when dotLabel has text"
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",

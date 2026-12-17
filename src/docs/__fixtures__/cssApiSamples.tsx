@@ -54,11 +54,9 @@ import {
   RadioGroup,
   Separator,
   Sidebar,
-  SidebarDot,
   SidebarGroup,
   SidebarItem,
   SidebarLink,
-  SidebarTrailing,
   Skeleton,
   Spinner,
   Switch,
@@ -425,23 +423,13 @@ export function ReactSamples() {
         <Sidebar aria-label="Account" style={{ width: '14rem' }}>
           <SidebarGroup label="Settings">
             <SidebarItem>
-              <SidebarLink href="#profile" aria-current="page">
-                Profile
-              </SidebarLink>
+              <SidebarLink href="#profile" aria-current="page" label="Profile" />
             </SidebarItem>
             <SidebarItem>
-              <SidebarLink href="#billing">
-                Billing
-                <SidebarTrailing>12</SidebarTrailing>
-              </SidebarLink>
+              <SidebarLink href="#billing" label="Billing" notificationCount={12} />
             </SidebarItem>
             <SidebarItem>
-              <SidebarLink href="#inbox">
-                Inbox
-                <SidebarTrailing>
-                  <SidebarDot label="Unread messages" />
-                </SidebarTrailing>
-              </SidebarLink>
+              <SidebarLink href="#inbox" label="Inbox" hasDot dotLabel="Unread messages" />
             </SidebarItem>
           </SidebarGroup>
         </Sidebar>

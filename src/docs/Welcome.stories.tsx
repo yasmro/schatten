@@ -450,12 +450,10 @@ export const Overview: Story = {
             <Sidebar aria-label="Sidebar preview" className="w-40">
               <SidebarGroup label="Settings">
                 <SidebarItem>
-                  <SidebarLink href="#profile" aria-current="page">
-                    Profile
-                  </SidebarLink>
+                  <SidebarLink href="#profile" aria-current="page" label="Profile" />
                 </SidebarItem>
                 <SidebarItem>
-                  <SidebarLink href="#billing">Billing</SidebarLink>
+                  <SidebarLink href="#billing" label="Billing" />
                 </SidebarItem>
               </SidebarGroup>
             </Sidebar>

@@ -2,15 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { CreditCard, Inbox, type LucideIcon, Settings, User, Users } from 'lucide-react'
 import type { AnchorHTMLAttributes } from 'react'
 import { sidebarLinkVariants } from '../../../variants/sidebar'
-import { Icon } from '../Icon'
-import {
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from './Sidebar'
+import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from './Sidebar'
 
 const meta: Meta<typeof Sidebar> = {
   title: 'Components/lv1/Sidebar',
@@ -39,15 +31,13 @@ export const Playground: Story = {
     <Sidebar {...args} className="w-56">
       <SidebarGroup label="Settings">
         <SidebarItem>
-          <SidebarLink href="#profile" aria-current="page">
-            Profile
-          </SidebarLink>
+          <SidebarLink href="#profile" aria-current="page" label="Profile" />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#billing">Billing</SidebarLink>
+          <SidebarLink href="#billing" label="Billing" />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#members">Members</SidebarLink>
+          <SidebarLink href="#members" label="Members" />
         </SidebarItem>
       </SidebarGroup>
     </Sidebar>
@@ -61,18 +51,16 @@ export const Links: Story = {
     <Sidebar aria-label="Docs" className="w-56">
       <SidebarGroup>
         <SidebarItem>
-          <SidebarLink href="#introduction">Introduction</SidebarLink>
+          <SidebarLink href="#introduction" label="Introduction" />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#installation" aria-current="page">
-            Installation
-          </SidebarLink>
+          <SidebarLink href="#installation" aria-current="page" label="Installation" />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#theming">Theming</SidebarLink>
+          <SidebarLink href="#theming" label="Theming" />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#migration">Migrating from an earlier major version</SidebarLink>
+          <SidebarLink href="#migration" label="Migrating from an earlier major version" />
         </SidebarItem>
       </SidebarGroup>
     </Sidebar>
@@ -86,20 +74,18 @@ export const Groups: Story = {
     <Sidebar aria-label="Documentation" className="w-56">
       <SidebarGroup label="Guides">
         <SidebarItem>
-          <SidebarLink href="#quick-start">Quick start</SidebarLink>
+          <SidebarLink href="#quick-start" label="Quick start" />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#dark-mode" aria-current="page">
-            Dark mode
-          </SidebarLink>
+          <SidebarLink href="#dark-mode" aria-current="page" label="Dark mode" />
         </SidebarItem>
       </SidebarGroup>
       <SidebarGroup label="Reference">
         <SidebarItem>
-          <SidebarLink href="#tokens">Tokens</SidebarLink>
+          <SidebarLink href="#tokens" label="Tokens" />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#css-api">CSS API</SidebarLink>
+          <SidebarLink href="#css-api" label="CSS API" />
         </SidebarItem>
       </SidebarGroup>
     </Sidebar>
@@ -113,7 +99,7 @@ const iconLinks: { label: string; href: string; icon: LucideIcon }[] = [
   { label: 'Preferences', href: '#preferences', icon: Settings },
 ]
 
-/** An icon goes in the link's children, before the text. */
+/** `icon` takes a Lucide icon component, rendered before the label. */
 export const WithIcons: Story = {
   name: 'With Icons',
   render: () => (
@@ -121,10 +107,12 @@ export const WithIcons: Story = {
       <SidebarGroup label="Workspace">
         {iconLinks.map(({ label, href, icon }) => (
           <SidebarItem key={href}>
-            <SidebarLink href={href} aria-current={label === 'Members' ? 'page' : undefined}>
-              <Icon icon={icon} size="sm" />
-              {label}
-            </SidebarLink>
+            <SidebarLink
+              href={href}
+              aria-current={label === 'Members' ? 'page' : undefined}
+              icon={icon}
+              label={label}
+            />
           </SidebarItem>
         ))}
       </SidebarGroup>
@@ -140,6 +128,10 @@ const RouterLink = (props: AnchorHTMLAttributes<HTMLAnchorElement>) => <a {...pr
  * With a router, render its link inside `SidebarItem` and put
  * `sidebarLinkVariants()` on it. React Router's `NavLink` sets
  * `aria-current="page"` itself; with Next.js, compare against `usePathname()`.
+ *
+ * A count or a dot is written with the same classes as in plain HTML:
+ * `.st-sidebar__trailing` as the last child, after a space, and
+ * `.st-sidebar__dot` with `role="img"` and `aria-label`.
  */
 export const RouterLinks: Story = {
   name: 'Router Links',
@@ -149,17 +141,29 @@ export const RouterLinks: Story = {
       <Sidebar aria-label="Billing" className="w-56">
         <SidebarGroup label="Billing">
           {[
-            ['#plan', 'Plan'],
-            ['#invoices', 'Invoices'],
-            ['#payment', 'Payment method'],
-          ].map(([href, label]) => (
+            { href: '#plan', label: 'Plan', trailing: null },
+            {
+              href: '#invoices',
+              label: 'Invoices',
+              trailing: <span className="st-sidebar__trailing">3</span>,
+            },
+            {
+              href: '#payment',
+              label: 'Payment method',
+              trailing: (
+                <span className="st-sidebar__trailing">
+                  <span className="st-sidebar__dot" role="img" aria-label="Card expires soon" />
+                </span>
+              ),
+            },
+          ].map(({ href, label, trailing }) => (
             <SidebarItem key={href}>
               <RouterLink
                 href={href}
                 className={sidebarLinkVariants()}
                 aria-current={pathname === href ? 'page' : undefined}
               >
-                {label}
+                {label} {trailing}
               </RouterLink>
             </SidebarItem>
           ))}
@@ -169,32 +173,23 @@ export const RouterLinks: Story = {
   },
 }
 
-/** A count goes in `SidebarTrailing`, the last child of the link. It is read as part of the link's name. */
+/** `notificationCount` is shown on the right and read as part of the link's name. `0` shows nothing. */
 export const Counts: Story = {
   name: 'Counts',
   render: () => (
     <Sidebar aria-label="Mail" className="w-56">
       <SidebarGroup label="Mail">
         <SidebarItem>
-          <SidebarLink href="#inbox">
-            Inbox
-            <SidebarTrailing>12</SidebarTrailing>
-          </SidebarLink>
+          <SidebarLink href="#inbox" label="Inbox" notificationCount={12} />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#drafts">
-            Drafts
-            <SidebarTrailing>3</SidebarTrailing>
-          </SidebarLink>
+          <SidebarLink href="#drafts" label="Drafts" notificationCount={3} />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#archive">
-            Archive
-            <SidebarTrailing>1,024</SidebarTrailing>
-          </SidebarLink>
+          <SidebarLink href="#archive" label="Archive" notificationCount={1024} />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#trash">Trash</SidebarLink>
+          <SidebarLink href="#trash" label="Trash" notificationCount={0} />
         </SidebarItem>
       </SidebarGroup>
     </Sidebar>
@@ -202,9 +197,9 @@ export const Counts: Story = {
 }
 
 /**
- * A dot has no text, so `SidebarDot` requires a `label` that says what it
+ * A dot has no text, so `hasDot` requires a `dotLabel` that says what it
  * means. The label is read as part of the link's name: "Messages Unread
- * messages". Never signal state with the dot's colour alone.
+ * messages".
  */
 export const Dots: Story = {
   name: 'Dots',
@@ -212,24 +207,18 @@ export const Dots: Story = {
     <Sidebar aria-label="Activity" className="w-56">
       <SidebarGroup label="Activity">
         <SidebarItem>
-          <SidebarLink href="#messages">
-            Messages
-            <SidebarTrailing>
-              <SidebarDot label="Unread messages" />
-            </SidebarTrailing>
-          </SidebarLink>
+          <SidebarLink href="#messages" label="Messages" hasDot dotLabel="Unread messages" />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#reviews">
-            Reviews
-            <SidebarTrailing>
-              5
-              <SidebarDot label="New since your last visit" />
-            </SidebarTrailing>
-          </SidebarLink>
+          <SidebarLink
+            href="#reviews"
+            label="Reviews"
+            hasDot
+            dotLabel="New since your last visit"
+          />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#history">History</SidebarLink>
+          <SidebarLink href="#history" label="History" />
         </SidebarItem>
       </SidebarGroup>
     </Sidebar>
@@ -243,25 +232,27 @@ export const LongLabels: Story = {
     <Sidebar aria-label="Projects" className="w-56">
       <SidebarGroup label="Projects">
         <SidebarItem>
-          <SidebarLink href="#migration">
-            Migration of the billing reports to the new pipeline
-            <SidebarTrailing>128</SidebarTrailing>
-          </SidebarLink>
+          <SidebarLink
+            href="#migration"
+            label="Migration of the billing reports to the new pipeline"
+            notificationCount={128}
+          />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#identifier">
-            internationalization_configuration
-            <SidebarTrailing>7</SidebarTrailing>
-          </SidebarLink>
+          <SidebarLink
+            href="#identifier"
+            label="internationalization_configuration"
+            notificationCount={7}
+          />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#quarterly">
-            <Icon icon={Inbox} size="sm" />
-            Quarterly planning notes
-            <SidebarTrailing>
-              <SidebarDot label="Updated" />
-            </SidebarTrailing>
-          </SidebarLink>
+          <SidebarLink
+            href="#quarterly"
+            icon={Inbox}
+            label="Quarterly planning notes"
+            hasDot
+            dotLabel="Updated"
+          />
         </SidebarItem>
       </SidebarGroup>
     </Sidebar>
@@ -276,37 +267,38 @@ export const CurrentWithTrailing: Story = {
       <Sidebar aria-label="Current with a count" className="w-56">
         <SidebarGroup label="Count">
           <SidebarItem>
-            <SidebarLink href="#count-inbox" aria-current="page">
-              <Icon icon={Inbox} size="sm" />
-              Inbox
-              <SidebarTrailing>12</SidebarTrailing>
-            </SidebarLink>
+            <SidebarLink
+              href="#count-inbox"
+              aria-current="page"
+              icon={Inbox}
+              label="Inbox"
+              notificationCount={12}
+            />
           </SidebarItem>
           <SidebarItem>
-            <SidebarLink href="#count-members">
-              <Icon icon={Users} size="sm" />
-              Members
-              <SidebarTrailing>48</SidebarTrailing>
-            </SidebarLink>
+            <SidebarLink
+              href="#count-members"
+              icon={Users}
+              label="Members"
+              notificationCount={48}
+            />
           </SidebarItem>
         </SidebarGroup>
       </Sidebar>
       <Sidebar aria-label="Current with a dot" className="w-56">
         <SidebarGroup label="Dot">
           <SidebarItem>
-            <SidebarLink href="#dot-inbox" aria-current="page">
-              <Icon icon={Inbox} size="sm" />
-              Inbox
-              <SidebarTrailing>
-                <SidebarDot label="Unread messages" />
-              </SidebarTrailing>
-            </SidebarLink>
+            <SidebarLink
+              href="#dot-inbox"
+              aria-current="page"
+              icon={Inbox}
+              label="Inbox"
+              hasDot
+              dotLabel="Unread messages"
+            />
           </SidebarItem>
           <SidebarItem>
-            <SidebarLink href="#dot-members">
-              <Icon icon={Users} size="sm" />
-              Members
-            </SidebarLink>
+            <SidebarLink href="#dot-members" icon={Users} label="Members" />
           </SidebarItem>
         </SidebarGroup>
       </Sidebar>

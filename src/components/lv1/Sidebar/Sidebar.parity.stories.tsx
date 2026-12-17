@@ -1,12 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import {
-  Sidebar,
-  SidebarDot,
-  SidebarGroup,
-  SidebarItem,
-  SidebarLink,
-  SidebarTrailing,
-} from './Sidebar'
+import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from './Sidebar'
 
 /**
  * Parity story — the React `<Sidebar>` compound and a hand-written vanilla
@@ -33,25 +26,15 @@ export const Parity: Story = {
         <Sidebar aria-label="React sample" className="w-56">
           <SidebarGroup label="Settings">
             <SidebarItem>
-              <SidebarLink href="#profile" aria-current="page">
-                Profile
-              </SidebarLink>
+              <SidebarLink href="#profile" aria-current="page" label="Profile" />
             </SidebarItem>
             <SidebarItem>
-              <SidebarLink href="#billing">
-                Billing
-                <SidebarTrailing>12</SidebarTrailing>
-              </SidebarLink>
+              <SidebarLink href="#billing" label="Billing" notificationCount={12} />
             </SidebarItem>
           </SidebarGroup>
           <SidebarGroup>
             <SidebarItem>
-              <SidebarLink href="#help">
-                Help
-                <SidebarTrailing>
-                  <SidebarDot label="New articles" />
-                </SidebarTrailing>
-              </SidebarLink>
+              <SidebarLink href="#help" label="Help" hasDot dotLabel="New articles" />
             </SidebarItem>
           </SidebarGroup>
         </Sidebar>
@@ -71,8 +54,7 @@ export const Parity: Story = {
               </li>
               <li className="st-sidebar__item">
                 <a className="st-sidebar__link" href="#billing">
-                  Billing
-                  <span className="st-sidebar__trailing">12</span>
+                  Billing <span className="st-sidebar__trailing">12</span>
                 </a>
               </li>
             </ul>
@@ -81,7 +63,7 @@ export const Parity: Story = {
             <ul className="st-sidebar__list">
               <li className="st-sidebar__item">
                 <a className="st-sidebar__link" href="#help">
-                  Help
+                  Help{' '}
                   <span className="st-sidebar__trailing">
                     <span className="st-sidebar__dot" role="img" aria-label="New articles" />
                   </span>

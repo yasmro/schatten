@@ -10,7 +10,8 @@
  * - `.st-sidebar__list`        — `<ul>`
  * - `.st-sidebar__item`        — `<li>`
  * - `.st-sidebar__link`        — `<a>`, or a router's link element
- * - `.st-sidebar__trailing`    — right-hand slot, the last child of a link
+ * - `.st-sidebar__trailing`    — right-hand slot, the last child of a link, after a space
+ *                                (the space keeps the accessible name "Inbox 12" without CSS)
  *                                (a count, a dot, or both)
  * - `.st-sidebar__dot`         — a dot; needs `role="img"` + `aria-label`
  *

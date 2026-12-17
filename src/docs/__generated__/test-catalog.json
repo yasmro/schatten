@@ -575,6 +575,181 @@
       }
     }
   },
+  "Breadcrumb": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "accessible name",
+        "title": "is a navigation landmark named \\\"Breadcrumb\\\" by default"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "accessible name",
+        "title": "takes its name from aria-label when given"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "accessible name",
+        "title": "drops the default aria-label when aria-labelledby is given"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "structure",
+        "title": "renders the levels as items of an ordered list"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "structure",
+        "title": "renders no separator element or text between the items"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "current page",
+        "title": "marks BreadcrumbPage with aria-current=\\\"page\\\""
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "current page",
+        "title": "does not mark ancestor links as current"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "current page",
+        "title": "does not render the current page as a link"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "current page",
+        "title": "lets a link be the current page"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "BreadcrumbLink",
+        "title": "renders a native link with its href"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "BreadcrumbLink",
+        "title": "forwards onClick"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "pass-through",
+        "title": "forwards ref to each part"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "pass-through",
+        "title": "forwards data-testid and children to each part"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "pass-through",
+        "title": "merges className with the class API on each part"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.test.tsx",
+        "group": "breadcrumbLinkVariants",
+        "title": "returns the link class for a consumer-owned element"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "story": "levels",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "story": "wrapping",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "story": "current-as-link",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "title": "Breadcrumb / a focused link keeps an outline in forced colors"
+      },
+      {
+        "file": "src/components/lv1/Breadcrumb/Breadcrumb.vrt.spec.ts",
+        "title": "Breadcrumb / the separator leans the other way in RTL"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": null,
+        "roleTest": null,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
   "Button": {
     "level": "lv1",
     "unit": [

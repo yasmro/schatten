@@ -31,6 +31,11 @@ import {
   AccordionTrigger,
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Button,
   Callout,
   Card,
@@ -302,6 +307,23 @@ export function ReactSamples() {
           <TabsContent value="password">Change your password here.</TabsContent>
           <TabsContent value="team">Invite and manage team members.</TabsContent>
         </Tabs>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="breadcrumb">
+        <span className="cssapi-fixture__sample-label">Breadcrumb — &lt;Breadcrumb&gt;</span>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#home">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#projects">Projects</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbPage>Settings</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
       </section>
 
       {/* Accordion is 区 D (JS-driven) but renders inline, like Tabs, so it

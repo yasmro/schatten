@@ -1,5 +1,6 @@
 export { type AvatarVariants, avatarVariants } from './avatar'
 export { type BadgeVariants, badgeVariants } from './badge'
+export { breadcrumbLinkVariants, breadcrumbVariants } from './breadcrumb'
 export { type ButtonVariants, buttonVariants } from './button'
 export { type CalloutVariants, calloutVariants } from './callout'
 export { type CardVariants, cardVariants } from './card'

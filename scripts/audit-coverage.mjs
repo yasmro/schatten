@@ -212,6 +212,7 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
 export const ROLE_NAME_EXEMPT = new Set([
   'Accordion',
   'Avatar',
+  'Breadcrumb',
   'Callout',
   'Card',
   'DropdownMenu',

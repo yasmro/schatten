@@ -548,6 +548,17 @@ export const vanillaHtml = `
   </div>
 </section>
 
+<section class="cssapi-fixture__sample" data-component="breadcrumb">
+  <span class="cssapi-fixture__sample-label">Breadcrumb — .st-breadcrumb__*</span>
+  <nav class="st-breadcrumb" aria-label="Breadcrumb">
+    <ol class="st-breadcrumb__list">
+      <li class="st-breadcrumb__item"><a class="st-breadcrumb__link" href="#home">Home</a></li>
+      <li class="st-breadcrumb__item"><a class="st-breadcrumb__link" href="#projects">Projects</a></li>
+      <li class="st-breadcrumb__item"><span class="st-breadcrumb__page" aria-current="page">Settings</span></li>
+    </ol>
+  </nav>
+</section>
+
 <section class="cssapi-fixture__sample" data-component="accordion">
   <span class="cssapi-fixture__sample-label">Accordion — .st-accordion__* (static, no JS)</span>
   <!-- The panel's data-state is deliberately omitted: [data-state="open"]

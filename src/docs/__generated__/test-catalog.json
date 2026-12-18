@@ -1024,6 +1024,10 @@
       {
         "file": "src/components/lv1/Button/Button.vrt.spec.ts",
         "title": "Button / filled variants darken their label on hover"
+      },
+      {
+        "file": "src/components/lv1/Button/Button.vrt.spec.ts",
+        "title": "Button / a focused button keeps an outline in forced colors"
       }
     ],
     "aspects": {

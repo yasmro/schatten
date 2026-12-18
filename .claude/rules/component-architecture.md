@@ -651,6 +651,17 @@ fallback — that policy only holds if the contract below holds.
      in [Button.css](../../src/components/lv1/Button/Button.css)). Do
      not remove it. If a layout conflicts, replace it with an
      equivalent visible indicator, do not delete it.
+   - **Forced colors keeps the ring.** A ring drawn with `box-shadow` is not
+     painted under `forced-colors: active`, so the same `:focus-visible` rule
+     declares `outline: 2px solid transparent` (never `outline: none` / `0`).
+     The browser repaints that outline in a system color; in normal mode it is
+     invisible. An `[aria-invalid]` variant only recolours the shadow and
+     inherits the outline. A ring drawn inset (Sidebar, Combobox search) also
+     takes `outline-offset: -2px`. A highlight that is only a background (menu /
+     listbox items) gets a `@media (forced-colors: active)` rule with
+     `Highlight` / `HighlightText` and `forced-color-adjust: none`. Pinned by
+     [`forced-colors-focus.test.ts`](../../src/components/__tests__/forced-colors-focus.test.ts)
+     (#748).
 
    For Radix-based components the keyboard wiring is implemented by
    Radix. The contract here is to **not break** it — don't override

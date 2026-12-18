@@ -610,6 +610,9 @@ enforced structurally:
   `.st-btn:focus-visible`). Removing the ring to fit a layout is a
   contract violation — replace it with an equivalent visible indicator
   instead.
+  Under `forced-colors: active` a `box-shadow` ring is not painted, so the
+  ring rule also sets `outline: 2px solid transparent`
+  ([component-architecture.md §8](component-architecture.md#8-accessibility-contract)).
 
 When you add a new component or modifier, walk this list before
 sign-off. If any state on the new component is only distinguishable

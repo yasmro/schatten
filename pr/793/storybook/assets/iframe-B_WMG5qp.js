@@ -1,0 +1,1 @@
+import{t as e}from"./iframe-BonATGV4.js";e();

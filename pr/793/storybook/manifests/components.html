@@ -4848,23 +4848,14 @@ const DisabledWithError = () =&gt; (
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Color.stories.tsx: (14:0)
-&gt; 14 | const meta: Meta = {
-     | ^
+src/docs/Color.stories.tsx: (5:0)
+&gt; 5 | const meta: Meta = {
+    | ^
 
 ./src/docs/Color.stories.tsx:
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;
-import semanticCssRaw from &#39;../core/tokens/semantic.css?raw&#39;
-import seasonalCssRaw from &#39;../themes/seasonal/themes.css?raw&#39;
 import { Lead, PageTitle, SectionTitle, SiteLink, SubsectionTitle } from &#39;./docs-ui&#39;
-import { buildScopedThemeCss, SEASONAL_DISPLAY } from &#39;./foundations/scoped-theme-css&#39;
-
-// Scoped copies of the seasonal ramps, so all eight show on one page with the
-// shipped values. See scoped-theme-css.ts.
-const SEASON_CSS = buildScopedThemeCss(&#39;.color-season&#39;, {
-  semanticCss: semanticCssRaw,
-  seasonalCss: seasonalCssRaw,
-})
+import { SEASONAL_DISPLAY } from &#39;./foundations/seasonal-display&#39;
 
 const meta: Meta = {
   title: &#39;Tokens/Color&#39;,
@@ -5582,10 +5573,9 @@ export const Colors: Story = {
         The ramp each &lt;code&gt;data-theme&lt;/code&gt; value puts in &lt;code&gt;--color-theme-*&lt;/code&gt;, read from{&#39; &#39;}
         &lt;code&gt;src/themes/seasonal/themes.css&lt;/code&gt;.
       &lt;/p&gt;
-      &lt;style&gt;{SEASON_CSS}&lt;/style&gt;
       &lt;div className=&quot;flex flex-col gap-5&quot;&gt;
         {SEASONAL_DISPLAY.map((season) =&gt; (
-          &lt;div key={season.id} className=&quot;color-season&quot; data-theme={season.id}&gt;
+          &lt;div key={season.id} data-theme={season.id}&gt;
             &lt;p className=&quot;text-sm font-medium text-foreground mb-1&quot;&gt;
               {season.label} &lt;span className=&quot;text-foreground-muted&quot;&gt;({season.id})&lt;/span&gt;
             &lt;/p&gt;
@@ -6274,10 +6264,9 @@ export const Colors: Story = {
       The ramp each &lt;code&gt;data-theme&lt;/code&gt; value puts in &lt;code&gt;--color-theme-*&lt;/code&gt;, read from{&#39; &#39;}
       &lt;code&gt;src/themes/seasonal/themes.css&lt;/code&gt;.
     &lt;/p&gt;
-    &lt;style&gt;{SEASON_CSS}&lt;/style&gt;
     &lt;div className=&quot;flex flex-col gap-5&quot;&gt;
       {SEASONAL_DISPLAY.map((season) =&gt; (
-        &lt;div key={season.id} className=&quot;color-season&quot; data-theme={season.id}&gt;
+        &lt;div key={season.id} data-theme={season.id}&gt;
           &lt;p className=&quot;text-sm font-medium text-foreground mb-1&quot;&gt;
             {season.label} &lt;span className=&quot;text-foreground-muted&quot;&gt;({season.id})&lt;/span&gt;
           &lt;/p&gt;
@@ -16045,7 +16034,10 @@ const Reference = () =&gt; (
                 &lt;/li&gt;
                 &lt;li className=&quot;st-sidebar__item&quot;&gt;
                   &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot;&gt;
-                    Billing &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+                    Billing{&#39; &#39;}
+                    &lt;span className=&quot;st-sidebar__trailing&quot;&gt;
+                      12 &lt;span className=&quot;st-sidebar__count-label&quot;&gt;unpaid&lt;/span&gt;
+                    &lt;/span&gt;
                   &lt;/a&gt;
                 &lt;/li&gt;
                 &lt;li className=&quot;st-sidebar__item&quot;&gt;
@@ -16070,7 +16062,7 @@ const Reference = () =&gt; (
       &lt;li class=&quot;st-sidebar__item&quot;&gt;
         &lt;a class=&quot;st-sidebar__link&quot; href=&quot;/billing&quot;&gt;
           Billing
-          &lt;span class=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+          &lt;span class=&quot;st-sidebar__trailing&quot;&gt;12 &lt;span class=&quot;st-sidebar__count-label&quot;&gt;unpaid&lt;/span&gt;&lt;/span&gt;
         &lt;/a&gt;
       &lt;/li&gt;
       &lt;li class=&quot;st-sidebar__item&quot;&gt;
@@ -17657,9 +17649,9 @@ export const RadiusUsage: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/foundations/SeasonalShowcase.stories.tsx: (115:0)
-&gt; 115 | const meta: Meta = {
-      | ^
+src/docs/foundations/SeasonalShowcase.stories.tsx: (99:0)
+&gt; 99 | const meta: Meta = {
+     | ^
 
 ./src/docs/foundations/SeasonalShowcase.stories.tsx:
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;
@@ -17677,31 +17669,15 @@ import {
   SelectValue,
 } from &#39;../../components/lv1/Select&#39;
 import { Text } from &#39;../../components/lv1/Text&#39;
-import semanticCssRaw from &#39;../../core/tokens/semantic.css?raw&#39;
 import { getCurrentSeason, type SeasonalThemeId } from &#39;../../themes/seasonal&#39;
-import seasonalCssRaw from &#39;../../themes/seasonal/themes.css?raw&#39;
 import { CodeBlock, Lead, Note, PageTitle, SectionTitle } from &#39;../docs-ui&#39;
-// Per-cell theme scoping (seasonal palette rewrite + solid-family
-// re-declaration against the substitution freeze) is shared with the
-// Theme Audit story — see scoped-theme-css.ts for the mechanism.
-// The `?raw` sources are injected here because Vitest resolves `?raw` CSS
-// imports to an empty string (the drift test feeds readFileSync instead).
-import { buildScopedThemeCss, SEASONAL_DISPLAY } from &#39;./scoped-theme-css&#39;
-
-const SHOWCASE_CSS = buildScopedThemeCss(&#39;.seasonal-showcase-cell&#39;, {
-  semanticCss: semanticCssRaw,
-  seasonalCss: seasonalCssRaw,
-})
+import { SEASONAL_DISPLAY } from &#39;./seasonal-display&#39;
 
 const MODES = [&#39;light&#39;, &#39;dark&#39;] as const
 type Mode = (typeof MODES)[number]
 
 const SEASON_IDS = SEASONAL_DISPLAY.map((s) =&gt; s.id)
 const RAMP_RUNGS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
-
-function ScopedStyles() {
-  return &lt;style&gt;{SHOWCASE_CSS}&lt;/style&gt;
-}
 
 /**
  * A scoped theme context: `data-theme` + the re-declared solid family apply
@@ -17799,7 +17775,6 @@ export const EightSeasons: Story = {
   name: &#39;Eight Seasons&#39;,
   render: () =&gt; (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-6xl&quot;&gt;
         &lt;PageTitle&gt;Seasonal Showcase&lt;/PageTitle&gt;
         &lt;Lead&gt;
@@ -17880,7 +17855,6 @@ export const SideBySide: Story = {
     }
     return (
       &lt;div className=&quot;p-6&quot;&gt;
-        &lt;ScopedStyles /&gt;
         &lt;div className=&quot;mx-auto max-w-5xl&quot;&gt;
           &lt;PageTitle&gt;Side by Side&lt;/PageTitle&gt;
           &lt;Lead&gt;
@@ -18068,7 +18042,6 @@ export const DashboardMockup: Story = {
     const { season, mode } = args as { season: string; mode: Mode }
     return (
       &lt;div className=&quot;p-6&quot;&gt;
-        &lt;ScopedStyles /&gt;
         &lt;div className=&quot;mx-auto max-w-6xl&quot;&gt;
           &lt;PageTitle&gt;Dashboard Mockup&lt;/PageTitle&gt;
           &lt;Lead&gt;
@@ -18134,7 +18107,6 @@ export const AutoSeason: Story = {
     const display = SEASONAL_DISPLAY.find((s) =&gt; s.id === id)
     return (
       &lt;div className=&quot;p-6&quot;&gt;
-        &lt;ScopedStyles /&gt;
         &lt;div className=&quot;mx-auto max-w-3xl&quot;&gt;
           &lt;PageTitle&gt;Auto Season&lt;/PageTitle&gt;
           &lt;Lead&gt;
@@ -18229,7 +18201,6 @@ Modes. This story doubles as the VRT pin for &quot;every season re-tints solid&q
 the spec shoots each season × Mode cell separately (16 snapshots).</div>
               <pre><code>const EightSeasons = () =&gt; (
   &lt;div className=&quot;p-6&quot;&gt;
-    &lt;ScopedStyles /&gt;
     &lt;div className=&quot;mx-auto max-w-6xl&quot;&gt;
       &lt;PageTitle&gt;Seasonal Showcase&lt;/PageTitle&gt;
       &lt;Lead&gt;
@@ -18278,7 +18249,6 @@ drive the combination deterministically via the URL.</div>
   }
   return (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-5xl&quot;&gt;
         &lt;PageTitle&gt;Side by Side&lt;/PageTitle&gt;
         &lt;Lead&gt;
@@ -18328,7 +18298,6 @@ color values are already pinned by Theme Audit&#39;s per-special snapshots.</div
   const { season, mode } = args as { season: string; mode: Mode }
   return (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-6xl&quot;&gt;
         &lt;PageTitle&gt;Dashboard Mockup&lt;/PageTitle&gt;
         &lt;Lead&gt;
@@ -18372,7 +18341,6 @@ by Eight Seasons, and the date → season mapping is pinned by
   const display = SEASONAL_DISPLAY.find((s) =&gt; s.id === id)
   return (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-3xl&quot;&gt;
         &lt;PageTitle&gt;Auto Season&lt;/PageTitle&gt;
         &lt;Lead&gt;
@@ -19195,7 +19163,10 @@ const Parity = () =&gt; (
             &lt;/li&gt;
             &lt;li className=&quot;st-sidebar__item&quot;&gt;
               &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#billing&quot;&gt;
-                Billing &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+                Billing{&#39; &#39;}
+                &lt;span className=&quot;st-sidebar__trailing&quot;&gt;
+                  12 &lt;span className=&quot;st-sidebar__count-label&quot;&gt;unpaid&lt;/span&gt;
+                &lt;/span&gt;
               &lt;/a&gt;
             &lt;/li&gt;
           &lt;/ul&gt;
@@ -19388,7 +19359,8 @@ const RouterLinks = () =&gt; {
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">`notificationCount` is shown on the right and read as part of the link&#39;s name. `0` shows nothing.</div>
+              <div class="hint">`notificationCount` is shown on the right and read as part of the link&#39;s name. `0` shows nothing.
+`countLabel` adds what the count means to the name (&quot;Drafts 3 unsent&quot;); it is not shown.</div>
               <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
 
 const Counts = () =&gt; (
@@ -19398,7 +19370,7 @@ const Counts = () =&gt; (
         &lt;SidebarLink href=&quot;#inbox&quot; label=&quot;Inbox&quot; notificationCount={12} /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
-        &lt;SidebarLink href=&quot;#drafts&quot; label=&quot;Drafts&quot; notificationCount={3} /&gt;
+        &lt;SidebarLink href=&quot;#drafts&quot; label=&quot;Drafts&quot; notificationCount={3} countLabel=&quot;unsent&quot; /&gt;
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
         &lt;SidebarLink href=&quot;#archive&quot; label=&quot;Archive&quot; notificationCount={1024} /&gt;
@@ -22858,8 +22830,8 @@ const ReadOnlyWithError = () =&gt; (
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/foundations/ThemeAudit.stories.tsx: (84:0)
-&gt; 84 | const meta: Meta = {
+src/docs/foundations/ThemeAudit.stories.tsx: (68:0)
+&gt; 68 | const meta: Meta = {
      | ^
 
 ./src/docs/foundations/ThemeAudit.stories.tsx:
@@ -22868,27 +22840,11 @@ import { useId } from &#39;react&#39;
 import { Badge } from &#39;../../components/lv1/Badge&#39;
 import { Button } from &#39;../../components/lv1/Button&#39;
 import { Callout } from &#39;../../components/lv1/Callout&#39;
-import semanticCssRaw from &#39;../../core/tokens/semantic.css?raw&#39;
 import type { SeasonalThemeId } from &#39;../../themes/seasonal&#39;
-import seasonalCssRaw from &#39;../../themes/seasonal/themes.css?raw&#39;
-// Per-cell theme scoping (seasonal palette rewrite + solid-family
-// re-declaration against the substitution freeze) is shared with the
-// Seasonal Showcase story — see scoped-theme-css.ts for the mechanism.
-// The `?raw` sources are injected here because Vitest resolves `?raw` CSS
-// imports to an empty string (the drift test feeds readFileSync instead).
-import { buildScopedThemeCss, SEASONAL_DISPLAY } from &#39;./scoped-theme-css&#39;
+import { SEASONAL_DISPLAY } from &#39;./seasonal-display&#39;
 
 const MODES = [&#39;light&#39;, &#39;dark&#39;] as const
 type Mode = (typeof MODES)[number]
-
-const SCOPED_THEME_CSS = buildScopedThemeCss(&#39;.theme-audit-cell&#39;, {
-  semanticCss: semanticCssRaw,
-  seasonalCss: seasonalCssRaw,
-})
-
-function ScopedSeasonalStyles() {
-  return &lt;style&gt;{SCOPED_THEME_CSS}&lt;/style&gt;
-}
 
 function ShowcaseRow() {
   return (
@@ -22985,7 +22941,6 @@ export const Overview: Story = {
   },
   render: () =&gt; (
     &lt;div className=&quot;theme-audit-overview p-6&quot;&gt;
-      &lt;ScopedSeasonalStyles /&gt;
       &lt;header className=&quot;mx-auto mb-6 max-w-6xl&quot;&gt;
         &lt;h1 className=&quot;mb-2 font-bold text-3xl text-foreground&quot;&gt;Theme Composition Audit&lt;/h1&gt;
         &lt;p className=&quot;text-foreground-muted text-sm leading-relaxed&quot;&gt;
@@ -23048,7 +23003,6 @@ export const PerSpecial: Story = {
     const { special, mode } = args as { special: string; mode: Mode }
     return (
       &lt;div className=&quot;p-6&quot;&gt;
-        &lt;ScopedSeasonalStyles /&gt;
         &lt;div className=&quot;mx-auto max-w-3xl&quot;&gt;
           &lt;ThemeCell
             mode={mode}
@@ -23176,7 +23130,6 @@ export const CascadeVerification: Story = {
   name: &#39;Cascade Verification&#39;,
   render: () =&gt; (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedSeasonalStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-5xl&quot;&gt;
         &lt;CascadeTable /&gt;
       &lt;/div&gt;
@@ -23227,7 +23180,6 @@ Special, while `destructive` stays pinned to red (adjacency audit) and
 the Callout `info` stays pinned to blue.</div>
               <pre><code>const Overview = () =&gt; (
   &lt;div className=&quot;theme-audit-overview p-6&quot;&gt;
-    &lt;ScopedSeasonalStyles /&gt;
     &lt;header className=&quot;mx-auto mb-6 max-w-6xl&quot;&gt;
       &lt;h1 className=&quot;mb-2 font-bold text-3xl text-foreground&quot;&gt;Theme Composition Audit&lt;/h1&gt;
       &lt;p className=&quot;text-foreground-muted text-sm leading-relaxed&quot;&gt;
@@ -23268,7 +23220,6 @@ the VRT spec drives the 16 patterns by varying these args via the URL
   const { special, mode } = args as { special: string; mode: Mode }
   return (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedSeasonalStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-3xl&quot;&gt;
         &lt;ThemeCell
           mode={mode}
@@ -23295,7 +23246,6 @@ between the (none) and (spring-early) columns; Mode-owned tokens shift
 between the light and dark columns; `--color-info` stays pinned to blue.</div>
               <pre><code>const CascadeVerification = () =&gt; (
   &lt;div className=&quot;p-6&quot;&gt;
-    &lt;ScopedSeasonalStyles /&gt;
     &lt;div className=&quot;mx-auto max-w-5xl&quot;&gt;
       &lt;CascadeTable /&gt;
     &lt;/div&gt;
@@ -27954,23 +27904,14 @@ export const TokensAndUsage: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Color.stories.tsx: (14:0)
-&gt; 14 | const meta: Meta = {
-     | ^
+src/docs/Color.stories.tsx: (5:0)
+&gt; 5 | const meta: Meta = {
+    | ^
 
 ./src/docs/Color.stories.tsx:
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;
-import semanticCssRaw from &#39;../core/tokens/semantic.css?raw&#39;
-import seasonalCssRaw from &#39;../themes/seasonal/themes.css?raw&#39;
 import { Lead, PageTitle, SectionTitle, SiteLink, SubsectionTitle } from &#39;./docs-ui&#39;
-import { buildScopedThemeCss, SEASONAL_DISPLAY } from &#39;./foundations/scoped-theme-css&#39;
-
-// Scoped copies of the seasonal ramps, so all eight show on one page with the
-// shipped values. See scoped-theme-css.ts.
-const SEASON_CSS = buildScopedThemeCss(&#39;.color-season&#39;, {
-  semanticCss: semanticCssRaw,
-  seasonalCss: seasonalCssRaw,
-})
+import { SEASONAL_DISPLAY } from &#39;./foundations/seasonal-display&#39;
 
 const meta: Meta = {
   title: &#39;Tokens/Color&#39;,
@@ -28688,10 +28629,9 @@ export const Colors: Story = {
         The ramp each &lt;code&gt;data-theme&lt;/code&gt; value puts in &lt;code&gt;--color-theme-*&lt;/code&gt;, read from{&#39; &#39;}
         &lt;code&gt;src/themes/seasonal/themes.css&lt;/code&gt;.
       &lt;/p&gt;
-      &lt;style&gt;{SEASON_CSS}&lt;/style&gt;
       &lt;div className=&quot;flex flex-col gap-5&quot;&gt;
         {SEASONAL_DISPLAY.map((season) =&gt; (
-          &lt;div key={season.id} className=&quot;color-season&quot; data-theme={season.id}&gt;
+          &lt;div key={season.id} data-theme={season.id}&gt;
             &lt;p className=&quot;text-sm font-medium text-foreground mb-1&quot;&gt;
               {season.label} &lt;span className=&quot;text-foreground-muted&quot;&gt;({season.id})&lt;/span&gt;
             &lt;/p&gt;
@@ -29380,10 +29320,9 @@ export const Colors: Story = {
       The ramp each &lt;code&gt;data-theme&lt;/code&gt; value puts in &lt;code&gt;--color-theme-*&lt;/code&gt;, read from{&#39; &#39;}
       &lt;code&gt;src/themes/seasonal/themes.css&lt;/code&gt;.
     &lt;/p&gt;
-    &lt;style&gt;{SEASON_CSS}&lt;/style&gt;
     &lt;div className=&quot;flex flex-col gap-5&quot;&gt;
       {SEASONAL_DISPLAY.map((season) =&gt; (
-        &lt;div key={season.id} className=&quot;color-season&quot; data-theme={season.id}&gt;
+        &lt;div key={season.id} data-theme={season.id}&gt;
           &lt;p className=&quot;text-sm font-medium text-foreground mb-1&quot;&gt;
             {season.label} &lt;span className=&quot;text-foreground-muted&quot;&gt;({season.id})&lt;/span&gt;
           &lt;/p&gt;
@@ -33980,7 +33919,10 @@ const Reference = () =&gt; (
                 &lt;/li&gt;
                 &lt;li className=&quot;st-sidebar__item&quot;&gt;
                   &lt;a className=&quot;st-sidebar__link&quot; href=&quot;#sidebar&quot;&gt;
-                    Billing &lt;span className=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+                    Billing{&#39; &#39;}
+                    &lt;span className=&quot;st-sidebar__trailing&quot;&gt;
+                      12 &lt;span className=&quot;st-sidebar__count-label&quot;&gt;unpaid&lt;/span&gt;
+                    &lt;/span&gt;
                   &lt;/a&gt;
                 &lt;/li&gt;
                 &lt;li className=&quot;st-sidebar__item&quot;&gt;
@@ -34005,7 +33947,7 @@ const Reference = () =&gt; (
       &lt;li class=&quot;st-sidebar__item&quot;&gt;
         &lt;a class=&quot;st-sidebar__link&quot; href=&quot;/billing&quot;&gt;
           Billing
-          &lt;span class=&quot;st-sidebar__trailing&quot;&gt;12&lt;/span&gt;
+          &lt;span class=&quot;st-sidebar__trailing&quot;&gt;12 &lt;span class=&quot;st-sidebar__count-label&quot;&gt;unpaid&lt;/span&gt;&lt;/span&gt;
         &lt;/a&gt;
       &lt;/li&gt;
       &lt;li class=&quot;st-sidebar__item&quot;&gt;
@@ -34684,9 +34626,9 @@ export const RadiusUsage: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/foundations/SeasonalShowcase.stories.tsx: (115:0)
-&gt; 115 | const meta: Meta = {
-      | ^
+src/docs/foundations/SeasonalShowcase.stories.tsx: (99:0)
+&gt; 99 | const meta: Meta = {
+     | ^
 
 ./src/docs/foundations/SeasonalShowcase.stories.tsx:
 import type { Meta, StoryObj } from &#39;@storybook/react-vite&#39;
@@ -34704,31 +34646,15 @@ import {
   SelectValue,
 } from &#39;../../components/lv1/Select&#39;
 import { Text } from &#39;../../components/lv1/Text&#39;
-import semanticCssRaw from &#39;../../core/tokens/semantic.css?raw&#39;
 import { getCurrentSeason, type SeasonalThemeId } from &#39;../../themes/seasonal&#39;
-import seasonalCssRaw from &#39;../../themes/seasonal/themes.css?raw&#39;
 import { CodeBlock, Lead, Note, PageTitle, SectionTitle } from &#39;../docs-ui&#39;
-// Per-cell theme scoping (seasonal palette rewrite + solid-family
-// re-declaration against the substitution freeze) is shared with the
-// Theme Audit story — see scoped-theme-css.ts for the mechanism.
-// The `?raw` sources are injected here because Vitest resolves `?raw` CSS
-// imports to an empty string (the drift test feeds readFileSync instead).
-import { buildScopedThemeCss, SEASONAL_DISPLAY } from &#39;./scoped-theme-css&#39;
-
-const SHOWCASE_CSS = buildScopedThemeCss(&#39;.seasonal-showcase-cell&#39;, {
-  semanticCss: semanticCssRaw,
-  seasonalCss: seasonalCssRaw,
-})
+import { SEASONAL_DISPLAY } from &#39;./seasonal-display&#39;
 
 const MODES = [&#39;light&#39;, &#39;dark&#39;] as const
 type Mode = (typeof MODES)[number]
 
 const SEASON_IDS = SEASONAL_DISPLAY.map((s) =&gt; s.id)
 const RAMP_RUNGS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
-
-function ScopedStyles() {
-  return &lt;style&gt;{SHOWCASE_CSS}&lt;/style&gt;
-}
 
 /**
  * A scoped theme context: `data-theme` + the re-declared solid family apply
@@ -34826,7 +34752,6 @@ export const EightSeasons: Story = {
   name: &#39;Eight Seasons&#39;,
   render: () =&gt; (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-6xl&quot;&gt;
         &lt;PageTitle&gt;Seasonal Showcase&lt;/PageTitle&gt;
         &lt;Lead&gt;
@@ -34907,7 +34832,6 @@ export const SideBySide: Story = {
     }
     return (
       &lt;div className=&quot;p-6&quot;&gt;
-        &lt;ScopedStyles /&gt;
         &lt;div className=&quot;mx-auto max-w-5xl&quot;&gt;
           &lt;PageTitle&gt;Side by Side&lt;/PageTitle&gt;
           &lt;Lead&gt;
@@ -35095,7 +35019,6 @@ export const DashboardMockup: Story = {
     const { season, mode } = args as { season: string; mode: Mode }
     return (
       &lt;div className=&quot;p-6&quot;&gt;
-        &lt;ScopedStyles /&gt;
         &lt;div className=&quot;mx-auto max-w-6xl&quot;&gt;
           &lt;PageTitle&gt;Dashboard Mockup&lt;/PageTitle&gt;
           &lt;Lead&gt;
@@ -35161,7 +35084,6 @@ export const AutoSeason: Story = {
     const display = SEASONAL_DISPLAY.find((s) =&gt; s.id === id)
     return (
       &lt;div className=&quot;p-6&quot;&gt;
-        &lt;ScopedStyles /&gt;
         &lt;div className=&quot;mx-auto max-w-3xl&quot;&gt;
           &lt;PageTitle&gt;Auto Season&lt;/PageTitle&gt;
           &lt;Lead&gt;
@@ -35256,7 +35178,6 @@ Modes. This story doubles as the VRT pin for &quot;every season re-tints solid&q
 the spec shoots each season × Mode cell separately (16 snapshots).</div>
               <pre><code>const EightSeasons = () =&gt; (
   &lt;div className=&quot;p-6&quot;&gt;
-    &lt;ScopedStyles /&gt;
     &lt;div className=&quot;mx-auto max-w-6xl&quot;&gt;
       &lt;PageTitle&gt;Seasonal Showcase&lt;/PageTitle&gt;
       &lt;Lead&gt;
@@ -35305,7 +35226,6 @@ drive the combination deterministically via the URL.</div>
   }
   return (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-5xl&quot;&gt;
         &lt;PageTitle&gt;Side by Side&lt;/PageTitle&gt;
         &lt;Lead&gt;
@@ -35355,7 +35275,6 @@ color values are already pinned by Theme Audit&#39;s per-special snapshots.</div
   const { season, mode } = args as { season: string; mode: Mode }
   return (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-6xl&quot;&gt;
         &lt;PageTitle&gt;Dashboard Mockup&lt;/PageTitle&gt;
         &lt;Lead&gt;
@@ -35399,7 +35318,6 @@ by Eight Seasons, and the date → season mapping is pinned by
   const display = SEASONAL_DISPLAY.find((s) =&gt; s.id === id)
   return (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-3xl&quot;&gt;
         &lt;PageTitle&gt;Auto Season&lt;/PageTitle&gt;
         &lt;Lead&gt;
@@ -36632,8 +36550,8 @@ outside the component subtree. Put the testid on the Content, scope from page.</
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/foundations/ThemeAudit.stories.tsx: (84:0)
-&gt; 84 | const meta: Meta = {
+src/docs/foundations/ThemeAudit.stories.tsx: (68:0)
+&gt; 68 | const meta: Meta = {
      | ^
 
 ./src/docs/foundations/ThemeAudit.stories.tsx:
@@ -36642,27 +36560,11 @@ import { useId } from &#39;react&#39;
 import { Badge } from &#39;../../components/lv1/Badge&#39;
 import { Button } from &#39;../../components/lv1/Button&#39;
 import { Callout } from &#39;../../components/lv1/Callout&#39;
-import semanticCssRaw from &#39;../../core/tokens/semantic.css?raw&#39;
 import type { SeasonalThemeId } from &#39;../../themes/seasonal&#39;
-import seasonalCssRaw from &#39;../../themes/seasonal/themes.css?raw&#39;
-// Per-cell theme scoping (seasonal palette rewrite + solid-family
-// re-declaration against the substitution freeze) is shared with the
-// Seasonal Showcase story — see scoped-theme-css.ts for the mechanism.
-// The `?raw` sources are injected here because Vitest resolves `?raw` CSS
-// imports to an empty string (the drift test feeds readFileSync instead).
-import { buildScopedThemeCss, SEASONAL_DISPLAY } from &#39;./scoped-theme-css&#39;
+import { SEASONAL_DISPLAY } from &#39;./seasonal-display&#39;
 
 const MODES = [&#39;light&#39;, &#39;dark&#39;] as const
 type Mode = (typeof MODES)[number]
-
-const SCOPED_THEME_CSS = buildScopedThemeCss(&#39;.theme-audit-cell&#39;, {
-  semanticCss: semanticCssRaw,
-  seasonalCss: seasonalCssRaw,
-})
-
-function ScopedSeasonalStyles() {
-  return &lt;style&gt;{SCOPED_THEME_CSS}&lt;/style&gt;
-}
 
 function ShowcaseRow() {
   return (
@@ -36759,7 +36661,6 @@ export const Overview: Story = {
   },
   render: () =&gt; (
     &lt;div className=&quot;theme-audit-overview p-6&quot;&gt;
-      &lt;ScopedSeasonalStyles /&gt;
       &lt;header className=&quot;mx-auto mb-6 max-w-6xl&quot;&gt;
         &lt;h1 className=&quot;mb-2 font-bold text-3xl text-foreground&quot;&gt;Theme Composition Audit&lt;/h1&gt;
         &lt;p className=&quot;text-foreground-muted text-sm leading-relaxed&quot;&gt;
@@ -36822,7 +36723,6 @@ export const PerSpecial: Story = {
     const { special, mode } = args as { special: string; mode: Mode }
     return (
       &lt;div className=&quot;p-6&quot;&gt;
-        &lt;ScopedSeasonalStyles /&gt;
         &lt;div className=&quot;mx-auto max-w-3xl&quot;&gt;
           &lt;ThemeCell
             mode={mode}
@@ -36950,7 +36850,6 @@ export const CascadeVerification: Story = {
   name: &#39;Cascade Verification&#39;,
   render: () =&gt; (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedSeasonalStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-5xl&quot;&gt;
         &lt;CascadeTable /&gt;
       &lt;/div&gt;
@@ -37001,7 +36900,6 @@ Special, while `destructive` stays pinned to red (adjacency audit) and
 the Callout `info` stays pinned to blue.</div>
               <pre><code>const Overview = () =&gt; (
   &lt;div className=&quot;theme-audit-overview p-6&quot;&gt;
-    &lt;ScopedSeasonalStyles /&gt;
     &lt;header className=&quot;mx-auto mb-6 max-w-6xl&quot;&gt;
       &lt;h1 className=&quot;mb-2 font-bold text-3xl text-foreground&quot;&gt;Theme Composition Audit&lt;/h1&gt;
       &lt;p className=&quot;text-foreground-muted text-sm leading-relaxed&quot;&gt;
@@ -37042,7 +36940,6 @@ the VRT spec drives the 16 patterns by varying these args via the URL
   const { special, mode } = args as { special: string; mode: Mode }
   return (
     &lt;div className=&quot;p-6&quot;&gt;
-      &lt;ScopedSeasonalStyles /&gt;
       &lt;div className=&quot;mx-auto max-w-3xl&quot;&gt;
         &lt;ThemeCell
           mode={mode}
@@ -37069,7 +36966,6 @@ between the (none) and (spring-early) columns; Mode-owned tokens shift
 between the light and dark columns; `--color-info` stays pinned to blue.</div>
               <pre><code>const CascadeVerification = () =&gt; (
   &lt;div className=&quot;p-6&quot;&gt;
-    &lt;ScopedSeasonalStyles /&gt;
     &lt;div className=&quot;mx-auto max-w-5xl&quot;&gt;
       &lt;CascadeTable /&gt;
     &lt;/div&gt;

@@ -12,7 +12,7 @@ export type SeasonTheme =
  * Full `data-theme` attribute value for a seasonal Special, including
  * the `season--` family prefix. Matches the value emitted by
  * `getSeasonAttribute()` / `applySeasonTheme()` and the selector used in
- * `themes.css` (`:root[data-theme="season--spring-early"]`).
+ * `themes.css` (`[data-theme="season--spring-early"]`).
  */
 export type SeasonalThemeId = `season--${SeasonTheme}`
 

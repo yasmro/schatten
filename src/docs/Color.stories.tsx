@@ -1,15 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import semanticCssRaw from '../core/tokens/semantic.css?raw'
-import seasonalCssRaw from '../themes/seasonal/themes.css?raw'
 import { Lead, PageTitle, SectionTitle, SiteLink, SubsectionTitle } from './docs-ui'
-import { buildScopedThemeCss, SEASONAL_DISPLAY } from './foundations/scoped-theme-css'
-
-// Scoped copies of the seasonal ramps, so all eight show on one page with the
-// shipped values. See scoped-theme-css.ts.
-const SEASON_CSS = buildScopedThemeCss('.color-season', {
-  semanticCss: semanticCssRaw,
-  seasonalCss: seasonalCssRaw,
-})
+import { SEASONAL_DISPLAY } from './foundations/seasonal-display'
 
 const meta: Meta = {
   title: 'Tokens/Color',
@@ -727,10 +718,9 @@ export const Colors: Story = {
         The ramp each <code>data-theme</code> value puts in <code>--color-theme-*</code>, read from{' '}
         <code>src/themes/seasonal/themes.css</code>.
       </p>
-      <style>{SEASON_CSS}</style>
       <div className="flex flex-col gap-5">
         {SEASONAL_DISPLAY.map((season) => (
-          <div key={season.id} className="color-season" data-theme={season.id}>
+          <div key={season.id} data-theme={season.id}>
             <p className="text-sm font-medium text-foreground mb-1">
               {season.label} <span className="text-foreground-muted">({season.id})</span>
             </p>

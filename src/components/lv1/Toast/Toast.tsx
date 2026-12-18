@@ -146,7 +146,11 @@ const TIMER_TICK_MS = 100
  * conditions are read from the DOM on each tick rather than tracked through
  * events, because a focused element that is removed (another toast's close
  * button) fires no `focusout` in every browser. As with Sonner's hover pause,
- * hovering or focusing one toast pauses every toast in the same viewport.
+ * hovering or focusing one toast pauses every toast in the same viewport, and
+ * in every other Toaster in the same root (#746). That includes a Toaster at
+ * another `position` (Sonner renders one viewport per position) and Sonner's own
+ * `<Toaster>` placed by the app. A Toaster in a different shadow root is not seen:
+ * with Toasters split across roots, the duplicate-timer problem remains.
  *
  * `revision` changes on every `toast()` / `update()`, which restarts the timer.
  *
@@ -182,11 +186,16 @@ function useAutoDismiss(
       const elapsed = Math.min(now - last, TIMER_TICK_MS * 2)
       last = now
       const node = ref.current
-      const viewport = node?.closest('[data-sonner-toaster]')
+      // Every Toaster in the same root, not only this toast's own: with two
+      // Toasters mounted, each renders every toast and runs its own timer, so
+      // the copy whose viewport has no focus would dismiss the toast for both.
+      // A detached node's root is an Element, which has no `activeElement`.
+      const found = node?.getRootNode()
+      const root = found instanceof Document || found instanceof ShadowRoot ? found : undefined
+      const viewports = Array.from(root?.querySelectorAll('[data-sonner-toaster]') ?? [])
       const paused =
         document.hidden ||
-        viewport?.matches(':hover') ||
-        hasKeyboardFocus(viewport) ||
+        viewports.some((viewport) => viewport.matches(':hover') || hasKeyboardFocus(viewport)) ||
         node?.closest('[data-sonner-toast]')?.getAttribute('data-swiping') === 'true'
       if (!paused) remaining -= elapsed
       // Written while paused too: a bar mounted by `showTimer` turning on has no

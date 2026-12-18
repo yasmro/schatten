@@ -114,3 +114,57 @@ describe('Toast auto-dismiss pause', () => {
     }
   })
 })
+
+// With two Toasters, each renders every toast and runs its own timer, so the
+// pause has to be read from all of them (#746).
+describe('Toast auto-dismiss pause with two Toasters', () => {
+  const twin = (positions: [string, string] = ['bottom-center', 'bottom-center']) => (
+    <>
+      <Toaster position={positions[0] as 'bottom-center'} />
+      <Toaster position={positions[1] as 'bottom-center'} />
+    </>
+  )
+
+  it('keeps the toast while keyboard focus is in only one of the Toasters', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(twin())
+    toast({ title: 'twin-focus', duration: DURATION })
+    await toastByTitle('twin-focus')
+    await userEvent.tab()
+    await wait(DURATION * 3)
+    expect(dismissSpy).not.toHaveBeenCalled()
+  })
+
+  it('keeps the toast while keyboard focus is in a Toaster at another position', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(twin(['top-right', 'bottom-left']))
+    toast({ title: 'twin-position', duration: DURATION })
+    await toastByTitle('twin-position')
+    await userEvent.tab()
+    await wait(DURATION * 3)
+    expect(dismissSpy).not.toHaveBeenCalled()
+  })
+
+  it('keeps the toast while the pointer hovers only one of the Toasters', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    // Apart, so the pointer reaches one copy: same-position viewports overlap.
+    render(twin(['top-right', 'bottom-left']))
+    toast({ title: 'twin-hover', duration: DURATION })
+    const el = await toastByTitle('twin-hover')
+    await userEvent.hover(el)
+    await wait(DURATION * 3)
+    expect(dismissSpy).not.toHaveBeenCalled()
+  })
+
+  it('dismisses the toast after keyboard focus leaves', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(twin())
+    toast({ title: 'twin-blur', duration: DURATION })
+    await toastByTitle('twin-blur')
+    await userEvent.tab()
+    await wait(DURATION * 2)
+    expect(dismissSpy).not.toHaveBeenCalled()
+    ;(document.activeElement as HTMLElement).blur()
+    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
+  })
+})

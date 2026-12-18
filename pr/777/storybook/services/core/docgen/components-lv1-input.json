@@ -1,0 +1,224 @@
+{
+  "components": {
+    "components-lv1-input": {
+      "id": "components-lv1-input",
+      "path": "./src/components/lv1/Input/Input.stories.tsx",
+      "name": "Input",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Input",
+        "exportName": "Input",
+        "filePath": "src/components/lv1/Input/Input.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the input.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/lv1/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/lv1/Input/Input.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Displays the input in an error state with error border and ring.\nWhen used inside a `<Field>`, the field's error state takes precedence.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/lv1/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/lv1/Input/Input.tsx"
+              }
+            ]
+          },
+          "textLeft": {
+            "name": "textLeft",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text displayed before the input. Takes priority over `iconLeft`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/lv1/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/lv1/Input/Input.tsx"
+              }
+            ]
+          },
+          "textRight": {
+            "name": "textRight",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text displayed after the input. Takes priority over `iconRight`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/lv1/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/lv1/Input/Input.tsx"
+              }
+            ]
+          },
+          "iconLeft": {
+            "name": "iconLeft",
+            "required": false,
+            "type": {
+              "name": "LucideIcon"
+            },
+            "description": "Lucide icon component rendered before the input. Ignored when `textLeft` is set.\nImport the icon from `lucide-react` and pass it directly — e.g.\n`import { Search } from 'lucide-react'` then `<Input iconLeft={Search} />`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/lv1/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/lv1/Input/Input.tsx"
+              }
+            ]
+          },
+          "iconRight": {
+            "name": "iconRight",
+            "required": false,
+            "type": {
+              "name": "LucideIcon"
+            },
+            "description": "Lucide icon component rendered after the input. Ignored when `textRight` is set.\nImport the icon from `lucide-react` and pass it directly.",
+            "defaultValue": null,
+            "parent": {
+              "name": "InputProps",
+              "fileName": "src/components/lv1/Input/Input.tsx"
+            },
+            "declarations": [
+              {
+                "name": "InputProps",
+                "fileName": "src/components/lv1/Input/Input.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Size of the input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Displays the input in an error state with error border and ring.\nWhen used inside a `<Field>`, the field's error state takes precedence.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "textLeft": {
+          "name": "textLeft",
+          "description": "Text displayed before the input. Takes priority over `iconLeft`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "textRight": {
+          "name": "textRight",
+          "description": "Text displayed after the input. Takes priority over `iconRight`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "iconLeft": {
+          "name": "iconLeft",
+          "description": "Lucide icon component rendered before the input. Ignored when `textLeft` is set.\nImport the icon from `lucide-react` and pass it directly — e.g.\n`import { Search } from 'lucide-react'` then `<Input iconLeft={Search} />`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LucideIcon"
+          },
+          "table": {
+            "type": {
+              "summary": "LucideIcon"
+            }
+          }
+        },
+        "iconRight": {
+          "name": "iconRight",
+          "description": "Lucide icon component rendered after the input. Ignored when `textRight` is set.\nImport the icon from `lucide-react` and pass it directly.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LucideIcon"
+          },
+          "table": {
+            "type": {
+              "summary": "LucideIcon"
+            }
+          }
+        }
+      }
+    }
+  }
+}

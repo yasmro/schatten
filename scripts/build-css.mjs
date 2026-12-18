@@ -71,13 +71,29 @@ export function buildSchattenCss(entry = 'src/styles/entry.css') {
   return DIST_BANNER + code.toString('utf8')
 }
 
+/**
+ * Bundle + minify `dist/reset.css` — the preflight and the Schatten reset
+ * alone, for consumers of the per-component route (#710). Same compiler,
+ * targets and banner as `buildSchattenCss`; only the entry differs.
+ *
+ * @returns {string} compiled CSS
+ */
+export function buildResetCss() {
+  return buildSchattenCss('src/styles/reset-entry.css')
+}
+
 if (isCliEntry(import.meta.url)) {
-  const outPath = resolve('dist/schatten.css')
   try {
-    const css = buildSchattenCss()
-    mkdirSync(dirname(outPath), { recursive: true })
-    writeFileSync(outPath, css)
-    console.log(`✓ dist/schatten.css built (${(css.length / 1024).toFixed(1)} KB, lightningcss)`)
+    for (const [file, build] of [
+      ['dist/schatten.css', buildSchattenCss],
+      ['dist/reset.css', buildResetCss],
+    ]) {
+      const outPath = resolve(file)
+      const css = build()
+      mkdirSync(dirname(outPath), { recursive: true })
+      writeFileSync(outPath, css)
+      console.log(`✓ ${file} built (${(css.length / 1024).toFixed(1)} KB, lightningcss)`)
+    }
   } catch (error) {
     console.error(error instanceof Error ? error.message : error)
     process.exit(1)

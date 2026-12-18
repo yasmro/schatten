@@ -32,6 +32,12 @@
     "rolldown": false
   },
   {
+    "name": "reset.css (per-component route)",
+    "path": "dist/reset.css",
+    "limit": "2 KB",
+    "rolldown": false
+  },
+  {
     "name": "css/* (per-component aggregate)",
     "path": "dist/css/*.css",
     "limit": "20 KB",

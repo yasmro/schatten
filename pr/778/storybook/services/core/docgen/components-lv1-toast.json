@@ -84,7 +84,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Show the remaining time until auto-dismiss as a thin bar along the bottom\nedge of each toast. The bar stops while the timer is paused (hover, focus,\nswipe, hidden document) and is not rendered on a toast that does not\nauto-dismiss. Under `prefers-reduced-motion: reduce` it shrinks in four\nsteps instead of continuously. It is hidden from assistive technology.",
+            "description": "Show the remaining time until auto-dismiss as a thin bar along the bottom\nedge of each toast. The bar stops while the timer is paused (hover, keyboard focus,\nswipe, hidden document) and is not rendered on a toast that does not\nauto-dismiss. Under `prefers-reduced-motion: reduce` it shrinks in four\nsteps instead of continuously. It is hidden from assistive technology.",
             "defaultValue": {
               "value": "true"
             },
@@ -206,7 +206,7 @@
         },
         "showTimer": {
           "name": "showTimer",
-          "description": "Show the remaining time until auto-dismiss as a thin bar along the bottom\nedge of each toast. The bar stops while the timer is paused (hover, focus,\nswipe, hidden document) and is not rendered on a toast that does not\nauto-dismiss. Under `prefers-reduced-motion: reduce` it shrinks in four\nsteps instead of continuously. It is hidden from assistive technology.",
+          "description": "Show the remaining time until auto-dismiss as a thin bar along the bottom\nedge of each toast. The bar stops while the timer is paused (hover, keyboard focus,\nswipe, hidden document) and is not rendered on a toast that does not\nauto-dismiss. Under `prefers-reduced-motion: reduce` it shrinks in four\nsteps instead of continuously. It is hidden from assistive technology.",
           "type": {
             "required": false,
             "name": "boolean"

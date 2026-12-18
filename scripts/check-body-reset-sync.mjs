@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Check that the JP/EN `font-size-adjust` compensation and font smoothing on the `body`
-// reset is declared identically in the dist reset (`src/styles/reset.css`,
+// Check that the JP/EN `font-size-adjust` compensation and the font smoothing
+// on the `body` reset are declared identically in the dist reset (`src/styles/reset.css`,
 // split out of entry.css by #317) and the Storybook entry
 // (`src/styles/globals.css`).
 //

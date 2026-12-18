@@ -15,6 +15,8 @@ function storyUrl(storyId: string, theme: string) {
 for (const story of stories) {
   for (const theme of themes) {
     test(`PageHeader / ${story} / ${theme}`, async ({ page }) => {
+      // The narrow layout is a viewport media query, so the story needs a real narrow viewport.
+      if (story === 'narrow') await page.setViewportSize({ width: 375, height: 700 })
       await page.goto(storyUrl(story, theme))
       await page.waitForLoadState('networkidle')
 
@@ -47,3 +49,27 @@ for (const story of stories) {
     })
   }
 }
+
+// The media query follows the viewport. The screenshot above cannot tell a
+// media-query column from a wrap, so read the computed layout instead.
+async function rowDirection(page: import('@playwright/test').Page, story: string, width: number) {
+  await page.setViewportSize({ width, height: 700 })
+  await page.goto(storyUrl(story, 'light'))
+  await page.locator('#storybook-root .st-page-header').first().waitFor({ state: 'visible' })
+  return page.evaluate(() => {
+    const row = document.querySelector('#storybook-root .st-page-header > :last-child')
+    return row ? getComputedStyle(row).flexDirection : null
+  })
+}
+
+test('PageHeader / stacks the actions under the title at 375px', async ({ page }) => {
+  expect(await rowDirection(page, 'narrow', 375)).toBe('column')
+})
+
+test('PageHeader / stacks the actions at exactly 640px', async ({ page }) => {
+  expect(await rowDirection(page, 'narrow', 640)).toBe('column')
+})
+
+test('PageHeader / keeps the actions beside the title at 641px', async ({ page }) => {
+  expect(await rowDirection(page, 'narrow', 641)).toBe('row')
+})

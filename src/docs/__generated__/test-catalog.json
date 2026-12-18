@@ -6749,7 +6749,20 @@
         ]
       }
     ],
-    "interactions": [],
+    "interactions": [
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "title": "PageHeader / stacks the actions under the title at 375px"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "title": "PageHeader / stacks the actions at exactly 640px"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "title": "PageHeader / keeps the actions beside the title at 641px"
+      }
+    ],
     "aspects": {
       "behaviour": {
         "required": [
@@ -6781,7 +6794,7 @@
       },
       "interaction": {
         "required": false,
-        "status": "na"
+        "status": "prepared"
       },
       "parity": {
         "required": false,

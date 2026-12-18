@@ -136,11 +136,15 @@ export const Compositions: Story = {
   ),
 }
 
-/** Below 40rem the actions move under the title. */
+/**
+ * At a viewport of 40rem (640px) or narrower, the actions move under the title.
+ * The media query follows the viewport, not this box, so the VRT spec loads this
+ * story at 375px.
+ */
 export const Narrow: Story = {
   name: 'Narrow',
   render: () => (
-    <div className="w-[360px]">
+    <div className="w-full max-w-[640px]">
       <PageHeader
         breadcrumb={breadcrumb}
         title="Members"

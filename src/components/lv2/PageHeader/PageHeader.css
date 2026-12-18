@@ -25,7 +25,7 @@
  * Specials follow through the tokens. No background and no border: the page
  * decides whether the header has a divider.
  *
- * Responsive: below 40rem the actions row moves under the text block. A media
+ * Responsive: at a viewport of 40rem or narrower the actions row moves under the text block. A media
  * query is used (not a container query) because a page header spans the page.
  *
  * lv2 is React-only: this file is not a vanilla-HTML contract (§5.0).

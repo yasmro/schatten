@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { act, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -93,6 +93,32 @@ describe('ConfirmDialog', () => {
     })
   })
 
+  describe('dev warning', () => {
+    function withWarnSpy(run: () => void) {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      try {
+        run()
+        return warn.mock.calls.length
+      } finally {
+        warn.mockRestore()
+      }
+    }
+
+    it('warns when a destructive dialog keeps the default OK label', () => {
+      expect(withWarnSpy(() => render(<Controlled variant="destructive" />))).toBe(1)
+    })
+
+    it('does not warn when a destructive dialog names the action', () => {
+      expect(
+        withWarnSpy(() => render(<Controlled variant="destructive" confirmLabel="Delete" />)),
+      ).toBe(0)
+    })
+
+    it('does not warn for a primary dialog with the default label', () => {
+      expect(withWarnSpy(() => render(<Controlled />))).toBe(0)
+    })
+  })
+
   describe('cancel', () => {
     it('closes without running onConfirm', async () => {
       const onConfirm = vi.fn()
@@ -132,6 +158,22 @@ describe('ConfirmDialog', () => {
       await user.keyboard('{Escape}')
       expect(screen.getByRole('dialog')).toBeInTheDocument()
 
+      resolve()
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    })
+
+    it('runs onConfirm once when the button is activated twice before a re-render', async () => {
+      const { promise, resolve } = deferred()
+      const onConfirm = vi.fn(() => promise)
+      render(<Controlled onConfirm={onConfirm} />)
+      const button = screen.getByRole('button', { name: 'OK' })
+      // One act() batches the renders, so the second click reaches the handler
+      // while the button is still enabled: only a guard in the handler stops it.
+      act(() => {
+        button.click()
+        button.click()
+      })
+      expect(onConfirm).toHaveBeenCalledTimes(1)
       resolve()
       await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
     })

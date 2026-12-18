@@ -2290,6 +2290,21 @@
       },
       {
         "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "dev warning",
+        "title": "warns when a destructive dialog keeps the default OK label"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "dev warning",
+        "title": "does not warn when a destructive dialog names the action"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "dev warning",
+        "title": "does not warn for a primary dialog with the default label"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
         "group": "cancel",
         "title": "closes without running onConfirm"
       },
@@ -2302,6 +2317,11 @@
         "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
         "group": "confirm with an async onConfirm",
         "title": "shows a spinner and blocks every other way out while pending"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm",
+        "title": "runs onConfirm once when the button is activated twice before a re-render"
       },
       {
         "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",

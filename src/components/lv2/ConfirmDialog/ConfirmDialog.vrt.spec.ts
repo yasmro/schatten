@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test'
 const STORY_ID_PREFIX = 'components-lv2-confirmdialog'
 
 // The dialog is portal content, so each story is opened with a click and the
-// whole page is shot.
+// dialog's box is shot.
 const stories = [
   'primary',
   'destructive',
@@ -21,6 +21,23 @@ const themes = ['light', 'dark'] as const
 // documented `color-contrast` exceptions, scoped to this spec.
 function storyUrl(storyId: string, theme: string) {
   return `/iframe.html?id=${STORY_ID_PREFIX}--${storyId}&globals=theme:${theme}&viewMode=story`
+}
+
+// A full-page shot measures the dialog against 1280×720 of mostly empty page, so
+// the colour of the confirm button (the only difference between the stories) falls
+// under `maxDiffPixelRatio` (vrt-spec-guideline, #624). Clip to the dialog.
+async function dialogClip(page: import('@playwright/test').Page) {
+  const box = await page.getByRole('dialog').boundingBox()
+  if (!box) throw new Error('The dialog is not on screen.')
+  const margin = 24
+  const x = Math.max(0, box.x - margin)
+  const y = Math.max(0, box.y - margin)
+  return {
+    x,
+    y,
+    width: box.width + (box.x - x) + margin,
+    height: box.height + (box.y - y) + margin,
+  }
 }
 
 async function openDialog(page: import('@playwright/test').Page, story: string, theme: string) {
@@ -45,7 +62,7 @@ for (const story of stories) {
           }
         `,
       })
-      await expect(page).toHaveScreenshot(`${story}-${theme}.png`, { fullPage: true })
+      await expect(page).toHaveScreenshot(`${story}-${theme}.png`, { clip: await dialogClip(page) })
     })
 
     test(`ConfirmDialog / ${story} / ${theme} / a11y`, async ({ page }) => {

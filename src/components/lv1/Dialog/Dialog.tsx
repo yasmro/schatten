@@ -84,7 +84,9 @@ export interface DialogProps {
   cancelButton?: DialogCancelButton
   /**
    * Which footer button receives focus when the dialog opens.
-   * - `action` — the action button (the first tabbable in the footer).
+   * - `action` — Radix's default: the first tabbable element in the content.
+   *   That is the action button, unless `children` holds a focusable element,
+   *   which comes first.
    * - `cancel` — the cancel button, so a stray Enter or Space cancels instead
    *   of confirming. Use it when the action cannot be undone. Without a
    *   `cancelButton` it falls back to `action`.

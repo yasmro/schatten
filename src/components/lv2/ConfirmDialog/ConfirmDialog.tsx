@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Dialog } from '../../lv1/Dialog'
 
 export interface ConfirmDialogProps {
@@ -77,8 +77,29 @@ export const ConfirmDialog = ({
   onError,
 }: ConfirmDialogProps) => {
   const [isPending, setIsPending] = useState(false)
+  // A second activation must not start a second `onConfirm`, whatever the
+  // render timing: the side effect is usually a delete.
+  const isPendingRef = useRef(false)
+
+  // Dev-only: a destructive dialog whose button says "OK" leaves the colour as the
+  // only sign of the intent. Same habit as Dialog's missing-`onClick` warning.
+  useEffect(() => {
+    if (
+      process.env.NODE_ENV !== 'production' &&
+      isOpen &&
+      variant === 'destructive' &&
+      confirmLabel === 'OK'
+    ) {
+      console.warn(
+        'ConfirmDialog: `variant="destructive"` with the confirm label "OK". ' +
+          'Name the action in `confirmLabel` (e.g. "Delete project") so the intent does not rest on colour alone.',
+      )
+    }
+  }, [isOpen, variant, confirmLabel])
 
   const handleConfirm = async () => {
+    if (isPendingRef.current) return
+    isPendingRef.current = true
     setIsPending(true)
     try {
       await onConfirm()
@@ -87,6 +108,7 @@ export const ConfirmDialog = ({
       else console.error(error)
       return
     } finally {
+      isPendingRef.current = false
       setIsPending(false)
     }
     onOpenChange(false)

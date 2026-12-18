@@ -52,11 +52,11 @@
 
   /* ===== list ===== *
    * `position: relative` is the containing block for the absolutely-positioned
-   * sliding indicator. `isolation` keeps the triggers' `z-index: -1` hover
-   * surface above the list's own paint and below the triggers' focus rings. */
+   * sliding indicator. The list creates no stacking context of its own, so a
+   * `z-index` on something placed inside it competes with the page's elements
+   * (#771); each trigger isolates its own hover surface instead (see below). */
   .st-tabs__list {
     position: relative;
-    isolation: isolate;
     display: flex;
     align-items: center;
     gap: 0.25rem;
@@ -155,32 +155,45 @@
    * so neither gets a hover background.
    *
    * It is drawn by a pseudo-element that extends 4px above and below the
-   * trigger, so it is as tall as the outer edge of the focus ring below (#767).
-   * `pointer-events: none` keeps the hit area at the trigger's own box. */
+   * trigger, so it is as tall as the outer edge of the focus ring (#767).
+   * `pointer-events: none` keeps the hit area at the trigger's own box.
+   *
+   * The trigger is its own stacking context, so the `z-index: -1` surface sits
+   * behind the label but never behind an ancestor's background, and the list
+   * needs no `isolation` (#771). */
+  .st-tabs__trigger {
+    isolation: isolate;
+  }
   .st-tabs__trigger::before {
     content: "";
     position: absolute;
     z-index: -1;
     inset: -4px 0;
     pointer-events: none;
-    transition:
-      background-color var(--motion-feedback, 200ms),
-      box-shadow var(--motion-feedback, 200ms);
+    transition: background-color var(--motion-feedback, 200ms);
   }
+  /* Horizontally the bottom 4px of the surface would lie over the list's
+   * 2px baseline, so it stops short of it and draws no line of its own. A list
+   * whose baseline is removed therefore shows no line on hover (#770). */
   .st-tabs__list[data-orientation="horizontal"] .st-tabs__trigger::before {
-    box-shadow: inset 0 -2px 0 transparent;
+    bottom: -2px;
   }
   .st-tabs__trigger:not(:disabled):not([data-state="active"]):hover::before {
     background-color: var(--color-surface-hover);
   }
-  /* The bottom 2px of the hover surface lies over the list's baseline, so the
-   * surface redraws that line. */
-  .st-tabs__list[data-orientation="horizontal"]
-    .st-tabs__trigger:not(:disabled):not([data-state="active"]):hover::before {
-    box-shadow: inset 0 -2px 0 var(--color-border);
+  /* The focus ring is drawn by `::after`, not by the trigger's own shadow: the
+   * trigger's shadow would paint under the hover surface (negative z-index in
+   * the same stacking context) and hide the ring's top and bottom. */
+  .st-tabs__trigger::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
   }
   .st-tabs__trigger:focus-visible {
     outline: none;
+  }
+  .st-tabs__trigger:focus-visible::after {
     box-shadow:
       0 0 0 2px var(--color-ring-offset),
       0 0 0 4px var(--color-ring);

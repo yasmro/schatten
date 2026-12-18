@@ -8804,6 +8804,21 @@
     "unit": [
       {
         "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "list without a baseline",
+        "title": "draws no line under a hovered tab"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "stacking",
+        "title": "lets a fixed z-index inside the list beat an outside z-index"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "stacking",
+        "title": "isolates each trigger so its hover surface stays behind its label"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
         "group": "hover surface",
         "title": "stays as tall as the focus ring when a tab is hovered and focused at once"
       },

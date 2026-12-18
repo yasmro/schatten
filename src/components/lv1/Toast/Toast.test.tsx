@@ -286,6 +286,40 @@ describe('auto-dismiss', () => {
       expect(dismissSpy).not.toHaveBeenCalled()
     })
 
+    describe('when it changes while a toast is shown', () => {
+      it('closes the toast once the time already counted reaches a shorter duration', async () => {
+        const { rerender } = render(<Toaster duration={LONG} />)
+        toast({ title: 'auto-change-shorter' })
+        await screen.findByText('auto-change-shorter')
+        await wait(DURATION)
+        rerender(<Toaster duration={DURATION} />)
+        await waitUntilGone('auto-change-shorter')
+      })
+
+      it('keeps the toast when the duration becomes longer', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = render(<Toaster duration={DURATION * 2} />)
+        toast({ title: 'auto-change-longer' })
+        await screen.findByText('auto-change-longer')
+        await wait(DURATION)
+        rerender(<Toaster duration={LONG} />)
+        await wait(DURATION * 3)
+        expect(dismissSpy).not.toHaveBeenCalled()
+      })
+
+      it('continues the timer instead of counting again from the start', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = render(<Toaster duration={1000} />)
+        toast({ title: 'auto-change-continue' })
+        await screen.findByText('auto-change-continue')
+        await wait(600)
+        rerender(<Toaster duration={1200} />)
+        // 600ms counted + 600ms left. A restart would need the full 1200ms.
+        await wait(800)
+        expect(dismissSpy).toHaveBeenCalled()
+      })
+    })
+
     it('does not time out a loading toast', async () => {
       const dismissSpy = spyOnDismiss()
       render(<Toaster duration={DURATION} />)

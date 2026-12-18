@@ -9766,6 +9766,21 @@
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "closes the toast once the time already counted reaches a shorter duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "keeps the toast when the duration becomes longer"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "continues the timer instead of counting again from the start"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "<Toaster duration>",
         "title": "does not time out a loading toast"
       },

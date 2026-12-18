@@ -98,7 +98,7 @@
       border-color var(--motion-feedback, 200ms);
   }
   .st-select__trigger:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
     box-shadow:
       0 0 0 2px var(--color-ring-offset),
       0 0 0 4px var(--color-ring);
@@ -341,6 +341,17 @@
      * keeps running (#630). */
     .st-select__content[data-state] {
       animation: none;
+    }
+  }
+
+  /* Forced colors removes backgrounds, so the highlighted item (the focus
+   * position inside the open panel) needs its own signal. */
+  @media (forced-colors: active) {
+    .st-select__item[data-highlighted],
+    .st-select__item:focus {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
     }
   }
 }

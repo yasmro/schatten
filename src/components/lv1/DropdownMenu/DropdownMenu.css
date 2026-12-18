@@ -240,4 +240,24 @@
       animation: none;
     }
   }
+
+  /* Forced colors removes backgrounds, so the highlighted item (the focus
+   * position inside the open panel) needs its own signal. */
+  @media (forced-colors: active) {
+    .st-dropdown-menu__item[data-highlighted],
+    .st-dropdown-menu__item:focus {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+
+    /* `forced-color-adjust: none` is inherited, so the muted tier these two
+     * keep at rest would stay grey on the Highlight background. */
+    .st-dropdown-menu__item[data-highlighted] .st-dropdown-menu__shortcut,
+    .st-dropdown-menu__item[data-highlighted] .st-dropdown-menu__sub-trigger-chevron,
+    .st-dropdown-menu__item:focus .st-dropdown-menu__shortcut,
+    .st-dropdown-menu__item:focus .st-dropdown-menu__sub-trigger-chevron {
+      color: inherit;
+    }
+  }
 }

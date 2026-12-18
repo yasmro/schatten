@@ -179,6 +179,7 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
   EmptyState: 'heading',
   FieldSet: 'group',
   Input: 'textbox',
+  PageHeader: 'heading',
   Radio: 'radio',
   Sidebar: 'navigation',
   Switch: 'switch',

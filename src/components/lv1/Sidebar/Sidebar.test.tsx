@@ -321,6 +321,57 @@ describe('Sidebar', () => {
     })
   })
 
+  describe('countLabel', () => {
+    it('adds the meaning after the number in the link name', () => {
+      render(<SidebarLink href="/inbox" label="Inbox" notificationCount={12} countLabel="unread" />)
+      expect(screen.getByRole('link', { name: 'Inbox 12 unread' })).toBeInTheDocument()
+    })
+
+    it('puts the meaning in a .st-sidebar__count-label inside the trailing slot', () => {
+      const { container } = render(
+        <SidebarLink href="/inbox" label="Inbox" notificationCount={12} countLabel="unread" />,
+      )
+      const label = container.querySelector('.st-sidebar__trailing > .st-sidebar__count-label')
+      expect(label).toHaveTextContent('unread')
+    })
+
+    it('is ignored when the count is 0', () => {
+      const { container } = render(
+        <SidebarLink href="/inbox" label="Inbox" notificationCount={0} countLabel="unread" />,
+      )
+      expect(screen.getByRole('link')).toHaveAccessibleName('Inbox')
+      expect(container.querySelector('.st-sidebar__count-label')).toBeNull()
+    })
+
+    it('warns when blank, and does not warn when it has text', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<SidebarLink href="/a" label="A" notificationCount={3} countLabel="" />)
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('SidebarLink: `countLabel` is empty'),
+      )
+      warn.mockClear()
+      render(<SidebarLink href="/b" label="B" notificationCount={3} countLabel="unread" />)
+      render(<SidebarLink href="/c" label="C" notificationCount={0} countLabel="" />)
+      expect(warn).not.toHaveBeenCalled()
+      warn.mockRestore()
+    })
+
+    it('is ignored when blank', () => {
+      const { container } = render(
+        <SidebarLink href="/inbox" label="Inbox" notificationCount={3} countLabel="  " />,
+      )
+      expect(screen.getByRole('link')).toHaveAccessibleName('Inbox 3')
+      expect(container.querySelector('.st-sidebar__count-label')).toBeNull()
+    })
+
+    it('cannot be combined with hasDot', () => {
+      render(
+        // @ts-expect-error — a countLabel belongs to a count, not a dot
+        <SidebarLink href="/a" label="A" hasDot dotLabel="New" countLabel="unread" />,
+      )
+    })
+  })
+
   describe('hasDot', () => {
     it('shows an image named by dotLabel', () => {
       render(<SidebarLink href="/news" label="News" hasDot dotLabel="New articles" />)

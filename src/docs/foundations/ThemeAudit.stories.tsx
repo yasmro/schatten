@@ -3,27 +3,11 @@ import { useId } from 'react'
 import { Badge } from '../../components/lv1/Badge'
 import { Button } from '../../components/lv1/Button'
 import { Callout } from '../../components/lv1/Callout'
-import semanticCssRaw from '../../core/tokens/semantic.css?raw'
 import type { SeasonalThemeId } from '../../themes/seasonal'
-import seasonalCssRaw from '../../themes/seasonal/themes.css?raw'
-// Per-cell theme scoping (seasonal palette rewrite + solid-family
-// re-declaration against the substitution freeze) is shared with the
-// Seasonal Showcase story — see scoped-theme-css.ts for the mechanism.
-// The `?raw` sources are injected here because Vitest resolves `?raw` CSS
-// imports to an empty string (the drift test feeds readFileSync instead).
-import { buildScopedThemeCss, SEASONAL_DISPLAY } from './scoped-theme-css'
+import { SEASONAL_DISPLAY } from './seasonal-display'
 
 const MODES = ['light', 'dark'] as const
 type Mode = (typeof MODES)[number]
-
-const SCOPED_THEME_CSS = buildScopedThemeCss('.theme-audit-cell', {
-  semanticCss: semanticCssRaw,
-  seasonalCss: seasonalCssRaw,
-})
-
-function ScopedSeasonalStyles() {
-  return <style>{SCOPED_THEME_CSS}</style>
-}
 
 function ShowcaseRow() {
   return (
@@ -120,7 +104,6 @@ export const Overview: Story = {
   },
   render: () => (
     <div className="theme-audit-overview p-6">
-      <ScopedSeasonalStyles />
       <header className="mx-auto mb-6 max-w-6xl">
         <h1 className="mb-2 font-bold text-3xl text-foreground">Theme Composition Audit</h1>
         <p className="text-foreground-muted text-sm leading-relaxed">
@@ -183,7 +166,6 @@ export const PerSpecial: Story = {
     const { special, mode } = args as { special: string; mode: Mode }
     return (
       <div className="p-6">
-        <ScopedSeasonalStyles />
         <div className="mx-auto max-w-3xl">
           <ThemeCell
             mode={mode}
@@ -311,7 +293,6 @@ export const CascadeVerification: Story = {
   name: 'Cascade Verification',
   render: () => (
     <div className="p-6">
-      <ScopedSeasonalStyles />
       <div className="mx-auto max-w-5xl">
         <CascadeTable />
       </div>

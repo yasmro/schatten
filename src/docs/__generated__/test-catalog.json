@@ -1024,6 +1024,10 @@
       {
         "file": "src/components/lv1/Button/Button.vrt.spec.ts",
         "title": "Button / filled variants darken their label on hover"
+      },
+      {
+        "file": "src/components/lv1/Button/Button.vrt.spec.ts",
+        "title": "Button / a focused button keeps an outline in forced colors"
       }
     ],
     "aspects": {
@@ -4688,6 +4692,10 @@
       {
         "file": "src/components/lv2/DatePicker/DatePicker.interaction.vrt.spec.ts",
         "title": "DateRangePicker / two months sit side by side, and stack on a phone"
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.vrt.spec.ts",
+        "title": "DatePicker / the focus ring is drawn once in forced colors"
       }
     ],
     "aspects": {
@@ -5290,6 +5298,10 @@
       {
         "file": "src/components/lv1/DropdownMenu/DropdownMenu.interaction.vrt.spec.ts",
         "title": "DropdownMenu / reduced motion turns off the open animation"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.vrt.spec.ts",
+        "title": "DropdownMenu / a highlighted item carries its shortcut and chevron in HighlightText in forced colors"
       }
     ],
     "aspects": {
@@ -6926,6 +6938,197 @@
       }
     }
   },
+  "PageHeader": {
+    "level": "lv2",
+    "unit": [
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "",
+        "title": "renders with only a title"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "",
+        "title": "forwards ref to the root element"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "",
+        "title": "forwards className and data-testid to the root"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "size",
+        "title": "applies the %s modifier"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "size",
+        "title": "steps the title size up with size"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "renders the title as a level 1 heading by default"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "renders headingLevel %i"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "gets the heading from Text instead of writing its own element"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "description",
+        "title": "renders the description as a muted paragraph"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "description",
+        "title": "renders no paragraph when there is no description"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "actions",
+        "title": "renders the actions"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "actions",
+        "title": "puts several actions in one wrapper that is the row’s second child"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "actions",
+        "title": "renders no actions wrapper when actions is %s"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "breadcrumb",
+        "title": "renders the breadcrumb as the first child, before the title in the DOM"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "breadcrumb",
+        "title": "keeps the row as the last child with or without a breadcrumb"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "a11y",
+        "title": "has no role of its own and renders no landmark"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "class API",
+        "title": "ships no sub-element classes"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "class API",
+        "title": "uses a media query for the narrow layout"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "class API",
+        "title": "declares no border and no background"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "story": "sizes",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "story": "compositions",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "story": "narrow",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "title": "PageHeader / stacks the actions under the title at 375px"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "title": "PageHeader / stacks the actions at exactly 640px"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "title": "PageHeader / keeps the actions beside the title at 641px"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "heading",
+        "roleTest": true,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": false,
+        "present": false,
+        "status": "na"
+      }
+    }
+  },
   "Popover": {
     "level": "lv1",
     "unit": [
@@ -8042,6 +8245,36 @@
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "adds the meaning after the number in the link name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "puts the meaning in a .st-sidebar__count-label inside the trailing slot"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "is ignored when the count is 0"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "warns when blank, and does not warn when it has text"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "is ignored when blank"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "cannot be combined with hasDot"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "hasDot",
         "title": "shows an image named by dotLabel"
       },
@@ -9118,6 +9351,26 @@
     "unit": [
       {
         "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "list without a baseline",
+        "title": "draws no line under a hovered tab"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "focus ring",
+        "title": "keeps a transparent outline on the ring for forced-colors"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "stacking",
+        "title": "lets a fixed z-index inside the list beat an outside z-index"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "stacking",
+        "title": "isolates each trigger so its hover surface stays behind its label"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
         "group": "hover surface",
         "title": "stays as tall as the focus ring when a tab is hovered and focused at once"
       },
@@ -10077,6 +10330,21 @@
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "<Toaster duration>",
         "title": "prefers a longer per-toast duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "closes the toast on the next tick when the duration drops below the counted time"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "keeps the toast past the old duration when the duration becomes longer"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "continues the timer instead of counting again from the start"
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",

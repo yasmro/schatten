@@ -78,7 +78,7 @@
       border-color var(--motion-feedback, 200ms);
   }
   .st-combobox__trigger:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
     box-shadow:
       0 0 0 2px var(--color-ring-offset),
       0 0 0 4px var(--color-ring);
@@ -185,6 +185,10 @@
    * resting look of an open panel. Inset, so the panel's `overflow: hidden`
    * does not clip it. */
   .st-combobox__search:has(.st-combobox__input:focus-visible) {
+    /* Transparent, not absent: forced-colors drops the box-shadow ring and
+     * paints this outline in a system color instead. */
+    outline: 2px solid transparent;
+    outline-offset: -2px;
     box-shadow: inset 0 0 0 2px var(--color-ring);
   }
   .st-combobox__search-icon {
@@ -298,6 +302,16 @@
      * a bare class would lose to them and the animation would keep running. */
     .st-combobox__content[data-state] {
       animation: none;
+    }
+  }
+
+  /* Forced colors removes backgrounds, so the highlighted item (the focus
+   * position inside the open panel) needs its own signal. */
+  @media (forced-colors: active) {
+    .st-combobox__item[data-highlighted] {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
     }
   }
 }

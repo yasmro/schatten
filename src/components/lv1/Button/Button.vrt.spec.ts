@@ -141,3 +141,20 @@ test('Button / filled variants darken their label on hover', async ({ page }) =>
     await page.mouse.move(0, 0)
   }
 })
+
+// The ring is a box-shadow, which forced colors does not paint, so a focused
+// button must keep an outline there. The screenshots above run without forced
+// colors and without focus, so they cannot see it. The other lv1s are covered
+// by `forced-colors-focus.test.ts` (#748).
+test('Button / a focused button keeps an outline in forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.goto(storyUrl('all-variants', 'light'))
+
+  const button = page.getByRole('button').first()
+  await button.waitFor({ state: 'visible', timeout: 10_000 })
+  await page.keyboard.press('Tab')
+
+  await expect(button).toBeFocused()
+  await expect(button).toHaveCSS('outline-style', 'solid')
+  await expect(button).toHaveCSS('outline-width', '2px')
+})

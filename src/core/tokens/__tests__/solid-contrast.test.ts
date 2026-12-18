@@ -100,9 +100,7 @@ function defaultRamp(): Ramp {
 /** Seasonal ramps: every `:root[data-theme="season--*"]` block in themes.css. */
 function seasonalRamps(): Map<string, Ramp> {
   const ramps = new Map<string, Ramp>()
-  for (const block of seasonalCss.matchAll(
-    /:root\[data-theme="(season--[\w-]+)"\]\s*\{([^}]+)\}/g,
-  )) {
+  for (const block of seasonalCss.matchAll(/\[data-theme="(season--[\w-]+)"\]\s*\{([^}]+)\}/g)) {
     const ramp: Ramp = new Map()
     for (const decl of block[2].matchAll(/--color-theme-(\d+):\s*([^;]+);/g)) {
       ramp.set(decl[1], parseOklch(decl[2]))

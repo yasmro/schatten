@@ -97,7 +97,7 @@
     transition: background-color var(--motion-feedback, 200ms);
   }
   .st-accordion__trigger:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
     box-shadow:
       0 0 0 2px var(--color-ring-offset),
       0 0 0 4px var(--color-ring);

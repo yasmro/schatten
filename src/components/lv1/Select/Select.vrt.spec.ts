@@ -18,7 +18,7 @@ const triggerStories = [
 
 // Portal stories — `defaultOpen` mounts the SelectContent into
 // `document.body`; capture the full page and pause animations.
-const portalStories = ['open-content'] as const
+const portalStories = ['open-content', 'open-content-selected'] as const
 
 const themes = ['light', 'dark'] as const
 

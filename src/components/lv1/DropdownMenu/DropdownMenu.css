@@ -120,7 +120,8 @@
     gap: 0.5rem;
     cursor: pointer;
     user-select: none;
-    padding: 0.5rem;
+    /* Same vertical padding as Select / Combobox items (0.625rem). */
+    padding: 0.625rem 0.5rem;
     /* rounding: none — square full-width highlight, aligned with the square
      * menu panel and Select's item treatment (.st-select__item). */
     border-radius: 0;
@@ -174,11 +175,11 @@
     align-items: center;
     justify-content: center;
   }
-  .st-dropdown-menu__checkbox-item .st-dropdown-menu__item-indicator > svg {
+  .st-dropdown-menu__checkbox-item .st-dropdown-menu__item-indicator svg {
     width: 1rem;
     height: 1rem;
   }
-  .st-dropdown-menu__radio-item .st-dropdown-menu__item-indicator > svg {
+  .st-dropdown-menu__radio-item .st-dropdown-menu__item-indicator svg {
     width: 0.5rem;
     height: 0.5rem;
     fill: currentColor;

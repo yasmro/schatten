@@ -275,7 +275,7 @@
     align-items: center;
     justify-content: center;
   }
-  .st-combobox__item-indicator > svg {
+  .st-combobox__item-indicator svg {
     width: 1rem;
     height: 1rem;
   }

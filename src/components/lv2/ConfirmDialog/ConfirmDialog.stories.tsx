@@ -76,6 +76,12 @@ const meta: Meta<typeof ConfirmDialog> = {
       control: false,
       table: { type: { summary: '() => void | Promise<void>' } },
     },
+    errorMessage: {
+      description:
+        'Shown inside the dialog as an alert when `onConfirm` fails; cleared on retry, success or close.',
+      control: 'text',
+      table: { type: { summary: 'string' } },
+    },
     onError: {
       description: 'Called with the error when `onConfirm` throws or rejects.',
       control: false,
@@ -165,7 +171,10 @@ export const Async: Story = {
   ),
 }
 
-/** A rejection keeps the dialog open and goes to `onError`, so the user can retry. */
+/**
+ * A rejection keeps the dialog open, shows `errorMessage` inside it as an alert and
+ * calls `onError`, so the user can retry.
+ */
 export const AsyncError: Story = {
   name: 'Async (fails)',
   render: () => {
@@ -181,6 +190,7 @@ export const AsyncError: Story = {
             await wait(800)
             throw new Error('Network down')
           }}
+          errorMessage="Could not delete the project. Check your connection and try again."
           onError={(error) => setMessage(error instanceof Error ? error.message : 'Failed')}
         />
         {message && <p role="status">{`Last error: ${message}`}</p>}

@@ -2335,6 +2335,31 @@
       },
       {
         "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm › errorMessage",
+        "title": "shows the message as an alert inside the dialog when onConfirm rejects"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm › errorMessage",
+        "title": "shows nothing when no errorMessage is given"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm › errorMessage",
+        "title": "removes the message when the user retries and it succeeds"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm › errorMessage",
+        "title": "removes the message as soon as the retry starts"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm › errorMessage",
+        "title": "does not show a stale message when the dialog is closed and opened again"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
         "group": "confirm with an async onConfirm",
         "title": "logs to console.error when it throws and no onError is given"
       },

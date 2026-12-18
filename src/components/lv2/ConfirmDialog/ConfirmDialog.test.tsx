@@ -207,6 +207,77 @@ describe('ConfirmDialog', () => {
       expect(onConfirm).toHaveBeenCalledTimes(2)
     })
 
+    describe('errorMessage', () => {
+      const failing = () => Promise.reject(new Error('boom'))
+
+      it('shows the message as an alert inside the dialog when onConfirm rejects', async () => {
+        const user = userEvent.setup()
+        render(
+          <Controlled onConfirm={failing} onError={() => {}} errorMessage="Could not delete." />,
+        )
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+        await user.click(screen.getByRole('button', { name: 'OK' }))
+        const alert = await screen.findByRole('alert')
+        expect(alert).toHaveTextContent('Could not delete.')
+        expect(screen.getByRole('dialog')).toContainElement(alert)
+      })
+
+      it('shows nothing when no errorMessage is given', async () => {
+        const user = userEvent.setup()
+        render(<Controlled onConfirm={failing} onError={() => {}} />)
+        await user.click(screen.getByRole('button', { name: 'OK' }))
+        await waitFor(() => expect(screen.getByRole('button', { name: 'OK' })).toBeEnabled())
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+      })
+
+      it('removes the message when the user retries and it succeeds', async () => {
+        const onConfirm = vi
+          .fn()
+          .mockRejectedValueOnce(new Error('boom'))
+          .mockResolvedValueOnce(undefined)
+        const user = userEvent.setup()
+        render(
+          <Controlled onConfirm={onConfirm} onError={() => {}} errorMessage="Could not delete." />,
+        )
+        await user.click(screen.getByRole('button', { name: 'OK' }))
+        await screen.findByRole('alert')
+        await user.click(screen.getByRole('button', { name: 'OK' }))
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+      })
+
+      it('removes the message as soon as the retry starts', async () => {
+        const { promise, resolve } = deferred()
+        const onConfirm = vi
+          .fn()
+          .mockRejectedValueOnce(new Error('boom'))
+          .mockReturnValueOnce(promise)
+        const user = userEvent.setup()
+        render(
+          <Controlled onConfirm={onConfirm} onError={() => {}} errorMessage="Could not delete." />,
+        )
+        await user.click(screen.getByRole('button', { name: 'OK' }))
+        await screen.findByRole('alert')
+        await user.click(screen.getByRole('button', { name: 'OK' }))
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+        resolve()
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+      })
+
+      it('does not show a stale message when the dialog is closed and opened again', async () => {
+        const user = userEvent.setup()
+        render(
+          <WithOpener onConfirm={failing} onError={() => {}} errorMessage="Could not delete." />,
+        )
+        await user.click(screen.getByRole('button', { name: 'Open' }))
+        await user.click(screen.getByRole('button', { name: 'OK' }))
+        await screen.findByRole('alert')
+        await user.click(screen.getByRole('button', { name: 'Cancel' }))
+        await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+        await user.click(screen.getByRole('button', { name: 'Open' }))
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+      })
+    })
+
     it('logs to console.error when it throws and no onError is given', async () => {
       const failure = new Error('boom')
       const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})

@@ -55,7 +55,8 @@ test('ConfirmDialog / a failed confirm keeps the dialog open and reports the err
   await page.getByRole('button', { name: 'Delete project' }).click()
   // The message sits behind the modal, so it is aria-hidden: find it by text.
   await expect(page.getByText('Last error: Network down')).toBeVisible()
-  await expect(page.getByRole('dialog')).toBeVisible()
+  await expect(page.getByRole('alert')).toHaveText(/Could not delete the project/)
+  await expect(page.getByRole('dialog').getByRole('alert')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Delete project' })).toBeEnabled()
   await expect(page.getByRole('button', { name: 'Cancel' })).toBeEnabled()
 })

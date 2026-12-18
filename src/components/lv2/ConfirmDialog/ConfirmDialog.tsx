@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Dialog } from '../../lv1/Dialog'
+import { Text } from '../../lv1/Text'
 
 export interface ConfirmDialogProps {
   /** Controlled open state. */
@@ -45,6 +46,16 @@ export interface ConfirmDialogProps {
    * `console.error`.
    */
   onError?: (error: unknown) => void
+  /**
+   * Message shown inside the dialog, below the description, when `onConfirm`
+   * throws or rejects. It is announced as an alert, and it goes away when the
+   * user retries, confirms successfully or closes the dialog. Without it the
+   * dialog shows nothing on failure, and the user sees only that the button
+   * is enabled again: say what happened here, because anything `onError` shows
+   * outside the dialog sits behind the modal and is hidden from assistive
+   * technology.
+   */
+  errorMessage?: string
 }
 
 /**
@@ -55,7 +66,7 @@ export interface ConfirmDialogProps {
  * - **Focus starts on Cancel**, so a stray Enter or Space does not confirm.
  * - **Async confirm is owned here.** Return a promise from `onConfirm`: the
  *   spinner, the blocked dismissal, the close on success and the stay-open on
- *   failure are handled.
+ *   failure are handled. Pass `errorMessage` to tell the user why it failed.
  * - **Destructive intent is `variant="destructive"`**, the same role as
  *   `Button`'s.
  *
@@ -75,8 +86,10 @@ export const ConfirmDialog = ({
   variant = 'primary',
   onConfirm,
   onError,
+  errorMessage,
 }: ConfirmDialogProps) => {
   const [isPending, setIsPending] = useState(false)
+  const [hasFailed, setHasFailed] = useState(false)
   // A second activation must not start a second `onConfirm`, whatever the
   // render timing: the side effect is usually a delete.
   const isPendingRef = useRef(false)
@@ -97,13 +110,20 @@ export const ConfirmDialog = ({
     }
   }, [isOpen, variant, confirmLabel])
 
+  // A failure belongs to one opening: closing the dialog clears it.
+  useEffect(() => {
+    if (!isOpen) setHasFailed(false)
+  }, [isOpen])
+
   const handleConfirm = async () => {
     if (isPendingRef.current) return
     isPendingRef.current = true
     setIsPending(true)
+    setHasFailed(false)
     try {
       await onConfirm()
     } catch (error) {
+      setHasFailed(true)
       if (onError) onError(error)
       else console.error(error)
       return
@@ -128,7 +148,14 @@ export const ConfirmDialog = ({
         onClick: handleConfirm,
       }}
       cancelButton={{ label: cancelLabel }}
-    />
+    >
+      {/* Inserted on failure, not mounted ahead: an alert is read out when it appears. */}
+      {hasFailed && errorMessage && (
+        <Text role="alert" size="sm" color="error">
+          {errorMessage}
+        </Text>
+      )}
+    </Dialog>
   )
 }
 

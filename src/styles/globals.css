@@ -7,7 +7,7 @@
  * None of this ships: the published `dist/schatten.css` is built from the
  * Tailwind-free twin `src/styles/entry.css` (lightningcss — see
  * scripts/build-css.mjs). Keep the two entries' body reset in sync:
- * `pnpm check:body-reset` pins `font-size-adjust` against
+ * `pnpm check:body-reset` pins `font-size-adjust` and font smoothing against
  * `src/styles/reset.css`.
  */
 @import "tailwindcss";
@@ -25,6 +25,10 @@ body {
   /* JP/EN cap-height compensation — mirrors styles/entry.css so Storybook
    * (and its VRT) render identically to the dist. See #184. */
   font-size-adjust: var(--st-font-size-adjust, cap-height 0.7);
+  /* Font smoothing — mirrors styles/reset.css so Storybook (and its VRT)
+   * anti-alias text the same way the dist does. See #782. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   transition:
     background-color 0.2s ease,
     color 0.2s ease;

@@ -184,7 +184,7 @@
             "type": {
               "name": "(error: unknown) => void"
             },
-            "description": "Called with the error when `onConfirm` throws or rejects. The dialog stays\nopen so the user can retry or cancel. Without it the error goes to\n`console.error`.",
+            "description": "Called with the error when `onConfirm` throws or rejects. The dialog stays\nopen so the user can retry or cancel. Without it the error goes to\n`console.error`. It must not throw: `onConfirm` runs inside a click handler,\nso an error thrown here is an unhandled rejection (the dialog still stays\nopen and the failure state is still set).",
             "defaultValue": null,
             "parent": {
               "name": "ConfirmDialogProps",
@@ -341,7 +341,7 @@
         },
         "onError": {
           "name": "onError",
-          "description": "Called with the error when `onConfirm` throws or rejects. The dialog stays\nopen so the user can retry or cancel. Without it the error goes to\n`console.error`.",
+          "description": "Called with the error when `onConfirm` throws or rejects. The dialog stays\nopen so the user can retry or cancel. Without it the error goes to\n`console.error`. It must not throw: `onConfirm` runs inside a click handler,\nso an error thrown here is an unhandled rejection (the dialog still stays\nopen and the failure state is still set).",
           "type": {
             "required": false,
             "name": "function",

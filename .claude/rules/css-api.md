@@ -484,6 +484,18 @@ the compiled output:
 | `components` | Every `.st-{block}` rule. Source of truth — all visual rules live here. |
 | `utilities` | Empty by default. Reserved for consumers who layer their own Tailwind on top; their utilities then win because their layer comes last. |
 
+### The per-component route gets the same layers from `reset.css`
+
+`dist/reset.css` (`@yasmro/schatten/reset.css`, entry
+[`src/styles/reset-entry.css`](../../src/styles/reset-entry.css), #710) is the
+`base` + `reset` slice of the entry above: the same `@layer` declaration, then
+`preflight.css` and `reset.css`. A consumer of `css/<slug>` imports it once
+before the component files, because component rules rely on the preflight
+(`.st-input` leaves the native input border to `border: 0 solid`) and on
+`body`'s surface and ink. The declaration is repeated there, so
+`pnpm check:layer-order` pins `reset-entry.css` as well as `entry.css`.
+`schatten.css` includes it already; a page does not import both.
+
 ### Why the declaration is explicit, not implicit
 
 CSS `@layer` precedence follows the **declaration order of the

@@ -14,6 +14,7 @@ import { discoverLv1WithCss, discoverLv2 } from './lv1-slugs.mjs'
 // Static set — these are not lv1-derived and are pinned by name.
 const REQUIRED_STATIC = [
   'dist/schatten.css',
+  'dist/reset.css',
   'dist/core/tokens/primitives.css',
   'dist/core/tokens/semantic.css',
   'dist/core/tokens/typography.css',

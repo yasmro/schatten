@@ -887,7 +887,8 @@ each today; max measured 1026 B for `css/select`, with a `size-limit`
 budget of 1.5 KB enforced in CI).
 
 ```html
-<!-- vanilla HTML — design tokens + just the Button rules -->
+<!-- vanilla HTML — reset + design tokens + just the Button rules -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yasmro/schatten/dist/reset.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yasmro/schatten/dist/core/tokens/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yasmro/schatten/dist/themes/default/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yasmro/schatten/dist/css/button.css">
@@ -897,6 +898,7 @@ budget of 1.5 KB enforced in CI).
 
 ```ts
 // bundler-based — same shape, declared via subpath imports
+import '@yasmro/schatten/reset.css'
 import '@yasmro/schatten/core/tokens'
 import '@yasmro/schatten/themes/default'
 import '@yasmro/schatten/css/button'
@@ -911,6 +913,14 @@ Available components (one subpath per lv1, plus each lv2 that ships CSS of its o
 `separator` · `sidebar` · `skeleton` · `spinner` · `switch` ·
 `table` · `tabs` · `text` · `textarea` · `toast` · `tooltip`.
 <!-- generated:lv1-components:end -->
+
+Import `@yasmro/schatten/reset.css` once, before the component files. The
+per-component files carry no reset, so without it the browser's own styles
+show through: `Input` keeps the native border, and `body` has no surface or
+text color, which turns dark-mode text black on a dark background. The file is
+the preflight plus Schatten's `body` defaults (about 1.2 KB brotli, one
+declaration of the `@layer` order). `@yasmro/schatten/schatten.css` already
+includes it, so do not import both.
 
 Tokens must be imported separately — the per-component files reference
 `var(--color-*)` but do not redeclare the variables themselves. The

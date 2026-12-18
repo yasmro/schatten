@@ -13,6 +13,7 @@
       "import": "./dist/components/index.js"
     },
     "./schatten.css": "./dist/schatten.css",
+    "./reset.css": "./dist/reset.css",
     "./schatten.manifest.json": "./dist/schatten.manifest.json",
     "./DESIGN.md": "./DESIGN.md",
     "./css/*": "./dist/css/*.css",

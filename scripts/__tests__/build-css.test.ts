@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { buildSchattenCss, DIST_BANNER, TW4_BASELINE_TARGETS } from '../build-css.mjs'
+import {
+  buildResetCss,
+  buildSchattenCss,
+  DIST_BANNER,
+  TW4_BASELINE_TARGETS,
+} from '../build-css.mjs'
 
 // Smoke tests for the lightningcss dist build (#317). These pin the
 // properties of the compiled output that a lightningcss version bump (or a
@@ -109,5 +114,31 @@ describe('buildSchattenCss', () => {
       chrome: 111 << 16,
       firefox: 128 << 16,
     })
+  })
+})
+
+describe('buildResetCss', () => {
+  const css = buildResetCss()
+
+  it('carries the preflight and the reset, in the layer order of schatten.css', () => {
+    const base = css.indexOf('@layer base{')
+    const reset = css.indexOf('@layer reset{')
+    expect(base).toBeGreaterThan(-1)
+    expect(reset).toBeGreaterThan(base)
+    // The declaration pins `components` after `reset`, so a `.st-*` rule from
+    // `css/<slug>` wins over the preflight whichever file is imported first.
+    expect(css).toMatch(/@layer tokens,components,utilities;/)
+    expect(css).toContain('border:0 solid')
+    expect(css).toMatch(/body\{[^}]*background-color:var\(--color-background\)/)
+  })
+
+  it('ships no component rules, tokens or theme', () => {
+    expect(css).not.toContain('.st-')
+    expect(css).not.toContain('--color-background:')
+    expect(css).not.toContain('@theme')
+  })
+
+  it('opens with the MIT attribution banner for the vendored preflight', () => {
+    expect(css.startsWith(DIST_BANNER)).toBe(true)
   })
 })

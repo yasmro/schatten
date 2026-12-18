@@ -1,0 +1,25 @@
+/*
+ * Schatten — reset-only CSS entry
+ *
+ * Build entry for `dist/reset.css` (`@yasmro/schatten/reset.css`), the reset
+ * a per-component consumer imports once next to `core/tokens`,
+ * `themes/default` and the `css/<component>` files (#710). It is the
+ * `base` + `reset` slice of `entry.css`, in the same order, so a component
+ * renders there as it does under `schatten.css`.
+ *
+ * The component files carry no preflight: `.st-input` relies on the
+ * preflight's `border: 0 solid` to drop the browser's own input border,
+ * and `body`'s foreground / background come from `reset.css`. Without both,
+ * the same markup looks different from the `schatten.css` path.
+ *
+ * The layer declaration is repeated on purpose. It must match `entry.css`
+ * (`pnpm check:layer-order` pins both against css-api.md), so that `base` and
+ * `reset` get the lowest priority and `.st-*` rules in `@layer components`
+ * win whichever file the consumer imports first.
+ *
+ * Needs `core/tokens` for `--font-sans`, `--color-*` and `--leading-normal`.
+ */
+@layer theme, base, reset, tokens, components, utilities;
+
+@import "./preflight.css";
+@import "./reset.css";

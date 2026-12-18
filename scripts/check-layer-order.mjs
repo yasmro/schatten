@@ -33,6 +33,8 @@ import { existsSync, readFileSync } from 'node:fs'
 
 const RULE_DOC = '.claude/rules/css-api.md'
 const ENTRY_CSS = 'src/styles/entry.css'
+// Also declares the order: `dist/reset.css` for the per-component route (#710).
+const RESET_ENTRY_CSS = 'src/styles/reset-entry.css'
 
 /**
  * Extract the FIRST `@layer …;` declaration (no body block — pure
@@ -93,6 +95,17 @@ if (!ruleDocLayer) {
 }
 if (!entryLayer) {
   console.error(`check-layer-order: no \`@layer …;\` declaration found in ${ENTRY_CSS}.`)
+  process.exit(1)
+}
+
+const resetEntryLayer = extractLayerDeclaration(readOrThrow(RESET_ENTRY_CSS))
+if (resetEntryLayer !== entryLayer) {
+  console.error('check-layer-order: layer order drift between entry.css and reset-entry.css')
+  console.error('')
+  console.error(`  ${ENTRY_CSS}:`)
+  console.error(`    @layer ${entryLayer};`)
+  console.error(`  ${RESET_ENTRY_CSS}:`)
+  console.error(`    ${resetEntryLayer ? `@layer ${resetEntryLayer};` : '(no declaration)'}`)
   process.exit(1)
 }
 

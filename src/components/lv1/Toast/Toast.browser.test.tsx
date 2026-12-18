@@ -135,7 +135,9 @@ describe('Toast auto-dismiss pause', () => {
     await userEvent.click(document.body)
     // Touch order: pointerdown, pointerup, then (later) the compat mousedown focuses.
     const fire = (type: string) =>
-      li.dispatchEvent(
+      // On the body: Sonner's own swipe handler on the toast would call
+      // setPointerCapture, which throws for a synthetic pointer id.
+      document.body.dispatchEvent(
         new PointerEvent(type, { bubbles: true, composed: true, pointerType: 'touch' }),
       )
     fire('pointerdown')

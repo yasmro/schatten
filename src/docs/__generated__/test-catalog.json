@@ -2250,6 +2250,199 @@
       }
     }
   },
+  "ConfirmDialog": {
+    "level": "lv2",
+    "unit": [
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "",
+        "title": "exposes the dialog frame by role + accessible name (from title)"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "",
+        "title": "renders the description as the accessible description"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "",
+        "title": "does not render when isOpen is false"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "labels",
+        "title": "uses OK and Cancel by default"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "labels",
+        "title": "uses confirmLabel and cancelLabel when given"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "variant",
+        "title": "renders the confirm button as primary by default"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "variant",
+        "title": "renders the confirm button as destructive for variant=\\\"destructive\\\""
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "cancel",
+        "title": "closes without running onConfirm"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with a synchronous onConfirm",
+        "title": "runs onConfirm once and closes"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm",
+        "title": "shows a spinner and blocks every other way out while pending"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm",
+        "title": "closes only after the promise resolves"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm",
+        "title": "stays open, calls onError and lets the user retry when it rejects"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm",
+        "title": "logs to console.error when it throws and no onError is given"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "starts on Cancel, not on the confirm button"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "starts on Cancel for a destructive dialog too"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "does not confirm when Enter is pressed right after opening"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "keeps Tab inside the dialog and wraps from the last control to the first"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "returns focus to the opener after Cancel"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "returns focus to the opener after Escape"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "returns focus to the opener after a confirmed async action"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.vrt.spec.ts",
+        "story": "primary",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.vrt.spec.ts",
+        "story": "destructive",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / focus starts on Cancel and Enter does not confirm"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / Tab stays inside the dialog"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / confirm closes and returns focus to the opener"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / a pending confirm blocks Escape and closes when it resolves"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / a failed confirm keeps the dialog open and reports the error"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "dialog",
+        "roleTest": true,
+        "exceptions": [
+          "color-contrast"
+        ],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          },
+          {
+            "story": "async",
+            "skip": "documented"
+          },
+          {
+            "story": "async-error",
+            "skip": "documented"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": true,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": false,
+        "present": false,
+        "status": "na"
+      }
+    }
+  },
   "DateCalendar": {
     "level": "lv1",
     "unit": [
@@ -4659,6 +4852,36 @@
         "file": "src/components/lv1/Dialog/Dialog.test.tsx",
         "group": "",
         "title": "returns focus to the opener after Cancel"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "returns focus to the opener after the close ✕ is pressed"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "keeps Tab inside the dialog and never reaches the opener behind it"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "initialFocus",
+        "title": "focuses the cancel button on open when initialFocus is \\\"cancel\\\""
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "initialFocus",
+        "title": "moves Tab from the cancel button on to the close ✕ and then wraps to the action"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "initialFocus",
+        "title": "does not run the action when Enter is pressed on open with initialFocus \\\"cancel\\\""
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "initialFocus",
+        "title": "falls back to the action button when there is no cancelButton"
       }
     ],
     "screenshots": [

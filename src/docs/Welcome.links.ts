@@ -180,19 +180,20 @@ export const WELCOME_COMPONENT_SLUGS = [
 ] as const
 
 /**
- * lv1 components deliberately NOT given a `ComponentCard` on Welcome (#160):
+ * Components (lv1 and lv2) deliberately NOT given a `ComponentCard` on Welcome (#160):
  * their primary UI is portal-rendered and pointer-driven (dialog, menu,
  * popover), so a static live-preview card cannot show the real thing — an
  * open overlay would escape the card's preview box or require interaction
  * the card's click-trap blocks. DateCalendar has no portal, but a month grid
  * is wider than the card's preview box. They stay reachable through the sidebar's
- * `Components/lv1/*` catalog.
+ * `Components/lv1/*` / `Components/lv2/*` catalog.
  *
- * `Welcome.drift.test.ts` asserts every lv1 story module is either carded in
+ * `Welcome.drift.test.ts` asserts every lv1 / lv2 story module is either carded in
  * `WELCOME_COMPONENT_SLUGS` or listed here — a new component cannot ship without
  * deciding its Welcome presence.
  */
 export const WELCOME_CARD_EXEMPT = [
+  'components-lv2-confirmdialog',
   'components-lv1-dialog',
   'components-lv1-dropdownmenu',
   'components-lv1-datecalendar',

@@ -93,6 +93,7 @@ rendering one without React is outside the contract; compose the lv1 classes ins
 
 | Component (lv2) | React | HTML + CSS only |
 | --- | :-: | :-: |
+| `ConfirmDialog` | ✅ | ❌ |
 | `DatePicker` | ✅ | ❌ |
 | `EmptyState` | ✅ | ❌ |
 <!-- generated:lv1-support-matrix:end -->

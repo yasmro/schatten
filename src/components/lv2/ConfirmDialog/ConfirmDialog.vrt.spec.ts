@@ -1,0 +1,60 @@
+import AxeBuilder from '@axe-core/playwright'
+import { expect, test } from '@playwright/test'
+
+const STORY_ID_PREFIX = 'components-lv2-confirmdialog'
+
+// The dialog is portal content, so each story is opened with a click and the
+// whole page is shot.
+const stories = [
+  'primary',
+  'destructive',
+  // 'playground' — interactive only; not a distinct visual state (covered by 'destructive')
+  // 'async' — button-triggered, async timing; behaviour is covered by ConfirmDialog.interaction.vrt.spec.ts
+  // 'async-error' — button-triggered, async timing; behaviour is covered by ConfirmDialog.interaction.vrt.spec.ts
+] as const
+
+const themes = ['light', 'dark'] as const
+
+// The confirm button is a neutral *solid* fill with light foreground — the same
+// white-on-solid AA exception as Dialog (#344 / #346) — and axe composites the
+// trigger behind the overlay into a non-readable pair. Both are Dialog's
+// documented `color-contrast` exceptions, scoped to this spec.
+function storyUrl(storyId: string, theme: string) {
+  return `/iframe.html?id=${STORY_ID_PREFIX}--${storyId}&globals=theme:${theme}&viewMode=story`
+}
+
+async function openDialog(page: import('@playwright/test').Page, story: string, theme: string) {
+  await page.goto(storyUrl(story, theme))
+  await page.waitForLoadState('networkidle')
+  const root = page.locator('#storybook-root')
+  await root.waitFor({ state: 'visible', timeout: 10_000 })
+  await root.locator('button').first().click()
+  await page.waitForSelector('[role="dialog"]', { timeout: 10_000 })
+}
+
+for (const story of stories) {
+  for (const theme of themes) {
+    test(`ConfirmDialog / ${story} / ${theme}`, async ({ page }) => {
+      await openDialog(page, story, theme)
+      await page.addStyleTag({
+        content: `
+          *, *::before, *::after {
+            animation-play-state: paused !important;
+            animation-delay: -0.0001s !important;
+            transition: none !important;
+          }
+        `,
+      })
+      await expect(page).toHaveScreenshot(`${story}-${theme}.png`, { fullPage: true })
+    })
+
+    test(`ConfirmDialog / ${story} / ${theme} / a11y`, async ({ page }) => {
+      await openDialog(page, story, theme)
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .disableRules(['color-contrast'])
+        .analyze()
+      expect(results.violations).toEqual([])
+    })
+  }
+}

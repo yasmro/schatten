@@ -86,6 +86,33 @@ describe('Toast auto-dismiss pause', () => {
     await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
   })
 
+  // Assistive technology moves focus with no key press. Chromium then does not
+  // match `:focus-visible` after a pointer interaction, which is what a screen
+  // reader user who also used the mouse looks like (#779).
+  it('keeps the toast past its duration while focus arrives without a key or a pointer', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(<Toaster />)
+    toast({ title: 'sr-focus', duration: DURATION * 2 })
+    const el = await toastByTitle('sr-focus')
+    await userEvent.click(document.body)
+    const li = el.closest('[data-sonner-toast]') as HTMLElement
+    li.focus()
+    expect(li.matches(':focus')).toBe(true)
+    expect(li.matches(':focus-visible')).toBe(false)
+    await wait(DURATION * 4)
+    expect(dismissSpy).not.toHaveBeenCalled()
+  })
+
+  it('still dismisses the toast after a mouse click once the pointer leaves, so pointer focus is not mistaken for assistive focus', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(<Toaster />)
+    toast({ title: 'mouse-then-sr', duration: DURATION })
+    const el = await toastByTitle('mouse-then-sr')
+    await userEvent.click(within(el).getByText('mouse-then-sr'))
+    await userEvent.unhover(el)
+    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
+  })
+
   it('keeps the toast past its duration while the pointer hovers it', async () => {
     const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
     render(<Toaster />)

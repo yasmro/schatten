@@ -337,6 +337,45 @@ describe('auto-dismiss', () => {
       })
     })
 
+    describe('with an Infinity duration', () => {
+      const tickCalls = (spy: { mock: { calls: unknown[][] } }) =>
+        spy.mock.calls.filter(([, ms]) => ms === 100).length
+
+      afterEach(() => {
+        vi.useRealTimers()
+      })
+
+      it('runs no interval for a toast that never auto-dismisses', async () => {
+        const spy = vi.spyOn(globalThis, 'setInterval')
+        render(<Toaster />)
+        toast({ title: 'inf-none', duration: Number.POSITIVE_INFINITY })
+        await screen.findByText('inf-none')
+        await wait(300)
+        expect(tickCalls(spy)).toBe(0)
+      })
+
+      it('starts counting when <Toaster duration> changes from Infinity to a finite value', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = render(<Toaster duration={Number.POSITIVE_INFINITY} />)
+        toast({ title: 'inf-finite' })
+        await screen.findByText('inf-finite')
+        await wait(300)
+        expect(dismissSpy).not.toHaveBeenCalled()
+        rerender(<Toaster duration={DURATION} />)
+        await waitUntilGone('inf-finite')
+      })
+
+      it('stops counting when <Toaster duration> changes from finite to Infinity', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = render(<Toaster duration={DURATION * 3} />)
+        toast({ title: 'finite-inf' })
+        await screen.findByText('finite-inf')
+        rerender(<Toaster duration={Number.POSITIVE_INFINITY} />)
+        await wait(DURATION * 5)
+        expect(dismissSpy).not.toHaveBeenCalled()
+      })
+    })
+
     it('does not time out a loading toast', async () => {
       const dismissSpy = spyOnDismiss()
       render(<Toaster duration={DURATION} />)

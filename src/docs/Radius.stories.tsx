@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Lead, Note, PageTitle, SectionTitle } from './docs-ui'
+import { Lead, Note, PageTitle, SectionTitle, SiteLink } from './docs-ui'
 
 const meta: Meta = {
   title: 'Tokens/Radius',
@@ -93,16 +93,14 @@ export const RadiusScale: Story = {
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Radius</PageTitle>
       <Lead>
-        Schatten expresses corner rounding with a discrete radius scale, defined in{' '}
-        <code>src/core/tokens/spacing.css</code> and registered in the public-token registrar (
-        <code>src/styles/public-tokens.css</code>). Reach for a <em>semantic</em> token (see{' '}
-        <strong>Semantic tokens</strong>) in components, not the raw step.
+        The radius scale, defined in <code>src/core/tokens/spacing.css</code>.
       </Lead>
+      <SiteLink path="foundations/radius/">Radius</SiteLink>
 
       <SectionTitle>Primitive scale</SectionTitle>
       <Note>
-        The raw <code>--radius-*</code> steps. <code>--radius-full</code> is a sentinel (9999px)
-        that rounds any element into a pill / circle; the others are fixed lengths.
+        Components use the semantic names, not these steps. <code>--radius-full</code> (9999px)
+        rounds any element into a pill or a circle.
       </Note>
 
       <div className="flex flex-wrap gap-8 p-8 bg-background">
@@ -134,10 +132,7 @@ export const RadiusSemantic: Story = {
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Semantic tokens</PageTitle>
       <Lead>
-        Components reference these intent-named tokens, not the raw scale. Each is a
-        value-preserving alias over a primitive step — the table reads as{' '}
-        <strong>purpose → which primitive → which component uses it</strong>. Tokens marked{' '}
-        <em>defined only</em> exist for forward use but are not wired to any surface yet.
+        Each name is an alias over a step of the scale, listed with the components that use it.
       </Lead>
 
       <div className="border border-border rounded-xl px-5">
@@ -181,10 +176,7 @@ export const RadiusUsage: Story = {
   render: () => (
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Usage guide</PageTitle>
-      <Lead>
-        Pick a radius by what the surface <em>is</em>, not by an absolute corner size. The semantic
-        token for each surface type already encodes the right step.
-      </Lead>
+      <Lead>Which token each kind of surface takes.</Lead>
 
       <SectionTitle>By surface type</SectionTitle>
       <div className="border border-border rounded-xl px-5 mb-8">
@@ -210,9 +202,7 @@ export const RadiusUsage: Story = {
         <code>--radius-control</code> and <code>--radius-surface</code> are{' '}
         <strong>defined but not yet applied</strong>: today's components render square corners.
         Rounding them is a visual change deferred to a designer spike (#145), so the tokens wait for
-        that consumer rather than being applied piecemeal. This mirrors <code>--shadow-card</code>{' '}
-        in <strong>Tokens/Elevation</strong> — a single-value semantic token may sit define-only
-        until its natural consumer lands.
+        that consumer rather than being applied piecemeal.
       </Note>
     </div>
   ),

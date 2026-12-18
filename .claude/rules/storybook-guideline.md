@@ -149,6 +149,23 @@ The rule for these pages:
 - Show code samples with an inline `<pre><code>{`…`}</code></pre>` block, not a
   `description.story` markdown fence.
 
+### Usage prose lives on the site
+
+[schatten-site](https://yasmro.github.io/schatten-site/) explains to consumers how to
+use the tokens and how to combine the components (`foundations/*`, `guides/*`). Do not
+write the same explanation here; two copies drift apart (schatten-site#43).
+
+- **On the Storybook page**: live samples, the captions needed to read them, the value
+  tables, and what only a contributor needs (contracts in `.claude/rules/`, CI gates,
+  contrast exceptions).
+- **On the site**: when to use what, how-to code, and advice to the consumer.
+- **Link with `SiteLink`** from [`docs-ui.tsx`](../../src/docs/docs-ui.tsx), once, on the
+  first story of the page. A page with no counterpart on the site (`Form States`,
+  `Theming/*`, `CSS API/*`) has no link.
+- **Do not present Tailwind utilities as the way to use Schatten.** Tailwind is only in
+  Storybook; the package ships no utilities. Where layout or spacing is the subject,
+  name the `--spacing-*` token.
+
 If a page genuinely needs the autodocs Docs surface, add `tags: ['autodocs']`
 deliberately and drop `layout: 'fullscreen'` — but for narrative recipe pages
 the inline-prose Canvas pattern is preferred (the args table autodocs injects
@@ -286,7 +303,7 @@ README and CLAUDE.md only point here, they do not restate it.
 | `Tokens` | Design-token vocabulary (the *values*) | `Color`, `Typography`, `Spacing`, `Elevation`, `Motion`, `Iconography` |
 | `Theming` | The Mode × Special theme machinery | `Overview`, `Theme Audit`, `Customization` |
 | `CSS API` | The framework-agnostic `.st-*` class contract | `Overview`, `Class Reference` |
-| `Patterns` | Recipes spanning multiple lv1s + cross-cutting principles | `Form States`, `Accessibility`, `Form Composition`, `asChild`, `Layout`, `Testing`, `Data Table` |
+| `Patterns` | Samples spanning multiple lv1s + cross-cutting contracts; the usage guides are [on the site](#usage-prose-lives-on-the-site) | `Form States`, `Accessibility`, `Form Composition`, `asChild`, `Layout`, `Testing`, `Data Table` |
 | `Components` | The `lv1/<Name>` and `lv2/<Name>` catalogs | `lv1/Button`, `lv1/Input`, `lv2/EmptyState`, … |
 
 ### Where does a new page go?

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useEffect, useState } from 'react'
-import { Lead, Note, PageTitle, SectionTitle } from './docs-ui'
+import { Lead, Note, PageTitle, SectionTitle, SiteLink } from './docs-ui'
 
 const meta: Meta = {
   title: 'Tokens/Motion',
@@ -64,31 +64,32 @@ const SEMANTIC_MOTION = [
     name: 'popover-enter',
     alias: 'st-duration-base',
     status: 'applied',
-    usedBy: 'Popover, Select, Tooltip, DropdownMenu — every non-modal surface',
+    usedBy: 'Popover, Select, Combobox, Tooltip, DropdownMenu, Accordion — every non-modal surface',
   },
   {
     name: 'popover-exit',
     alias: 'st-duration-fast',
     status: 'applied',
-    usedBy: 'Popover, Select, Tooltip, DropdownMenu',
+    usedBy: 'Popover, Select, Combobox, Tooltip, DropdownMenu, Accordion',
   },
   {
     name: 'ease-enter',
     alias: 'st-ease-smooth-out',
     status: 'applied',
-    usedBy: 'Dialog, Popover, Select enter',
+    usedBy: 'Dialog, Popover, Select, Combobox, Accordion enter',
   },
   {
     name: 'ease-exit',
     alias: 'st-ease-in',
     status: 'applied',
-    usedBy: 'Dialog, Popover, Select exit',
+    usedBy: 'Dialog, Popover, Select, Combobox, Accordion exit',
   },
   {
     name: 'feedback',
     alias: 'st-duration-slow',
     status: 'applied',
-    usedBy: 'Hover / color / state changes, Switch thumb, Tabs indicator, Button loading',
+    usedBy:
+      'Hover / color / state changes in most components, the Switch thumb, the Tabs indicator',
   },
   { name: 'quick', alias: 'st-duration-fast', status: 'applied', usedBy: 'Table row hover' },
   { name: 'base', alias: 'st-duration-base', status: 'defined-only', usedBy: '—' },
@@ -175,19 +176,16 @@ export const DurationScale: Story = {
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Motion</PageTitle>
       <Lead>
-        Schatten centralizes enter/exit timing in a three-step duration scale, defined in{' '}
-        <code>src/core/tokens/animation.css</code> and registered as part of the public token
-        surface via the public-token registrar (<code>src/styles/public-tokens.css</code>).
-        Components reference the scale — or its semantic <code>--motion-*</code> aliases (see{' '}
-        <strong>Semantic Tokens</strong>) — never a hardcoded millisecond value.
+        The duration scale and the easing curves, defined in{' '}
+        <code>src/core/tokens/animation.css</code>. Component CSS references the semantic{' '}
+        <code>--motion-*</code> names only, and never repeats a literal time outside a{' '}
+        <code>var()</code> fallback; the rules are in <code>.claude/rules/css-api.md §Motion</code>.
       </Lead>
+      <SiteLink path="foundations/motion/">Motion</SiteLink>
 
       <SectionTitle>Duration scale</SectionTitle>
       <Note>
-        The raw <code>--st-duration-*</code> steps. <code>fast</code> / <code>base</code> /{' '}
-        <code>slow</code> are perceptually distinct; reach for a semantic <code>--motion-*</code>{' '}
-        alias in usage. Press <strong>Run transition</strong> to feel the difference — the faster
-        knob settles before the slower one.
+        Press <strong>Run transition</strong> to compare the steps: the faster knob settles first.
       </Note>
 
       <DurationDemo />
@@ -214,9 +212,8 @@ export const DurationScale: Story = {
 
       <SectionTitle>Easing</SectionTitle>
       <Note>
-        Enter/exit motion pairs a duration with one of two curves. They take the <code>--st-</code>{' '}
-        prefix because Tailwind v4 already owns the bare <code>--ease-out</code> /{' '}
-        <code>--ease-in</code> names with different curves.
+        The <code>--st-</code> prefix keeps these apart from Tailwind v4, which owns{' '}
+        <code>--ease-out</code> / <code>--ease-in</code> with different curves.
       </Note>
       <div className="mt-6 border border-border rounded-xl px-5">
         {EASING_SCALE.map((e) => (
@@ -242,11 +239,7 @@ export const SemanticTokens: Story = {
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Semantic tokens</PageTitle>
       <Lead>
-        Components reference these intent-named tokens, never the raw scales. Each is an alias over
-        a <code>--st-duration-*</code> or <code>--st-ease-*</code> step — the table reads as{' '}
-        <strong>purpose → which step → which component uses it</strong>. Enter/exit timing comes in
-        two tiers, chosen by whether the surface is modal: <code>overlay</code> for modal surfaces,{' '}
-        <code>popover</code> for every other surface that opens and closes.
+        Each name is an alias over a step of the scale, listed with the components that use it.
       </Lead>
 
       <div className="border border-border rounded-xl px-5">
@@ -271,106 +264,9 @@ export const SemanticTokens: Story = {
       <Note>
         <code>--motion-base</code> and <code>--motion-expressive</code> are{' '}
         <strong>defined but not applied</strong>: they predate the enter/exit tiers, and their old
-        consumers moved to the tier tokens. They keep their names (renaming a public variable is a
-        major change) and wait for a natural consumer. This mirrors <code>--radius-control</code> in{' '}
-        <strong>Tokens/Radius</strong> and <code>--shadow-card</code> in{' '}
-        <strong>Tokens/Elevation</strong> — a single-value semantic token may sit define-only (see
-        css-api.md).
-      </Note>
-    </div>
-  ),
-}
-
-const GuideRow = ({ surface, token, note }: { surface: string; token: string; note: string }) => (
-  <div className="flex items-start gap-4 py-3 border-b border-border last:border-b-0">
-    <p className="w-28 shrink-0 text-sm font-medium text-foreground">{surface}</p>
-    <code className="w-44 shrink-0 text-xs text-foreground-muted">{token}</code>
-    <p className="flex-1 text-sm text-foreground-muted">{note}</p>
-  </div>
-)
-
-export const UsageGuide: Story = {
-  name: 'Usage Guide',
-  render: () => (
-    <div className="max-w-3xl mx-auto px-8 py-12">
-      <PageTitle>Usage guide</PageTitle>
-      <Lead>
-        Pick a duration by what the motion is <em>for</em>, not by an absolute millisecond count.
-        The named step already encodes the right pace.
-      </Lead>
-
-      <SectionTitle>By intent</SectionTitle>
-      <div className="border border-border rounded-xl px-5 mb-8">
-        <GuideRow
-          surface="Modal enter / exit"
-          token="--motion-overlay-*"
-          note="Dialog (and a future Sheet): surfaces that stop input. 200ms in, 150ms out."
-        />
-        <GuideRow
-          surface="Other surfaces"
-          token="--motion-popover-*"
-          note="Popover, Select, Tooltip, DropdownMenu — every non-modal surface that opens and closes. 150ms in, 100ms out."
-        />
-        <GuideRow
-          surface="Enter / exit curve"
-          token="--motion-ease-enter / -exit"
-          note="Pair with either tier. Enter reaches a readable state early; exit leaves without lingering."
-        />
-        <GuideRow
-          surface="Feedback"
-          token="--motion-feedback"
-          note="Hover, color and state changes, the Switch thumb, the Tabs indicator. 200ms."
-        />
-        <GuideRow
-          surface="Looping"
-          token="--st-spinner-*"
-          note="Continuous loops (spinner ripple) use component-scoped timing, distinct from the enter/exit tiers."
-        />
-      </div>
-
-      <SectionTitle>Design principles</SectionTitle>
-      <Note>
-        <strong>Pick by intent, not by number.</strong> Choose the tier the surface belongs to —
-        modal or not — and let the token carry the milliseconds. Component CSS references only{' '}
-        <code>--motion-*</code>, never <code>--st-duration-*</code> / <code>--st-ease-*</code>, and
-        never a literal time (<code>motion-token-usage.test.ts</code> checks all three).
-      </Note>
-      <Note>
-        <strong>Open surfaces fade; they do not slide, zoom or blur.</strong> Dialog, Popover and
-        Select use opacity only. A zoom of 0.97 was too small to see, and blur read as a lens /
-        depth effect rather than ink on paper (#630). Tooltip keeps its short slide.
-      </Note>
-      <Note>
-        <strong>Exit is shorter than enter.</strong> Closing should never hold the user up.
-      </Note>
-      <Note>
-        <strong>Respect prefers-reduced-motion.</strong> Every component with an enter/exit
-        animation turns it off under <code>@media (prefers-reduced-motion: reduce)</code>; the
-        Switch thumb jumps instead of sliding. New motion must do the same — and the reduce rule
-        must be as specific as the rule it cancels: <code>.st-popover__content[data-state]</code>,
-        not <code>.st-popover__content</code>, which loses to the <code>[data-state]</code> open
-        rule.
-      </Note>
-      <Note>
-        <strong>Always repeat the value as a fallback.</strong> Write{' '}
-        <code>var(--motion-feedback, 200ms)</code>, not <code>var(--motion-feedback)</code>: the
-        per-component CSS subpaths ship no tokens.
-      </Note>
-      <Note>
-        <strong>Loop animations live in component CSS.</strong> Continuous loops (spinner) are
-        authored as <code>@keyframes</code> in the component's own <code>.css</code>, not as a
-        motion token — see component-architecture §7.
-      </Note>
-
-      <SectionTitle>Removed: --transition-*</SectionTitle>
-      <Note>
-        The older <code>--transition-fast</code> / <code>-normal</code> / <code>-slow</code> and{' '}
-        <code>tokens.transition.*</code> / <code>TransitionToken</code> were deprecated in v0.10.0
-        and <strong>removed</strong> in v0.11.0. Use <code>--motion-*</code> (or{' '}
-        <code>tokens.motion.*</code>) instead. Note the old values bundled an easing (e.g.{' '}
-        <code>150ms ease</code>) while the motion tokens are duration-only — specify your own
-        easing: <code>fast</code> → <code>--motion-base</code>, <code>normal</code> →{' '}
-        <code>--motion-expressive</code>, <code>slow</code> (300ms) has no direct step.
+        consumers moved to the tier tokens. They keep their names, because renaming a public
+        variable is a major change. <code>--radius-control</code> in <strong>Tokens/Radius</strong>{' '}
+        is define-only too (see css-api.md).
       </Note>
     </div>
   ),

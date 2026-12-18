@@ -31,6 +31,36 @@ export const Note = ({ children }: { children: ReactNode }) => (
   <p className="text-sm text-foreground-muted mb-3">{children}</p>
 )
 
+const SITE_URL = 'https://yasmro.github.io/schatten-site/'
+
+/**
+ * Link from a docs page to the page of the public site that explains how to use
+ * the same thing. The site owns the usage prose, so a Storybook page keeps its
+ * live samples and links out instead of restating it. See storybook-guideline.md
+ * "Usage prose lives on the site".
+ */
+export const SiteLink = ({
+  path,
+  children,
+}: {
+  /** Site path without a leading slash, with a trailing one, e.g. `guides/layout/`. */
+  path: `${'foundations' | 'guides'}/${string}/`
+  /** Title of the site page. */
+  children: string
+}) => (
+  <p className="text-sm text-foreground-muted mb-8">
+    How to use it:{' '}
+    <a
+      href={`${SITE_URL}${path}`}
+      target="_blank"
+      rel="noreferrer"
+      className="text-info-emphasis underline"
+    >
+      {children} on the Schatten site
+    </a>
+  </p>
+)
+
 const codeBlockClasses =
   'my-3 overflow-x-auto whitespace-pre rounded-lg border border-border bg-surface p-4 font-mono text-sm text-foreground'
 

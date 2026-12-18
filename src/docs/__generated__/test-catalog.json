@@ -7728,6 +7728,31 @@
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "adds the meaning after the number in the link name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "puts the meaning in a .st-sidebar__count-label inside the trailing slot"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "is ignored when the count is 0"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "is ignored when blank"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "cannot be combined with hasDot"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "hasDot",
         "title": "shows an image named by dotLabel"
       },

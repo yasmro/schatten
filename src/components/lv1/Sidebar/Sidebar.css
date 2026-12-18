@@ -13,6 +13,8 @@
  * - `.st-sidebar__trailing`    — right-hand slot, the last child of a link, after a space
  *                                (the space keeps the accessible name "Inbox 12" without CSS)
  *                                (a count, a dot, or both)
+ * - `.st-sidebar__count-label` — what a count means ("unread"); visually hidden, read after
+ *                                the number inside `.st-sidebar__trailing`
  * - `.st-sidebar__dot`         — a dot; needs `role="img"` + `aria-label`
  *
  * State: the current page is `[aria-current="page"]` on the link. There is no
@@ -89,6 +91,21 @@
     font-weight: 400;
     font-variant-numeric: tabular-nums;
     overflow-wrap: normal;
+  }
+
+  /* Visually hidden, still read: the meaning of the count next to it. The same
+   * technique as `.st-spinner__label`. */
+  .st-sidebar__count-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
   }
 
   /* Drawn with a border, so it survives forced colours like the current-page

@@ -178,6 +178,13 @@ type SidebarLinkIndicatorProps =
        */
       notificationCount?: number
       /**
+       * What the count means, e.g. `"unread"`. It is read after the number, as
+       * part of the link's name ("Inbox 12 unread"), and is not shown. Used only
+       * with a `notificationCount` other than `0`; a blank value counts as not
+       * given.
+       */
+      countLabel?: string
+      /**
        * Show a dot on the right of the link. Requires `dotLabel`, and cannot be
        * combined with `notificationCount`.
        * @default false
@@ -192,13 +199,14 @@ type SidebarLinkIndicatorProps =
     }
   | {
       notificationCount?: never
+      countLabel?: never
       hasDot: boolean
       dotLabel: string
     }
 
 /**
  * Props for {@link SidebarLink} — native `<a>` attributes (without `children`)
- * plus `label`, `icon`, and at most one indicator: `notificationCount`, or
+ * plus `label`, `icon`, and at most one indicator: `notificationCount` (with an optional `countLabel`), or
  * `hasDot` with `dotLabel`. Pass `aria-current="page"` on the link to the
  * current page.
  */
@@ -210,6 +218,7 @@ export type SidebarLinkProps = SidebarLinkBaseProps & SidebarLinkIndicatorProps
  *
  * ```tsx
  * <SidebarLink href="/inbox" icon={Inbox} label="Inbox" notificationCount={12} />
+ * <SidebarLink href="/inbox" label="Inbox" notificationCount={12} countLabel="unread" />
  * <SidebarLink href="/news" icon={Bell} label="News" hasDot dotLabel="New articles" />
  * ```
  *
@@ -224,6 +233,12 @@ export type SidebarLinkProps = SidebarLinkBaseProps & SidebarLinkIndicatorProps
  *   Inbox{' '}
  *   <span className="st-sidebar__trailing">12</span>
  * </NextLink>
+ * <NextLink href="/inbox" className={sidebarLinkVariants()}>
+ *   Inbox{' '}
+ *   <span className="st-sidebar__trailing">
+ *     12 <span className="st-sidebar__count-label">unread</span>
+ *   </span>
+ * </NextLink>
  * <NextLink href="/news" className={sidebarLinkVariants()}>
  *   News{' '}
  *   <span className="st-sidebar__trailing">
@@ -233,7 +248,7 @@ export type SidebarLinkProps = SidebarLinkBaseProps & SidebarLinkIndicatorProps
  * ```
  */
 export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
-  ({ label, icon, notificationCount, hasDot, dotLabel, className, ...props }, ref) => {
+  ({ label, icon, notificationCount, countLabel, hasDot, dotLabel, className, ...props }, ref) => {
     // The type requires `dotLabel`, but cannot rule out '' (an empty
     // translation, for example).
     const isDotUnnamed = !!hasDot && !dotLabel?.trim()
@@ -266,7 +281,13 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
         <span className="st-sidebar__dot" role="img" aria-label={dotLabel} />
       )
     } else if (notificationCount) {
-      indicator = notificationCount
+      indicator = countLabel?.trim() ? (
+        <>
+          {notificationCount} <span className="st-sidebar__count-label">{countLabel}</span>
+        </>
+      ) : (
+        notificationCount
+      )
     }
 
     return (

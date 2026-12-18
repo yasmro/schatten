@@ -182,7 +182,7 @@
  * the substitution happen where the scoped ramp is visible.
  *
  * These are COPIES of semantic.css (the rungs are decided there — Mode owns
- * them); `themes.css.solid.test.ts` fails when the two drift. Order matters:
+ * them); `solid-scope.test.ts` fails when the two drift. Order matters:
  * the dark blocks follow the light one and have higher specificity, so on
  * `<html class="dark" data-theme>` (same element) dark wins over light.
  *   light            [data-theme]                              (0,1,0)
@@ -191,6 +191,15 @@
  *                    :root:not(.light) [data-theme]            (0,3,0), in
  *                    @media (prefers-color-scheme: dark) — beats the
  *                    semantic.css system block (0,2,0) on <html>.
+ * (0,3,0) is the minimum for the system block, not slack: on <html> it has to
+ * out-rank semantic.css's `:root:not(.light)` (0,2,0) on the SAME element, and
+ * `:root` + `:not(.light)` is what keeps it on <html> and off a `.light`
+ * page. Dropping either part changes which pages it applies to.
+ *
+ * The selector is `[data-theme]` with ANY value, not only `season--*`: a
+ * consumer's own `data-theme="corp"` (from daisyUI, Docusaurus, …) also gets
+ * solid re-declared there, and follows a `--color-theme-*` they write on it.
+ * That is intended and public (api-stability.md).
  */
 [data-theme] {
   --color-solid: var(--color-theme-700);

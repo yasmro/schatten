@@ -16,14 +16,26 @@ const read = (path: string) => strip(readFileSync(resolve(process.cwd(), path), 
 const semanticCss = read('src/core/tokens/semantic.css')
 const seasonalCss = read('src/themes/seasonal/themes.css')
 
-/** `--color-solid*` declarations of the first block whose selector is exactly `selector`. */
-function solidOf(css: string, selector: string): Record<string, string> {
-  const start = css.indexOf(`${selector} {`)
-  if (start === -1) throw new Error(`block not found: ${selector}`)
-  const body = css.slice(css.indexOf('{', start), css.indexOf('}', start))
-  return Object.fromEntries(
+const squash = (css: string) => css.replace(/\s+/g, ' ')
+
+/** Split a stylesheet into `[selectorList, body]` blocks, whitespace-squashed (flat blocks only). */
+function blocks(css: string): { selectors: string[]; body: string }[] {
+  return [...squash(css).matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({
+    selectors: m[1].split(',').map((x) => x.trim()),
+    body: m[2],
+  }))
+}
+
+const solidDecls = (body: string): Record<string, string> =>
+  Object.fromEntries(
     [...body.matchAll(/(--color-solid[\w-]*):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]),
   )
+
+/** The solid declarations of the block whose selector list contains `selector`. */
+function solidOf(css: string, selector: string): Record<string, string> {
+  const block = blocks(css).find((b) => b.selectors.includes(selector))
+  if (!block) throw new Error(`block not found: ${selector}`)
+  return solidDecls(block.body)
 }
 
 const FAMILY = [
@@ -33,16 +45,22 @@ const FAMILY = [
   '--color-solid-foreground-hover',
 ]
 
+const SYSTEM_DARK = ':root:not(.light)[data-theme]'
+const SYSTEM_DARK_NESTED = ':root:not(.light) [data-theme]'
+
 describe('themes.css scoped solid family', () => {
   const light = solidOf(semanticCss, ':root')
   const dark = solidOf(semanticCss, '.dark')
 
+  it('copies one block per Mode that semantic.css declares solid in', () => {
+    // :root, @media system dark, .dark. A new Mode that declares solid needs a
+    // matching copy in themes.css; this count makes forgetting it fail here.
+    const declaring = blocks(semanticCss).filter((b) => '--color-solid' in solidDecls(b.body))
+    expect(declaring).toHaveLength(3)
+  })
+
   it('declares the full solid family in every scoped block', () => {
-    for (const selector of [
-      '[data-theme]',
-      '.dark[data-theme],\n.dark [data-theme]',
-      ':root:not(.light)[data-theme],\n  :root:not(.light) [data-theme]',
-    ]) {
+    for (const selector of ['[data-theme]', '.dark[data-theme]', SYSTEM_DARK]) {
       expect(Object.keys(solidOf(seasonalCss, selector)).sort()).toEqual([...FAMILY].sort())
     }
   })
@@ -52,10 +70,10 @@ describe('themes.css scoped solid family', () => {
   })
 
   it('picks the same dark rungs as semantic.css .dark, for the class and the system block', () => {
-    expect(solidOf(seasonalCss, '.dark[data-theme],\n.dark [data-theme]')).toEqual(dark)
-    expect(
-      solidOf(seasonalCss, ':root:not(.light)[data-theme],\n  :root:not(.light) [data-theme]'),
-    ).toEqual(dark)
+    expect(solidOf(seasonalCss, '.dark[data-theme]')).toEqual(dark)
+    expect(solidOf(seasonalCss, '.dark [data-theme]')).toEqual(dark)
+    expect(solidOf(seasonalCss, SYSTEM_DARK)).toEqual(dark)
+    expect(solidOf(seasonalCss, SYSTEM_DARK_NESTED)).toEqual(dark)
   })
 
   it('writes no other Mode-owned token', () => {

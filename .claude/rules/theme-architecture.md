@@ -411,6 +411,18 @@ Three layers work together:
 
   The dark blocks have to out-rank the light one on `<html>` (same element),
   and the system block has to out-rank `semantic.css`'s `:root:not(.light)`.
+- **Any value.** The solid re-declaration matches `[data-theme]` whatever
+  its value, so another system's `data-theme="corp"` also gets it, and
+  follows a `--color-theme-*` the consumer writes on that element. This is
+  intended and public ([api-stability.md](api-stability.md)).
+- **Why (0,3,0).** The system-dark block has to out-rank `semantic.css`'s
+  `:root:not(.light)` (0,2,0) on `<html>`, so it cannot be smaller; the
+  `:root:not(.light)` part also keeps it off a `.light` page.
+- **No transition on a subtree.** The 0.6s `--color-theme-*` transition is on
+  `:root` only, so a scoped Special switches at once.
+- **Overriding solid.** A consumer rule that overrides `--color-solid*` with a
+  specificity below these (e.g. `.dark { … }`) loses on an element that has
+  `data-theme`; raise the specificity or import Schatten into a cascade layer.
 - **Nesting.** The nearest `data-theme` wins: an element's own declarations
   override what it inherits.
 - **Mode on a subtree.** A `.dark` on the scoped element, or on an ancestor,

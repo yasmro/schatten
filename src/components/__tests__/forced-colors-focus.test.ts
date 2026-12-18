@@ -56,6 +56,57 @@ function focusRules(): Rule[] {
 // - the link Button keeps the outline of `.st-btn:focus-visible`.
 const NO_RING_OF_THEIR_OWN = [/st-popover__content/, /aria-invalid/, /st-btn--link/]
 
+// The items and cells that mark focus or selection with a background.
+// Forced colors removes backgrounds, so each needs a `Highlight` rule (#795).
+const HIGHLIGHT_ITEMS: Record<string, RegExp> = {
+  'lv1/Select/Select.css': /\.st-select__item\[data-highlighted\]/,
+  'lv1/Combobox/Combobox.css': /\.st-combobox__item\[data-highlighted\]/,
+  'lv1/DropdownMenu/DropdownMenu.css': /\.st-dropdown-menu__item\[data-highlighted\]/,
+  'lv1/DateCalendar/DateCalendar.css':
+    /\.st-date-calendar__cell\[aria-selected="true"\]:not\(\[data-range-middle\]\) \.st-date-calendar__day/,
+}
+
+function forcedColorsRules(css: string): Rule[] {
+  const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '')
+  const rules: Rule[] = []
+  for (const block of stripped.matchAll(/@media\s*\(forced-colors:\s*active\)\s*\{/g)) {
+    let depth = 1
+    let i = (block.index ?? 0) + block[0].length
+    const start = i
+    while (i < stripped.length && depth > 0) {
+      if (stripped[i] === '{') depth++
+      else if (stripped[i] === '}') depth--
+      i++
+    }
+    const inner = stripped.slice(start, i - 1)
+    for (const m of inner.matchAll(/([^{}]*)\{([^{}]*)\}/g)) {
+      rules.push({ file: '', selector: m[1].trim().replace(/\s+/g, ' '), body: m[2] })
+    }
+  }
+  return rules
+}
+
+describe('forced-colors highlight', () => {
+  for (const [file, item] of Object.entries(HIGHLIGHT_ITEMS)) {
+    it(`${file} paints the highlighted item with Highlight and HighlightText`, () => {
+      const css = readFileSync(join(root, file), 'utf8')
+      const rule = forcedColorsRules(css).find((r) => item.test(r.selector))
+      expect(rule, 'a forced-colors rule for the highlighted item').toBeDefined()
+      expect(rule?.body).toMatch(/background-color:\s*Highlight\s*;/)
+      expect(rule?.body).toMatch(/\bcolor:\s*HighlightText\s*;/)
+      expect(rule?.body).toMatch(/forced-color-adjust:\s*none/)
+    })
+  }
+
+  it('lists every stylesheet that uses Highlight', () => {
+    const using = stylesheets()
+      .filter(({ css }) => /:\s*Highlight\b/.test(css))
+      .map(({ file }) => file)
+      .sort()
+    expect(using).toEqual(Object.keys(HIGHLIGHT_ITEMS).sort())
+  })
+})
+
 describe('forced-colors focus', () => {
   const rules = focusRules()
 

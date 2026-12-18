@@ -15,7 +15,8 @@
  * let `@layer reset` carry the body defaults as one coherent block. The
  * dist cost is < 60 bytes.
  *
- * `pnpm check:body-reset` pins the `font-size-adjust` declaration below
+ * `pnpm check:body-reset` pins the `font-size-adjust`,
+ * `-webkit-font-smoothing` and `-moz-osx-font-smoothing` declarations below
  * against `src/styles/globals.css` (the Storybook entry) — the two MUST
  * stay identical or Storybook/VRT renders a different value than the
  * shipped dist. Update both in the same commit.

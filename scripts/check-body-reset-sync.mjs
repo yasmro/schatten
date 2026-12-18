@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Check that the JP/EN `font-size-adjust` compensation on the `body`
-// reset is declared identically in the dist reset (`src/styles/reset.css`,
+// Check that the JP/EN `font-size-adjust` compensation and the font smoothing
+// on the `body` reset are declared identically in the dist reset (`src/styles/reset.css`,
 // split out of entry.css by #317) and the Storybook entry
 // (`src/styles/globals.css`).
 //
@@ -13,8 +13,9 @@
 // catches (the manifest doesn't track reset declarations, and VRT screenshots
 // Storybook, not the dist). This script makes that drift fail at lint time.
 //
-// What it checks: both files contain the same `font-size-adjust: …;`
-// declaration (normalized for whitespace). Run as `pnpm check:body-reset`.
+// What it checks: both files contain the same `font-size-adjust: …;`,
+// `-webkit-font-smoothing: …;` and `-moz-osx-font-smoothing: …;`
+// declarations (normalized for whitespace). Run as `pnpm check:body-reset`.
 // Wired into CI's `lint` job alongside `check:layer-order`.
 
 import { existsSync, readFileSync } from 'node:fs'
@@ -22,15 +23,19 @@ import { existsSync, readFileSync } from 'node:fs'
 const ENTRY_CSS = 'src/styles/reset.css'
 const GLOBALS_CSS = 'src/styles/globals.css'
 
+/** Body declarations that must be identical in the dist reset and Storybook. */
+const PROPERTIES = ['font-size-adjust', '-webkit-font-smoothing', '-moz-osx-font-smoothing']
+
 /**
- * Extract the `font-size-adjust: …;` declaration, normalized to a
+ * Extract a `<property>: …;` declaration value, normalized to a
  * canonical single-spaced form so a stray space can't trip the diff.
  *
  * @param {string} source
+ * @param {string} property
  * @returns {string | null}
  */
-function extractFontSizeAdjust(source) {
-  const match = source.match(/font-size-adjust\s*:\s*([^;]+);/)
+function extractDeclaration(source, property) {
+  const match = source.match(new RegExp(`(?<![\\w-])${property}\\s*:\\s*([^;]+);`))
   if (!match) return null
   return match[1].trim().replace(/\s+/g, ' ')
 }
@@ -47,32 +52,40 @@ function readOrThrow(path) {
   return readFileSync(path, 'utf8')
 }
 
-const entryValue = extractFontSizeAdjust(readOrThrow(ENTRY_CSS))
-const globalsValue = extractFontSizeAdjust(readOrThrow(GLOBALS_CSS))
+const entrySource = readOrThrow(ENTRY_CSS)
+const globalsSource = readOrThrow(GLOBALS_CSS)
 
-if (!entryValue) {
-  console.error(`check-body-reset-sync: no \`font-size-adjust\` declaration found in ${ENTRY_CSS}.`)
-  process.exit(1)
-}
-if (!globalsValue) {
-  console.error(
-    `check-body-reset-sync: no \`font-size-adjust\` declaration found in ${GLOBALS_CSS}.`,
-  )
-  process.exit(1)
+let failed = false
+for (const property of PROPERTIES) {
+  const entryValue = extractDeclaration(entrySource, property)
+  const globalsValue = extractDeclaration(globalsSource, property)
+  if (!entryValue || !globalsValue) {
+    for (const [path, value] of [
+      [ENTRY_CSS, entryValue],
+      [GLOBALS_CSS, globalsValue],
+    ]) {
+      if (!value) {
+        console.error(`check-body-reset-sync: no \`${property}\` declaration found in ${path}.`)
+      }
+    }
+    failed = true
+  } else if (entryValue !== globalsValue) {
+    console.error(`check-body-reset-sync: body \`${property}\` drift between dist and Storybook`)
+    console.error('')
+    console.error(`  ${ENTRY_CSS}:`)
+    console.error(`    ${property}: ${entryValue};`)
+    console.error(`  ${GLOBALS_CSS}:`)
+    console.error(`    ${property}: ${globalsValue};`)
+    console.error('')
+    failed = true
+  }
 }
 
-if (entryValue !== globalsValue) {
-  console.error('check-body-reset-sync: body `font-size-adjust` drift between dist and Storybook')
-  console.error('')
-  console.error(`  ${ENTRY_CSS}:`)
-  console.error(`    font-size-adjust: ${entryValue};`)
-  console.error(`  ${GLOBALS_CSS}:`)
-  console.error(`    font-size-adjust: ${globalsValue};`)
-  console.error('')
+if (failed) {
   console.error('Update both in the same commit. Otherwise Storybook/VRT renders the')
   console.error('Storybook value while consumers get the dist value — a silent visual')
   console.error('drift no other gate catches.')
   process.exit(1)
 }
 
-console.log(`check-body-reset-sync: OK — font-size-adjust: ${entryValue};`)
+console.log(`check-body-reset-sync: OK — ${PROPERTIES.join(', ')}`)

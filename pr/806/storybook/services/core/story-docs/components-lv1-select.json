@@ -119,6 +119,15 @@
           ],
           "description": "Content sub-element coverage in one frame — pins `defaultOpen` so VRT\ncan capture the portaled content (label / item / separator / group /\ndisabled item / item-indicator) in a single screenshot.\n\nThe other stories above (Sizes / ErrorState / Disabled / …) keep\ntheir trigger-only focus on purpose — each one verifies a specific\naxis (size, error, disabled), and overloading them with content\nwould blur the visual diff.\n\nHidden from Docs (`docs.disable: true`) because Radix portals the\nopen content into `document.body`, which on the docs page floats\nover the surrounding story descriptions and confuses readers. The\nstory is still mounted for the dedicated story URL — which is what\nVRT targets — so this only suppresses the docs-tab rendering."
         },
+        "components-lv1-select--open-content-selected": {
+          "id": "components-lv1-select--open-content-selected",
+          "name": "Open Content Selected (VRT)",
+          "snippet": "const OpenContentSelected = () => (\n  <Select defaultOpen defaultValue=\"apple\">\n    <SelectTrigger aria-label=\"Choose\">\n      <SelectValue placeholder=\"Choose\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectItem value=\"apple\">Apple</SelectItem>\n      <SelectItem value=\"banana\">Banana</SelectItem>\n    </SelectContent>\n  </Select>\n);",
+          "template": [
+            "const OpenContentSelected = () => (\n  <Select defaultOpen defaultValue=\"apple\">\n    <SelectTrigger aria-label=\"Choose\">\n      <SelectValue placeholder=\"Choose\" />\n    </SelectTrigger>\n    <SelectContent>\n      <SelectItem value=\"apple\">Apple</SelectItem>\n      <SelectItem value=\"banana\">Banana</SelectItem>\n    </SelectContent>\n  </Select>\n);"
+          ],
+          "description": "Open panel with a selected item, so the check indicator is drawn. Pins the\ncheck at 16px: a child selector once missed Radix's `ItemIndicator` span and\nleft it at lucide's 24px (#805)."
+        },
         "components-lv1-select--required-in-form": {
           "id": "components-lv1-select--required-in-form",
           "name": "Required In Form",

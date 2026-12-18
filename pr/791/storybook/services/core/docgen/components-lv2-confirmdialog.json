@@ -196,6 +196,25 @@
                 "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
               }
             ]
+          },
+          "errorMessage": {
+            "name": "errorMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Message shown inside the dialog, below the description, when `onConfirm`\nthrows or rejects. It is announced as an alert, and it goes away when the\nuser retries, confirms successfully or closes the dialog. Without it the\ndialog shows nothing on failure, and the user sees only that the button\nis enabled again: say what happened here, because anything `onError` shows\noutside the dialog sits behind the modal and is hidden from assistive\ntechnology.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmDialogProps",
+                "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+              }
+            ]
           }
         }
       },
@@ -331,6 +350,19 @@
           "table": {
             "type": {
               "summary": "(error: unknown) => void"
+            }
+          }
+        },
+        "errorMessage": {
+          "name": "errorMessage",
+          "description": "Message shown inside the dialog, below the description, when `onConfirm`\nthrows or rejects. It is announced as an alert, and it goes away when the\nuser retries, confirms successfully or closes the dialog. Without it the\ndialog shows nothing on failure, and the user sees only that the button\nis enabled again: say what happened here, because anything `onError` shows\noutside the dialog sits behind the modal and is hidden from assistive\ntechnology.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
             }
           }
         }

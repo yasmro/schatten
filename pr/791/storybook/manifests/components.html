@@ -6997,7 +6997,7 @@ Text styling on an arbitrary element. `Text` does **not** expose
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ConfirmDialog</h2>
       <div class="badges">
-        <label for="c-13-components-lv2-confirmdialog-props" class="badge ok as-toggle">9 prop types</label>
+        <label for="c-13-components-lv2-confirmdialog-props" class="badge ok as-toggle">10 prop types</label>
         
         <label for="c-13-components-lv2-confirmdialog-stories" class="badge ok as-toggle">5 stories</label>
         
@@ -7042,7 +7042,7 @@ the spinner and the close, and a rejection keeps the dialog open.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">9 prop types</span>
+              <span class="badge ok">10 prop types</span>
             </div>
             <pre><code>Component: src/components/lv2/ConfirmDialog/ConfirmDialog.tsx::ConfirmDialog</code></pre>
             <pre><code>Props:</code></pre>
@@ -7061,6 +7061,17 @@ confirmLabel?: string = &#39;OK&#39;
  * Supporting text below the title — say what happens and whether it can be undone.
  */
 description?: string
+
+/**
+ * Message shown inside the dialog, below the description, when `onConfirm`
+ * throws or rejects. It is announced as an alert, and it goes away when the
+ * user retries, confirms successfully or closes the dialog. Without it the
+ * dialog shows nothing on failure, and the user sees only that the button
+ * is enabled again: say what happened here, because anything `onError` shows
+ * outside the dialog sits behind the modal and is hidden from assistive
+ * technology.
+ */
+errorMessage?: string
 
 /**
  * Controlled open state.
@@ -7201,7 +7212,8 @@ variant?: &quot;primary&quot; | &quot;destructive&quot; = &#39;primary&#39;</cod
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">A rejection keeps the dialog open and goes to `onError`, so the user can retry.</div>
+              <div class="hint">A rejection keeps the dialog open, shows `errorMessage` inside it as an alert and
+calls `onError`, so the user can retry.</div>
               <pre><code>const AsyncError = () =&gt; {
   const [message, setMessage] = useState&lt;string&gt;()
   return (
@@ -7215,6 +7227,7 @@ variant?: &quot;primary&quot; | &quot;destructive&quot; = &#39;primary&#39;</cod
           await wait(800)
           throw new Error(&#39;Network down&#39;)
         }}
+        errorMessage=&quot;Could not delete the project. Check your connection and try again.&quot;
         onError={(error) =&gt; setMessage(error instanceof Error ? error.message : &#39;Failed&#39;)}
       /&gt;
       {message &amp;&amp; &lt;p role=&quot;status&quot;&gt;{`Last error: ${message}`}&lt;/p&gt;}

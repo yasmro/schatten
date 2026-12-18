@@ -7347,6 +7347,18 @@
           "light",
           "dark"
         ]
+      },
+      {
+        "file": "src/components/lv1/Select/Select.vrt.spec.ts",
+        "story": "open-content-selected",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
       }
     ],
     "interactions": [

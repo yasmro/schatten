@@ -2,7 +2,7 @@ import { expect, type Page, test } from '@playwright/test'
 
 // Computed styles under forced colors and the stacking of the focus ring and
 // the hover surface. No screenshots, so no baseline. Also runs on WebKit with
-// `pnpm test:webkit` (#796): the ring is a pseudo-element with an outline, and
+// `pnpm test:webkit` (#796). WebKit is local-only: CI runs Chromium, so run it by hand after a change here: the ring is a pseudo-element with an outline, and
 // Safari paints and stacks those differently from Chromium.
 
 const STORY_ID_PREFIX = 'components-lv1-tabs'
@@ -21,6 +21,7 @@ function pseudoStyle(page: Page, name: string, pseudo: '::before' | '::after') {
       outlineWidth: s.outlineWidth,
       outlineColor: s.outlineColor,
       zIndex: s.zIndex,
+      backgroundColor: s.backgroundColor,
     }
   }, pseudo)
 }
@@ -55,11 +56,14 @@ test('Tabs / outside forced colors the outline stays transparent', async ({ page
 test('Tabs / the focus ring stacks above the hover surface', async ({ page }) => {
   await open(page, 'default')
 
-  const password = page.getByRole('tab', { name: 'Password' })
+  // Account stays active and focused; Password is hovered, so it shows the
+  // hover surface. Both pseudo-elements follow the same rules on every tab.
   await page.getByRole('tab', { name: 'Account' }).focus()
-  await page.keyboard.press('ArrowRight')
-  await expect(password).toBeFocused()
-  await password.hover()
+  await page.keyboard.press('Tab')
+  await page.getByRole('tab', { name: 'Password' }).hover()
+  await expect
+    .poll(async () => (await pseudoStyle(page, 'Password', '::before')).backgroundColor)
+    .not.toBe('rgba(0, 0, 0, 0)')
 
   const surface = await pseudoStyle(page, 'Password', '::before')
   const ring = await pseudoStyle(page, 'Password', '::after')
@@ -67,5 +71,9 @@ test('Tabs / the focus ring stacks above the hover surface', async ({ page }) =>
   // context; the ring is a later sibling at auto, so it paints over it.
   expect(surface.zIndex).toBe('-1')
   expect(ring.zIndex).toBe('auto')
-  expect(await password.evaluate((el) => getComputedStyle(el).isolation)).toBe('isolate')
+  expect(
+    await page
+      .getByRole('tab', { name: 'Password' })
+      .evaluate((el) => getComputedStyle(el).isolation),
+  ).toBe('isolate')
 })

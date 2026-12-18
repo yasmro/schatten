@@ -58,13 +58,24 @@ const NO_RING_OF_THEIR_OWN = [/st-popover__content/, /aria-invalid/, /st-btn--li
 
 // The items and cells that mark focus or selection with a background.
 // Forced colors removes backgrounds, so each needs a `Highlight` rule (#795).
-const HIGHLIGHT_ITEMS: Record<string, RegExp> = {
-  'lv1/Select/Select.css': /\.st-select__item\[data-highlighted\]/,
-  'lv1/Combobox/Combobox.css': /\.st-combobox__item\[data-highlighted\]/,
-  'lv1/DropdownMenu/DropdownMenu.css': /\.st-dropdown-menu__item\[data-highlighted\]/,
-  'lv1/DateCalendar/DateCalendar.css':
-    /\.st-date-calendar__cell\[aria-selected="true"\]:not\(\[data-range-middle\]\) \.st-date-calendar__day/,
+// `item` is the one rule that paints it; `inherit` lists the rules that keep
+// the muted children readable on that background (`forced-color-adjust: none`
+// is inherited, so a child with its own colour stays grey on `Highlight`).
+const HIGHLIGHT_ITEMS: Record<string, { item: RegExp; inherit?: RegExp[] }> = {
+  'lv1/Select/Select.css': { item: /^\.st-select__item\[data-highlighted\],/ },
+  'lv1/Combobox/Combobox.css': { item: /^\.st-combobox__item\[data-highlighted\]$/ },
+  'lv1/DropdownMenu/DropdownMenu.css': {
+    item: /^\.st-dropdown-menu__item\[data-highlighted\],/,
+    inherit: [/__shortcut\b/, /__sub-trigger-chevron\b/],
+  },
+  'lv1/DateCalendar/DateCalendar.css': {
+    item: /^\.st-date-calendar__cell\[aria-selected="true"\]:not\(\[data-range-middle\]\) \.st-date-calendar__day$/,
+  },
 }
+
+// Every system colour that paints a selection or a highlight.
+const HIGHLIGHT_COLOR =
+  /\b(?:Highlight|HighlightText|SelectedItem|SelectedItemText|Mark|MarkText)\b/
 
 function forcedColorsRules(css: string): Rule[] {
   const stripped = css.replace(/\/\*[\s\S]*?\*\//g, '')
@@ -87,20 +98,40 @@ function forcedColorsRules(css: string): Rule[] {
 }
 
 describe('forced-colors highlight', () => {
-  for (const [file, item] of Object.entries(HIGHLIGHT_ITEMS)) {
-    it(`${file} paints the highlighted item with Highlight and HighlightText`, () => {
-      const css = readFileSync(join(root, file), 'utf8')
-      const rule = forcedColorsRules(css).find((r) => item.test(r.selector))
-      expect(rule, 'a forced-colors rule for the highlighted item').toBeDefined()
-      expect(rule?.body).toMatch(/background-color:\s*Highlight\s*;/)
-      expect(rule?.body).toMatch(/\bcolor:\s*HighlightText\s*;/)
-      expect(rule?.body).toMatch(/forced-color-adjust:\s*none/)
+  for (const [file, { item, inherit = [] }] of Object.entries(HIGHLIGHT_ITEMS)) {
+    describe(file, () => {
+      const rules = forcedColorsRules(readFileSync(join(root, file), 'utf8'))
+
+      it('paints the highlighted item with Highlight and HighlightText', () => {
+        const matches = rules.filter((r) => item.test(r.selector))
+        expect(matches, 'exactly one forced-colors rule for the item').toHaveLength(1)
+        const body = matches[0].body
+        expect(body).toMatch(/background-color:\s*Highlight\s*(?:;|$)/)
+        expect(body).toMatch(/\bcolor:\s*HighlightText\s*(?:;|$)/)
+        expect(body).toMatch(/forced-color-adjust:\s*none/)
+      })
+
+      it('uses a highlight colour in no other forced-colors rule', () => {
+        const others = rules
+          .filter((r) => HIGHLIGHT_COLOR.test(r.body))
+          .filter((r) => !item.test(r.selector))
+          .map((r) => r.selector)
+        expect(others).toEqual([])
+      })
+
+      for (const child of inherit) {
+        it(`keeps ${child} readable with color: inherit`, () => {
+          const matches = rules.filter((r) => child.test(r.selector))
+          expect(matches.length).toBeGreaterThan(0)
+          for (const r of matches) expect(r.body).toMatch(/\bcolor:\s*inherit\s*(?:;|$)/)
+        })
+      }
     })
   }
 
-  it('lists every stylesheet that uses Highlight', () => {
+  it('lists every stylesheet that uses a highlight colour', () => {
     const using = stylesheets()
-      .filter(({ css }) => /:\s*Highlight\b/.test(css))
+      .filter(({ css }) => HIGHLIGHT_COLOR.test(css.replace(/\/\*[\s\S]*?\*\//g, '')))
       .map(({ file }) => file)
       .sort()
     expect(using).toEqual(Object.keys(HIGHLIGHT_ITEMS).sort())

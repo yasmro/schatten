@@ -136,15 +136,24 @@ let pointerPending = false
 let pointerClear = 0
 let listenerCount = 0
 
+/** How long after a touch lifts the browser may still focus the tapped element. */
+const TOUCH_FOCUS_GRACE_MS = 600
+
 function onPointerDown() {
   pointerPending = true
-  pointerFocused = null
   clearTimeout(pointerClear)
-  // A press on something that cannot take focus produces no `focusin`; do not
-  // let the pending flag claim a later, unrelated focus.
+}
+
+function onPointerEnd(event: PointerEvent) {
+  // A mouse press focuses at `mousedown`, before `pointerup`. A touch tap focuses
+  // later, from the compatibility `mousedown` after the finger lifts. Until then
+  // (or the grace), a focus is the press's. A press on something that cannot take
+  // focus produces no `focusin`, so the flag must not outlive this window.
+  const wait = event.pointerType === 'mouse' ? 0 : TOUCH_FOCUS_GRACE_MS
+  clearTimeout(pointerClear)
   pointerClear = window.setTimeout(() => {
     pointerPending = false
-  }, 0)
+  }, wait)
 }
 
 function onFocusIn(event: FocusEvent) {
@@ -157,19 +166,25 @@ function onFocusOut(event: FocusEvent) {
   if (event.composedPath()[0] === pointerFocused) pointerFocused = null
 }
 
+// `pointerFocused` outlives the listeners on purpose: `update()` restarts every
+// timer, which removes and re-adds them when the toast is the only one, and the
+// record of a clicked toast has to survive that (#747). `focusout` clears it, and
+// a removed element is dropped when it is read.
 function trackPointerFocus(): () => void {
   if (listenerCount++ === 0) {
     document.addEventListener('pointerdown', onPointerDown, true)
+    document.addEventListener('pointerup', onPointerEnd, true)
+    document.addEventListener('pointercancel', onPointerEnd, true)
     document.addEventListener('focusin', onFocusIn, true)
     document.addEventListener('focusout', onFocusOut, true)
   }
   return () => {
     if (--listenerCount > 0) return
     document.removeEventListener('pointerdown', onPointerDown, true)
+    document.removeEventListener('pointerup', onPointerEnd, true)
+    document.removeEventListener('pointercancel', onPointerEnd, true)
     document.removeEventListener('focusin', onFocusIn, true)
     document.removeEventListener('focusout', onFocusOut, true)
-    pointerFocused = null
-    pointerPending = false
   }
 }
 
@@ -181,7 +196,8 @@ function trackPointerFocus(): () => void {
  * Pausing for that focus would hold the toast, and every toast beside it, until
  * the user clicks elsewhere. Keyboard focus matches `:focus-visible`; focus
  * moved by a screen reader may not, so any focus that no pointer press caused
- * also pauses.
+ * also pauses. Known limit: after a mouse click focused a toast, a screen reader
+ * moving to that same toast fires no event, so the timer still resumes.
  */
 function hasKeyboardFocus(viewport: Element | null | undefined): boolean {
   if (!viewport) return false
@@ -189,6 +205,7 @@ function hasKeyboardFocus(viewport: Element | null | undefined): boolean {
   // `document.activeElement` is the shadow host.
   const active = (viewport.getRootNode() as Document | ShadowRoot).activeElement
   if (!active || !viewport.contains(active)) return false
+  if (pointerFocused instanceof Node && !pointerFocused.isConnected) pointerFocused = null
   return active.matches(':focus-visible') || active !== pointerFocused
 }
 

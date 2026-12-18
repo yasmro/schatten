@@ -103,7 +103,7 @@ describe('Toast auto-dismiss pause', () => {
     expect(dismissSpy).not.toHaveBeenCalled()
   })
 
-  it('still dismisses the toast after a mouse click once the pointer leaves, so pointer focus is not mistaken for assistive focus', async () => {
+  it('dismisses the toast after a mouse click once the pointer leaves', async () => {
     const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
     render(<Toaster />)
     toast({ title: 'mouse-then-sr', duration: DURATION })
@@ -111,6 +111,56 @@ describe('Toast auto-dismiss pause', () => {
     await userEvent.click(within(el).getByText('mouse-then-sr'))
     await userEvent.unhover(el)
     await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
+  })
+
+  it('dismisses a mouse-clicked toast after update() once the pointer leaves', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(<Toaster />)
+    const handle = toast({ title: 'click-update', duration: DURATION * 2 })
+    const el = await toastByTitle('click-update')
+    await userEvent.click(within(el).getByText('click-update'))
+    handle.update({ title: 'click-updated' })
+    const updated = await toastByTitle('click-updated')
+    await userEvent.unhover(updated)
+    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 3000 })
+  })
+
+  it('dismisses the toast when a touch tap focuses it after the finger lifts', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(<Toaster />)
+    toast({ title: 'touch-tap', duration: DURATION * 2 })
+    const el = await toastByTitle('touch-tap')
+    const li = el.closest('[data-sonner-toast]') as HTMLElement
+    // A page press first, so the script focus below does not match :focus-visible.
+    await userEvent.click(document.body)
+    // Touch order: pointerdown, pointerup, then (later) the compat mousedown focuses.
+    const fire = (type: string) =>
+      li.dispatchEvent(
+        new PointerEvent(type, { bubbles: true, composed: true, pointerType: 'touch' }),
+      )
+    fire('pointerdown')
+    fire('pointerup')
+    await wait(80)
+    li.focus()
+    expect(li.matches(':focus-visible')).toBe(false)
+    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 3000 })
+  })
+
+  it('pauses again for focus that arrives after a pointer focus has left', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(<Toaster />)
+    toast({ title: 'focusout-reset', duration: DURATION * 2 })
+    const el = await toastByTitle('focusout-reset')
+    const li = el.closest('[data-sonner-toast]') as HTMLElement
+    await userEvent.click(within(el).getByText('focusout-reset'))
+    expect(li.matches(':focus')).toBe(true)
+    li.blur()
+    await userEvent.click(document.body)
+    li.focus()
+    expect(li.matches(':focus-visible')).toBe(false)
+    await userEvent.unhover(el)
+    await wait(DURATION * 4)
+    expect(dismissSpy).not.toHaveBeenCalled()
   })
 
   it('keeps the toast past its duration while the pointer hovers it', async () => {

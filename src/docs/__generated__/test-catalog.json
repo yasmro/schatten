@@ -9716,6 +9716,21 @@
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "with two Toasters mounted",
+        "title": "keeps the toast while focus is in a Toaster at another position"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "with two Toasters mounted",
+        "title": "dismisses the toast from both viewports after focus leaves"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "with two Toasters mounted",
+        "title": "still dismisses the toast in the Toaster left after the other unmounts"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "when the Toaster is inside a shadow root",
         "title": "keeps the toast past its duration while focus is inside"
       },

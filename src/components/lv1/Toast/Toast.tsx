@@ -129,7 +129,10 @@ const TIMER_TICK_MS = 100
  * events, because a focused element that is removed (another toast's close
  * button) fires no `focusout` in every browser. As with Sonner's hover pause,
  * hovering or focusing one toast pauses every toast in the same viewport, and
- * in every other Toaster in the same root (#746).
+ * in every other Toaster in the same root (#746). That includes a Toaster at
+ * another `position` (Sonner renders one viewport per position) and Sonner's own
+ * `<Toaster>` placed by the app. A Toaster in a different shadow root is not seen:
+ * with Toasters split across roots, the duplicate-timer problem remains.
  *
  * `revision` changes on every `toast()` / `update()`, which restarts the timer.
  *
@@ -168,7 +171,9 @@ function useAutoDismiss(
       // Every Toaster in the same root, not only this toast's own: with two
       // Toasters mounted, each renders every toast and runs its own timer, so
       // the copy whose viewport has no focus would dismiss the toast for both.
-      const root = node?.getRootNode() as Document | ShadowRoot | undefined
+      // A detached node's root is an Element, which has no `activeElement`.
+      const found = node?.getRootNode()
+      const root = found instanceof Document || found instanceof ShadowRoot ? found : undefined
       const viewports = Array.from(root?.querySelectorAll('[data-sonner-toaster]') ?? [])
       const paused =
         document.hidden ||

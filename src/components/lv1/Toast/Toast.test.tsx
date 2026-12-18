@@ -281,6 +281,15 @@ describe('auto-dismiss', () => {
 
   describe('with two Toasters mounted', () => {
     // Both Toasters render every toast, and each copy runs its own timer.
+    // (`:hover` is not testable here: jsdom never matches it.)
+    const closeButtonOfFirstCopy = async (title: string) => {
+      await waitFor(() => expect(screen.getAllByText(title)).toHaveLength(2))
+      const [first] = screen.getAllByText(title)
+      return within(first.closest('[data-sonner-toast]') as HTMLElement).getByRole('button', {
+        name: 'Close',
+      })
+    }
+
     it('keeps the toast in both viewports while focus is in only one of them', async () => {
       const dismissSpy = spyOnDismiss()
       render(
@@ -290,18 +299,61 @@ describe('auto-dismiss', () => {
         </>,
       )
       toast({ title: 'auto-twin', duration: DURATION })
-      await waitFor(() => expect(screen.getAllByText('auto-twin')).toHaveLength(2))
-      const [first] = screen.getAllByText('auto-twin')
-      const close = within(first.closest('[data-sonner-toast]') as HTMLElement).getByRole(
-        'button',
-        {
-          name: 'Close',
-        },
-      )
+      const close = await closeButtonOfFirstCopy('auto-twin')
       act(() => close.focus())
       await wait(DURATION * 3)
       expect(dismissSpy).not.toHaveBeenCalled()
       expect(screen.getAllByText('auto-twin')).toHaveLength(2)
+    })
+
+    it('keeps the toast while focus is in a Toaster at another position', async () => {
+      const dismissSpy = spyOnDismiss()
+      render(
+        <>
+          <Toaster position="top-right" />
+          <Toaster position="bottom-left" />
+        </>,
+      )
+      toast({ title: 'auto-position', duration: DURATION })
+      const close = await closeButtonOfFirstCopy('auto-position')
+      act(() => close.focus())
+      await wait(DURATION * 3)
+      expect(dismissSpy).not.toHaveBeenCalled()
+    })
+
+    it('dismisses the toast from both viewports after focus leaves', async () => {
+      render(
+        <>
+          <Toaster />
+          <Toaster />
+        </>,
+      )
+      toast({ title: 'auto-twin-blur', duration: DURATION })
+      const close = await closeButtonOfFirstCopy('auto-twin-blur')
+      act(() => close.focus())
+      await wait(DURATION * 2)
+      act(() => close.blur())
+      await waitUntilGone('auto-twin-blur')
+    })
+
+    it('still dismisses the toast in the Toaster left after the other unmounts', async () => {
+      const { rerender } = render(
+        <>
+          <Toaster />
+          <Toaster />
+        </>,
+      )
+      toast({ title: 'auto-unmount', duration: DURATION })
+      await waitFor(() => expect(screen.getAllByText('auto-unmount')).toHaveLength(2))
+      // Focus goes to the copy in the Toaster that is about to unmount.
+      const [, second] = screen.getAllByText('auto-unmount')
+      const close = within(second.closest('[data-sonner-toast]') as HTMLElement).getByRole(
+        'button',
+        { name: 'Close' },
+      )
+      act(() => close.focus())
+      rerender(<Toaster />)
+      await waitUntilGone('auto-unmount')
     })
   })
 

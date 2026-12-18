@@ -129,6 +129,18 @@ export const ConfirmDialog = ({
   const runRef = useRef(0)
   // Set when a failure has to put focus back, once the buttons are enabled again.
   const refocusRef = useRef(false)
+  // The dialog frame the user confirmed in, taken from the clicked button
+  // (`Dialog` exposes no ref), so a second dialog on the page is never mistaken for it.
+  const frameRef = useRef<HTMLElement | null>(null)
+
+  // An older run must not outlive this instance: when the parent unmounts the dialog
+  // and mounts a new one, a late `onConfirm` would otherwise close the new instance.
+  useEffect(
+    () => () => {
+      runRef.current += 1
+    },
+    [],
+  )
 
   // A pending run and a failure belong to one opening: closing the dialog drops them.
   useEffect(() => {
@@ -136,6 +148,7 @@ export const ConfirmDialog = ({
     runRef.current += 1
     isPendingRef.current = false
     refocusRef.current = false
+    frameRef.current = null
     setIsPending(false)
     setHasFailed(false)
   }, [isOpen])
@@ -145,22 +158,24 @@ export const ConfirmDialog = ({
   // (Radix's focus scope holds Tab there), and after a failure put it on Cancel —
   // the same safe default as on open, so a stray Enter does not run a destructive
   // action again. Pending blocks every other way to move focus, so nothing the
-  // user chose is overridden. The frame is found through the cancel button, as
-  // `Dialog` exposes no ref.
+  // user chose is overridden.
   useEffect(() => {
-    const cancels = document.querySelectorAll<HTMLElement>('[role="dialog"] .st-dialog__cancel')
-    const cancel = cancels[cancels.length - 1] // the topmost dialog
+    const frame = frameRef.current
     if (isPending) {
-      cancel?.closest<HTMLElement>('[role="dialog"]')?.focus()
+      frame?.focus()
       return
     }
+    const cancel = frame?.querySelector<HTMLElement>('.st-dialog__cancel')
     if (!refocusRef.current) return
     refocusRef.current = false
     cancel?.focus()
   }, [isPending])
 
-  const handleConfirm = async () => {
+  const handleConfirm = async (event?: { currentTarget: EventTarget | null }) => {
     if (isPendingRef.current) return
+    const target = event?.currentTarget
+    frameRef.current =
+      target instanceof Element ? target.closest<HTMLElement>('[role="dialog"]') : null
     const run = ++runRef.current
     const isCurrent = () => run === runRef.current
     isPendingRef.current = true

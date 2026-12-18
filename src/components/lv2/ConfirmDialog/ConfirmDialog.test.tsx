@@ -46,6 +46,36 @@ function ExternallyControlled({
   )
 }
 
+/** Mounts, unmounts and remounts a dialog; the first instance's `onConfirm` waits on `first`. */
+function RemountHost({
+  onOpenChange,
+  first,
+}: {
+  onOpenChange: (next: boolean) => void
+  first: Promise<void>
+}) {
+  const [instance, setInstance] = useState<number | null>(1)
+  return (
+    <>
+      <button type="button" onClick={() => setInstance(null)}>
+        Unmount
+      </button>
+      <button type="button" onClick={() => setInstance(2)}>
+        Mount again
+      </button>
+      {instance !== null && (
+        <ConfirmDialog
+          key={instance}
+          isOpen
+          onOpenChange={onOpenChange}
+          title="Delete project"
+          onConfirm={() => (instance === 1 ? first : Promise.resolve())}
+        />
+      )}
+    </>
+  )
+}
+
 function WithOpener(props: Overrides) {
   const [isOpen, setIsOpen] = useState(false)
   return (
@@ -442,6 +472,51 @@ describe('ConfirmDialog', () => {
       expect(screen.queryByRole('alert')).not.toBeInTheDocument()
       expect(onError).not.toHaveBeenCalled()
       expect(screen.getByRole('button', { name: 'OK' })).toBeEnabled()
+    })
+  })
+
+  describe('when the old run ends after the dialog was reopened', () => {
+    it('keeps the spinner of the new run when the old run ends first', async () => {
+      const first = deferred()
+      const second = deferred()
+      const onConfirm = vi
+        .fn()
+        .mockReturnValueOnce(first.promise)
+        .mockReturnValueOnce(second.promise)
+      const handle: { setOpen: (next: boolean) => void } = { setOpen: () => {} }
+      render(<ExternallyControlled handle={handle} onConfirm={onConfirm} />)
+      const user = userEvent.setup()
+      await user.click(screen.getByRole('button', { name: 'OK' }))
+      act(() => handle.setOpen(false))
+      act(() => handle.setOpen(true))
+      await user.click(screen.getByRole('button', { name: 'OK' }))
+      const action = () => document.querySelector('.st-dialog__action')
+      expect(action()).toHaveAttribute('aria-busy', 'true')
+      await act(async () => {
+        first.resolve()
+        await first.promise
+      })
+      expect(action()).toHaveAttribute('aria-busy', 'true')
+      await user.click(action() as Element)
+      expect(onConfirm).toHaveBeenCalledTimes(2)
+      second.resolve()
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    })
+
+    it('does not close a new instance when the old, unmounted one resolves', async () => {
+      const first = deferred()
+      const onOpenChange = vi.fn()
+      render(<RemountHost onOpenChange={onOpenChange} first={first.promise} />)
+      const user = userEvent.setup()
+      await user.click(screen.getByRole('button', { name: 'OK' }))
+      act(() => screen.getByRole('button', { name: 'Unmount', hidden: true }).click())
+      act(() => screen.getByRole('button', { name: 'Mount again', hidden: true }).click())
+      await act(async () => {
+        first.resolve()
+        await first.promise
+      })
+      expect(onOpenChange).not.toHaveBeenCalled()
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
     })
   })
 

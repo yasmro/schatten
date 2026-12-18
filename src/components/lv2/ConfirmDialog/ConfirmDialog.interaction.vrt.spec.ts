@@ -10,7 +10,10 @@ const STORY_ID_PREFIX = 'components-lv2-confirmdialog'
 async function open(page: Page, story: string) {
   await page.goto(`/iframe.html?id=${STORY_ID_PREFIX}--${story}&viewMode=story`)
   await page.waitForLoadState('networkidle')
-  await page.getByRole('button', { name: 'Open dialog' }).click()
+  // Focus the opener first: Safari does not focus a button on click, so there would be
+  // nothing for the dialog to return focus to. Enter then opens it as a keyboard user would.
+  await page.getByRole('button', { name: 'Open dialog' }).focus()
+  await page.keyboard.press('Enter')
   await page.getByRole('dialog').waitFor({ state: 'visible', timeout: 10_000 })
 }
 
@@ -82,9 +85,8 @@ test('ConfirmDialog / Tab during a pending confirm does not leave the dialog', a
 
 test('ConfirmDialog / focus is on Cancel after a failed confirm', async ({ page }) => {
   await open(page, 'async-error')
-  await page.getByRole('button', { name: 'Cancel' }).focus()
-  await page.keyboard.press('Tab')
-  await page.keyboard.press('Tab')
+  // `focus()`, not Tab: Safari's Tab skips buttons by default.
+  await page.getByRole('button', { name: 'Delete project' }).focus()
   await expect(page.getByRole('button', { name: 'Delete project' })).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('alert')).toBeVisible()

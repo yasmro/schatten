@@ -2399,6 +2399,16 @@
       },
       {
         "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "when the old run ends after the dialog was reopened",
+        "title": "keeps the spinner of the new run when the old run ends first"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "when the old run ends after the dialog was reopened",
+        "title": "does not close a new instance when the old, unmounted one resolves"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
         "group": "focus",
         "title": "starts on Cancel, not on the confirm button"
       },

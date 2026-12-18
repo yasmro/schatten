@@ -121,15 +121,17 @@ describe('buildResetCss', () => {
   const css = buildResetCss()
 
   it('carries the preflight and the reset, in the layer order of schatten.css', () => {
-    const base = css.indexOf('@layer base{')
-    const reset = css.indexOf('@layer reset{')
+    // Whitespace-insensitive, so a lightningcss version that formats its
+    // output differently does not fail this on shape alone.
+    const base = css.search(/@layer\s+base\s*\{/)
+    const reset = css.search(/@layer\s+reset\s*\{/)
     expect(base).toBeGreaterThan(-1)
     expect(reset).toBeGreaterThan(base)
     // The declaration pins `components` after `reset`, so a `.st-*` rule from
     // `css/<slug>` wins over the preflight whichever file is imported first.
-    expect(css).toMatch(/@layer tokens,components,utilities;/)
-    expect(css).toContain('border:0 solid')
-    expect(css).toMatch(/body\{[^}]*background-color:var\(--color-background\)/)
+    expect(css).toMatch(/@layer\s+tokens\s*,\s*components\s*,\s*utilities\s*;/)
+    expect(css).toMatch(/border:\s*0\s+solid/)
+    expect(css).toMatch(/body\s*\{[^}]*background-color:\s*var\(--color-background\)/)
   })
 
   it('ships no component rules, tokens or theme', () => {

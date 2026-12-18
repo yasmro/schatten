@@ -34,7 +34,7 @@
   {
     "name": "reset.css (per-component route)",
     "path": "dist/reset.css",
-    "limit": "3 KB",
+    "limit": "2 KB",
     "rolldown": false
   },
   {

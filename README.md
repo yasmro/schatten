@@ -922,6 +922,13 @@ the preflight plus Schatten's `body` defaults (about 1.2 KB brotli, one
 declaration of the `@layer` order). `@yasmro/schatten/schatten.css` already
 includes it, so do not import both.
 
+The reset applies to the whole page, not only to Schatten components: it
+normalizes every element (heading sizes, list markers, `img` as `display:
+block`, form-control fonts) and sets the `body` background, text color and font.
+It sits in `@layer base` / `@layer reset`, so your own CSS outside a layer wins
+over it. If you only want the component rules and keep your own reset, leave
+`reset.css` out and check the points above.
+
 Tokens must be imported separately — the per-component files reference
 `var(--color-*)` but do not redeclare the variables themselves. The
 integrated `@yasmro/schatten/schatten.css` is still the right default

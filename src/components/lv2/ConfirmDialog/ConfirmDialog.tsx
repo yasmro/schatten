@@ -43,7 +43,9 @@ export interface ConfirmDialogProps {
   /**
    * Called with the error when `onConfirm` throws or rejects. The dialog stays
    * open so the user can retry or cancel. Without it the error goes to
-   * `console.error`.
+   * `console.error`. It must not throw: `onConfirm` runs inside a click handler,
+   * so an error thrown here is an unhandled rejection (the dialog still stays
+   * open and the failure state is still set).
    */
   onError?: (error: unknown) => void
   /**
@@ -69,6 +71,11 @@ export interface ConfirmDialogProps {
  *   failure are handled. Pass `errorMessage` to tell the user why it failed.
  * - **Destructive intent is `variant="destructive"`**, the same role as
  *   `Button`'s.
+ *
+ * It is a `role="dialog"`, not an `alertdialog`: the dialog stays dismissable by an
+ * outside click or Escape (both blocked only while `onConfirm` is pending), which
+ * `alertdialog` conventionally is not. Choosing `alertdialog` would need a role and
+ * dismiss option on `Dialog`, and is a separate decision.
  *
  * The root is `Dialog`, which takes no `...rest`, so `data-testid` cannot be
  * passed here. Find the frame with `getByRole('dialog', { name })` and the

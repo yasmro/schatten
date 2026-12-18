@@ -2346,7 +2346,7 @@
       {
         "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
         "group": "confirm with an async onConfirm › errorMessage",
-        "title": "removes the message when the user retries and it succeeds"
+        "title": "closes when the retry succeeds after a failure"
       },
       {
         "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
@@ -2423,6 +2423,18 @@
           "light",
           "dark"
         ]
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.vrt.spec.ts",
+        "story": "async-error",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
       }
     ],
     "interactions": [
@@ -2468,10 +2480,6 @@
           },
           {
             "story": "async",
-            "skip": "documented"
-          },
-          {
-            "story": "async-error",
             "skip": "documented"
           }
         ],

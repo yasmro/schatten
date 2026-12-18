@@ -8,9 +8,10 @@ const STORY_ID_PREFIX = 'components-lv2-confirmdialog'
 const stories = [
   'primary',
   'destructive',
+  // Opened, then confirmed: the failed state with `errorMessage` showing (see openDialog).
+  'async-error',
   // 'playground' — interactive only; not a distinct visual state (covered by 'destructive')
   // 'async' — button-triggered, async timing; behaviour is covered by ConfirmDialog.interaction.vrt.spec.ts
-  // 'async-error' — button-triggered, async timing; behaviour is covered by ConfirmDialog.interaction.vrt.spec.ts
 ] as const
 
 const themes = ['light', 'dark'] as const
@@ -47,6 +48,11 @@ async function openDialog(page: import('@playwright/test').Page, story: string, 
   await root.waitFor({ state: 'visible', timeout: 10_000 })
   await root.locator('button').first().click()
   await page.waitForSelector('[role="dialog"]', { timeout: 10_000 })
+  if (story === 'async-error') {
+    // The story's onConfirm rejects after a short wait: wait for the alert it raises.
+    await page.getByRole('button', { name: 'Delete project' }).click()
+    await page.getByRole('alert').waitFor({ state: 'visible', timeout: 10_000 })
+  }
 }
 
 for (const story of stories) {

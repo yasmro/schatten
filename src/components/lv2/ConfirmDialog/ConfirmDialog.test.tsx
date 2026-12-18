@@ -230,7 +230,7 @@ describe('ConfirmDialog', () => {
         expect(screen.queryByRole('alert')).not.toBeInTheDocument()
       })
 
-      it('removes the message when the user retries and it succeeds', async () => {
+      it('closes when the retry succeeds after a failure', async () => {
         const onConfirm = vi
           .fn()
           .mockRejectedValueOnce(new Error('boom'))

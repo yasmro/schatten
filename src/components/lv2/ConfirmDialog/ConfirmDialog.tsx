@@ -43,7 +43,7 @@ export interface ConfirmDialogProps {
   /**
    * Called with the error when `onConfirm` throws or rejects. The dialog stays
    * open so the user can retry or cancel. Without it the error goes to
-   * `console.error`. It must not throw: `onConfirm` runs inside a click handler,
+   * `console.error`. After a failure, focus goes back to Cancel. It must not throw: `onConfirm` runs inside a click handler,
    * so an error thrown here is an unhandled rejection (the dialog still stays
    * open and the failure state is still set).
    */
@@ -71,6 +71,12 @@ export interface ConfirmDialogProps {
  *   failure are handled. Pass `errorMessage` to tell the user why it failed.
  * - **Destructive intent is `variant="destructive"`**, the same role as
  *   `Button`'s.
+ *
+ * While `onConfirm` is pending, focus sits on the dialog frame (every button is
+ * disabled, so Tab cannot leave); after a failure it returns to Cancel.
+ *
+ * If the parent closes the dialog while `onConfirm` is pending, that run is dropped:
+ * when it finishes it does not close, report or show anything in a later opening.
  *
  * It is a `role="dialog"`, not an `alertdialog`: the dialog stays dismissable by an
  * outside click or Escape (both blocked only while `onConfirm` is pending), which
@@ -117,28 +123,65 @@ export const ConfirmDialog = ({
     }
   }, [isOpen, variant, confirmLabel])
 
-  // A failure belongs to one opening: closing the dialog clears it.
+  // Which run of `onConfirm` is current. Closing the dialog starts a new epoch, so a
+  // run that finishes after a close (and maybe a reopen) belongs to an opening that
+  // is gone: it must not close, spin, alert or report on the new one.
+  const runRef = useRef(0)
+  // Set when a failure has to put focus back, once the buttons are enabled again.
+  const refocusRef = useRef(false)
+
+  // A pending run and a failure belong to one opening: closing the dialog drops them.
   useEffect(() => {
-    if (!isOpen) setHasFailed(false)
+    if (isOpen) return
+    runRef.current += 1
+    isPendingRef.current = false
+    refocusRef.current = false
+    setIsPending(false)
+    setHasFailed(false)
   }, [isOpen])
+
+  // While pending every button is disabled, so the dialog has nothing tabbable and
+  // Tab would walk out of it into the page behind. Park focus on the dialog frame
+  // (Radix's focus scope holds Tab there), and after a failure put it on Cancel —
+  // the same safe default as on open, so a stray Enter does not run a destructive
+  // action again. Pending blocks every other way to move focus, so nothing the
+  // user chose is overridden. The frame is found through the cancel button, as
+  // `Dialog` exposes no ref.
+  useEffect(() => {
+    const cancels = document.querySelectorAll<HTMLElement>('[role="dialog"] .st-dialog__cancel')
+    const cancel = cancels[cancels.length - 1] // the topmost dialog
+    if (isPending) {
+      cancel?.closest<HTMLElement>('[role="dialog"]')?.focus()
+      return
+    }
+    if (!refocusRef.current) return
+    refocusRef.current = false
+    cancel?.focus()
+  }, [isPending])
 
   const handleConfirm = async () => {
     if (isPendingRef.current) return
+    const run = ++runRef.current
+    const isCurrent = () => run === runRef.current
     isPendingRef.current = true
     setIsPending(true)
     setHasFailed(false)
     try {
       await onConfirm()
     } catch (error) {
+      if (!isCurrent()) return
       setHasFailed(true)
+      refocusRef.current = true
       if (onError) onError(error)
       else console.error(error)
       return
     } finally {
-      isPendingRef.current = false
-      setIsPending(false)
+      if (isCurrent()) {
+        isPendingRef.current = false
+        setIsPending(false)
+      }
     }
-    onOpenChange(false)
+    if (isCurrent()) onOpenChange(false)
   }
 
   return (

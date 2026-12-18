@@ -2365,6 +2365,36 @@
       },
       {
         "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "while pending and after a failure",
+        "title": "parks focus on the dialog frame while pending, so Tab has nowhere to leave to"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "while pending and after a failure",
+        "title": "puts focus back on Cancel after a failure, even when it was on the confirm button"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "while pending and after a failure",
+        "title": "does not run the action again when Enter is pressed right after a failure"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "when the parent closes the dialog while onConfirm is pending",
+        "title": "shows no spinner in the next opening and lets the user confirm again"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "when the parent closes the dialog while onConfirm is pending",
+        "title": "does not close the next opening when the old run resolves"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "when the parent closes the dialog while onConfirm is pending",
+        "title": "shows no alert and calls no onError in the next opening when the old run rejects"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
         "group": "focus",
         "title": "starts on Cancel, not on the confirm button"
       },
@@ -2457,6 +2487,14 @@
       {
         "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
         "title": "ConfirmDialog / a failed confirm keeps the dialog open and reports the error"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / Tab during a pending confirm does not leave the dialog"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / focus is on Cancel after a failed confirm"
       }
     ],
     "aspects": {

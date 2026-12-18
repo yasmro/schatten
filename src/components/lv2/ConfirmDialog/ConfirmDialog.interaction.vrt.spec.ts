@@ -60,3 +60,33 @@ test('ConfirmDialog / a failed confirm keeps the dialog open and reports the err
   await expect(page.getByRole('button', { name: 'Delete project' })).toBeEnabled()
   await expect(page.getByRole('button', { name: 'Cancel' })).toBeEnabled()
 })
+
+// What is focused, described so a failure message says where focus really was.
+const focusedIn = (page: Page) =>
+  page.evaluate(() => {
+    const el = document.activeElement
+    if (!el || el === document.body) return 'body'
+    return el.closest('[role="dialog"]') ? 'dialog' : 'outside'
+  })
+
+test('ConfirmDialog / Tab during a pending confirm does not leave the dialog', async ({ page }) => {
+  await open(page, 'async')
+  await page.getByRole('button', { name: 'Delete project' }).click()
+  await expect(page.getByRole('button', { name: 'Cancel' })).toBeDisabled()
+  for (let i = 0; i < 4; i++) {
+    await page.keyboard.press('Tab')
+    expect(await focusedIn(page)).not.toBe('outside')
+  }
+  await expect(page.getByRole('dialog')).toHaveCount(0, { timeout: 10_000 })
+})
+
+test('ConfirmDialog / focus is on Cancel after a failed confirm', async ({ page }) => {
+  await open(page, 'async-error')
+  await page.getByRole('button', { name: 'Cancel' }).focus()
+  await page.keyboard.press('Tab')
+  await page.keyboard.press('Tab')
+  await expect(page.getByRole('button', { name: 'Delete project' })).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Cancel' })).toBeFocused()
+})

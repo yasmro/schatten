@@ -22,6 +22,30 @@ const Controlled = ({ initialOpen = true, onOpenChange, ...overrides }: Override
   )
 }
 
+function ExternallyControlled({
+  handle,
+  onOpenChange,
+  ...props
+}: Partial<ConfirmDialogProps> & {
+  handle: { setOpen: (next: boolean) => void }
+  onConfirm: () => void | Promise<void>
+}) {
+  const [isOpen, setIsOpen] = useState(true)
+  handle.setOpen = setIsOpen
+  return (
+    <ConfirmDialog
+      isOpen={isOpen}
+      onOpenChange={(next) => {
+        onOpenChange?.(next)
+        setIsOpen(next)
+      }}
+      title="Delete project"
+      errorMessage="Could not delete."
+      {...props}
+    />
+  )
+}
+
 function WithOpener(props: Overrides) {
   const [isOpen, setIsOpen] = useState(false)
   return (
@@ -296,6 +320,128 @@ describe('ConfirmDialog', () => {
       } finally {
         consoleError.mockRestore()
       }
+    })
+  })
+
+  describe('while pending and after a failure', () => {
+    it('parks focus on the dialog frame while pending, so Tab has nowhere to leave to', async () => {
+      const { promise, resolve } = deferred()
+      const user = userEvent.setup()
+      render(<Controlled onConfirm={() => promise} />)
+      await user.click(screen.getByRole('button', { name: 'OK' }))
+      expect(screen.getByRole('dialog')).toHaveFocus()
+      resolve()
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    })
+
+    it('puts focus back on Cancel after a failure, even when it was on the confirm button', async () => {
+      const onConfirm = vi.fn().mockRejectedValue(new Error('boom'))
+      const user = userEvent.setup()
+      render(<WithOpener onConfirm={onConfirm} onError={() => {}} errorMessage="Failed." />)
+      await user.tab()
+      await user.keyboard('{Enter}')
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus())
+      await user.tab()
+      await user.tab()
+      expect(screen.getByRole('button', { name: 'OK' })).toHaveFocus()
+      await user.keyboard('{Enter}')
+      await screen.findByRole('alert')
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus())
+      expect(document.activeElement).not.toBe(document.body)
+    })
+
+    it('does not run the action again when Enter is pressed right after a failure', async () => {
+      const onConfirm = vi.fn().mockRejectedValue(new Error('boom'))
+      const user = userEvent.setup()
+      render(<WithOpener onConfirm={onConfirm} onError={() => {}} />)
+      await user.tab()
+      await user.keyboard('{Enter}')
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus())
+      await user.tab()
+      await user.tab()
+      await user.keyboard('{Enter}')
+      await waitFor(() => expect(screen.getByRole('button', { name: 'Cancel' })).toHaveFocus())
+      expect(onConfirm).toHaveBeenCalledTimes(1)
+      await user.keyboard('{Enter}')
+      expect(onConfirm).toHaveBeenCalledTimes(1)
+    })
+  })
+
+  describe('when the parent closes the dialog while onConfirm is pending', () => {
+    // The parent flips `isOpen` from outside, as a route change would.
+    function setup(onConfirm: () => Promise<void>, extra: Partial<ConfirmDialogProps> = {}) {
+      const handle: { setOpen: (next: boolean) => void } = { setOpen: () => {} }
+      const onOpenChange = vi.fn()
+      render(
+        <ExternallyControlled
+          handle={handle}
+          onOpenChange={onOpenChange}
+          onConfirm={onConfirm}
+          {...extra}
+        />,
+      )
+      return {
+        onOpenChange,
+        close: () => act(() => handle.setOpen(false)),
+        reopen: () => act(() => handle.setOpen(true)),
+      }
+    }
+
+    async function startPending() {
+      const user = userEvent.setup()
+      await user.click(screen.getByRole('button', { name: 'OK' }))
+      expect(document.querySelector('.st-dialog__action')).toHaveAttribute('aria-busy', 'true')
+    }
+
+    it('shows no spinner in the next opening and lets the user confirm again', async () => {
+      const first = deferred()
+      const second = deferred()
+      const onConfirm = vi
+        .fn()
+        .mockReturnValueOnce(first.promise)
+        .mockReturnValueOnce(second.promise)
+      const { close, reopen } = setup(onConfirm)
+      await startPending()
+      close()
+      reopen()
+      const action = document.querySelector('.st-dialog__action')
+      expect(action).not.toHaveAttribute('aria-busy', 'true')
+      expect(screen.getByRole('button', { name: 'OK' })).toBeEnabled()
+      await userEvent.setup().click(screen.getByRole('button', { name: 'OK' }))
+      expect(onConfirm).toHaveBeenCalledTimes(2)
+      second.resolve()
+      await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    })
+
+    it('does not close the next opening when the old run resolves', async () => {
+      const first = deferred()
+      const { close, reopen, onOpenChange } = setup(() => first.promise)
+      await startPending()
+      close()
+      reopen()
+      onOpenChange.mockClear()
+      await act(async () => {
+        first.resolve()
+        await first.promise
+      })
+      expect(onOpenChange).not.toHaveBeenCalled()
+      expect(screen.getByRole('dialog')).toBeInTheDocument()
+    })
+
+    it('shows no alert and calls no onError in the next opening when the old run rejects', async () => {
+      const first = deferred()
+      const onError = vi.fn()
+      const { close, reopen } = setup(() => first.promise, { onError })
+      await startPending()
+      close()
+      reopen()
+      await act(async () => {
+        first.reject(new Error('late'))
+        await first.promise.catch(() => {})
+      })
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+      expect(onError).not.toHaveBeenCalled()
+      expect(screen.getByRole('button', { name: 'OK' })).toBeEnabled()
     })
   })
 

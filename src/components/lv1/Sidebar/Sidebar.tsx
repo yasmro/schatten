@@ -207,8 +207,8 @@ type SidebarLinkIndicatorProps =
 /**
  * Props for {@link SidebarLink} — native `<a>` attributes (without `children`)
  * plus `label`, `icon`, and at most one indicator: `notificationCount`
- * (with an optional `countLabel`), or `hasDot` with `dotLabel`. Pass `aria-current="page"` on the link to the
- * current page.
+ * (with an optional `countLabel`), or `hasDot` with `dotLabel`. Pass
+ * `aria-current="page"` on the link to the current page.
  */
 export type SidebarLinkProps = SidebarLinkBaseProps & SidebarLinkIndicatorProps
 

@@ -1,0 +1,116 @@
+import { cleanup, render, within } from '@testing-library/react'
+import { toast as sonnerToast } from 'sonner'
+import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
+import { dismissAll, toast } from './Toast'
+import { Toaster } from './Toaster'
+
+// The auto-dismiss timer pauses for keyboard focus and hover, not for a mouse
+// click (#747). `:focus-visible` and `:hover` come from real input, so this runs
+// in a real browser: jsdom never matches `:focus-visible` for programmatic
+// focus, and @testing-library/user-event never sets `:hover`.
+
+const DURATION = 300
+const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+
+beforeAll(() => {
+  // A toast that is still sliding in is not "stable" to the pointer.
+  const style = document.createElement('style')
+  style.textContent =
+    '*, *::before, *::after { transition: none !important; animation: none !important }'
+  document.head.append(style)
+})
+
+afterEach(() => {
+  dismissAll()
+  cleanup()
+  vi.restoreAllMocks()
+})
+
+async function toastByTitle(title: string) {
+  await vi.waitFor(() => expect(document.body.textContent).toContain(title))
+  const el = [...document.querySelectorAll<HTMLElement>('.st-toast')].find((n) =>
+    n.textContent?.includes(title),
+  )
+  if (!el) throw new Error(`toast not found: ${title}`)
+  return el
+}
+
+describe('Toast auto-dismiss pause', () => {
+  it('keeps the toast past its duration while it has keyboard focus', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(<Toaster />)
+    toast({ title: 'kb-focus', duration: DURATION })
+    await toastByTitle('kb-focus')
+    await userEvent.tab()
+    expect(document.activeElement?.closest('[data-sonner-toaster]')).not.toBeNull()
+    await wait(DURATION * 3)
+    expect(dismissSpy).not.toHaveBeenCalled()
+  })
+
+  it('dismisses the toast after keyboard focus leaves', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(<Toaster />)
+    toast({ title: 'kb-blur', duration: DURATION })
+    await toastByTitle('kb-blur')
+    await userEvent.tab()
+    await wait(DURATION * 2)
+    expect(dismissSpy).not.toHaveBeenCalled()
+    ;(document.activeElement as HTMLElement).blur()
+    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
+  })
+
+  it('keeps the other toasts in the viewport while one has keyboard focus', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(<Toaster />)
+    toast({ title: 'kb-holder', duration: DURATION * 3 })
+    toast({ title: 'kb-sibling', duration: DURATION * 3 })
+    await toastByTitle('kb-sibling')
+    await userEvent.tab()
+    await wait(DURATION * 6)
+    expect(dismissSpy).not.toHaveBeenCalled()
+  })
+
+  it('dismisses the toast after a mouse click on its body', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(<Toaster />)
+    toast({ title: 'mouse-click', duration: DURATION })
+    const el = await toastByTitle('mouse-click')
+    // The `<li>` takes focus from the click, but not `:focus-visible`.
+    await userEvent.click(within(el).getByText('mouse-click'))
+    const li = el.closest('[data-sonner-toast]') as HTMLElement
+    expect(li.matches(':focus')).toBe(true)
+    expect(li.matches(':focus-visible')).toBe(false)
+    // The click leaves the pointer over the toast, so move it away: hover pauses.
+    await userEvent.unhover(el)
+    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
+  })
+
+  it('keeps the toast past its duration while the pointer hovers it', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(<Toaster />)
+    toast({ title: 'hover-hold', duration: DURATION })
+    const el = await toastByTitle('hover-hold')
+    await userEvent.hover(el)
+    await wait(DURATION * 3)
+    expect(dismissSpy).not.toHaveBeenCalled()
+  })
+
+  it('keeps the toast past its duration while keyboard focus is inside a shadow root', async () => {
+    const host = document.body.appendChild(document.createElement('div'))
+    const container = host.attachShadow({ mode: 'open' }).appendChild(document.createElement('div'))
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    const { unmount } = render(<Toaster />, { container })
+    try {
+      toast({ title: 'kb-shadow', duration: DURATION })
+      await vi.waitFor(() => expect(within(container).getByText('kb-shadow')).toBeTruthy())
+      await userEvent.tab()
+      expect(document.activeElement).toBe(host)
+      await wait(DURATION * 3)
+      expect(dismissSpy).not.toHaveBeenCalled()
+    } finally {
+      unmount()
+      host.remove()
+    }
+  })
+})

@@ -245,61 +245,8 @@ describe('auto-dismiss', () => {
     )
   })
 
-  describe('while focus is inside the viewport', () => {
-    it('keeps the toast past its duration', async () => {
-      const dismissSpy = spyOnDismiss()
-      render(<Toaster />)
-      toast({ title: 'auto-focus', duration: DURATION })
-      const el = await toastByTitle('auto-focus')
-      act(() => within(el).getByRole('button', { name: 'Close' }).focus())
-      await wait(DURATION * 3)
-      expect(dismissSpy).not.toHaveBeenCalled()
-    })
-
-    it('dismisses the toast after focus leaves', async () => {
-      render(<Toaster />)
-      toast({ title: 'auto-blur', duration: DURATION })
-      const close = within(await toastByTitle('auto-blur')).getByRole('button', { name: 'Close' })
-      act(() => close.focus())
-      await wait(DURATION * 2)
-      act(() => close.blur())
-      await waitUntilGone('auto-blur')
-    })
-
-    it('keeps the other toasts in the same viewport', async () => {
-      const dismissSpy = spyOnDismiss()
-      render(<Toaster />)
-      toast({ title: 'auto-holder', duration: DURATION })
-      toast({ title: 'auto-sibling', duration: DURATION })
-      const el = await toastByTitle('auto-holder')
-      await screen.findByText('auto-sibling')
-      act(() => within(el).getByRole('button', { name: 'Close' }).focus())
-      await wait(DURATION * 3)
-      expect(dismissSpy).not.toHaveBeenCalled()
-    })
-  })
-
-  describe('when the Toaster is inside a shadow root', () => {
-    it('keeps the toast past its duration while focus is inside', async () => {
-      const host = document.body.appendChild(document.createElement('div'))
-      const container = host
-        .attachShadow({ mode: 'open' })
-        .appendChild(document.createElement('div'))
-      const dismissSpy = spyOnDismiss()
-      const { unmount } = render(<Toaster />, { container })
-      try {
-        toast({ title: 'auto-shadow', duration: DURATION })
-        const close = await waitFor(() => within(container).getByRole('button', { name: 'Close' }))
-        act(() => close.focus())
-        expect(document.activeElement).toBe(host)
-        await wait(DURATION * 3)
-        expect(dismissSpy).not.toHaveBeenCalled()
-      } finally {
-        unmount()
-        host.remove()
-      }
-    })
-  })
+  // Focus-driven pause needs `:focus-visible`, which jsdom never matches for
+  // programmatic focus: see Toast.browser.test.tsx.
 
   describe('while the document is hidden', () => {
     it('keeps the toast past its duration', async () => {

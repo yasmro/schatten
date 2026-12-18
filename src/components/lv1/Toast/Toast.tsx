@@ -37,7 +37,7 @@ export interface ToastInput {
   appearance?: ToastAppearance
   /**
    * Auto-dismiss after this many milliseconds. The timer pauses while the toast
-   * viewport is hovered or contains focus, and while the document is hidden.
+   * viewport is hovered or has keyboard focus (a mouse click does not pause it), and while the document is hidden.
    * Defaults to `<Toaster duration>`, or 5000 when that is not set either. A
    * loading toast does not auto-dismiss unless it sets its own `duration`.
    * @default 5000
@@ -117,6 +117,22 @@ export const ToasterContext = createContext<{ duration?: number; showTimer: bool
   showTimer: true,
 })
 
+/**
+ * Whether focus is inside `viewport` the way a keyboard user puts it there (#747).
+ *
+ * Sonner's `<li>` has `tabIndex=0`, so a mouse click on a toast focuses it too.
+ * Pausing for that focus would hold the toast, and every toast beside it, until
+ * the user clicks elsewhere. `:focus-visible` is true for keyboard focus and
+ * false for a click on a non-text element.
+ */
+function hasKeyboardFocus(viewport: Element | null | undefined): boolean {
+  if (!viewport) return false
+  // Read from the viewport's own root: inside a shadow root,
+  // `document.activeElement` is the shadow host.
+  const active = (viewport.getRootNode() as Document | ShadowRoot).activeElement
+  return !!active && viewport.contains(active) && active.matches(':focus-visible')
+}
+
 /** How often a running auto-dismiss timer samples the pause conditions. */
 const TIMER_TICK_MS = 100
 
@@ -168,9 +184,7 @@ function useAutoDismiss(
       const paused =
         document.hidden ||
         viewport?.matches(':hover') ||
-        // Read from the viewport's own root: inside a shadow root,
-        // `document.activeElement` is the shadow host.
-        viewport?.contains((viewport.getRootNode() as Document | ShadowRoot).activeElement) ||
+        hasKeyboardFocus(viewport) ||
         node?.closest('[data-sonner-toast]')?.getAttribute('data-swiping') === 'true'
       if (!paused) remaining -= elapsed
       // Written while paused too: a bar mounted by `showTimer` turning on has no

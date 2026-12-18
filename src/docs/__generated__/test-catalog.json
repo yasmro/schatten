@@ -6628,6 +6628,11 @@
     "level": "lv2",
     "unit": [
       {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a title with no break opportunity, in a 375px page",
+        "title": "stays inside the page width"
+      },
+      {
         "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
         "group": "",
         "title": "renders with only a title"

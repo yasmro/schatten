@@ -75,6 +75,10 @@
    * other browsers ignore it) instead of leaving one character on the last line. */
   .st-page-header > :last-child > :first-child > .st-text--heading {
     text-wrap: balance;
+    /* A title with no space in it (an ID, a URL) has nowhere to break, so it
+     * would push the page wider than the viewport. `anywhere` breaks it at any
+     * character, and counts that into the min-content width. */
+    overflow-wrap: anywhere;
   }
 
   /* Keep the description at a readable line length. */

@@ -70,9 +70,18 @@
     min-inline-size: 0;
   }
 
+  /* Wrapping. A long title breaks into lines of even length, and a Japanese
+   * description breaks at phrase boundaries (`auto-phrase`, Chromium 119+;
+   * other browsers ignore it) instead of leaving one character on the last line. */
+  .st-page-header > :last-child > :first-child > .st-text--heading {
+    text-wrap: balance;
+  }
+
   /* Keep the description at a readable line length. */
   .st-page-header > :last-child > :first-child > .st-text--body {
     max-inline-size: 40rem;
+    text-wrap: pretty;
+    word-break: auto-phrase;
   }
 
   /* Actions — several buttons sit side by side and wrap. */

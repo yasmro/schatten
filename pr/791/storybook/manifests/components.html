@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/56 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">43/56 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/56 without API description</a><span class="filter-pill ok" aria-disabled="true">345 stories ok</span></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/56 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">43/56 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/56 without API description</a><span class="filter-pill ok" aria-disabled="true">346 stories ok</span></div>
   </div>
 </header>
 <main>
@@ -18677,7 +18677,7 @@ applySeasonTheme()
       <div class="badges">
         <label for="c-36-components-lv1-select-props" class="badge ok as-toggle">2 prop types</label>
         <label for="c-36-components-lv1-select-info" class="badge info as-toggle">1 info</label>
-        <label for="c-36-components-lv1-select-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-36-components-lv1-select-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -19053,6 +19053,28 @@ VRT targets — so this only suppresses the docs-tab rendering.</div>
           Broccoli (sold out)
         &lt;/SelectItem&gt;
       &lt;/SelectGroup&gt;
+    &lt;/SelectContent&gt;
+  &lt;/Select&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Open Content Selected (VRT)</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Open panel with a selected item, so the check indicator is drawn. Pins the
+check at 16px: a child selector once missed Radix&#39;s `ItemIndicator` span and
+left it at lucide&#39;s 24px (#805).</div>
+              <pre><code>const OpenContentSelected = () =&gt; (
+  &lt;Select defaultOpen defaultValue=&quot;apple&quot;&gt;
+    &lt;SelectTrigger aria-label=&quot;Choose&quot;&gt;
+      &lt;SelectValue placeholder=&quot;Choose&quot; /&gt;
+    &lt;/SelectTrigger&gt;
+    &lt;SelectContent&gt;
+      &lt;SelectItem value=&quot;apple&quot;&gt;Apple&lt;/SelectItem&gt;
+      &lt;SelectItem value=&quot;banana&quot;&gt;Banana&lt;/SelectItem&gt;
     &lt;/SelectContent&gt;
   &lt;/Select&gt;
 );</code></pre>

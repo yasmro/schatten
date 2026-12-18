@@ -315,6 +315,17 @@
         "$ref": "../services/core/story-docs/components-lv1-tooltip.json#/components/components-lv1-tooltip"
       }
     },
+    "components-lv2-confirmdialog": {
+      "id": "components-lv2-confirmdialog",
+      "name": "ConfirmDialog",
+      "description": "The confirmation pattern in one component. Open state is controlled, like\n`Dialog`; any button can open it.\n\n```tsx\n<ConfirmDialog\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  title=\"Delete project?\"\n  description=\"This cannot be undone.\"\n  confirmLabel=\"Delete project\"\n  variant=\"destructive\"\n  onConfirm={() => deleteProject(id)}\n/>\n```\n\nWhat it decides for you: focus starts on Cancel, a returned promise drives\nthe spinner and the close, and a rejection keeps the dialog open.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv2-confirmdialog.json#/components/components-lv2-confirmdialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv2-confirmdialog.json#/components/components-lv2-confirmdialog"
+      }
+    },
     "components-lv2-datepicker": {
       "id": "components-lv2-datepicker",
       "name": "DatePicker",

@@ -8822,7 +8822,7 @@
       {
         "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
         "group": "focus ring",
-        "title": "keeps a transparent outline on the trigger for forced-colors"
+        "title": "keeps a transparent outline on the ring for forced-colors"
       },
       {
         "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",

@@ -67,7 +67,7 @@ describe('Tabs', () => {
   })
 
   describe('focus ring', () => {
-    it('keeps a transparent outline on the trigger for forced-colors', async () => {
+    it('keeps a transparent outline on the ring for forced-colors', async () => {
       render(
         <Tabs defaultValue="one">
           <TabsList>
@@ -76,9 +76,9 @@ describe('Tabs', () => {
         </Tabs>,
       )
       await userEvent.tab()
-      const tab = screen.getByRole('tab')
-      await expect.poll(() => getComputedStyle(tab).outlineStyle).toBe('solid')
-      expect(getComputedStyle(tab).outlineWidth).toBe('2px')
+      const ring = getComputedStyle(screen.getByRole('tab'), '::after')
+      await expect.poll(() => ring.outlineStyle).toBe('solid')
+      expect(ring.outlineWidth).toBe('2px')
     })
   })
 

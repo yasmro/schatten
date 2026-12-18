@@ -138,7 +138,7 @@ export interface DropdownMenuContentProps extends ComponentPropsWithoutRef<'div'
   align?: 'start' | 'center' | 'end'
   /**
    * Distance from the trigger, in pixels.
-   * @default 8
+   * @default 4
    */
   sideOffset?: number
   /**
@@ -158,8 +158,8 @@ export interface DropdownMenuContentProps extends ComponentPropsWithoutRef<'div'
 }
 
 const DropdownMenuContent = forwardRef<HTMLDivElement, DropdownMenuContentProps>(
-  ({ className, sideOffset = 8, container, ...props }, ref) => (
-    // 8px gap via Radix sideOffset (not a CSS `translate:`) — a transform on the
+  ({ className, sideOffset = 4, container, ...props }, ref) => (
+    // 4px gap (the same as Select and Combobox) via Radix sideOffset (not a CSS `translate:`) — a transform on the
     // content would establish a containing block for the nested SubContent popper
     // and misplace the submenu. See DropdownMenu.css.
     <DropdownMenuPrimitive.Portal container={container}>

@@ -244,7 +244,9 @@
      * as the pre-sweep JSX-conditional Tailwind utilities. */
     height: var(--radix-select-trigger-height, auto);
     width: 100%;
-    min-width: var(--radix-select-trigger-width, 0);
+    /* The trigger width minus the panel's own 1px borders, so the panel is as
+     * wide as the trigger (it was 2px wider). */
+    min-width: max(0px, calc(var(--radix-select-trigger-width, 0px) - 2px));
   }
 
   /* ===== scroll buttons ===== */
@@ -280,6 +282,7 @@
     cursor: pointer;
     user-select: none;
     align-items: center;
+    /* Vertical padding is the same in Combobox and DropdownMenu (0.625rem). */
     padding-top: 0.625rem;
     padding-bottom: 0.625rem;
     padding-left: 2rem;
@@ -309,7 +312,10 @@
     align-items: center;
     justify-content: center;
   }
-  .st-select__item-indicator > svg {
+  /* Descendant, not `>`: Radix's ItemIndicator puts a <span> between this slot
+   * and the SVG, so a child selector never matched and the check kept lucide's
+   * default 24px. */
+  .st-select__item-indicator svg {
     width: 1rem;
     height: 1rem;
   }

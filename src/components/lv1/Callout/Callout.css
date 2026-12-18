@@ -202,7 +202,7 @@
     background-color: color-mix(in srgb, currentColor 10%, transparent);
   }
   .st-callout__close:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
     opacity: 1;
     box-shadow:
       0 0 0 2px var(--color-ring-offset),

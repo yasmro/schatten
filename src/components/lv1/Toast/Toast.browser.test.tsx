@@ -165,6 +165,27 @@ describe('Toast auto-dismiss pause', () => {
     expect(dismissSpy).not.toHaveBeenCalled()
   })
 
+  it('pauses for focus that returns after the pointer record went stale while no timer ran', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    render(<Toaster />)
+    const handle = toast({ title: 'stale-record', duration: DURATION * 2 })
+    const el = await toastByTitle('stale-record')
+    const li = el.closest('[data-sonner-toast]') as HTMLElement
+    await userEvent.click(within(el).getByText('stale-record'))
+    // No auto-dismiss timer runs, so no document listeners either.
+    handle.update({ title: 'stale-record', duration: Number.POSITIVE_INFINITY })
+    await wait(DURATION)
+    li.blur()
+    await userEvent.click(document.body)
+    handle.update({ title: 'stale-record', duration: DURATION * 2 })
+    await wait(50)
+    li.focus()
+    expect(li.matches(':focus-visible')).toBe(false)
+    await userEvent.unhover(el)
+    await wait(DURATION * 4)
+    expect(dismissSpy).not.toHaveBeenCalled()
+  })
+
   it('keeps the toast past its duration while the pointer hovers it', async () => {
     const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
     render(<Toaster />)

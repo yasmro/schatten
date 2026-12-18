@@ -9897,6 +9897,11 @@
       {
         "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
         "group": "",
+        "title": "pauses for focus that returns after the pointer record went stale while no timer ran"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
         "title": "keeps the toast past its duration while the pointer hovers it"
       },
       {

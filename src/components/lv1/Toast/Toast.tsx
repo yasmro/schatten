@@ -131,61 +131,88 @@ export const ToasterContext = createContext<{ duration?: number; showTimer: bool
  * every other focus pauses the timer. Written by the listeners below, which run
  * while at least one auto-dismiss timer is mounted.
  */
-let pointerFocused: EventTarget | null = null
-let pointerPending = false
-let pointerClear = 0
-let listenerCount = 0
+interface PointerFocusState {
+  /** The element a press focused. Weak, so a removed toast is not kept alive. */
+  focused: WeakRef<EventTarget> | null
+  /** Timers asking for the press listeners. */
+  listeners: number
+  start(): void
+  stop(): void
+}
 
 /** How long after a touch lifts the browser may still focus the tapped element. */
 const TOUCH_FOCUS_GRACE_MS = 600
 
-function onPointerDown() {
-  pointerPending = true
-  clearTimeout(pointerClear)
-}
+// One state per document, so a Toaster in an iframe does not read the press of
+// another document.
+const pointerStates = new WeakMap<Document, PointerFocusState>()
 
-function onPointerEnd(event: PointerEvent) {
-  // A mouse press focuses at `mousedown`, before `pointerup`. A touch tap focuses
-  // later, from the compatibility `mousedown` after the finger lifts. Until then
-  // (or the grace), a focus is the press's. A press on something that cannot take
-  // focus produces no `focusin`, so the flag must not outlive this window.
-  const wait = event.pointerType === 'mouse' ? 0 : TOUCH_FOCUS_GRACE_MS
-  clearTimeout(pointerClear)
-  pointerClear = window.setTimeout(() => {
-    pointerPending = false
-  }, wait)
-}
-
-function onFocusIn(event: FocusEvent) {
-  if (!pointerPending) return
-  pointerPending = false
-  pointerFocused = event.composedPath()[0] ?? null
-}
-
-function onFocusOut(event: FocusEvent) {
-  if (event.composedPath()[0] === pointerFocused) pointerFocused = null
-}
-
-// `pointerFocused` outlives the listeners on purpose: `update()` restarts every
-// timer, which removes and re-adds them when the toast is the only one, and the
-// record of a clicked toast has to survive that (#747). `focusout` clears it, and
-// a removed element is dropped when it is read.
-function trackPointerFocus(): () => void {
-  if (listenerCount++ === 0) {
-    document.addEventListener('pointerdown', onPointerDown, true)
-    document.addEventListener('pointerup', onPointerEnd, true)
-    document.addEventListener('pointercancel', onPointerEnd, true)
-    document.addEventListener('focusin', onFocusIn, true)
-    document.addEventListener('focusout', onFocusOut, true)
+/**
+ * The press state of `doc`, made on first use.
+ *
+ * The record of the focused element outlives the press listeners on purpose:
+ * `update()` restarts every timer, which removes and re-adds them when the toast
+ * is the only one, and the record of a clicked toast has to survive that (#747).
+ * Its own `focusout` listener stays until the record is cleared, so the record
+ * cannot go stale while the others are off.
+ */
+function pointerState(doc: Document): PointerFocusState {
+  const existing = pointerStates.get(doc)
+  if (existing) return existing
+  let pending = false
+  let clear = 0
+  const onFocusOut = (event: FocusEvent) => {
+    if (event.composedPath()[0] !== state.focused?.deref()) return
+    state.focused = null
+    doc.removeEventListener('focusout', onFocusOut, true)
   }
-  return () => {
-    if (--listenerCount > 0) return
-    document.removeEventListener('pointerdown', onPointerDown, true)
-    document.removeEventListener('pointerup', onPointerEnd, true)
-    document.removeEventListener('pointercancel', onPointerEnd, true)
-    document.removeEventListener('focusin', onFocusIn, true)
-    document.removeEventListener('focusout', onFocusOut, true)
+  const onPointerDown = () => {
+    pending = true
+    clearTimeout(clear)
   }
+  const onPointerEnd = (event: PointerEvent) => {
+    // A mouse press focuses at `mousedown`, before `pointerup`. A touch tap focuses
+    // later, from the compatibility `mousedown` after the finger lifts. Until then
+    // (or the grace), a focus is the press's. A press on something that cannot take
+    // focus produces no `focusin`, so the flag must not outlive this window.
+    clearTimeout(clear)
+    clear = window.setTimeout(
+      () => {
+        pending = false
+      },
+      event.pointerType === 'mouse' ? 0 : TOUCH_FOCUS_GRACE_MS,
+    )
+  }
+  const onFocusIn = (event: FocusEvent) => {
+    if (!pending) return
+    pending = false
+    const target = event.composedPath()[0]
+    if (!target) return
+    state.focused = new WeakRef(target)
+    // The same function is not added twice.
+    doc.addEventListener('focusout', onFocusOut, true)
+  }
+  const state: PointerFocusState = {
+    focused: null,
+    listeners: 0,
+    start() {
+      if (state.listeners++ > 0) return
+      doc.addEventListener('pointerdown', onPointerDown, true)
+      doc.addEventListener('pointerup', onPointerEnd, true)
+      doc.addEventListener('pointercancel', onPointerEnd, true)
+      doc.addEventListener('focusin', onFocusIn, true)
+    },
+    stop() {
+      if (--state.listeners > 0) return
+      doc.removeEventListener('pointerdown', onPointerDown, true)
+      doc.removeEventListener('pointerup', onPointerEnd, true)
+      doc.removeEventListener('pointercancel', onPointerEnd, true)
+      doc.removeEventListener('focusin', onFocusIn, true)
+      pending = false
+    },
+  }
+  pointerStates.set(doc, state)
+  return state
 }
 
 /**
@@ -205,8 +232,8 @@ function hasKeyboardFocus(viewport: Element | null | undefined): boolean {
   // `document.activeElement` is the shadow host.
   const active = (viewport.getRootNode() as Document | ShadowRoot).activeElement
   if (!active || !viewport.contains(active)) return false
-  if (pointerFocused instanceof Node && !pointerFocused.isConnected) pointerFocused = null
-  return active.matches(':focus-visible') || active !== pointerFocused
+  const fromPointer = pointerStates.get(viewport.ownerDocument)?.focused?.deref() === active
+  return active.matches(':focus-visible') || !fromPointer
 }
 
 /** How often a running auto-dismiss timer samples the pause conditions. */
@@ -257,7 +284,9 @@ function useAutoDismiss(
   // biome-ignore lint/correctness/useExhaustiveDependencies: `revision` is not read; it restarts the timer on update()
   useEffect(() => {
     if (!finite) return
-    const untrack = trackPointerFocus()
+    const doc = ref.current?.ownerDocument ?? document
+    const press = pointerState(doc)
+    press.start()
     let counted = 0
     let last = Date.now()
     const bar = timerRef.current
@@ -305,7 +334,7 @@ function useAutoDismiss(
     }, TIMER_TICK_MS)
     return () => {
       clearInterval(interval)
-      untrack()
+      press.stop()
     }
   }, [ref, timerRef, id, revision, finite])
 }

@@ -72,3 +72,22 @@ for (const story of portalStories) {
     })
   }
 }
+
+// `forced-color-adjust: none` on a highlighted item is inherited, so the
+// shortcut and the chevron, which keep a muted colour at rest, must follow the
+// item's HighlightText or they stay grey on Highlight (#748).
+test('DropdownMenu / a highlighted item carries its shortcut and chevron in HighlightText in forced colors', async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.goto(storyUrl('action-menu', 'light'))
+  await page.waitForSelector('[role="menu"]', { timeout: 10_000 })
+
+  const shortcut = page.locator('.st-dropdown-menu__shortcut').first()
+  await shortcut.locator('xpath=ancestor::*[starts-with(@role, "menuitem")]').focus()
+
+  const itemColor = await shortcut
+    .locator('xpath=ancestor::*[starts-with(@role, "menuitem")]')
+    .evaluate((el) => getComputedStyle(el).color)
+  await expect(shortcut).toHaveCSS('color', itemColor)
+})

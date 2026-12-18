@@ -4408,6 +4408,10 @@
       {
         "file": "src/components/lv2/DatePicker/DatePicker.interaction.vrt.spec.ts",
         "title": "DateRangePicker / two months sit side by side, and stack on a phone"
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.vrt.spec.ts",
+        "title": "DatePicker / the focus ring is drawn once in forced colors"
       }
     ],
     "aspects": {
@@ -4980,6 +4984,10 @@
       {
         "file": "src/components/lv1/DropdownMenu/DropdownMenu.interaction.vrt.spec.ts",
         "title": "DropdownMenu / reduced motion turns off the open animation"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.vrt.spec.ts",
+        "title": "DropdownMenu / a highlighted item carries its shortcut and chevron in HighlightText in forced colors"
       }
     ],
     "aspects": {

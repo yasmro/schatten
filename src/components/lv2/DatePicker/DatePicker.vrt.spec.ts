@@ -117,3 +117,16 @@ for (const theme of themes) {
     })
   })
 }
+
+// The frame draws the ring, so the inner input wrapper must not paint a second
+// outline of its own in forced colors (#748).
+test('DatePicker / the focus ring is drawn once in forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.goto(storyUrl('sizes', 'light'))
+  await page.getByRole('textbox').first().waitFor({ state: 'visible', timeout: 10_000 })
+  await page.keyboard.press('Tab')
+
+  const frame = page.locator('.st-date-picker').first()
+  await expect(frame).toHaveCSS('outline-width', '2px')
+  await expect(frame.locator('.st-input-wrapper')).toHaveCSS('outline-width', '0px')
+})

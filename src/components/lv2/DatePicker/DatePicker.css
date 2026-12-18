@@ -51,6 +51,9 @@
     border: 0;
     background-color: transparent;
     box-shadow: none;
+    /* The frame draws the ring. Input.css gives the wrapper its own outline on
+     * focus, which forced colors would paint a second time inside the frame. */
+    outline-width: 0;
   }
 
   /* Each square is the frame's inner height minus a 3px inset on both sides,

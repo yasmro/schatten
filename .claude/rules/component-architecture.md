@@ -662,6 +662,15 @@ fallback — that policy only holds if the contract below holds.
      `Highlight` / `HighlightText` and `forced-color-adjust: none`. Pinned by
      [`forced-colors-focus.test.ts`](../../src/components/__tests__/forced-colors-focus.test.ts)
      (#748).
+   - **Two cautions when writing that rule.** (1) `forced-color-adjust: none` is
+     inherited, so every descendant that keeps its own muted `color` (a
+     shortcut, a chevron) needs `color: inherit` in the same media query, or it
+     stays grey on `Highlight`. (2) A rule that redraws or suppresses a ring on a
+     wrapper (the DatePicker frame, which sets `box-shadow: none` on the inner
+     Input wrapper) must also cancel that wrapper's outline with
+     `outline-width: 0`: the transparent outline of the inner rule is painted in
+     forced colors and would double the ring. Use `outline-width: 0`, not
+     `outline: none`, which the guard test rejects.
 
    For Radix-based components the keyboard wiring is implemented by
    Radix. The contract here is to **not break** it — don't override

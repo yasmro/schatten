@@ -286,6 +286,57 @@ describe('auto-dismiss', () => {
       expect(dismissSpy).not.toHaveBeenCalled()
     })
 
+    describe('when it changes while a toast is shown', () => {
+      // Fake `Date` and the interval so the counted time is exact. `findByText` is
+      // avoided because it polls on the faked interval.
+      const showToast = async (duration: number) => {
+        vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] })
+        const view = render(<Toaster duration={duration} />)
+        toast({ title: 'auto-change' })
+        // Real time: Sonner mounts the body on its own timers, which stay real.
+        await wait(100)
+        expect(screen.getByText('auto-change')).toBeInTheDocument()
+        return view
+      }
+      const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms))
+
+      afterEach(() => {
+        vi.useRealTimers()
+      })
+
+      it('closes the toast on the next tick when the duration drops below the counted time', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = await showToast(1000)
+        await advance(600)
+        rerender(<Toaster duration={700} />)
+        // Counting again from the start would need 700ms more.
+        await advance(200)
+        expect(dismissSpy).toHaveBeenCalled()
+      })
+
+      it('keeps the toast past the old duration when the duration becomes longer', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = await showToast(1000)
+        await advance(800)
+        rerender(<Toaster duration={2000} />)
+        await advance(500)
+        expect(dismissSpy).not.toHaveBeenCalled()
+        // 800 + 1200 counted reaches 2000. Counting again would need 2000 more.
+        await advance(800)
+        expect(dismissSpy).toHaveBeenCalled()
+      })
+
+      it('continues the timer instead of counting again from the start', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = await showToast(1000)
+        await advance(600)
+        rerender(<Toaster duration={1200} />)
+        // 600ms counted + 600ms left. Counting again would need the full 1200ms.
+        await advance(700)
+        expect(dismissSpy).toHaveBeenCalled()
+      })
+    })
+
     it('does not time out a loading toast', async () => {
       const dismissSpy = spyOnDismiss()
       render(<Toaster duration={DURATION} />)

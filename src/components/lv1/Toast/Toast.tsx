@@ -37,7 +37,9 @@ export interface ToastInput {
   appearance?: ToastAppearance
   /**
    * Auto-dismiss after this many milliseconds. The timer pauses while the toast
-   * viewport is hovered or has keyboard focus (a mouse click does not pause it), and while the document is hidden.
+   * viewport is hovered or has keyboard focus (`:focus-visible`), and while the
+   * document is hidden. A mouse click does not pause it: a toast that stays after
+   * a click, such as a toggle action, resumes counting once the pointer leaves.
    * Defaults to `<Toaster duration>`, or 5000 when that is not set either. A
    * loading toast does not auto-dismiss unless it sets its own `duration`.
    * @default 5000

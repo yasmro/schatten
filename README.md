@@ -95,6 +95,7 @@ rendering one without React is outside the contract; compose the lv1 classes ins
 | --- | :-: | :-: |
 | `DatePicker` | ✅ | ❌ |
 | `EmptyState` | ✅ | ❌ |
+| `PageHeader` | ✅ | ❌ |
 <!-- generated:lv1-support-matrix:end -->
 
 ### React
@@ -907,9 +908,10 @@ Available components (one subpath per lv1, plus each lv2 that ships CSS of its o
 `accordion` · `avatar` · `badge` · `breadcrumb` · `button` ·
 `callout` · `card` · `checkbox` · `combobox` · `datecalendar` ·
 `datepicker` · `dialog` · `dropdownmenu` · `emptystate` · `field` ·
-`fieldset` · `icon` · `input` · `popover` · `radio` · `select` ·
-`separator` · `sidebar` · `skeleton` · `spinner` · `switch` ·
-`table` · `tabs` · `text` · `textarea` · `toast` · `tooltip`.
+`fieldset` · `icon` · `input` · `pageheader` · `popover` · `radio` ·
+`select` · `separator` · `sidebar` · `skeleton` · `spinner` ·
+`switch` · `table` · `tabs` · `text` · `textarea` · `toast` ·
+`tooltip`.
 <!-- generated:lv1-components:end -->
 
 Tokens must be imported separately — the per-component files reference

@@ -6612,6 +6612,184 @@
       }
     }
   },
+  "PageHeader": {
+    "level": "lv2",
+    "unit": [
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "",
+        "title": "renders with only a title"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "",
+        "title": "forwards ref to the root element"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "",
+        "title": "forwards className and data-testid to the root"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "size",
+        "title": "applies the %s modifier"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "size",
+        "title": "steps the title size up with size"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "renders the title as a level 1 heading by default"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "renders headingLevel %i"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "gets the heading from Text instead of writing its own element"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "description",
+        "title": "renders the description as a muted paragraph"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "description",
+        "title": "renders no paragraph when there is no description"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "actions",
+        "title": "renders the actions"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "actions",
+        "title": "puts several actions in one wrapper that is the row’s second child"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "actions",
+        "title": "renders no actions wrapper when actions is %s"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "breadcrumb",
+        "title": "renders the breadcrumb as the first child, before the title in the DOM"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "breadcrumb",
+        "title": "keeps the row as the last child with or without a breadcrumb"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "a11y",
+        "title": "has no role of its own and renders no landmark"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "class API",
+        "title": "ships no sub-element classes"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "class API",
+        "title": "uses a media query for the narrow layout"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "class API",
+        "title": "declares no border and no background"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "story": "sizes",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "story": "compositions",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "story": "narrow",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "heading",
+        "roleTest": true,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "na"
+      },
+      "parity": {
+        "required": false,
+        "present": false,
+        "status": "na"
+      }
+    }
+  },
   "Popover": {
     "level": "lv1",
     "unit": [

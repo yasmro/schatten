@@ -147,6 +147,9 @@
  * specificity ties, so an lv2 stylesheet comes after every lv1 it composes
  * (lv2-composition-guideline §5.4). */
 @import "../components/lv2/EmptyState/EmptyState.css";
+/* #126 — PageHeader (`.st-page-header*` class API, lv2). Composes Text and the
+ * consumer's Breadcrumb / Button, so it follows every lv1 (§5.4). */
+@import "../components/lv2/PageHeader/PageHeader.css";
 /* #568 — DatePicker / DateRangePicker (`.st-date-picker` / `.st-date-range-picker`,
  * lv2). Flattens `.st-input-wrapper`, so it must follow Input. */
 @import "../components/lv2/DatePicker/DatePicker.css";

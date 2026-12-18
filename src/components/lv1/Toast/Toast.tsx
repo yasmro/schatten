@@ -153,6 +153,11 @@ const TIMER_TICK_MS = 100
  * with Toasters split across roots, the duplicate-timer problem remains.
  *
  * `revision` changes on every `toast()` / `update()`, which restarts the timer.
+ * A change to `duration` alone (the Toaster's `duration` prop, while the toast is
+ * shown) does not: the time already counted stays counted, and the toast closes
+ * when it reaches the new `duration`. A shorter one closes the toast at the next
+ * tick if enough time has passed. Restarting would hold a toast for up to the old
+ * time plus the new one.
  *
  * The remaining-time bar (`timerRef`, #765) is drawn from the same `remaining`
  * the dismissal is decided by, so it stops and restarts with the timer. Only the
@@ -165,10 +170,14 @@ function useAutoDismiss(
   duration: number,
   revision: object,
 ) {
+  // The effect reads the latest `duration` through this ref, so a change to it
+  // (`<Toaster duration>` while the toast is shown, #751) does not restart the
+  // timer. The time already counted stays counted against the new duration.
+  const durationRef = useRef(duration)
+  durationRef.current = duration
   // biome-ignore lint/correctness/useExhaustiveDependencies: `revision` is not read; it restarts the timer on update()
   useEffect(() => {
-    if (!Number.isFinite(duration)) return
-    let remaining = duration
+    let counted = 0
     let last = Date.now()
     const bar = timerRef.current
     if (bar) {
@@ -181,10 +190,12 @@ function useAutoDismiss(
     }
     const interval = setInterval(() => {
       const now = Date.now()
+      const duration = durationRef.current
       // Capped, so time spent in a throttled background tab is not counted
       // against the toast on the first tick after the tab becomes visible.
       const elapsed = Math.min(now - last, TIMER_TICK_MS * 2)
       last = now
+      if (!Number.isFinite(duration)) return
       const node = ref.current
       // Every Toaster in the same root, not only this toast's own: with two
       // Toasters mounted, each renders every toast and runs its own timer, so
@@ -197,7 +208,8 @@ function useAutoDismiss(
         document.hidden ||
         viewports.some((viewport) => viewport.matches(':hover') || hasKeyboardFocus(viewport)) ||
         node?.closest('[data-sonner-toast]')?.getAttribute('data-swiping') === 'true'
-      if (!paused) remaining -= elapsed
+      if (!paused) counted += elapsed
+      const remaining = duration - counted
       // Written while paused too: a bar mounted by `showTimer` turning on has no
       // value yet and would show full. A negative duration would give a ratio
       // above 1, so an expired timer is empty whatever the division says.
@@ -212,7 +224,7 @@ function useAutoDismiss(
       }
     }, TIMER_TICK_MS)
     return () => clearInterval(interval)
-  }, [ref, timerRef, id, duration, revision])
+  }, [ref, timerRef, id, revision])
 }
 
 const iconByVariant: Record<ToastVariant, LucideIcon> = {

@@ -51,6 +51,9 @@
     border: 0;
     background-color: transparent;
     box-shadow: none;
+    /* The frame draws the ring. Input.css gives the wrapper its own outline on
+     * focus, which forced colors would paint a second time inside the frame. */
+    outline-width: 0;
   }
 
   /* Each square is the frame's inner height minus a 3px inset on both sides,
@@ -111,6 +114,8 @@
 
   .st-date-picker:has(.st-input:focus-visible),
   .st-date-range-picker:has(.st-input:focus-visible) {
+    /* Transparent, not absent: forced-colors drops the box-shadow ring. */
+    outline: 2px solid transparent;
     box-shadow:
       0 0 0 2px var(--color-ring-offset),
       0 0 0 4px var(--color-ring);

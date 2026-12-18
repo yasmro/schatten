@@ -31,6 +31,7 @@ import { dialogFooterHtml, fixtureChromeCss, vanillaHtml } from './__fixtures__/
 
 const DIST_SCHATTEN_CSS = resolve('dist/schatten.css')
 const DIST_CSS_DIR = resolve('dist/css')
+const DIST_RESET_CSS = resolve('dist/reset.css')
 /*
  * The two token entries a per-component consumer imports — the same files
  * `package.json` exports as `./core/tokens` and `./themes/default`. They are
@@ -298,7 +299,11 @@ for (const { slug } of PER_COMPONENT) {
       const defaultTheme = readCssWithImports(DIST_DEFAULT_THEME)
       const section = isolateSection(slug)
 
-      const html = buildHtml(theme, [tokenCss, defaultTheme, componentCss], section)
+      // `@yasmro/schatten/reset.css` is part of that setup (#710): without
+      // it the page has the browser's own input border and a black `body`.
+      const resetCss = readCss(DIST_RESET_CSS)
+
+      const html = buildHtml(theme, [resetCss, tokenCss, defaultTheme, componentCss], section)
       await page.setContent(html, { waitUntil: 'load' })
       await pauseAnimations(page)
       await expect(page).toHaveScreenshot(`dist-css-${slug}-${theme}.png`)
@@ -354,3 +359,45 @@ for (const viewport of footerViewports) {
     await expect(page).toHaveScreenshot(`dist-dialog-footer-${viewport.name}.png`)
   })
 }
+
+// ─────────────────────────────────────────────────────────────────────
+// reset.css — `@yasmro/schatten/reset.css` (#710)
+//
+// The per-component files carry no preflight. `.st-input` leaves the
+// browser's own input border alone, and `body` takes its surface and ink
+// from the reset, so a consumer of `css/<slug>` needs `reset.css` to get the
+// `schatten.css` rendering. Read in a real browser, with the reset left out
+// as the control, so the assertion fails if the file stops doing its job.
+// ─────────────────────────────────────────────────────────────────────
+
+test('CSS API dist / reset.css removes the native input border and paints the body in dark mode', async ({
+  page,
+}) => {
+  const tokens = [readCssWithImports(DIST_TOKENS), readCssWithImports(DIST_DEFAULT_THEME)]
+  const inputCss = readCss(resolve(DIST_CSS_DIR, 'input.css'))
+  const section = isolateSection('input')
+
+  const probe = async (withReset: boolean) => {
+    const blocks = withReset
+      ? [readCss(DIST_RESET_CSS), ...tokens, inputCss]
+      : [...tokens, inputCss]
+    await page.setContent(buildHtml('dark', blocks, section), { waitUntil: 'load' })
+    return page.evaluate(() => {
+      const input = document.querySelector('.st-input')
+      if (!input) throw new Error('.st-input is not rendered')
+      return {
+        borderStyle: getComputedStyle(input).borderTopStyle,
+        borderWidth: getComputedStyle(input).borderTopWidth,
+        bodyBackground: getComputedStyle(document.body).backgroundColor,
+      }
+    })
+  }
+
+  const without = await probe(false)
+  expect(without.borderStyle).toBe('inset')
+  expect(without.bodyBackground).toBe('rgba(0, 0, 0, 0)')
+
+  const withReset = await probe(true)
+  expect(withReset.borderWidth).toBe('0px')
+  expect(withReset.bodyBackground).not.toBe('rgba(0, 0, 0, 0)')
+})

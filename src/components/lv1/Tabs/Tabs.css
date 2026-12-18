@@ -191,7 +191,9 @@
     pointer-events: none;
   }
   .st-tabs__trigger:focus-visible {
-    outline: none;
+    /* Under forced-colors the `::after` box-shadow ring is not painted; this
+     * transparent outline on the trigger becomes the visible focus ring. */
+    outline: 2px solid transparent;
   }
   .st-tabs__trigger:focus-visible::after {
     box-shadow:
@@ -223,7 +225,7 @@
     color: var(--color-foreground);
   }
   .st-tabs__content:focus-visible {
-    outline: none;
+    outline: 2px solid transparent;
     box-shadow:
       0 0 0 2px var(--color-ring-offset),
       0 0 0 4px var(--color-ring);

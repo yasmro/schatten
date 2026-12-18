@@ -66,6 +66,22 @@ describe('Tabs', () => {
     })
   })
 
+  describe('focus ring', () => {
+    it('keeps a transparent outline on the trigger for forced-colors', async () => {
+      render(
+        <Tabs defaultValue="one">
+          <TabsList>
+            <TabsTrigger value="one">One</TabsTrigger>
+          </TabsList>
+        </Tabs>,
+      )
+      await userEvent.tab()
+      const tab = screen.getByRole('tab')
+      await expect.poll(() => getComputedStyle(tab).outlineStyle).toBe('solid')
+      expect(getComputedStyle(tab).outlineWidth).toBe('2px')
+    })
+  })
+
   describe('stacking', () => {
     it('lets a fixed z-index inside the list beat an outside z-index', () => {
       render(

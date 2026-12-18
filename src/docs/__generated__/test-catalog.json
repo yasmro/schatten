@@ -1024,6 +1024,10 @@
       {
         "file": "src/components/lv1/Button/Button.vrt.spec.ts",
         "title": "Button / filled variants darken their label on hover"
+      },
+      {
+        "file": "src/components/lv1/Button/Button.vrt.spec.ts",
+        "title": "Button / a focused button keeps an outline in forced colors"
       }
     ],
     "aspects": {
@@ -4404,6 +4408,10 @@
       {
         "file": "src/components/lv2/DatePicker/DatePicker.interaction.vrt.spec.ts",
         "title": "DateRangePicker / two months sit side by side, and stack on a phone"
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.vrt.spec.ts",
+        "title": "DatePicker / the focus ring is drawn once in forced colors"
       }
     ],
     "aspects": {
@@ -4976,6 +4984,10 @@
       {
         "file": "src/components/lv1/DropdownMenu/DropdownMenu.interaction.vrt.spec.ts",
         "title": "DropdownMenu / reduced motion turns off the open animation"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.vrt.spec.ts",
+        "title": "DropdownMenu / a highlighted item carries its shortcut and chevron in HighlightText in forced colors"
       }
     ],
     "aspects": {
@@ -8809,6 +8821,11 @@
       },
       {
         "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "focus ring",
+        "title": "keeps a transparent outline on the trigger for forced-colors"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
         "group": "stacking",
         "title": "lets a fixed z-index inside the list beat an outside z-index"
       },
@@ -9778,6 +9795,21 @@
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "<Toaster duration>",
         "title": "prefers a longer per-toast duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "closes the toast on the next tick when the duration drops below the counted time"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "keeps the toast past the old duration when the duration becomes longer"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "continues the timer instead of counting again from the start"
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",

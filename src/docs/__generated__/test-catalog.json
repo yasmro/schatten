@@ -7744,6 +7744,11 @@
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "countLabel",
+        "title": "warns when blank, and does not warn when it has text"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
         "title": "is ignored when blank"
       },
       {

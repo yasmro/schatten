@@ -180,8 +180,8 @@ type SidebarLinkIndicatorProps =
       /**
        * What the count means, e.g. `"unread"`. It is read after the number, as
        * part of the link's name ("Inbox 12 unread"), and is not shown. Used only
-       * with a `notificationCount` other than `0`; a blank value counts as not
-       * given.
+       * with a `notificationCount` other than `0`. A blank value is ignored and
+       * warns outside production.
        */
       countLabel?: string
       /**
@@ -206,8 +206,8 @@ type SidebarLinkIndicatorProps =
 
 /**
  * Props for {@link SidebarLink} — native `<a>` attributes (without `children`)
- * plus `label`, `icon`, and at most one indicator: `notificationCount` (with an optional `countLabel`), or
- * `hasDot` with `dotLabel`. Pass `aria-current="page"` on the link to the
+ * plus `label`, `icon`, and at most one indicator: `notificationCount`
+ * (with an optional `countLabel`), or `hasDot` with `dotLabel`. Pass `aria-current="page"` on the link to the
  * current page.
  */
 export type SidebarLinkProps = SidebarLinkBaseProps & SidebarLinkIndicatorProps
@@ -260,6 +260,17 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
         )
       }
     }, [isDotUnnamed])
+
+    // `countLabel=""` (an empty translation, for example) adds nothing to the name.
+    const isCountLabelBlank = !!notificationCount && countLabel !== undefined && !countLabel.trim()
+    useEffect(() => {
+      if (process.env.NODE_ENV !== 'production' && isCountLabelBlank) {
+        console.warn(
+          'SidebarLink: `countLabel` is empty, so the count has no meaning for assistive technology. ' +
+            'Pass what the count means, e.g. `countLabel="unread"`, or omit it.',
+        )
+      }
+    }, [isCountLabelBlank])
 
     const isLinkUnnamed =
       !label.trim() && !props['aria-label']?.trim() && !props['aria-labelledby']?.trim()

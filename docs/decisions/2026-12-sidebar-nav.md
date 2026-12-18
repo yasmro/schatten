@@ -36,17 +36,22 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
    `<ul aria-labelledby>` で一覧の名前にする。見出し要素（`<h2>` など）は描かない。
 6. **幅・高さ・位置を持たない。** 置く場所と大きさは、利用者のレイアウトが決める。
 7. **リンクの中身は `SidebarLink` の props で書く。** `label`（必須の文字列）、`icon`
-   （Lucide のコンポーネント）、右側の `notificationCount` か `hasDot` + `dotLabel`。
+   （Lucide のコンポーネント）、右側の `notificationCount`（任意で `countLabel`）か `hasDot` + `dotLabel`。
    `children` は受け付けず、React での書き方を1つにする。
 8. **`hasDot` を渡すときは、`dotLabel` を型で必須にする。** ドットは `role="img"` と
    `aria-label` で描くので、リンクの名前に意味が入る（例: 「Messages Unread messages」）。
    `dotLabel` が空文字のときは、名前のない `role="img"` を出さずにドットを `aria-hidden` にし、
    開発時に `console.warn` を出す。
 9. **`notificationCount` と `hasDot` は同時に指定できない。** 型で禁止する。
-10. **`notificationCount={0}` は何も描かない。** 件数の枠ごと出さず、リンクの名前にも入れない。
-11. **件数やドットの前に、空白を1つ描く。** CSS を読み込まない環境でも、名前が「Inbox12」に
+10. **件数の意味は `countLabel` で足す。** 数字はそのまま読ませ、意味を後ろに足す。
+    `notificationCount={12} countLabel="未読"` のリンク名は「Inbox 12 未読」になる。
+    意味は `.st-sidebar__count-label`（視覚的に隠すテキスト）に入れ、画面には出さない。
+    `countLabel` は `hasDot` と同時に指定できない。空文字や空白だけのときは無視し、開発時に
+    `console.warn` を出す。
+11. **`notificationCount={0}` は何も描かない。** 件数の枠ごと出さず、リンクの名前にも入れない。
+12. **件数やドットの前に、空白を1つ描く。** CSS を読み込まない環境でも、名前が「Inbox12」に
     ならず「Inbox 12」になる。flex の中なので、見た目には出ない。
-12. **`SidebarGroup` に渡した `aria-label` / `aria-labelledby` は、`<ul>` に付ける。**
+13. **`SidebarGroup` に渡した `aria-label` / `aria-labelledby` は、`<ul>` に付ける。**
     外側の `<div>` には付けない。見出しを表示しない一覧に、名前を付けられる。
     渡した名前は、`label` から付く名前を置き換える。空文字と空白だけの値は、渡していないものとして扱う。
     ほかの属性・`className`・`ref` は、これまでどおり外側の `<div>` に付く。
@@ -88,9 +93,12 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
 - **リンクに `justify-content: space-between` を付けなかった理由。** アイコン付きのリンクは
   子が「アイコン・ラベル・件数」の3つになり、ラベルが中央に離れる。件数のないリンクでも、
   アイコンとラベルが両端に分かれる。枠の `margin-inline-start: auto` なら、この2つが起きない。
-- **ドットの意味を、非表示のテキストにしなかった理由。** Schatten には visually-hidden の
-  公開クラスがなく、HTML の利用者に書き方を別に用意することになる。`role="img"` と `aria-label` は
-  属性だけで済み、icon-only の Badge と同じ書き方である（component-architecture §8）。
+- **ドットの意味を、非表示のテキストにしなかった理由。** ドットは文字を持たず、`role="img"` と
+  `aria-label` なら属性だけで済み、icon-only の Badge と同じ書き方である（component-architecture §8）。
+- **件数の意味を、非表示のテキストにした理由。** 件数は数字の文字があり、そのあとに意味を続ければ
+  リンク名が「Inbox 12 未読」と自然に読める。`aria-label` で置き換えると数字も意味も
+  1つの文字列に入れ直すことになり、数字が二重になる。非表示のテキストには、公開クラス
+  `.st-sidebar__count-label` を用意した（#755）。prop 名は、`dotLabel` と語尾をそろえて `countLabel` にした。
 - **ドットの色。** 文字色（`currentColor`）にする。意味は `dotLabel` が持ち、色では区別しない。
 
 ### 一覧の名前の付け方

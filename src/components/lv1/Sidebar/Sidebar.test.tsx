@@ -343,6 +343,19 @@ describe('Sidebar', () => {
       expect(container.querySelector('.st-sidebar__count-label')).toBeNull()
     })
 
+    it('warns when blank, and does not warn when it has text', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<SidebarLink href="/a" label="A" notificationCount={3} countLabel="" />)
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('SidebarLink: `countLabel` is empty'),
+      )
+      warn.mockClear()
+      render(<SidebarLink href="/b" label="B" notificationCount={3} countLabel="unread" />)
+      render(<SidebarLink href="/c" label="C" notificationCount={0} countLabel="" />)
+      expect(warn).not.toHaveBeenCalled()
+      warn.mockRestore()
+    })
+
     it('is ignored when blank', () => {
       const { container } = render(
         <SidebarLink href="/inbox" label="Inbox" notificationCount={3} countLabel="  " />,

@@ -9767,12 +9767,12 @@
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "<Toaster duration> › when it changes while a toast is shown",
-        "title": "closes the toast once the time already counted reaches a shorter duration"
+        "title": "closes the toast on the next tick when the duration drops below the counted time"
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "<Toaster duration> › when it changes while a toast is shown",
-        "title": "keeps the toast when the duration becomes longer"
+        "title": "keeps the toast past the old duration when the duration becomes longer"
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",

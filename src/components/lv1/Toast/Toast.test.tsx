@@ -279,6 +279,32 @@ describe('auto-dismiss', () => {
     })
   })
 
+  describe('with two Toasters mounted', () => {
+    // Both Toasters render every toast, and each copy runs its own timer.
+    it('keeps the toast in both viewports while focus is in only one of them', async () => {
+      const dismissSpy = spyOnDismiss()
+      render(
+        <>
+          <Toaster />
+          <Toaster />
+        </>,
+      )
+      toast({ title: 'auto-twin', duration: DURATION })
+      await waitFor(() => expect(screen.getAllByText('auto-twin')).toHaveLength(2))
+      const [first] = screen.getAllByText('auto-twin')
+      const close = within(first.closest('[data-sonner-toast]') as HTMLElement).getByRole(
+        'button',
+        {
+          name: 'Close',
+        },
+      )
+      act(() => close.focus())
+      await wait(DURATION * 3)
+      expect(dismissSpy).not.toHaveBeenCalled()
+      expect(screen.getAllByText('auto-twin')).toHaveLength(2)
+    })
+  })
+
   describe('when the Toaster is inside a shadow root', () => {
     it('keeps the toast past its duration while focus is inside', async () => {
       const host = document.body.appendChild(document.createElement('div'))

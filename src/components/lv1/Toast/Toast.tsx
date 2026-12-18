@@ -128,7 +128,8 @@ const TIMER_TICK_MS = 100
  * conditions are read from the DOM on each tick rather than tracked through
  * events, because a focused element that is removed (another toast's close
  * button) fires no `focusout` in every browser. As with Sonner's hover pause,
- * hovering or focusing one toast pauses every toast in the same viewport.
+ * hovering or focusing one toast pauses every toast in the same viewport, and
+ * in every other Toaster in the same root (#746).
  *
  * `revision` changes on every `toast()` / `update()`, which restarts the timer.
  *
@@ -164,13 +165,20 @@ function useAutoDismiss(
       const elapsed = Math.min(now - last, TIMER_TICK_MS * 2)
       last = now
       const node = ref.current
-      const viewport = node?.closest('[data-sonner-toaster]')
+      // Every Toaster in the same root, not only this toast's own: with two
+      // Toasters mounted, each renders every toast and runs its own timer, so
+      // the copy whose viewport has no focus would dismiss the toast for both.
+      const root = node?.getRootNode() as Document | ShadowRoot | undefined
+      const viewports = Array.from(root?.querySelectorAll('[data-sonner-toaster]') ?? [])
       const paused =
         document.hidden ||
-        viewport?.matches(':hover') ||
-        // Read from the viewport's own root: inside a shadow root,
-        // `document.activeElement` is the shadow host.
-        viewport?.contains((viewport.getRootNode() as Document | ShadowRoot).activeElement) ||
+        viewports.some(
+          (viewport) =>
+            viewport.matches(':hover') ||
+            // Read from the root: inside a shadow root, `document.activeElement`
+            // is the shadow host.
+            viewport.contains(root?.activeElement ?? null),
+        ) ||
         node?.closest('[data-sonner-toast]')?.getAttribute('data-swiping') === 'true'
       if (!paused) remaining -= elapsed
       // Written while paused too: a bar mounted by `showTimer` turning on has no

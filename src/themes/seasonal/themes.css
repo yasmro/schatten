@@ -8,6 +8,13 @@
  *   --color-theme-50 … --color-theme-950
  * Mode-owned tokens — surfaces, foregrounds, borders, focus ring,
  * disabled/readOnly, --color-info-* — must NOT be overridden here.
+ * The one exception is the solid family at the END of this file: it is a
+ * re-declaration of semantic.css's rung picks, not a new value (see there).
+ *
+ * The palette blocks match `[data-theme]` on ANY element, so a Special can
+ * scope a subtree (#689). `:root[data-theme]` is kept in the list so `<html>`
+ * keeps specificity (0,2,0) and still beats `:root` regardless of load order;
+ * on a subtree there is nothing to out-rank, the element's own declaration wins.
  * The machine-readable mirror lives in SEASONAL_THEME_METADATA
  * (./index.ts); a lint script will enforce this contract in Phase 5
  * (scripts/check-theme-allowlist.mjs).
@@ -15,7 +22,8 @@
 
 /* Spring Early (立春 - 春分前): 桜色・薄紅
  * allowedTokens: --color-theme-* */
-:root[data-theme="season--spring-early"] {
+:root[data-theme="season--spring-early"],
+[data-theme="season--spring-early"] {
   --color-theme-50: oklch(0.98 0.02 12);
   --color-theme-100: oklch(0.96 0.04 12);
   --color-theme-200: oklch(0.91 0.06 12);
@@ -31,7 +39,8 @@
 
 /* Spring Late (春分 - 立夏前): 若草色・萌黄
  * allowedTokens: --color-theme-* */
-:root[data-theme="season--spring-late"] {
+:root[data-theme="season--spring-late"],
+[data-theme="season--spring-late"] {
   --color-theme-50: oklch(0.98 0.02 138);
   --color-theme-100: oklch(0.96 0.04 138);
   --color-theme-200: oklch(0.91 0.06 138);
@@ -47,7 +56,8 @@
 
 /* Summer Early (立夏 - 夏至前): 萌葱色・常磐色
  * allowedTokens: --color-theme-* */
-:root[data-theme="season--summer-early"] {
+:root[data-theme="season--summer-early"],
+[data-theme="season--summer-early"] {
   --color-theme-50: oklch(0.98 0.015 162);
   --color-theme-100: oklch(0.96 0.03 162);
   --color-theme-200: oklch(0.91 0.05 162);
@@ -63,7 +73,8 @@
 
 /* Summer Peak (夏至 - 立秋前): 朱色・柿色
  * allowedTokens: --color-theme-* */
-:root[data-theme="season--summer-peak"] {
+:root[data-theme="season--summer-peak"],
+[data-theme="season--summer-peak"] {
   --color-theme-50: oklch(0.98 0.02 45);
   --color-theme-100: oklch(0.96 0.04 45);
   --color-theme-200: oklch(0.91 0.07 45);
@@ -79,7 +90,8 @@
 
 /* Autumn Early (立秋 - 秋分前): 浅葱色・薄藍
  * allowedTokens: --color-theme-* */
-:root[data-theme="season--autumn-early"] {
+:root[data-theme="season--autumn-early"],
+[data-theme="season--autumn-early"] {
   --color-theme-50: oklch(0.98 0.015 230);
   --color-theme-100: oklch(0.96 0.03 230);
   --color-theme-200: oklch(0.91 0.05 230);
@@ -95,7 +107,8 @@
 
 /* Autumn Late (秋分 - 立冬前): 山吹色・飴色
  * allowedTokens: --color-theme-* */
-:root[data-theme="season--autumn-late"] {
+:root[data-theme="season--autumn-late"],
+[data-theme="season--autumn-late"] {
   --color-theme-50: oklch(0.98 0.02 70);
   --color-theme-100: oklch(0.96 0.04 70);
   --color-theme-200: oklch(0.91 0.06 70);
@@ -111,7 +124,8 @@
 
 /* Winter Early (立冬 - 冬至前): 銀鼠・薄墨
  * allowedTokens: --color-theme-* */
-:root[data-theme="season--winter-early"] {
+:root[data-theme="season--winter-early"],
+[data-theme="season--winter-early"] {
   --color-theme-50: oklch(0.98 0.01 250);
   --color-theme-100: oklch(0.96 0.02 250);
   --color-theme-200: oklch(0.91 0.03 250);
@@ -127,7 +141,8 @@
 
 /* Winter Deep (冬至 - 立春前): 藍色・濃紺
  * allowedTokens: --color-theme-* */
-:root[data-theme="season--winter-deep"] {
+:root[data-theme="season--winter-deep"],
+[data-theme="season--winter-deep"] {
   --color-theme-50: oklch(0.98 0.015 255);
   --color-theme-100: oklch(0.96 0.03 255);
   --color-theme-200: oklch(0.91 0.05 255);
@@ -155,4 +170,49 @@
     --color-theme-800 0.6s ease,
     --color-theme-900 0.6s ease,
     --color-theme-950 0.6s ease;
+}
+
+/*
+ * Solid family, re-declared for scoped Specials (#689).
+ *
+ * `--color-solid*` are `var(--color-theme-N)` references declared on
+ * `:root`. A custom property substitutes `var()` where it is DECLARED, so a
+ * `data-theme` on a subtree would re-tint the ramp but leave solid frozen on
+ * the `<html>` ramp. Declaring the same rung picks on the scoped element makes
+ * the substitution happen where the scoped ramp is visible.
+ *
+ * These are COPIES of semantic.css (the rungs are decided there — Mode owns
+ * them); `themes.css.solid.test.ts` fails when the two drift. Order matters:
+ * the dark blocks follow the light one and have higher specificity, so on
+ * `<html class="dark" data-theme>` (same element) dark wins over light.
+ *   light            [data-theme]                              (0,1,0)
+ *   dark (class)     .dark[data-theme], .dark [data-theme]     (0,2,0)
+ *   dark (system)    :root:not(.light)[data-theme],
+ *                    :root:not(.light) [data-theme]            (0,3,0), in
+ *                    @media (prefers-color-scheme: dark) — beats the
+ *                    semantic.css system block (0,2,0) on <html>.
+ */
+[data-theme] {
+  --color-solid: var(--color-theme-700);
+  --color-solid-hover: var(--color-theme-900);
+  --color-solid-foreground: var(--color-theme-100);
+  --color-solid-foreground-hover: var(--color-theme-300);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light)[data-theme],
+  :root:not(.light) [data-theme] {
+    --color-solid: var(--color-theme-300);
+    --color-solid-hover: var(--color-theme-100);
+    --color-solid-foreground: var(--color-theme-800);
+    --color-solid-foreground-hover: var(--color-theme-700);
+  }
+}
+
+.dark[data-theme],
+.dark [data-theme] {
+  --color-solid: var(--color-theme-300);
+  --color-solid-hover: var(--color-theme-100);
+  --color-solid-foreground: var(--color-theme-800);
+  --color-solid-foreground-hover: var(--color-theme-700);
 }

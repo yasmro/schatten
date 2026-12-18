@@ -107,9 +107,14 @@ specificity contest. Consequences:
   breathes color into the ramp, and with it into every solid surface
   (Button `primary`, Badge / Callout / Toast `neutral × solid`).
 - **Solid stays Mode-owned.** A Special must still never write
-  `--color-solid*` directly (they remain in `FORBIDDEN_SPECIAL_TOKENS`);
-  its influence flows only through `--color-theme-*`. The allowlist is
-  unchanged: `['--color-theme-*']`.
+  `--color-solid*` with a value of its own (they remain in
+  `FORBIDDEN_SPECIAL_TOKENS`); its influence flows only through
+  `--color-theme-*`. The allowlist is unchanged: `['--color-theme-*']`.
+  The one `--color-solid*` block in `themes.css` is not a Special's: it is a
+  copy of the rung picks in `semantic.css`, declared on `[data-theme]` so a
+  Special scoped to a subtree re-resolves solid there (see
+  [Scoping a Special to an element](#scoping-a-special-to-an-element)).
+  `solid-scope.test.ts` fails when the copy and `semantic.css` disagree.
 - **Specials must declare all 11 rungs (50–950).** Solid consumes rungs
   100 / 300 / 700 / 800 / 900; a partially-declared ramp would mix
   seasonal and default-alabaster values on solid surfaces.
@@ -195,7 +200,8 @@ CSS specificity decides the cascade — load order is only a tie-breaker
 within a single tier.
 
 - `:root[data-theme="<name>"]` combines a pseudo-class with an attribute
-  selector → specificity `(0,2,0)`.
+  selector → specificity `(0,2,0)`. `themes.css` lists it next to the bare
+  `[data-theme="<name>"]` (`(0,1,0)`, for subtrees), so `<html>` keeps `(0,2,0)`.
 - `:root` alone → `(0,1,0)`. `.dark` (or any single class) → `(0,1,0)`.
 - Therefore **the Special selector beats both `:root` and `.dark`** on
   specificity. Specials override Mode through the cascade itself, not
@@ -222,7 +228,7 @@ Effective precedence at runtime:
 Special  >  Mode (.dark beats :root by load order)  >  base semantic
 ```
 
-**Specials are Mode-agnostic by default.** A `:root[data-theme=...]` rule
+**Specials are Mode-agnostic by default.** A `[data-theme=...]` rule
 applies the same values in light *and* dark — the existing seasonal
 palettes are designed to be Mode-neutral hues that sit atop whatever
 surface/foreground Mode is currently active. If a Special needs *different*
@@ -339,7 +345,7 @@ Three layers work together:
 ```
 ┌─ <html data-theme="season--spring-early">  ◀── 1. attribute set
 │
-│   :root[data-theme="season--spring-early"]
+│   :root[data-theme="season--spring-early"], [data-theme=…]
 │   { --color-theme-500: oklch(0.64 0.10 12); }       ◀── 2. seasonal override
 │                                                          (Specificity (0,2,0)
 │                                                           beats :root default)
@@ -378,7 +384,46 @@ Three layers work together:
 
 - Anything baked into a primitive class name (`bg-red-500` directly written into JSX) — the primitive is frozen and ignores `data-theme`. This is exactly why the [state-token-guideline](state-token-guideline.md) bans primitive class names in components.
 - Anything resolved at build time (e.g. inline style strings computed from a JS theme object). The CSS variable approach is what makes runtime switching free; routing the value through JS would re-introduce hydration and re-render costs.
-- **Custom-property-to-custom-property chains, when `data-theme` sits below the declaring element.** A `var()` inside a custom property's value substitutes at the element where that property is *declared* (computed-value time), and the substituted result is what inherits. `--color-solid: var(--color-theme-700)` is declared on `:root`, so it freezes against `<html>`'s ramp — a `data-theme` attribute on a subtree wrapper cannot re-tint solid further down. This is a non-issue in production (`data-theme` belongs on `<html>`, and the shipped selectors are `:root[data-theme=…]` anyway), but any per-cell theme sandbox (e.g. the Theme Audit story) must re-declare the solid family inside the scoped wrapper to force re-substitution there.
+- **Custom-property-to-custom-property chains, when `data-theme` sits below the declaring element.** A `var()` inside a custom property's value substitutes at the element where that property is *declared* (computed-value time), and the substituted result is what inherits. `--color-solid: var(--color-theme-700)` is declared on `:root`, so it freezes against `<html>`'s ramp — a `data-theme` attribute on a subtree wrapper would not re-tint solid further down. `themes.css` therefore re-declares the solid family on `[data-theme]` itself; see [Scoping a Special to an element](#scoping-a-special-to-an-element). Any *new* token that is `var(--color-theme-*)` (or another ramp-derived token) declared on `:root` needs the same re-declaration; today solid is the only one.
+
+## Scoping a Special to an element
+
+`data-theme` works on any element, not only `<html>` (#689):
+
+```html
+<div data-theme="season--autumn-early">…</div>   <!-- this subtree only -->
+<div class="dark" data-theme="season--winter-deep">…</div>
+```
+
+- **Selector.** `themes.css` writes each palette as
+  `:root[data-theme="<id>"], [data-theme="<id>"]`. The bare form applies to
+  any element; `:root[…]` stays so `<html>` keeps specificity `(0,2,0)`.
+- **Solid.** `themes.css` ends with the solid family re-declared on
+  `[data-theme]`, so solid surfaces (Button `primary`, neutral solid Badge /
+  Callout / Toast) take the scoped ramp. The rung picks are copies of
+  `semantic.css`; Mode still owns which rung. Selectors, in source order:
+
+  | Mode | Selector | Specificity |
+  |---|---|---|
+  | light | `[data-theme]` | `(0,1,0)` |
+  | system dark | `:root:not(.light)[data-theme]`, `:root:not(.light) [data-theme]` inside `@media (prefers-color-scheme: dark)` | `(0,3,0)` |
+  | dark class | `.dark[data-theme]`, `.dark [data-theme]` | `(0,2,0)` |
+
+  The dark blocks have to out-rank the light one on `<html>` (same element),
+  and the system block has to out-rank `semantic.css`'s `:root:not(.light)`.
+- **Nesting.** The nearest `data-theme` wins: an element's own declarations
+  override what it inherits.
+- **Mode on a subtree.** A `.dark` on the scoped element, or on an ancestor,
+  selects the dark rungs. A `.light` island inside a dark page is not
+  supported (it never was for the Mode axis).
+- **ThemeProvider is unchanged.** It reads and writes `<html>`'s `data-theme`
+  only, and `useTheme().special` is that value. A Special on an element is
+  declarative markup and is not part of the provider state or the persisted
+  `{ mode, special }` JSON.
+- **Pinned by** `scoped-theme.browser.test.tsx` (computed colours in a real
+  browser: light, dark class, system dark, nesting, a primary Button, and
+  `<html>`) and `solid-scope.test.ts` (the copy matches `semantic.css`).
+  The Theme Audit and Seasonal Showcase stories use plain `data-theme` cells.
 
 ## Seasonal palettes — `data-theme` mapping
 

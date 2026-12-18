@@ -10,7 +10,7 @@
 //   1. Read SEASONAL_THEME_METADATA from src/themes/seasonal/index.ts
 //      (and future Special metadata exports — brand-*, vendor-*).
 //   2. Parse the matching CSS (src/themes/seasonal/themes.css, …) into
-//      per-`:root[data-theme="<id>"]` blocks.
+//      per-`[data-theme="<id>"]` blocks.
 //   3. For each block, list CSS custom property declarations and match
 //      against the theme's `allowedTokens` globs.
 //   4. Exit non-zero with a per-token diagnostic when a block writes a

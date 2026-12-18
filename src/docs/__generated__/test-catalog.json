@@ -9585,6 +9585,56 @@
     "level": "lv1",
     "unit": [
       {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast past its duration while it has keyboard focus"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast after keyboard focus leaves"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the other toasts in the viewport while one has keyboard focus"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast after a mouse click on its body"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast past its duration while the pointer hovers it"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast past its duration while keyboard focus is inside a shadow root"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast while keyboard focus is in only one of the Toasters"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast while keyboard focus is in a Toaster at another position"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast while the pointer hovers only one of the Toasters"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast after keyboard focus leaves"
+      },
+      {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "",
         "title": "returns a handle with an id"
@@ -9693,46 +9743,6 @@
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "",
         "title": "leaves Sonner with no timer of its own"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "while focus is inside the viewport",
-        "title": "keeps the toast past its duration"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "while focus is inside the viewport",
-        "title": "dismisses the toast after focus leaves"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "while focus is inside the viewport",
-        "title": "keeps the other toasts in the same viewport"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "with two Toasters mounted",
-        "title": "keeps the toast in both viewports while focus is in only one of them"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "with two Toasters mounted",
-        "title": "keeps the toast while focus is in a Toaster at another position"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "with two Toasters mounted",
-        "title": "dismisses the toast from both viewports after focus leaves"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "with two Toasters mounted",
-        "title": "still dismisses the toast in the Toaster left after the other unmounts"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "when the Toaster is inside a shadow root",
-        "title": "keeps the toast past its duration while focus is inside"
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",

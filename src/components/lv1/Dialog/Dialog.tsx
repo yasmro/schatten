@@ -83,6 +83,17 @@ export interface DialogProps {
    */
   cancelButton?: DialogCancelButton
   /**
+   * Which footer button receives focus when the dialog opens.
+   * - `action` — Radix's default: the first tabbable element in the content.
+   *   That is the action button, unless `children` holds a focusable element,
+   *   which comes first.
+   * - `cancel` — the cancel button, so a stray Enter or Space cancels instead
+   *   of confirming. Use it when the action cannot be undone. Without a
+   *   `cancelButton` it falls back to `action`.
+   * @default 'action'
+   */
+  initialFocus?: 'action' | 'cancel'
+  /**
    * Optional tertiary alternative — typically "Save as draft" or a
    * non-primary commit path. Placed at the far left on desktop, below
    * a separator on mobile. Like `actionButton`, set `isLoading: true`
@@ -254,6 +265,7 @@ export const Dialog = ({
   isCloseButtonVisible = true,
   actionButton,
   cancelButton,
+  initialFocus = 'action',
   subActionButton,
   children,
 }: DialogProps) => {
@@ -276,6 +288,18 @@ export const Dialog = ({
   const rememberOpener = useCallback(() => {
     openerRef.current = document.activeElement as HTMLElement | null
   }, [])
+  const contentRef = useRef<HTMLDivElement>(null)
+  const handleOpenAutoFocus = useCallback(
+    (event: Event) => {
+      rememberOpener()
+      if (initialFocus !== 'cancel') return
+      const cancel = contentRef.current?.querySelector<HTMLElement>('.st-dialog__cancel')
+      if (!cancel) return
+      event.preventDefault()
+      cancel.focus()
+    },
+    [initialFocus, rememberOpener],
+  )
   const returnFocusToOpener = useCallback((event: Event) => {
     const opener = openerRef.current
     openerRef.current = null
@@ -300,7 +324,8 @@ export const Dialog = ({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="st-dialog__overlay" />
         <DialogPrimitive.Content
-          onOpenAutoFocus={rememberOpener}
+          ref={contentRef}
+          onOpenAutoFocus={handleOpenAutoFocus}
           onCloseAutoFocus={returnFocusToOpener}
           onEscapeKeyDown={blockWhileLoading}
           onPointerDownOutside={blockWhileLoading}

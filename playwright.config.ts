@@ -69,7 +69,8 @@ export default defineConfig({
     ? [
         {
           name: 'webkit',
-          testMatch: '**/{Combobox,DateCalendar,DatePicker,Tabs}.interaction.vrt.spec.ts',
+          testMatch:
+            '**/{Combobox,ConfirmDialog,DateCalendar,DatePicker,Tabs}.interaction.vrt.spec.ts',
           use: { browserName: 'webkit' },
         },
       ]

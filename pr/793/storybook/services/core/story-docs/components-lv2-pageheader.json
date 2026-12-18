@@ -74,11 +74,11 @@
         "components-lv2-pageheader--narrow": {
           "id": "components-lv2-pageheader--narrow",
           "name": "Narrow",
-          "snippet": "const Narrow = () => (\n  <div className=\"w-[360px]\">\n    <PageHeader\n      breadcrumb={breadcrumb}\n      title=\"Members\"\n      description=\"Manage the people who can access this workspace.\"\n      actions={actions}\n    />\n  </div>\n);",
+          "snippet": "const Narrow = () => (\n  <div className=\"w-full max-w-[640px]\">\n    <PageHeader\n      breadcrumb={breadcrumb}\n      title=\"Members\"\n      description=\"Manage the people who can access this workspace.\"\n      actions={actions}\n    />\n  </div>\n);",
           "template": [
-            "const Narrow = () => (\n  <div className=\"w-[360px]\">\n    <PageHeader\n      breadcrumb={breadcrumb}\n      title=\"Members\"\n      description=\"Manage the people who can access this workspace.\"\n      actions={actions}\n    />\n  </div>\n);"
+            "const Narrow = () => (\n  <div className=\"w-full max-w-[640px]\">\n    <PageHeader\n      breadcrumb={breadcrumb}\n      title=\"Members\"\n      description=\"Manage the people who can access this workspace.\"\n      actions={actions}\n    />\n  </div>\n);"
           ],
-          "description": "Below 40rem the actions move under the title."
+          "description": "At a viewport of 40rem (640px) or narrower, the actions move under the title.\nThe media query follows the viewport, not this box, so the VRT spec loads this\nstory at 375px."
         }
       }
     }

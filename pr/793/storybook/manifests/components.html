@@ -16486,9 +16486,11 @@ import { Plus } from 'lucide-react';</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Below 40rem the actions move under the title.</div>
+              <div class="hint">At a viewport of 40rem (640px) or narrower, the actions move under the title.
+The media query follows the viewport, not this box, so the VRT spec loads this
+story at 375px.</div>
               <pre><code>const Narrow = () =&gt; (
-  &lt;div className=&quot;w-[360px]&quot;&gt;
+  &lt;div className=&quot;w-full max-w-[640px]&quot;&gt;
     &lt;PageHeader
       breadcrumb={breadcrumb}
       title=&quot;Members&quot;

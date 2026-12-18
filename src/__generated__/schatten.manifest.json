@@ -220,6 +220,7 @@
     "st-separator--horizontal",
     "st-separator--vertical",
     "st-sidebar",
+    "st-sidebar__count-label",
     "st-sidebar__dot",
     "st-sidebar__group",
     "st-sidebar__group-label",

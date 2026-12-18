@@ -2275,7 +2275,10 @@ export const Reference: Story = {
                   </li>
                   <li className="st-sidebar__item">
                     <a className="st-sidebar__link" href="#sidebar">
-                      Billing <span className="st-sidebar__trailing">12</span>
+                      Billing{' '}
+                      <span className="st-sidebar__trailing">
+                        12 <span className="st-sidebar__count-label">unpaid</span>
+                      </span>
                     </a>
                   </li>
                   <li className="st-sidebar__item">
@@ -2300,7 +2303,7 @@ export const Reference: Story = {
       <li class="st-sidebar__item">
         <a class="st-sidebar__link" href="/billing">
           Billing
-          <span class="st-sidebar__trailing">12</span>
+          <span class="st-sidebar__trailing">12 <span class="st-sidebar__count-label">unpaid</span></span>
         </a>
       </li>
       <li class="st-sidebar__item">

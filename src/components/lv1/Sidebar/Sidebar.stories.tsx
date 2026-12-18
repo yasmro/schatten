@@ -173,7 +173,10 @@ export const RouterLinks: Story = {
   },
 }
 
-/** `notificationCount` is shown on the right and read as part of the link's name. `0` shows nothing. */
+/**
+ * `notificationCount` is shown on the right and read as part of the link's name. `0` shows nothing.
+ * `countLabel` adds what the count means to the name ("Drafts 3 unsent"); it is not shown.
+ */
 export const Counts: Story = {
   name: 'Counts',
   render: () => (
@@ -183,7 +186,7 @@ export const Counts: Story = {
           <SidebarLink href="#inbox" label="Inbox" notificationCount={12} />
         </SidebarItem>
         <SidebarItem>
-          <SidebarLink href="#drafts" label="Drafts" notificationCount={3} />
+          <SidebarLink href="#drafts" label="Drafts" notificationCount={3} countLabel="unsent" />
         </SidebarItem>
         <SidebarItem>
           <SidebarLink href="#archive" label="Archive" notificationCount={1024} />

@@ -50,6 +50,18 @@ describe('Flex', () => {
       expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
     })
 
+    it('keeps the list role in the way the AsList story writes it (axe does not detect its loss)', () => {
+      render(
+        <Flex as="ul" role="list" direction="column" gap={2} aria-label="Steps">
+          <li>First</li>
+          <li>Second</li>
+        </Flex>,
+      )
+      const list = screen.getByRole('list', { name: 'Steps' })
+      expect(list).toHaveAttribute('role', 'list')
+      expect(screen.getAllByRole('listitem')).toHaveLength(2)
+    })
+
     it('keeps the list role when the consumer passes role="list"', () => {
       render(
         <Flex as="ul" role="list" aria-label="Steps">

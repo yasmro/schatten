@@ -31,4 +31,71 @@ describe('Box (computed style)', () => {
     const { getByTestId } = render(<Box data-testid="x" padding={0} />)
     expect(getComputedStyle(getByTestId('x')).paddingTop).toBe('0px')
   })
+
+  it('resolves every step of padding, paddingX and paddingY to its --spacing value', () => {
+    for (const [step, px] of [
+      [0, '0px'],
+      [1, '4px'],
+      [2, '8px'],
+      [3, '12px'],
+      [4, '16px'],
+      [6, '24px'],
+      [8, '32px'],
+      [12, '48px'],
+      [16, '64px'],
+    ] as const) {
+      const { getByTestId, unmount } = render(
+        <>
+          <Box data-testid="p" padding={step} />
+          <Box data-testid="px" paddingX={step} />
+          <Box data-testid="py" paddingY={step} />
+        </>,
+      )
+      const p = getComputedStyle(getByTestId('p'))
+      expect(
+        [p.paddingTop, p.paddingRight, p.paddingBottom, p.paddingLeft],
+        `padding ${step}`,
+      ).toEqual([px, px, px, px])
+      const x = getComputedStyle(getByTestId('px'))
+      expect([x.paddingLeft, x.paddingRight, x.paddingTop], `paddingX ${step}`).toEqual([
+        px,
+        px,
+        '0px',
+      ])
+      const y = getComputedStyle(getByTestId('py'))
+      expect([y.paddingTop, y.paddingBottom, y.paddingLeft], `paddingY ${step}`).toEqual([
+        px,
+        px,
+        '0px',
+      ])
+      unmount()
+    }
+  })
+
+  it('falls back to the same value when the --spacing tokens are absent (per-component route)', () => {
+    for (const [step, px] of [
+      [0, '0px'],
+      [1, '4px'],
+      [2, '8px'],
+      [3, '12px'],
+      [4, '16px'],
+      [6, '24px'],
+      [8, '32px'],
+      [12, '48px'],
+      [16, '64px'],
+    ] as const) {
+      const noToken = { [`--spacing-${step}`]: 'initial' } as React.CSSProperties
+      const { getByTestId, unmount } = render(
+        <>
+          <Box data-testid="p" padding={step} style={noToken} />
+          <Box data-testid="px" paddingX={step} style={noToken} />
+          <Box data-testid="py" paddingY={step} style={noToken} />
+        </>,
+      )
+      expect(getComputedStyle(getByTestId('p')).paddingTop, `padding ${step}`).toBe(px)
+      expect(getComputedStyle(getByTestId('px')).paddingLeft, `paddingX ${step}`).toBe(px)
+      expect(getComputedStyle(getByTestId('py')).paddingTop, `paddingY ${step}`).toBe(px)
+      unmount()
+    }
+  })
 })

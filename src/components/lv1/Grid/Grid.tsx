@@ -14,7 +14,9 @@ export interface GridProps extends HTMLAttributes<HTMLElement> {
   /**
    * Fit as many columns as the container allows, each at least this wide, and
    * stretch them to fill the row. The grid reflows as its container resizes,
-   * with no breakpoint. Wins over `columns`.
+   * with no breakpoint. Wins over `columns`. With few items the columns grow
+   * to fill the row (`auto-fit`); for columns of one fixed width, `auto-fill`
+   * would fit, and this component does not offer it.
    * - `sm` — 12rem
    * - `md` — 16rem
    * - `lg` — 20rem

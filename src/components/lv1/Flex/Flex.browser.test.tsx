@@ -33,4 +33,42 @@ describe('Flex (computed style)', () => {
     const { getByTestId } = render(<Flex data-testid="x" as="ul" role="list" />)
     expect(getComputedStyle(getByTestId('x')).listStyleType).toBe('none')
   })
+
+  it('resolves every step of gap to its --spacing value', () => {
+    for (const [step, px] of [
+      [0, '0px'],
+      [1, '4px'],
+      [2, '8px'],
+      [3, '12px'],
+      [4, '16px'],
+      [6, '24px'],
+      [8, '32px'],
+      [12, '48px'],
+      [16, '64px'],
+    ] as const) {
+      const { getByTestId, unmount } = render(<Flex data-testid="x" gap={step} />)
+      const style = getComputedStyle(getByTestId('x'))
+      expect([style.rowGap, style.columnGap], `gap ${step}`).toEqual([px, px])
+      unmount()
+    }
+  })
+
+  it('falls back to the same gap when the --spacing tokens are absent (per-component route)', () => {
+    for (const [step, px] of [
+      [0, '0px'],
+      [1, '4px'],
+      [2, '8px'],
+      [3, '12px'],
+      [4, '16px'],
+      [6, '24px'],
+      [8, '32px'],
+      [12, '48px'],
+      [16, '64px'],
+    ] as const) {
+      const noToken = { [`--spacing-${step}`]: 'initial' } as React.CSSProperties
+      const { getByTestId, unmount } = render(<Flex data-testid="x" gap={step} style={noToken} />)
+      expect(getComputedStyle(getByTestId('x')).columnGap, `gap ${step}`).toBe(px)
+      unmount()
+    }
+  })
 })

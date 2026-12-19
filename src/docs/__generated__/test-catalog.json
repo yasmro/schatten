@@ -599,6 +599,16 @@
         "title": "resolves padding 0 to 0px"
       },
       {
+        "file": "src/components/lv1/Box/Box.browser.test.tsx",
+        "group": "",
+        "title": "resolves every step of padding, paddingX and paddingY to its --spacing value"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.browser.test.tsx",
+        "group": "",
+        "title": "falls back to the same value when the --spacing tokens are absent (per-component route)"
+      },
+      {
         "file": "src/components/lv1/Box/Box.test.tsx",
         "group": "",
         "title": "renders children in a div by default"
@@ -6602,6 +6612,16 @@
         "title": "keeps the list-style from the preflight on as=\\\"ul\\\""
       },
       {
+        "file": "src/components/lv1/Flex/Flex.browser.test.tsx",
+        "group": "",
+        "title": "resolves every step of gap to its --spacing value"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.browser.test.tsx",
+        "group": "",
+        "title": "falls back to the same gap when the --spacing tokens are absent (per-component route)"
+      },
+      {
         "file": "src/components/lv1/Flex/Flex.test.tsx",
         "group": "",
         "title": "renders children in a div by default"
@@ -6635,6 +6655,11 @@
         "file": "src/components/lv1/Flex/Flex.test.tsx",
         "group": "as",
         "title": "exposes the element's own role and name, and adds none"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "as",
+        "title": "keeps the list role in the way the AsList story writes it (axe does not detect its loss)"
       },
       {
         "file": "src/components/lv1/Flex/Flex.test.tsx",
@@ -6799,6 +6824,16 @@
         "file": "src/components/lv1/Grid/Grid.browser.test.tsx",
         "group": "",
         "title": "does not overflow a container narrower than the minimum column width"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.browser.test.tsx",
+        "group": "",
+        "title": "resolves every step of gap to its --spacing value"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.browser.test.tsx",
+        "group": "",
+        "title": "falls back to the same gap when the --spacing tokens are absent (per-component route)"
       },
       {
         "file": "src/components/lv1/Grid/Grid.test.tsx",

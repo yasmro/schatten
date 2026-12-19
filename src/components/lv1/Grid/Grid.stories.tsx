@@ -22,7 +22,7 @@ const meta: Meta<typeof Grid> = {
     },
     autoFit: {
       description:
-        'As many columns as fit, each at least this wide (sm 12rem, md 16rem, lg 20rem, xl 28rem). Wins over columns.',
+        'As many columns as fit, each at least this wide (sm 12rem, md 16rem, lg 20rem, xl 28rem). Wins over columns. With few items the columns grow to fill the row; for one fixed column width, auto-fill would fit, which this component does not offer.',
       control: 'select',
       options: [undefined, 'sm', 'md', 'lg', 'xl'],
       table: { type: { summary: '"sm" | "md" | "lg" | "xl"' } },
@@ -114,7 +114,7 @@ export const AutoFit: Story = {
   ),
 }
 
-/** Every spacing step as `gap`. All the grids sit in one frame so a one-step drift shows. */
+/** Every spacing step as `gap`, in one frame. The pixel values of each step are pinned by the browser test (`*.browser.test.tsx`), not by this screenshot: a 4px drift is too small for the VRT threshold. */
 export const Gaps: Story = {
   name: 'Gaps',
   render: () => (

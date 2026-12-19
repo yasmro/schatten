@@ -74,7 +74,7 @@ export const Playground: Story = {
   },
 }
 
-/** Every spacing step on all four sides. The dashed frame is the Box; the solid cell is its content. */
+/** Every spacing step on all four sides. The dashed frame is the Box; the solid cell is its content. The pixel value of each step is pinned by the browser test, not by this screenshot. */
 export const Padding: Story = {
   name: 'Padding',
   render: () => (

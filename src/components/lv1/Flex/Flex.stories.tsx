@@ -122,7 +122,7 @@ export const Directions: Story = {
   ),
 }
 
-/** Every spacing step as `gap`. All the rows sit in one frame so a one-step drift shows. */
+/** Every spacing step as `gap`, in one frame. The pixel values of each step are pinned by the browser test (`*.browser.test.tsx`), not by this screenshot: a 4px drift is too small for the VRT threshold. */
 export const Gaps: Story = {
   name: 'Gaps',
   render: () => (

@@ -19,7 +19,7 @@ ADR-0010 は、`Stack` / `Box` / `Grid` / `Flex` を提供しない、と決め�
 その後、状況が 3 点変わった。
 
 - 公開済みの CSS は Tailwind を使わない（#317）。消費者に Tailwind は要らず、`gap-4` のようなクラスは Schatten の利用者には届かない。
-- 部品の `.css` には、すでに `display: flex` と `display: grid` を書いた行が 56 行ある。「レイアウトは lv1 の CSS に書かない」という記述は、実態と合っていない。
+- 部品の `.css` には、すでに `display: flex` と `display: grid`（`inline-` を含む）を書いた行が 74 行ある（2026-12-20 に `origin/develop` の `src/components/*.css` で `git grep -E "display:[[:space:]]*(inline-)?(flex|grid)"` を数えた。issue の本文は 56 行と書いていたが、確かめた数ではなかった）。「レイアウトは lv1 の CSS に書かない」という記述は、実態と合っていない。
 - 余白・間隔・並びを props で、トークンに沿って書きたい、という要望が出た（#823）。`Patterns/Layout` の生の CSS では、トークン名を毎回手で書くことになる。
 
 ADR-0010 は「実需が出たら、新しい番号で置き換えて再検討する」と書いていた。本 ADR がその再検討である。

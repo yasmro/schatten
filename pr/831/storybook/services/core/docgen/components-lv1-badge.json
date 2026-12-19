@@ -1,0 +1,218 @@
+{
+  "components": {
+    "components-lv1-badge": {
+      "id": "components-lv1-badge",
+      "path": "./src/components/lv1/Badge/Badge.stories.tsx",
+      "name": "Badge",
+      "description": "Badge displays small status descriptors. Two axes drive its\nappearance:\n\n- **`variant`** — semantic tone (`neutral` / `success` / `error` /\n  `warning` / `info`). State variants reuse the same state semantic\n  tokens as Toast and Callout.\n- **`appearance`** — visual weight (`subtle` (default) / `solid` /\n  `outline`). Value names align 1:1 with the underlying token\n  suffix (`bg-{state}-subtle`, `bg-{state}`).\n\nReach for `subtle` for ambient list rows and status tags, `solid` for\nemphasis, and `outline` for the lightest, border-only style.\n\nBadge is intentionally state-oriented (no `destructive` variant) —\nuse `error` for \"failed/invalid\" tags. For destructive *actions*,\nuse `<Button variant=\"destructive\">`. There is intentionally **no\nbrand-accent variant** — Pattern B keeps a single non-state surface\n(`neutral`) plus the four state variants.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Badge",
+        "exportName": "Badge",
+        "filePath": "src/components/lv1/Badge/Badge.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+            },
+            "description": "Tone of the badge.\n- `neutral` — no semantic meaning, ambient list rows / status tags (all three appearances supported; `solid` is the \"muted-but-emphatic\" treatment)\n- `success` / `error` / `warning` / `info` — state semantics; shares tokens with `Toast` and `Callout`\n\nFor destructive *actions*, use `<Button variant=\"destructive\">` instead of `<Badge variant=\"error\">`.",
+            "defaultValue": {
+              "value": "'neutral'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/lv1/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/lv1/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "appearance": {
+            "name": "appearance",
+            "required": false,
+            "type": {
+              "name": "\"solid\" | \"subtle\" | \"outline\" | null | undefined"
+            },
+            "description": "Visual appearance / weight.\n- `subtle` (default) — soft tinted background, suited for ambient list rows and status tags\n- `solid` — filled emphasis (uses `*-foreground` text on a saturated background)\n- `outline` — lightest, border-only style\n\nValue names align 1:1 with the underlying token suffix (`bg-{state}`,\n`bg-{state}-subtle`).",
+            "defaultValue": {
+              "value": "'subtle'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/lv1/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/lv1/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the badge.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/lv1/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/lv1/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "LucideIcon"
+            },
+            "description": "Lucide icon component to render alongside the label.\nImport the icon from `lucide-react` and pass it directly — e.g.\n`import { Check } from 'lucide-react'` then `<Badge icon={Check} />`.\nPassing the component (not a name string) keeps icon imports\ntree-shakeable in consumer bundles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/lv1/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/lv1/Badge/Badge.tsx"
+              }
+            ]
+          },
+          "iconPosition": {
+            "name": "iconPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"end\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"end\""
+                }
+              ]
+            },
+            "description": "Position of the icon relative to the label text.",
+            "defaultValue": {
+              "value": "'start'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/lv1/Badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/lv1/Badge/Badge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "Tone of the badge.\n- `neutral` — no semantic meaning, ambient list rows / status tags (all three appearances supported; `solid` is the \"muted-but-emphatic\" treatment)\n- `success` / `error` / `warning` / `info` — state semantics; shares tokens with `Toast` and `Callout`\n\nFor destructive *actions*, use `<Button variant=\"destructive\">` instead of `<Badge variant=\"error\">`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'neutral'"
+            }
+          }
+        },
+        "appearance": {
+          "name": "appearance",
+          "description": "Visual appearance / weight.\n- `subtle` (default) — soft tinted background, suited for ambient list rows and status tags\n- `solid` — filled emphasis (uses `*-foreground` text on a saturated background)\n- `outline` — lightest, border-only style\n\nValue names align 1:1 with the underlying token suffix (`bg-{state}`,\n`bg-{state}-subtle`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"solid\" | \"subtle\" | \"outline\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"subtle\" | \"outline\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'subtle'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the badge.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Lucide icon component to render alongside the label.\nImport the icon from `lucide-react` and pass it directly — e.g.\n`import { Check } from 'lucide-react'` then `<Badge icon={Check} />`.\nPassing the component (not a name string) keeps icon imports\ntree-shakeable in consumer bundles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LucideIcon"
+          },
+          "table": {
+            "type": {
+              "summary": "LucideIcon"
+            }
+          }
+        },
+        "iconPosition": {
+          "name": "iconPosition",
+          "description": "Position of the icon relative to the label text.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"end\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "end"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"end\""
+            },
+            "defaultValue": {
+              "summary": "'start'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

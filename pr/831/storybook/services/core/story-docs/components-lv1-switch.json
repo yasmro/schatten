@@ -1,0 +1,115 @@
+{
+  "components": {
+    "components-lv1-switch": {
+      "id": "components-lv1-switch",
+      "name": "Switch",
+      "path": "./src/components/lv1/Switch/Switch.stories.tsx",
+      "stories": {
+        "components-lv1-switch--parity": {
+          "id": "components-lv1-switch--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Switch } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <div className=\"flex items-center gap-6\">\n        <Switch aria-label=\"sw-sm\" size=\"sm\" />\n        <Switch aria-label=\"sw-md\" size=\"md\" />\n        <Switch aria-label=\"sw-lg\" size=\"lg\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Switch aria-label=\"sw-checked\" defaultChecked />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Switch aria-label=\"sw-error\" isError />\n        <Switch aria-label=\"sw-error-checked\" isError defaultChecked />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Switch aria-label=\"sw-disabled\" disabled />\n        <Switch aria-label=\"sw-disabled-checked\" disabled defaultChecked />\n      </div>\n      <div className=\"flex flex-col items-start gap-3\">\n        <Switch label=\"With label (sm)\" size=\"sm\" />\n        <Switch label=\"With label (md)\" />\n        <Switch label=\"With label (lg)\" size=\"lg\" />\n      </div>\n    </div>\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"flex items-center gap-6\">\n        <VanillaSwitch id=\"v-sw-sm\" size=\"sm\" />\n        <VanillaSwitch id=\"v-sw-md\" size=\"md\" />\n        <VanillaSwitch id=\"v-sw-lg\" size=\"lg\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaSwitch id=\"v-sw-checked\" size=\"md\" state=\"checked\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaSwitch id=\"v-sw-error\" size=\"md\" isError />\n        <VanillaSwitch id=\"v-sw-error-checked\" size=\"md\" state=\"checked\" isError />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaSwitch id=\"v-sw-disabled\" size=\"md\" disabled />\n        <VanillaSwitch id=\"v-sw-disabled-checked\" size=\"md\" state=\"checked\" disabled />\n      </div>\n      <div className=\"flex flex-col items-start gap-3\">\n        <VanillaSwitch id=\"v-sw-label-sm\" size=\"sm\" label=\"With label (sm)\" />\n        <VanillaSwitch id=\"v-sw-label-md\" size=\"md\" label=\"With label (md)\" />\n        <VanillaSwitch id=\"v-sw-label-lg\" size=\"lg\" label=\"With label (lg)\" />\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Switch } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <div className=\"flex items-center gap-6\">\n        <Switch aria-label=\"sw-sm\" size=\"sm\" />\n        <Switch aria-label=\"sw-md\" size=\"md\" />\n        <Switch aria-label=\"sw-lg\" size=\"lg\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Switch aria-label=\"sw-checked\" defaultChecked />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Switch aria-label=\"sw-error\" isError />\n        <Switch aria-label=\"sw-error-checked\" isError defaultChecked />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <Switch aria-label=\"sw-disabled\" disabled />\n        <Switch aria-label=\"sw-disabled-checked\" disabled defaultChecked />\n      </div>\n      <div className=\"flex flex-col items-start gap-3\">\n        <Switch label=\"With label (sm)\" size=\"sm\" />\n        <Switch label=\"With label (md)\" />\n        <Switch label=\"With label (lg)\" size=\"lg\" />\n      </div>\n    </div>\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"flex items-center gap-6\">\n        <VanillaSwitch id=\"v-sw-sm\" size=\"sm\" />\n        <VanillaSwitch id=\"v-sw-md\" size=\"md\" />\n        <VanillaSwitch id=\"v-sw-lg\" size=\"lg\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaSwitch id=\"v-sw-checked\" size=\"md\" state=\"checked\" />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaSwitch id=\"v-sw-error\" size=\"md\" isError />\n        <VanillaSwitch id=\"v-sw-error-checked\" size=\"md\" state=\"checked\" isError />\n      </div>\n      <div className=\"flex items-center gap-6\">\n        <VanillaSwitch id=\"v-sw-disabled\" size=\"md\" disabled />\n        <VanillaSwitch id=\"v-sw-disabled-checked\" size=\"md\" state=\"checked\" disabled />\n      </div>\n      <div className=\"flex flex-col items-start gap-3\">\n        <VanillaSwitch id=\"v-sw-label-sm\" size=\"sm\" label=\"With label (sm)\" />\n        <VanillaSwitch id=\"v-sw-label-md\" size=\"md\" label=\"With label (md)\" />\n        <VanillaSwitch id=\"v-sw-label-lg\" size=\"lg\" label=\"With label (lg)\" />\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-switch--playground": {
+          "id": "components-lv1-switch--playground",
+          "name": "Playground",
+          "snippet": "import { Switch } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Switch size=\"md\" label=\"Enable notifications\" defaultChecked={false} />\n);",
+          "template": [
+            "import { Switch } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Switch",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Enable notifications\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultChecked",
+              "text": " defaultChecked={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "defaultChecked"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-lv1-switch--sizes": {
+          "id": "components-lv1-switch--sizes",
+          "name": "Sizes",
+          "snippet": "import { Switch } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Switch size=\"sm\" label=\"Small\" defaultChecked />\n    <Switch size=\"md\" label=\"Medium\" defaultChecked />\n    <Switch size=\"lg\" label=\"Large\" defaultChecked />\n  </div>\n);",
+          "template": [
+            "import { Switch } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Switch size=\"sm\" label=\"Small\" defaultChecked />\n    <Switch size=\"md\" label=\"Medium\" defaultChecked />\n    <Switch size=\"lg\" label=\"Large\" defaultChecked />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-switch--states": {
+          "id": "components-lv1-switch--states",
+          "name": "States",
+          "snippet": "import { Switch } from '@yasmro/schatten';\n\nconst States = () => (\n  <div className=\"flex items-center gap-4\">\n    {/* Bare state-matrix switches have no visible label by design —\n     * aria-label keeps the axe `button-name` rule green without changing\n     * a pixel (#345). */}\n    <Switch aria-label=\"Off\" />\n    <Switch defaultChecked aria-label=\"On\" />\n  </div>\n);",
+          "template": [
+            "import { Switch } from '@yasmro/schatten';\n\nconst States = () => (\n  <div className=\"flex items-center gap-4\">\n    {/* Bare state-matrix switches have no visible label by design —\n     * aria-label keeps the axe `button-name` rule green without changing\n     * a pixel (#345). */}\n    <Switch aria-label=\"Off\" />\n    <Switch defaultChecked aria-label=\"On\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-switch--with-labels": {
+          "id": "components-lv1-switch--with-labels",
+          "name": "With Labels",
+          "snippet": "import { Switch } from '@yasmro/schatten';\n\nconst WithLabels = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Switch label=\"Enable notifications\" defaultChecked />\n    <Switch label=\"Dark mode\" />\n    <Switch label=\"Unavailable option\" disabled />\n  </div>\n);",
+          "template": [
+            "import { Switch } from '@yasmro/schatten';\n\nconst WithLabels = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Switch label=\"Enable notifications\" defaultChecked />\n    <Switch label=\"Dark mode\" />\n    <Switch label=\"Unavailable option\" disabled />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-switch--error-state": {
+          "id": "components-lv1-switch--error-state",
+          "name": "Error",
+          "snippet": "import { Switch } from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Switch label=\"Unchecked error\" isError />\n    <Switch label=\"Checked error\" isError defaultChecked />\n  </div>\n);",
+          "template": [
+            "import { Switch } from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Switch label=\"Unchecked error\" isError />\n    <Switch label=\"Checked error\" isError defaultChecked />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-switch--disabled": {
+          "id": "components-lv1-switch--disabled",
+          "name": "Disabled",
+          "snippet": "import { Switch } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Switch label=\"Disabled unchecked\" disabled />\n    {/* The three rows below show `disabled + checked` at every size (#531).\n     * Sizes are named in the labels because this story is read in Storybook,\n     * where the source comment is not visible.\n     *\n     * Why the intersection needs its own baseline: the check icon scales\n     * with the track (sm 0.625rem / md 0.75rem / lg 0.875rem), so at `sm`\n     * it is a ~1px stroke — and #524 shipped in the first place because a\n     * regression that size fits under `maxDiffPixelRatio: 0.01`. Only a\n     * frame that actually contains `sm` can catch the next one.\n     *\n     * Measured on these baselines (#531): the stroke reaches the full\n     * `--color-foreground-disabled` value (`gray-500`, `rgb(122,122,122)`)\n     * at every size — antialiasing does NOT dilute the `sm` peak — so `sm`\n     * is no worse than `md`. The resulting ratio is a property of the token\n     * pair rather than of this story, and lives in\n     * `docs/decisions/2026-05-non-interactive-state-tokens.md` §2, pinned by\n     * `resolution.test.ts` (\"non-interactive state WCAG contrast\"). */}\n    <Switch size=\"sm\" label=\"Disabled checked (sm)\" disabled defaultChecked />\n    <Switch label=\"Disabled checked (md)\" disabled defaultChecked />\n    <Switch size=\"lg\" label=\"Disabled checked (lg)\" disabled defaultChecked />\n  </div>\n);",
+          "template": [
+            "import { Switch } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Switch label=\"Disabled unchecked\" disabled />\n    {/* The three rows below show `disabled + checked` at every size (#531).\n     * Sizes are named in the labels because this story is read in Storybook,\n     * where the source comment is not visible.\n     *\n     * Why the intersection needs its own baseline: the check icon scales\n     * with the track (sm 0.625rem / md 0.75rem / lg 0.875rem), so at `sm`\n     * it is a ~1px stroke — and #524 shipped in the first place because a\n     * regression that size fits under `maxDiffPixelRatio: 0.01`. Only a\n     * frame that actually contains `sm` can catch the next one.\n     *\n     * Measured on these baselines (#531): the stroke reaches the full\n     * `--color-foreground-disabled` value (`gray-500`, `rgb(122,122,122)`)\n     * at every size — antialiasing does NOT dilute the `sm` peak — so `sm`\n     * is no worse than `md`. The resulting ratio is a property of the token\n     * pair rather than of this story, and lives in\n     * `docs/decisions/2026-05-non-interactive-state-tokens.md` §2, pinned by\n     * `resolution.test.ts` (\"non-interactive state WCAG contrast\"). */}\n    <Switch size=\"sm\" label=\"Disabled checked (sm)\" disabled defaultChecked />\n    <Switch label=\"Disabled checked (md)\" disabled defaultChecked />\n    <Switch size=\"lg\" label=\"Disabled checked (lg)\" disabled defaultChecked />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-switch--disabled-with-error": {
+          "id": "components-lv1-switch--disabled-with-error",
+          "name": "Disabled with error",
+          "snippet": "import { Switch } from '@yasmro/schatten';\n\nconst DisabledWithError = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Switch label=\"Disabled + error\" disabled isError />\n    <Switch label=\"Disabled + error, checked\" disabled isError defaultChecked />\n  </div>\n);",
+          "template": [
+            "import { Switch } from '@yasmro/schatten';\n\nconst DisabledWithError = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Switch label=\"Disabled + error\" disabled isError />\n    <Switch label=\"Disabled + error, checked\" disabled isError defaultChecked />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-switch--all-states": {
+          "id": "components-lv1-switch--all-states",
+          "name": "All states (cognitive review)",
+          "snippet": "import { Switch } from '@yasmro/schatten';\n\nconst AllStates = () => (\n  <div className=\"grid grid-cols-2 gap-x-8 gap-y-3 items-start\">\n    <div className=\"font-medium text-foreground\">Enabled</div>\n    <div className=\"font-medium text-foreground\">Disabled</div>\n    <Switch label=\"Off\" />\n    <Switch label=\"Off (disabled)\" disabled />\n    <Switch label=\"On\" defaultChecked />\n    <Switch label=\"On (disabled)\" defaultChecked disabled />\n  </div>\n);",
+          "template": [
+            "import { Switch } from '@yasmro/schatten';\n\nconst AllStates = () => (\n  <div className=\"grid grid-cols-2 gap-x-8 gap-y-3 items-start\">\n    <div className=\"font-medium text-foreground\">Enabled</div>\n    <div className=\"font-medium text-foreground\">Disabled</div>\n    <Switch label=\"Off\" />\n    <Switch label=\"Off (disabled)\" disabled />\n    <Switch label=\"On\" defaultChecked />\n    <Switch label=\"On (disabled)\" defaultChecked disabled />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

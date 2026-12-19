@@ -217,6 +217,53 @@ describe('the variant table and the components', () => {
   })
 })
 
+/** Compile virtual `.tsx` files against the package's own source; return the errors. */
+function typeErrors(files: { name: string; text: string }[]): string[] {
+  const options: ts.CompilerOptions = {
+    target: ts.ScriptTarget.ES2022,
+    lib: ['lib.es2022.d.ts', 'lib.dom.d.ts', 'lib.dom.iterable.d.ts'],
+    module: ts.ModuleKind.ESNext,
+    moduleResolution: ts.ModuleResolutionKind.Bundler,
+    jsx: ts.JsxEmit.ReactJSX,
+    strict: true,
+    noEmit: true,
+    skipLibCheck: true,
+    esModuleInterop: true,
+    types: [],
+    baseUrl: root,
+    paths: {
+      '@yasmro/schatten/components/lv1': ['src/components/lv1/index.ts'],
+      '@yasmro/schatten/components/lv2': ['src/components/lv2/index.ts'],
+      '@yasmro/schatten/providers': ['src/providers/index.ts'],
+      '@yasmro/schatten/variants': ['src/variants/index.ts'],
+    },
+  }
+  const host = ts.createCompilerHost(options)
+  const realRead = host.readFile.bind(host)
+  const realExists = host.fileExists.bind(host)
+  const virtual = new Map(files.map((f) => [f.name, f.text]))
+  host.readFile = (f) => virtual.get(f) ?? realRead(f)
+  host.fileExists = (f) => virtual.has(f) || realExists(f)
+  const sourceFile = host.getSourceFile.bind(host)
+  host.getSourceFile = (f, lang, onError, shouldCreate) =>
+    virtual.has(f)
+      ? ts.createSourceFile(f, virtual.get(f) as string, lang)
+      : sourceFile(f, lang, onError, shouldCreate)
+  const program = ts.createProgram(
+    files.map((f) => f.name),
+    options,
+    host,
+  )
+  return files.flatMap((f) =>
+    ts.getPreEmitDiagnostics(program, program.getSourceFile(f.name)).map((d) => {
+      const msg = ts.flattenDiagnosticMessageText(d.messageText, '\n')
+      const line =
+        d.file && d.start !== undefined ? d.file.getLineAndCharacterOfPosition(d.start).line + 1 : 0
+      return `${f.name.split('/').pop()}:${line} TS${d.code} ${msg}`
+    }),
+  )
+}
+
 // The recipes are the part of DESIGN.md an AI copies. Each `tsx` block is
 // compiled against the package's own source, with the `@yasmro/schatten/*`
 // entry points mapped to src/, so a renamed prop or a removed export fails here.
@@ -243,47 +290,80 @@ describe('the code blocks in body.md compile', () => {
       name: resolve(dir, `block-${i}.tsx`),
       text: `${prelude}\n${b}\nexport {}\n`,
     }))
-    const options: ts.CompilerOptions = {
-      target: ts.ScriptTarget.ES2022,
-      lib: ['lib.es2022.d.ts', 'lib.dom.d.ts', 'lib.dom.iterable.d.ts'],
-      module: ts.ModuleKind.ESNext,
-      moduleResolution: ts.ModuleResolutionKind.Bundler,
-      jsx: ts.JsxEmit.ReactJSX,
-      strict: true,
-      noEmit: true,
-      skipLibCheck: true,
-      esModuleInterop: true,
-      types: [],
-      baseUrl: root,
-      paths: {
-        '@yasmro/schatten/components/lv1': ['src/components/lv1/index.ts'],
-        '@yasmro/schatten/components/lv2': ['src/components/lv2/index.ts'],
-        '@yasmro/schatten/providers': ['src/providers/index.ts'],
-        '@yasmro/schatten/variants': ['src/variants/index.ts'],
-      },
-    }
-    const host = ts.createCompilerHost(options)
-    const realRead = host.readFile.bind(host)
-    const realExists = host.fileExists.bind(host)
-    const virtual = new Map(files.map((f) => [f.name, f.text]))
-    host.readFile = (f) => virtual.get(f) ?? realRead(f)
-    host.fileExists = (f) => virtual.has(f) || realExists(f)
-    const sourceFile = host.getSourceFile.bind(host)
-    host.getSourceFile = (f, lang, onError, shouldCreate) =>
-      virtual.has(f)
-        ? ts.createSourceFile(f, virtual.get(f) as string, lang)
-        : sourceFile(f, lang, onError, shouldCreate)
-    const program = ts.createProgram(
-      files.map((f) => f.name),
-      options,
-      host,
-    )
-    const errors = files.flatMap((f, i) =>
-      ts.getPreEmitDiagnostics(program, program.getSourceFile(f.name)).map((d) => {
-        const msg = ts.flattenDiagnosticMessageText(d.messageText, '\n')
-        return `block ${i}: TS${d.code} ${msg}`
-      }),
-    )
-    expect(errors).toEqual([])
+    expect(typeErrors(files)).toEqual([])
+  })
+})
+
+// The first column of the variant table says which part takes the prop. Each
+// row is compiled: the part's props must accept every listed value for that
+// prop and reject a value that is not listed, so a wrong part (the root
+// `Select` for `size`, `DropdownMenuSubTrigger` for `variant`) fails here.
+describe('the variant table names the part that takes each prop', () => {
+  const output = generateDesignMd()
+  const rows = output
+    .split('\n')
+    .filter((l) => /^\| `[^`]+` \| `\.st-/.test(l))
+    .map((l) => l.split('|').map((c) => c.trim()))
+    .map(([, label, , prop, values]) => ({
+      parts: label.replaceAll('`', '').split(', '),
+      prop: prop.replaceAll('`', ''),
+      values: values.split(', ').map((v) => v.replace(' (default)', '').replaceAll('`', '')),
+    }))
+  const levelOf = (part: string) => {
+    const owner = Object.values(VARIANT_OWNERS).find((o) => o?.parts.includes(part))
+    return owner?.level === 'lv2' ? 'L2' : 'L1'
+  }
+  const propsOf = (part: string) =>
+    part === 'toast()'
+      ? 'Parameters<typeof L1.toast>[0]'
+      : `import('react').ComponentProps<typeof ${levelOf(part)}.${part}>`
+  const literal = (v: string) => (v === 'true' || v === 'false' ? v : JSON.stringify(v))
+
+  const header = [
+    "import * as L1 from '@yasmro/schatten/components/lv1'",
+    "import * as L2 from '@yasmro/schatten/components/lv2'",
+  ]
+
+  it('reads rows from the generated table', () => {
+    expect(rows.length).toBeGreaterThan(30)
+  })
+
+  it('accepts every listed value and rejects an unlisted one', { timeout: 120_000 }, () => {
+    const lines = [...header]
+    rows.forEach((row, i) => {
+      for (const part of row.parts) {
+        const p = part === 'toast' ? 'toast()' : part
+        lines.push(`type P${i}_${part.replace(/\W/g, '')} = ${propsOf(p)}`)
+        const t = `P${i}_${part.replace(/\W/g, '')}`
+        row.values.forEach((v, j) => {
+          lines.push(
+            `export const ok${i}_${j}_${part.replace(/\W/g, '')}: ${t}['${row.prop}'] = ${literal(v)}`,
+          )
+        })
+        lines.push('// @ts-expect-error a value that is not in the table')
+        lines.push(
+          `export const bad${i}_${part.replace(/\W/g, '')}: ${t}['${row.prop}'] = '__not_listed__'`,
+        )
+      }
+    })
+    const dir = resolve(root, '.tmp-design-md-blocks')
+    expect(typeErrors([{ name: resolve(dir, 'owners.tsx'), text: lines.join('\n') }])).toEqual([])
+  })
+
+  it('does not accept the prop on a part that does not take it', { timeout: 120_000 }, () => {
+    const wrong: [part: string, prop: string][] = [
+      ['Select', 'size'],
+      ['Combobox', 'size'],
+      ['DropdownMenuSubTrigger', 'variant'],
+      ['DropdownMenuLabel', 'variant'],
+      ['Dialog', 'variant'],
+    ]
+    const lines = [...header]
+    wrong.forEach(([part, prop], i) => {
+      lines.push('// @ts-expect-error this part has no such prop')
+      lines.push(`export type W${i} = ${propsOf(part)}['${prop}']`)
+    })
+    const dir = resolve(root, '.tmp-design-md-blocks')
+    expect(typeErrors([{ name: resolve(dir, 'wrong.tsx'), text: lines.join('\n') }])).toEqual([])
   })
 })

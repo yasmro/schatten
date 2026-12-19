@@ -142,7 +142,7 @@ component you import: write `<SelectTrigger size="sm">`, not
 
 <!-- generated:variants -->
 
-Three more components take these props without a class modifier of their own:
+Four more components take these props without a class modifier of their own:
 `DatePicker` and `DateRangePicker` take `size` (`sm | md | lg`);
 `ConfirmDialog` takes `variant` (`primary | destructive`); `Dialog` takes
 `variant` (`primary | destructive`) inside `actionButton` only. Every other
@@ -274,19 +274,33 @@ toast.promise(save(), {
 ```
 
 `toast` takes `{ title, description, variant, appearance, duration, action,
-closeLabel }`. Only the messages of `toast.promise()` may be plain strings. It returns a handle with `update()` and
-`dismiss()`. `toast.loading()` shows a spinner that does not auto-dismiss.
+closeLabel }`. Only the messages of `toast.promise()` may be plain strings.
+`toast()` returns a handle with `update()` and `dismiss()`; `toast.promise()`
+returns one with `dismiss()` and `unwrap()`. `toast.loading()` shows a spinner
+that does not auto-dismiss.
 There is no JSX form and no `data-testid` on a toast: query it by role and
 name in tests. Use `Callout` for a message that stays in the page.
 
 ### Links that look like buttons or text
 
 Do not add `as` to `Button`. Apply the class function to your own element:
-`<a href="/docs" className={buttonVariants({ variant: 'primary' })}>`, or
-`textVariants()` for text, both from `@yasmro/schatten/variants`.
-`Button asChild` also works when you want its props
-and ref forwarded onto the child; it renders only `children`, so icons and
-`isLoading` are not shown. Only `Button` has `asChild`.
+
+```tsx
+import { buttonVariants, textVariants } from '@yasmro/schatten/variants'
+
+function Links() {
+  return (
+    <>
+      <a href="/docs" className={buttonVariants({ variant: 'primary' })}>Docs</a>
+      <p className={textVariants({ variant: 'body', size: 'md' })}>Text</p>
+    </>
+  )
+}
+```
+
+`Button asChild` also works when you want its props and ref forwarded onto the
+child; it renders only `children`, so icons and `isLoading` are not shown.
+Only `Button` has `asChild`.
 
 ## Theming at runtime
 

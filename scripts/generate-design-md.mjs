@@ -304,8 +304,8 @@ export const VARIANT_OWNERS = {
   dropdownMenuItemVariants: {
     level: 'lv1',
     component: 'DropdownMenu',
-    parts: ['DropdownMenuItem', 'DropdownMenuSubTrigger'],
-    label: 'DropdownMenuItem, DropdownMenuSubTrigger',
+    parts: ['DropdownMenuItem'],
+    label: 'DropdownMenuItem',
   },
   emptyStateVariants: { level: 'lv2', component: 'EmptyState', parts: ['EmptyState'], label: 'EmptyState' },
   fieldsetChildrenVariants: { level: 'lv1', component: 'FieldSet', parts: ['FieldSet'], label: 'FieldSet' },

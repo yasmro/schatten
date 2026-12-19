@@ -1,0 +1,161 @@
+{
+  "components": {
+    "tokens-iconography": {
+      "id": "tokens-iconography",
+      "path": "./src/docs/Iconography.stories.tsx",
+      "name": "Iconography",
+      "description": "Thin wrapper around a `lucide-react` icon that normalizes sizing and color\nand applies accessibility defaults.\n\nAccessibility is driven by the standard `aria-label` / `aria-labelledby`\nattributes (inherited from the SVG prop surface, so no dedicated prop is\nneeded):\n- Decorative by default: with no label, `aria-hidden=\"true\"` is set. An\n  empty-string `aria-label` does not count as a label.\n- Meaningful when labelled: with `aria-label` (or `aria-labelledby`),\n  `role=\"img\"` is set so the icon is queryable via\n  `getByRole('img', { name })`.\n\n`Icon` is not interactive — for a clickable icon use `<Button icon={…} />`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Icon",
+        "exportName": "Icon",
+        "filePath": "src/components/lv1/Icon/Icon.tsx",
+        "props": {
+          "icon": {
+            "name": "icon",
+            "required": true,
+            "type": {
+              "name": "LucideIcon"
+            },
+            "description": "Lucide icon component to render. Import it from `lucide-react` and pass\nit directly — e.g. `import { Search } from 'lucide-react'` then\n`<Icon icon={Search} />`. Passing the component (not a name string)\nkeeps icon imports tree-shakeable and surfaces typos as a build error.",
+            "defaultValue": null,
+            "parent": {
+              "name": "IconProps",
+              "fileName": "src/components/lv1/Icon/Icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IconProps",
+                "fileName": "src/components/lv1/Icon/Icon.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the icon.\n- `sm` — 16px\n- `md` — 20px\n- `lg` — 24px\n\nFor a one-off size outside this scale, pass a Tailwind sizing class via\n`className` (e.g. `className=\"size-8\"`) instead.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "IconProps",
+              "fileName": "src/components/lv1/Icon/Icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IconProps",
+                "fileName": "src/components/lv1/Icon/Icon.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+            },
+            "description": "Color of the icon. The vocabulary mirrors `Text`'s `color` so an icon and\nits adjacent label share one token:\n- Foreground: `default` / `muted` / `subtle` (most → least prominent)\n- State: `error` / `success` / `warning` / `info`\n- Inverted: `inverted` / `inverted-muted` / `inverted-subtle` (for saturated surfaces)\n- Brand: `vermillion` (朱) / `indigo` (藍)\n- Plus: `inherit` — takes the surrounding `currentColor`",
+            "defaultValue": {
+              "value": "'inherit'"
+            },
+            "parent": {
+              "name": "IconProps",
+              "fileName": "src/components/lv1/Icon/Icon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "IconProps",
+                "fileName": "src/components/lv1/Icon/Icon.tsx"
+              }
+            ]
+          },
+          "absoluteStrokeWidth": {
+            "name": "absoluteStrokeWidth",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LucideProps",
+              "fileName": "node_modules/.pnpm/lucide-react@1.23.0_react@19.2.8/node_modules/lucide-react/dist/lucide-react.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LucideProps",
+                "fileName": "node_modules/.pnpm/lucide-react@1.23.0_react@19.2.8/node_modules/lucide-react/dist/lucide-react.d.ts"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "icon": {
+          "name": "icon",
+          "description": "Lucide icon component to render. Import it from `lucide-react` and pass\nit directly — e.g. `import { Search } from 'lucide-react'` then\n`<Icon icon={Search} />`. Passing the component (not a name string)\nkeeps icon imports tree-shakeable and surfaces typos as a build error.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "LucideIcon"
+          },
+          "table": {
+            "type": {
+              "summary": "LucideIcon"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the icon.\n- `sm` — 16px\n- `md` — 20px\n- `lg` — 24px\n\nFor a one-off size outside this scale, pass a Tailwind sizing class via\n`className` (e.g. `className=\"size-8\"`) instead.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Color of the icon. The vocabulary mirrors `Text`'s `color` so an icon and\nits adjacent label share one token:\n- Foreground: `default` / `muted` / `subtle` (most → least prominent)\n- State: `error` / `success` / `warning` / `info`\n- Inverted: `inverted` / `inverted-muted` / `inverted-subtle` (for saturated surfaces)\n- Brand: `vermillion` (朱) / `indigo` (藍)\n- Plus: `inherit` — takes the surrounding `currentColor`",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'inherit'"
+            }
+          }
+        },
+        "absoluteStrokeWidth": {
+          "name": "absoluteStrokeWidth",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        }
+      }
+    }
+  }
+}

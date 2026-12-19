@@ -10,7 +10,7 @@ export {
   AccordionTrigger,
   type AccordionTriggerProps,
 } from './Accordion'
-export { Avatar, type AvatarProps } from './Avatar'
+export { Avatar, type AvatarProps, type AvatarStatus } from './Avatar'
 export { Badge, type BadgeProps } from './Badge'
 export { Box, type BoxProps } from './Box'
 export {

@@ -15,6 +15,17 @@
  * consumer who writes `class="st-avatar st-avatar--sm"` on the root gets the
  * scaled fallback for free.
  *
+ * Status dot (`.st-avatar__status`, `[data-status]`): a presence dot on the
+ * inline-end / block-end corner, drawn by React as a child of the root. The value
+ * is a runtime state, so it is an attribute, not a class (css-api.md). Colour is
+ * never the only signal: online = filled, away = filled with a notch, busy =
+ * filled with a bar, offline = hollow ring. The root clips to a circle, so a root
+ * that holds a dot stops clipping (`:has()`) and the image rounds itself.
+ * The ring that separates the dot from the avatar is the page background; set
+ * `--schatten-avatar-status-ring` where the avatar sits on another surface
+ * (e.g. on a Card: `--schatten-avatar-status-ring: var(--color-surface)`).
+ * Not animated.
+ *
  * Shape: fixed circle (`--radius-full`). A square variant is intentionally not
  * shipped in v1; it can be added additively as a `--circle`/`--square` modifier.
  *
@@ -85,5 +96,76 @@
   }
   .st-avatar--lg .st-avatar__fallback {
     font-size: var(--text-base);
+  }
+
+  /* ===== status dot ===== */
+  /* The root clips to its circle; a dot on the corner would be cut in half. */
+  .st-avatar:has(> .st-avatar__status) {
+    overflow: visible;
+  }
+  .st-avatar:has(> .st-avatar__status) .st-avatar__image {
+    border-radius: inherit;
+  }
+
+  .st-avatar__status {
+    --schatten-avatar-status-hole: var(--schatten-avatar-status-ring, var(--color-background));
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    box-sizing: border-box;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: var(--radius-full);
+    background-color: var(--schatten-avatar-status-color);
+    /* the ring: separates the dot from the image */
+    box-shadow: 0 0 0 2px var(--schatten-avatar-status-hole);
+  }
+  .st-avatar--sm .st-avatar__status {
+    width: 0.5rem;
+    height: 0.5rem;
+  }
+  .st-avatar--lg .st-avatar__status {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  .st-avatar__status[data-status="online"] {
+    --schatten-avatar-status-color: var(--color-success);
+  }
+  /* a notch on the upper inline-end quarter, in the ring colour */
+  .st-avatar__status[data-status="away"] {
+    --schatten-avatar-status-color: var(--color-warning);
+    background-image: conic-gradient(
+      from 0deg at 50% 50%,
+      var(--schatten-avatar-status-hole) 0 25%,
+      transparent 25%
+    );
+  }
+  /* a bar across the middle, in the ring colour */
+  .st-avatar__status[data-status="busy"] {
+    --schatten-avatar-status-color: var(--color-error);
+    background-image: linear-gradient(
+      var(--schatten-avatar-status-hole),
+      var(--schatten-avatar-status-hole)
+    );
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 64% 24%;
+  }
+  /* hollow: only a ring of colour */
+  .st-avatar__status[data-status="offline"] {
+    --schatten-avatar-status-color: var(--color-foreground-muted);
+    border: 2px solid var(--schatten-avatar-status-color);
+    background-color: var(--schatten-avatar-status-hole);
+  }
+
+  /* Forced colours repaint backgrounds and drop shadows. Keep the shapes in
+   * system colours so the four states stay different without colour. */
+  @media (forced-colors: active) {
+    .st-avatar__status[data-status] {
+      forced-color-adjust: none;
+      --schatten-avatar-status-hole: Canvas;
+      --schatten-avatar-status-color: CanvasText;
+    }
   }
 }

@@ -13,6 +13,7 @@ const stories = [
   { id: 'sizes', settle: '.st-avatar__image' },
   { id: 'with-image', settle: '.st-avatar__image' },
   { id: 'fallback', settle: '.st-avatar__fallback' },
+  { id: 'with-status', settle: '.st-avatar__status' },
 ] as const
 
 const themes = ['light', 'dark'] as const

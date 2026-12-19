@@ -87,4 +87,68 @@ describe('Avatar', () => {
       expect(root.querySelector('.st-avatar__fallback')).not.toBeNull()
     })
   })
+
+  describe('status dot', () => {
+    it('renders no dot when status is omitted', () => {
+      const { container } = render(<Avatar fallback="JD" />)
+      expect(container.querySelector('.st-avatar__status')).toBeNull()
+    })
+
+    it('renders a dot named by statusLabel', () => {
+      render(<Avatar fallback="JD" status="online" statusLabel="Online" />)
+      expect(screen.getByRole('img', { name: 'Online' })).toHaveClass('st-avatar__status')
+    })
+
+    it('puts each status in data-status', () => {
+      const values = (['online', 'away', 'busy', 'offline'] as const).map((status) => {
+        const { container, unmount } = render(
+          <Avatar fallback="JD" status={status} statusLabel={status} />,
+        )
+        const value = container.querySelector('.st-avatar__status')?.getAttribute('data-status')
+        unmount()
+        return value
+      })
+      expect(values).toEqual(['online', 'away', 'busy', 'offline'])
+    })
+
+    it('draws the dot as a direct child of the root, and ref stays on the root', () => {
+      const ref = createRef<HTMLSpanElement>()
+      const { container } = render(
+        <Avatar fallback="JD" status="busy" statusLabel="Busy" ref={ref} />,
+      )
+      expect(ref.current).toBe(container.firstChild)
+      expect(
+        Array.from((container.firstChild as HTMLElement).children).some((c) =>
+          c.classList.contains('st-avatar__status'),
+        ),
+      ).toBe(true)
+    })
+
+    it('does not put data-testid on the dot', () => {
+      render(<Avatar fallback="JD" status="online" statusLabel="Online" data-testid="a" />)
+      expect(screen.getByRole('img', { name: 'Online' })).not.toHaveAttribute('data-testid')
+    })
+
+    it('warns and hides the dot from assistive technology when statusLabel is empty', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      const { container } = render(<Avatar fallback="JD" status="online" statusLabel="" />)
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('statusLabel'))
+      const dot = container.querySelector('.st-avatar__status')
+      expect(dot).toHaveAttribute('aria-hidden', 'true')
+      expect(dot).not.toHaveAttribute('role')
+      warn.mockRestore()
+    })
+
+    it('does not warn when statusLabel is given', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<Avatar fallback="JD" status="away" statusLabel="Away" />)
+      expect(warn).not.toHaveBeenCalled()
+      warn.mockRestore()
+    })
+
+    it('rejects status without statusLabel at the type level', () => {
+      // @ts-expect-error `status` needs `statusLabel`
+      render(<Avatar fallback="JD" status="online" />)
+    })
+  })
 })

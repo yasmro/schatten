@@ -212,6 +212,101 @@
     "level": "lv1",
     "unit": [
       {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "online takes --color-success"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "away takes --color-warning"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "busy takes --color-error"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "offline takes --color-foreground-muted"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "online has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "away has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "busy has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "offline has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "online takes --color-success"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "away takes --color-warning"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "busy takes --color-error"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "offline takes --color-foreground-muted"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "online has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "away has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "busy has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "offline has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "clipping",
+        "title": "does not clip the dot that overhangs the root"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "clipping",
+        "title": "keeps clipping the root when there is no dot"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "clipping",
+        "title": "puts the dot on the inline-end, block-end corner of the root"
+      },
+      {
         "file": "src/components/lv1/Avatar/Avatar.test.tsx",
         "group": "",
         "title": "renders the fallback initials"
@@ -270,6 +365,46 @@
         "file": "src/components/lv1/Avatar/Avatar.test.tsx",
         "group": "class API",
         "title": "emits the root + fallback sub-element classes"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "renders no dot when status is omitted"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "renders a dot named by statusLabel"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "puts each status in data-status"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "draws the dot as a direct child of the root, and ref stays on the root"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "does not put data-testid on the dot"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "warns and hides the dot from assistive technology when statusLabel is empty"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "does not warn when statusLabel is given"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "rejects status without statusLabel at the type level"
       }
     ],
     "screenshots": [
@@ -300,6 +435,18 @@
       {
         "file": "src/components/lv1/Avatar/Avatar.vrt.spec.ts",
         "story": "fallback",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.vrt.spec.ts",
+        "story": "with-status",
         "screenshot": [
           "light",
           "dark"

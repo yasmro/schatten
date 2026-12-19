@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Avatar } from './Avatar'
+import type { CSSProperties } from 'react'
+import { Avatar, type AvatarStatus } from './Avatar'
 
 // A deterministic inline image (no network) so VRT screenshots are stable —
 // a flat indigo SVG with a simple "person" glyph. Chromium loads this data URI
@@ -38,6 +39,19 @@ const meta: Meta<typeof Avatar> = {
         type: { summary: '"sm" | "md" | "lg"' },
         defaultValue: { summary: 'md' },
       },
+    },
+    status: {
+      description:
+        'Presence dot on the bottom-inline-end corner. Requires `statusLabel`. Each value has its own shape, so colour is not the only signal.',
+      control: 'inline-radio',
+      options: [undefined, 'online', 'away', 'busy', 'offline'],
+      table: { type: { summary: '"online" | "away" | "busy" | "offline"' } },
+    },
+    statusLabel: {
+      description:
+        'What the dot means, e.g. "Online". The only thing assistive technology gets from the dot. Required with `status`; pass it in your language.',
+      control: 'text',
+      table: { type: { summary: 'string' } },
     },
     delayMs: {
       description:
@@ -94,5 +108,67 @@ export const WithBrokenImage: Story = {
   // (Avatar.vrt.spec.ts) asserts the initials surface and the <img> drops.
   render: () => (
     <Avatar src="/this-avatar-image-does-not-exist.png" alt="Broken" fallback="JD" size="lg" />
+  ),
+}
+
+const STATUSES: { status: AvatarStatus; label: string }[] = [
+  { status: 'online', label: 'Online' },
+  { status: 'away', label: 'Away' },
+  { status: 'busy', label: 'Busy' },
+  { status: 'offline', label: 'Offline' },
+]
+
+export const WithStatus: Story = {
+  name: 'With Status',
+  // Four states × three sizes in one frame: the dot is 8–12px, small enough to
+  // hide under VRT's 1% threshold if it were its own story (vrt-spec-guideline).
+  // The last row puts the same avatars on a Card-coloured surface with the ring
+  // set to match.
+  render: () => (
+    <div className="flex flex-col gap-6">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <div key={size} className="flex items-center gap-6">
+          {STATUSES.map(({ status, label }) => (
+            <Avatar
+              key={status}
+              src={IMAGE_SRC}
+              alt={`${label} user`}
+              fallback="JD"
+              size={size}
+              status={status}
+              statusLabel={label}
+            />
+          ))}
+          {STATUSES.map(({ status, label }) => (
+            <Avatar
+              key={`f-${status}`}
+              fallback="JD"
+              size={size}
+              status={status}
+              statusLabel={`${label} (initials)`}
+            />
+          ))}
+        </div>
+      ))}
+      <div
+        className="flex items-center gap-6 rounded-lg p-4"
+        style={
+          {
+            background: 'var(--color-surface)',
+            '--schatten-avatar-status-ring': 'var(--color-surface)',
+          } as CSSProperties
+        }
+      >
+        {STATUSES.map(({ status, label }) => (
+          <Avatar
+            key={status}
+            fallback="JD"
+            size="md"
+            status={status}
+            statusLabel={`${label} on a surface`}
+          />
+        ))}
+      </div>
+    </div>
   ),
 }

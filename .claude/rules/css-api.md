@@ -208,6 +208,7 @@ directly:
 | Today | `[aria-current="date"]` | `.st-date-calendar__day[aria-current="date"]` |
 | Position in a date range | `[data-range-start]` / `[data-range-end]` / `[data-range-middle]` | `.st-date-calendar__cell[data-range-middle]` |
 | Adjacent-month day | `[data-outside]` | `.st-date-calendar__cell[data-outside]` |
+| Avatar presence (`online` / `away` / `busy` / `offline`) | `[data-status]` | `.st-avatar__status[data-status="away"]` |
 | Radix runtime state | `[data-state="open" \| "closed" \| "checked" \| …]` | `.st-dialog__content[data-state="open"]` |
 | Radix popper side | `[data-side="top" \| "right" \| "bottom" \| "left"]` | `.st-tooltip__content[data-side="bottom"]` |
 | Toast swipe | `[data-swipe="start" \| "move" \| "end" \| "cancel"]` | `.st-toast[data-swipe="end"]` |

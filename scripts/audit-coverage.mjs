@@ -99,7 +99,7 @@ export const PARITY_EXEMPT = new Set([
 // alphabetically. A static lv2 (EmptyState) stays out. Pinned by
 // scripts/__tests__/audit-coverage.test.ts.
 /** @type {Set<string>} */
-export const LV2_INTERACTIVE = new Set(['DatePicker'])
+export const LV2_INTERACTIVE = new Set(['ConfirmDialog', 'DatePicker'])
 
 // Match `from './<name>'` / `from "./<name>"`. Same shape as
 // scripts/check-lv1-export-integrity.mjs — kept in sync deliberately.
@@ -172,12 +172,14 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
   Button: 'button',
   Checkbox: 'checkbox',
   Combobox: 'combobox',
+  ConfirmDialog: 'dialog',
   DateCalendar: 'grid',
   DatePicker: 'textbox',
   Dialog: 'dialog',
   EmptyState: 'heading',
   FieldSet: 'group',
   Input: 'textbox',
+  PageHeader: 'heading',
   Radio: 'radio',
   Sidebar: 'navigation',
   Switch: 'switch',

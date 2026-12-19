@@ -163,8 +163,10 @@ export const Audit: Story = {
     <div className="max-w-5xl mx-auto px-8 py-12">
       <h1 className="text-4xl font-bold text-foreground mb-4">Form states audit</h1>
       <p className="text-base text-foreground-muted mb-8">
-        Side-by-side enabled vs. disabled rendering for every lv1 form / action component. Toggle
-        the Storybook theme between light and dark to verify both Modes; the underlying tokens (
+        Side-by-side enabled vs. disabled rendering of Input, Textarea, Select, Checkbox, Radio,
+        Switch and Button. Combobox, DatePicker and the <code className="text-xs">readOnly</code>{' '}
+        state are not on this page; see their own stories. Toggle the Storybook theme between light
+        and dark to verify both Modes; the underlying tokens (
         <code className="text-xs">--color-surface-disabled</code>,{' '}
         <code className="text-xs">--color-foreground-disabled</code>,{' '}
         <code className="text-xs">--color-border-disabled</code>) shift between Modes independently.

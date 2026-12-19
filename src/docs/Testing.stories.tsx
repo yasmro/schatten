@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { type ReactNode, useState } from 'react'
 import { Button } from '../components/lv1/Button/Button'
-import { Callout } from '../components/lv1/Callout/Callout'
 import { Dialog } from '../components/lv1/Dialog/Dialog'
 import { Field } from '../components/lv1/Field/Field'
 import { Input } from '../components/lv1/Input/Input'
@@ -20,24 +19,14 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from '../components/lv1/Tooltip/Tooltip'
-import {
-  CodeBlock,
-  DocsTable,
-  Lead,
-  Note,
-  PageTitle,
-  SectionTitle,
-  SubsectionTitle,
-} from './docs-ui'
+import { Lead, Note, PageTitle, SectionTitle, SiteLink, SubsectionTitle } from './docs-ui'
 
 /*
- * Patterns/Testing — canonical reference for wiring `data-testid` into Schatten
- * components for consumer E2E (Playwright / Cypress / RTL). It demonstrates the
- * contract in `.claude/rules/component-testid-guideline.md` (#106) as live demos:
- * role-first selectors, `...props` pass-through, the compound path (Select), the
- * `asChild` caveat (Tooltip), Portal-rendered content, the curated-props
- * exceptions (Dialog / Toast), Schatten's no-auto-testid policy, and a
- * Playwright / Cypress / RTL selector cheatsheet.
+ * Patterns/Testing — live demos of the contract in
+ * `.claude/rules/component-testid-guideline.md` (#106): `...props` pass-through,
+ * the compound path (Select), the trigger caveat (Tooltip), Portal-rendered
+ * content, and the curated-props exceptions (Dialog / Toast). How a consumer
+ * writes the tests is on the site (`guides/testing/`).
  *
  * Prose is rendered INLINE in each story (the `Patterns/*` convention), NOT via
  * `parameters.docs.description.*`. These hand-built pages run in Canvas with
@@ -80,64 +69,24 @@ const Demo = ({ label, children }: { label: string; children: ReactNode }) => (
   </div>
 )
 
-/**
- * §0 — Overview. The framing for the whole page: role + accessible name is the
- * first-choice selector; `data-testid` is the fallback hook for elements that
- * role-based queries cannot reach.
- */
+/** Entry page: the site link and the contributor contract. */
 export const Overview: Story = {
   name: 'Overview',
   render: () => (
     <Page>
       <PageTitle>Testing</PageTitle>
       <Lead>
-        How to make Schatten components addressable from a consumer E2E suite (Playwright / Cypress
-        / React Testing Library). The plumbing is deliberately thin: components forward{' '}
-        <Code>data-testid</Code> (and every other unknown DOM attribute) onto their root element —
-        there is no bespoke <Code>testId</Code> prop to learn.
+        Live demos of where a <Code>data-testid</Code> lands on Schatten components. Open DevTools
+        and inspect each one.
       </Lead>
-
-      <Callout variant="info" title="Role first, testid second">
-        Prefer <Code>{'getByRole(role, { name })'}</Code> with an accessible name. It is stable
-        across refactors and doubles as an accessibility check. Reach for <Code>data-testid</Code>{' '}
-        only when a role-based query is ambiguous, unstable, or impossible (anonymous wrappers,
-        repeated rows).
-      </Callout>
-
-      <SectionTitle>What this page covers</SectionTitle>
-      <ul className="list-disc pl-6 text-sm text-foreground-muted flex flex-col gap-2">
-        <li>
-          <strong className="text-foreground">Root pass-through</strong> — testid lands on the
-          rendered root via <Code>{'{...props}'}</Code>.
-        </li>
-        <li>
-          <strong className="text-foreground">Compound components</strong> — each sub-part takes its
-          own testid (Select).
-        </li>
-        <li>
-          <strong className="text-foreground">asChild caveat</strong> — with an element child the
-          testid merges onto the child (Tooltip).
-        </li>
-        <li>
-          <strong className="text-foreground">Portal content</strong> — testid goes on the Content,
-          and queries scope from the page (Select / Tooltip).
-        </li>
-        <li>
-          <strong className="text-foreground">Curated-props exceptions</strong> — Dialog and Toast
-          do not forward arbitrary attributes; address Dialog by its role, Toast by its rendered
-          text.
-        </li>
-        <li>
-          <strong className="text-foreground">Naming &amp; no auto-testid</strong> — the value is
-          yours to choose; Schatten never injects one.
-        </li>
-      </ul>
+      <SiteLink path="guides/testing/">Testing</SiteLink>
 
       <SectionTitle>Contributor contract</SectionTitle>
       <Note>
         The implementer-facing source of truth is{' '}
-        <Code>.claude/rules/component-testid-guideline.md</Code>. This page is its live, runnable
-        companion — when the rule and this page disagree, the rule wins.
+        <Code>.claude/rules/component-testid-guideline.md</Code>: forward{' '}
+        <Code>{'{...props}'}</Code> to the root element, and never emit a <Code>data-testid</Code>{' '}
+        from inside the library. These demos follow it; when the two disagree, the rule wins.
       </Note>
     </Page>
   ),
@@ -153,31 +102,14 @@ export const RootPassThrough: Story = {
     <Page>
       <PageTitle>1. data-testid on the root</PageTitle>
       <Lead>
-        Pass <Code>data-testid</Code> like any other DOM attribute. There is no <Code>testId</Code>{' '}
-        prop — the component spreads <Code>{'{...props}'}</Code> onto its rendered root, so the
-        attribute appears on the real element. The same mechanism works for <Code>data-cy</Code>,{' '}
-        <Code>data-test</Code>, or any custom hook.
+        The component spreads <Code>{'{...props}'}</Code> onto its root, so the attribute is on the
+        native <Code>&lt;button&gt;</Code>. <Code>data-cy</Code> and any other attribute work the
+        same way.
       </Lead>
 
       <Demo label="A button with a testid">
         <Button data-testid="submit-btn">Save</Button>
       </Demo>
-
-      <SectionTitle>Rendered DOM</SectionTitle>
-      <Note>
-        Inspect the button above — the attribute is on the native <Code>&lt;button&gt;</Code>,
-        alongside the public <Code>st-*</Code> classes.
-      </Note>
-      <CodeBlock>{`<button data-testid="submit-btn" class="st-btn st-btn--primary st-btn--md">
-  Save
-</button>`}</CodeBlock>
-
-      <SectionTitle>Selecting it</SectionTitle>
-      <CodeBlock>{`// Playwright
-await page.getByTestId('submit-btn').click()
-
-// …but prefer role + name when it is unambiguous:
-await page.getByRole('button', { name: 'Save' }).click()`}</CodeBlock>
     </Page>
   ),
 }
@@ -191,11 +123,7 @@ export const CompoundComponents: Story = {
   render: () => (
     <Page>
       <PageTitle>2. Compound components</PageTitle>
-      <Lead>
-        Compound components (Select, Tooltip, RadioGroup) are built from named parts, and each part
-        forwards its own props. Put a <Code>data-testid</Code> on whichever parts your test needs —
-        they are independent. Select is the canonical example.
-      </Lead>
+      <Lead>Each part forwards its own props, so every part takes its own testid.</Lead>
 
       <Demo label="Select with a testid on every part (open it)">
         <Select>
@@ -212,23 +140,6 @@ export const CompoundComponents: Story = {
           </SelectContent>
         </Select>
       </Demo>
-
-      <CodeBlock>{`<Select>
-  <SelectTrigger data-testid="country-trigger">
-    <SelectValue placeholder="Country" />
-  </SelectTrigger>
-  <SelectContent data-testid="country-content">
-    <SelectItem value="jp" data-testid="country-item-jp">Japan</SelectItem>
-    <SelectItem value="us" data-testid="country-item-us">United States</SelectItem>
-  </SelectContent>
-</Select>`}</CodeBlock>
-
-      <Note>
-        Note: Schatten Dialog is <strong>not</strong> a compound component — it takes structured
-        props (<Code>title</Code>, <Code>actionButton</Code>, …) rather than{' '}
-        <Code>Dialog.Trigger</Code> / <Code>Dialog.Content</Code> sub-parts. See section 5 for how
-        to address it.
-      </Note>
     </Page>
   ),
 }
@@ -243,11 +154,9 @@ export const AsChildCaveat: Story = {
     <Page>
       <PageTitle>3. asChild trigger caveat</PageTitle>
       <Lead>
-        <Code>TooltipTrigger</Code> switches to Radix <Code>asChild</Code> mode when its child is a
-        non-string element (for example a <Code>Button</Code>). In that mode Radix merges props onto
-        the child, so a <Code>data-testid</Code> on the trigger ends up on <em>your</em> element,
-        not on a Schatten-rendered wrapper. Both cases below resolve with{' '}
-        <Code>{"getByTestId('help')"}</Code> — the difference is only where the attribute lands.
+        When the child of <Code>TooltipTrigger</Code> is an element, the trigger merges its props
+        onto that child, so the testid lands on <em>your</em> element. When the child is text, the
+        trigger renders a <Code>&lt;button&gt;</Code> and the testid is on it.
       </Lead>
 
       <Demo label="Text child → Schatten renders the button → testid on it (hover)">
@@ -269,14 +178,6 @@ export const AsChildCaveat: Story = {
           </Tooltip>
         </TooltipProvider>
       </Demo>
-
-      <CodeBlock>{`// text child → testid on the Schatten-generated <button>
-<TooltipTrigger data-testid="help">Hover for help</TooltipTrigger>
-
-// element child → testid merged onto YOUR <Button>
-<TooltipTrigger data-testid="help">
-  <Button>Help</Button>
-</TooltipTrigger>`}</CodeBlock>
     </Page>
   ),
 }
@@ -291,20 +192,10 @@ export const PortalContent: Story = {
     <Page>
       <PageTitle>4. Portal-rendered content</PageTitle>
       <Lead>
-        <Code>SelectContent</Code>, <Code>TooltipContent</Code>, and similar popups render through a
-        Portal into <Code>document.body</Code> — outside <Code>#storybook-root</Code> and outside
-        the trigger&apos;s DOM subtree. A selector rooted at the trigger will never reach them by
-        DOM traversal.
+        The listbox is added to the end of <Code>document.body</Code>, outside the trigger and
+        outside <Code>#storybook-root</Code>. Its testid goes on <Code>SelectContent</Code>, and a
+        query has to start from the page.
       </Lead>
-
-      <SectionTitle>Two rules</SectionTitle>
-      <ul className="list-disc pl-6 text-sm text-foreground-muted flex flex-col gap-2 mb-4">
-        <li>Put the testid on the Content element itself, not on the trigger.</li>
-        <li>
-          Scope the query from <Code>page</Code> (Playwright) / <Code>screen</Code> (RTL), not from
-          a trigger-rooted locator.
-        </li>
-      </ul>
 
       <Demo label="Open the select — the listbox is portaled to body">
         <Select>
@@ -318,13 +209,6 @@ export const PortalContent: Story = {
           </SelectContent>
         </Select>
       </Demo>
-
-      <CodeBlock>{`// Playwright — open via the trigger, then scope into the portaled content
-await page.getByTestId('fruit-trigger').click()
-await page
-  .getByTestId('fruit-content')
-  .getByRole('option', { name: 'Banana' })
-  .click()`}</CodeBlock>
     </Page>
   ),
 }
@@ -375,180 +259,46 @@ export const CuratedPropsExceptions: Story = {
     <Page>
       <PageTitle>5. Curated-props components</PageTitle>
       <Lead>
-        A few high-level components take a curated prop surface and do <strong>not</strong> spread
-        unknown attributes onto their content. For these, address the children you pass in, or query
-        by role + accessible name.
+        Dialog and Toast do <strong>not</strong> forward unknown attributes, and neither do Field
+        and FieldSet.
       </Lead>
 
       <SubsectionTitle>Dialog — put the testid on your children</SubsectionTitle>
       <Note>
-        Dialog renders structured props (<Code>title</Code>, <Code>actionButton</Code>,{' '}
-        <Code>cancelButton</Code>) and its <Code>children</Code> in the body — it does not forward a{' '}
-        <Code>data-testid</Code> onto its Content. Put testids on the elements you author, and use{' '}
-        <Code>{"getByRole('dialog', { name })"}</Code> for the frame (Radix sets{' '}
-        <Code>role=&quot;dialog&quot;</Code> and links the title as its name).
+        The testid is on the paragraph passed as <Code>children</Code>. The frame is found with{' '}
+        <Code>{"getByRole('dialog', { name })"}</Code>.
       </Note>
       <Demo label="Open the dialog (rendered into a Portal)">
         <DialogTestidDemo />
       </Demo>
-      <CodeBlock>{`<Dialog title="Delete account" isOpen={open} onOpenChange={setOpen}
-  actionButton={{ label: 'Delete', variant: 'destructive', onClick }}>
-  <p data-testid="delete-message">Are you sure?</p>
-</Dialog>
-
-// Playwright
-await page.getByRole('dialog', { name: 'Delete account' })   // the frame
-await page.getByTestId('delete-message')                     // your children`}</CodeBlock>
 
       <SubsectionTitle>Toast — imperative, so query by text</SubsectionTitle>
       <Note>
-        Toasts are created by the imperative <Code>{'toast({ … })'}</Code> call, which takes no JSX
-        — there is no element to hang a <Code>data-testid</Code> on. The visible toast carries{' '}
-        <strong>no role</strong> either: Sonner (the renderer since v0.14.0) announces toast content
-        through its own visually-hidden live region, not via <Code>role=&quot;status&quot;</Code> on
-        the toast element. Query by the rendered text, or by Sonner's{' '}
-        <Code>[data-sonner-toast]</Code> wrapper when you need the toast element itself.
+        <Code>{'toast({ … })'}</Code> takes no JSX, so there is no element to put a testid on, and
+        the toast element has <strong>no role</strong>: Sonner announces its content through a
+        separate live region. Query by the text, or by <Code>li[data-sonner-toast]</Code> for the
+        element itself.
       </Note>
       <Demo label="Fire a toast">
         <ToastTestidDemo />
       </Demo>
-      <CodeBlock>{`toast({ title: 'Saved successfully', variant: 'success' })
-
-// Playwright — query the rendered title text
-await expect(page.getByText('Saved successfully')).toBeVisible()
-
-// The toast element itself (Sonner-owned wrapper)
-page.locator('li[data-sonner-toast]')`}</CodeBlock>
     </Page>
   ),
 }
 
-/**
- * §6 — Form fields. The flat Field API wraps a labelled input; put the testid on
- * the input element you pass as children.
- */
+/** §6 — Form fields. The testid goes on the input passed as a child. */
 export const FormFields: Story = {
   name: '6. Form fields',
   render: () => (
     <Page>
       <PageTitle>6. Form fields</PageTitle>
-      <Lead>
-        Compose a labelled field with the flat <Code>Field</Code> API and put the{' '}
-        <Code>data-testid</Code> on the input you pass as children. Field wires the label,
-        description, and error state around it; the input is still a plain DOM element that forwards{' '}
-        the attribute.
-      </Lead>
+      <Lead>Field does not forward a testid, so it goes on the input passed as a child.</Lead>
 
       <Demo label="Field + Input with a testid">
         <Field label="Email" error="Enter a valid email address." className="w-72">
           <Input type="email" data-testid="email-input" defaultValue="not-an-email" />
         </Field>
       </Demo>
-
-      <CodeBlock>{`<Field label="Email" error={emailError}>
-  <Input type="email" data-testid="email-input" />
-</Field>
-
-// Playwright
-await page.getByTestId('email-input').fill('foo@example.com')`}</CodeBlock>
-    </Page>
-  ),
-}
-
-/**
- * §7 — Naming & no auto-testid. The value is the consumer's call; Schatten never
- * injects a testid of its own.
- */
-export const NamingAndNoAutoTestid: Story = {
-  name: '7. Naming & no auto-testid',
-  render: () => (
-    <Page>
-      <PageTitle>7. Naming &amp; no auto-testid</PageTitle>
-      <Lead>
-        Choosing testid values is the consuming product&apos;s responsibility, not Schatten&apos;s.
-        This page only describes the plumbing — where the attribute lands and how it survives a
-        Portal boundary. The naming scheme is yours.
-      </Lead>
-
-      <SectionTitle>A recommendation, not a rule</SectionTitle>
-      <Note>
-        A feature-scoped, purpose-suffixed shape reads well and avoids collisions —{' '}
-        <Code>{'{feature}-{purpose}'}</Code>, e.g. <Code>signup-email-input</Code> or{' '}
-        <Code>dashboard-user-menu</Code>. <Code>camelCase</Code> and <Code>kebab-case</Code> both
-        work; pick one and keep it consistent across your codebase. Reserve testids for elements
-        that role + accessible name cannot already address.
-      </Note>
-
-      <SectionTitle>Schatten never injects a testid</SectionTitle>
-      <Callout variant="warning" title="No library-supplied testids">
-        Schatten does not emit <Code>data-testid</Code> from inside the library — no fixed testids
-        on internal Slots or Portals, no values derived from <Code>displayName</Code>, no{' '}
-        <Code>testing</Code>-flag toggles. A library-supplied testid would pollute your namespace
-        and force you to dodge reserved names. The single source of truth is you.
-      </Callout>
-      <Note>
-        Runtime <Code>data-*</Code> attributes that Radix emits for behaviour / styling (
-        <Code>data-state</Code>, <Code>data-disabled</Code>, <Code>data-side</Code>) are a separate
-        concern — they are not testids and are safe to rely on for state-scoped assertions.
-      </Note>
-    </Page>
-  ),
-}
-
-/**
- * §8 — Selector cheatsheet. The same intent across Playwright, Cypress, and
- * React Testing Library, with role-first as the default.
- */
-export const FrameworkSelectors: Story = {
-  name: '8. Selector cheatsheet',
-  render: () => (
-    <Page>
-      <PageTitle>8. Selector cheatsheet</PageTitle>
-      <Lead>
-        The same intent expressed across the three common test runners. Reach for the role-based row
-        first; fall back to the testid row when role + name cannot disambiguate.
-      </Lead>
-
-      <DocsTable
-        headers={['Intent', 'Playwright', 'Cypress', 'React Testing Library']}
-        rows={[
-          {
-            key: 'role',
-            cells: [
-              'By role + name (first choice)',
-              <Code key="c">{"page.getByRole('button', { name })"}</Code>,
-              <Code key="c">{"cy.findByRole('button', { name })"}</Code>,
-              <Code key="c">{"screen.getByRole('button', { name })"}</Code>,
-            ],
-          },
-          {
-            key: 'testid',
-            cells: [
-              'By testid (fallback)',
-              <Code key="c">{"page.getByTestId('x')"}</Code>,
-              <Code key="c">{'cy.get(\'[data-testid="x"]\')'}</Code>,
-              <Code key="c">{"screen.getByTestId('x')"}</Code>,
-            ],
-          },
-          {
-            key: 'portal',
-            cells: [
-              'Portal content',
-              'Scope from page',
-              'Document-wide by default',
-              <span key="c">
-                <Code>screen</Code> (not <Code>within</Code>)
-              </span>,
-            ],
-          },
-        ]}
-      />
-
-      <Note>
-        Cypress is shown for reference only — Schatten does not depend on it. The role-based queries
-        come from Testing Library&apos;s queries (built into Playwright and{' '}
-        <Code>@testing-library/cypress</Code>).
-      </Note>
     </Page>
   ),
 }

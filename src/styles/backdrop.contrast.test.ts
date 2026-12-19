@@ -75,7 +75,7 @@ const semanticLight = declarations(blockBody(semanticCss, ':root {'))
 const semanticDark = declarations(blockBody(semanticCss, '.dark {'))
 const backdropVars = declarations(blockBody(backdropCss, '.st-backdrop {'))
 
-const SPECIALS = [...seasonalCss.matchAll(/:root\[data-theme="([^"]+)"\]/g)].map((m) => m[1])
+const SPECIALS = [...seasonalCss.matchAll(/^\[data-theme="([^"]+)"\]/gm)].map((m) => m[1])
 
 type Scope = Map<string, string>
 
@@ -84,7 +84,7 @@ function scopeFor(mode: 'light' | 'dark', special: string | null): Scope {
   if (mode === 'dark') for (const [k, v] of semanticDark) scope.set(k, v)
   if (special) {
     // A Special writes the ramp only; Mode-owned tokens keep their values.
-    const ramp = declarations(blockBody(seasonalCss, `:root[data-theme="${special}"] {`))
+    const ramp = declarations(blockBody(seasonalCss, `[data-theme="${special}"] {`))
     for (const [k, v] of ramp) scope.set(k, v)
   }
   return scope

@@ -44,6 +44,11 @@
       },
       {
         "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "heading",
+        "title": "keeps the heading when headingLevel is outside 1 to 6"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
         "group": "type=\\\"single\\\"",
         "title": "opens an item and names its region after the trigger"
       },
@@ -1024,6 +1029,10 @@
       {
         "file": "src/components/lv1/Button/Button.vrt.spec.ts",
         "title": "Button / filled variants darken their label on hover"
+      },
+      {
+        "file": "src/components/lv1/Button/Button.vrt.spec.ts",
+        "title": "Button / a focused button keeps an outline in forced colors"
       }
     ],
     "aspects": {
@@ -2234,6 +2243,300 @@
           },
           {
             "story": "required-in-form",
+            "skip": "documented"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": true,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": false,
+        "present": false,
+        "status": "na"
+      }
+    }
+  },
+  "ConfirmDialog": {
+    "level": "lv2",
+    "unit": [
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "",
+        "title": "exposes the dialog frame by role + accessible name (from title)"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "",
+        "title": "renders the description as the accessible description"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "",
+        "title": "does not render when isOpen is false"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "labels",
+        "title": "uses OK and Cancel by default"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "labels",
+        "title": "uses confirmLabel and cancelLabel when given"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "variant",
+        "title": "renders the confirm button as primary by default"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "variant",
+        "title": "renders the confirm button as destructive for variant=\\\"destructive\\\""
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "dev warning",
+        "title": "warns when a destructive dialog keeps the default OK label"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "dev warning",
+        "title": "does not warn when a destructive dialog names the action"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "dev warning",
+        "title": "does not warn for a primary dialog with the default label"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "cancel",
+        "title": "closes without running onConfirm"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with a synchronous onConfirm",
+        "title": "runs onConfirm once and closes"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm",
+        "title": "shows a spinner and blocks every other way out while pending"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm",
+        "title": "runs onConfirm once when the button is activated twice before a re-render"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm",
+        "title": "closes only after the promise resolves"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm",
+        "title": "stays open, calls onError and lets the user retry when it rejects"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm › errorMessage",
+        "title": "shows the message as an alert inside the dialog when onConfirm rejects"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm › errorMessage",
+        "title": "shows nothing when no errorMessage is given"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm › errorMessage",
+        "title": "closes when the retry succeeds after a failure"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm › errorMessage",
+        "title": "removes the message as soon as the retry starts"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm › errorMessage",
+        "title": "does not show a stale message when the dialog is closed and opened again"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "confirm with an async onConfirm",
+        "title": "logs to console.error when it throws and no onError is given"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "while pending and after a failure",
+        "title": "parks focus on the dialog frame while pending, so Tab has nowhere to leave to"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "while pending and after a failure",
+        "title": "puts focus back on Cancel after a failure, even when it was on the confirm button"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "while pending and after a failure",
+        "title": "does not run the action again when Enter is pressed right after a failure"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "when the parent closes the dialog while onConfirm is pending",
+        "title": "shows no spinner in the next opening and lets the user confirm again"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "when the parent closes the dialog while onConfirm is pending",
+        "title": "does not close the next opening when the old run resolves"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "when the parent closes the dialog while onConfirm is pending",
+        "title": "shows no alert and calls no onError in the next opening when the old run rejects"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "when the old run ends after the dialog was reopened",
+        "title": "keeps the spinner of the new run when the old run ends first"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "when the old run ends after the dialog was reopened",
+        "title": "does not close a new instance when the old, unmounted one resolves"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "starts on Cancel, not on the confirm button"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "starts on Cancel for a destructive dialog too"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "does not confirm when Enter is pressed right after opening"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "keeps Tab inside the dialog and wraps from the last control to the first"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "returns focus to the opener after Cancel"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "returns focus to the opener after Escape"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.test.tsx",
+        "group": "focus",
+        "title": "returns focus to the opener after a confirmed async action"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.vrt.spec.ts",
+        "story": "primary",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.vrt.spec.ts",
+        "story": "destructive",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.vrt.spec.ts",
+        "story": "async-error",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / focus starts on Cancel and Enter does not confirm"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / Tab stays inside the dialog"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / confirm closes and returns focus to the opener"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / a pending confirm blocks Escape and closes when it resolves"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / a failed confirm keeps the dialog open and reports the error"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / Tab during a pending confirm does not leave the dialog"
+      },
+      {
+        "file": "src/components/lv2/ConfirmDialog/ConfirmDialog.interaction.vrt.spec.ts",
+        "title": "ConfirmDialog / focus is on Cancel after a failed confirm"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "dialog",
+        "roleTest": true,
+        "exceptions": [
+          "color-contrast"
+        ],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          },
+          {
+            "story": "async",
             "skip": "documented"
           }
         ],
@@ -4404,6 +4707,10 @@
       {
         "file": "src/components/lv2/DatePicker/DatePicker.interaction.vrt.spec.ts",
         "title": "DateRangePicker / two months sit side by side, and stack on a phone"
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.vrt.spec.ts",
+        "title": "DatePicker / the focus ring is drawn once in forced colors"
       }
     ],
     "aspects": {
@@ -4659,6 +4966,36 @@
         "file": "src/components/lv1/Dialog/Dialog.test.tsx",
         "group": "",
         "title": "returns focus to the opener after Cancel"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "returns focus to the opener after the close ✕ is pressed"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "",
+        "title": "keeps Tab inside the dialog and never reaches the opener behind it"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "initialFocus",
+        "title": "focuses the cancel button on open when initialFocus is \\\"cancel\\\""
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "initialFocus",
+        "title": "moves Tab from the cancel button on to the close ✕ and then wraps to the action"
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "initialFocus",
+        "title": "does not run the action when Enter is pressed on open with initialFocus \\\"cancel\\\""
+      },
+      {
+        "file": "src/components/lv1/Dialog/Dialog.test.tsx",
+        "group": "initialFocus",
+        "title": "falls back to the action button when there is no cancelButton"
       }
     ],
     "screenshots": [
@@ -4976,6 +5313,10 @@
       {
         "file": "src/components/lv1/DropdownMenu/DropdownMenu.interaction.vrt.spec.ts",
         "title": "DropdownMenu / reduced motion turns off the open animation"
+      },
+      {
+        "file": "src/components/lv1/DropdownMenu/DropdownMenu.vrt.spec.ts",
+        "title": "DropdownMenu / a highlighted item carries its shortcut and chevron in HighlightText in forced colors"
       }
     ],
     "aspects": {
@@ -5051,6 +5392,16 @@
         "file": "src/components/lv2/EmptyState/EmptyState.test.tsx",
         "group": "heading",
         "title": "renders headingLevel %i"
+      },
+      {
+        "file": "src/components/lv2/EmptyState/EmptyState.test.tsx",
+        "group": "heading",
+        "title": "keeps the heading when headingLevel is outside 1 to 6"
+      },
+      {
+        "file": "src/components/lv2/EmptyState/EmptyState.test.tsx",
+        "group": "heading",
+        "title": "keeps the heading when headingLevel is below 1"
       },
       {
         "file": "src/components/lv2/EmptyState/EmptyState.test.tsx",
@@ -6612,6 +6963,252 @@
       }
     }
   },
+  "PageHeader": {
+    "level": "lv2",
+    "unit": [
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a title with no break opportunity",
+        "title": "stays inside a 375px page"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a title with no break opportunity",
+        "title": "stays inside a 320px page"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a title with no break opportunity",
+        "title": "stays inside a 375px page at size lg"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a title with no break opportunity",
+        "title": "stays inside a 375px page with actions"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a description with no break opportunity",
+        "title": "stays inside a 375px page"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a description with no break opportunity",
+        "title": "stays inside a 320px page"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "text that already wraps",
+        "title": "keeps a short title on one line"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "text that already wraps",
+        "title": "does not break a Japanese sentence into single characters"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "in a parent whose width follows its content",
+        "title": "does not squeeze a normal title into a column of letters"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "",
+        "title": "renders with only a title"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "",
+        "title": "forwards ref to the root element"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "",
+        "title": "forwards className and data-testid to the root"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "size",
+        "title": "applies the %s modifier"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "size",
+        "title": "steps the title size up with size"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "renders the title as a level 1 heading by default"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "renders headingLevel %i"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "keeps the heading when headingLevel is outside 1 to 6"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "keeps the heading when headingLevel is below 1"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "gets the heading from Text instead of writing its own element"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "description",
+        "title": "renders the description as a muted paragraph"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "description",
+        "title": "renders no paragraph when there is no description"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "actions",
+        "title": "renders the actions"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "actions",
+        "title": "puts several actions in one wrapper that is the row’s second child"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "actions",
+        "title": "renders no actions wrapper when actions is %s"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "breadcrumb",
+        "title": "renders the breadcrumb as the first child, before the title in the DOM"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "breadcrumb",
+        "title": "keeps the row as the last child with or without a breadcrumb"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "a11y",
+        "title": "has no role of its own and renders no landmark"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "class API",
+        "title": "ships no sub-element classes"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "class API",
+        "title": "uses a media query for the narrow layout"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "class API",
+        "title": "declares no border and no background"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "story": "sizes",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "story": "compositions",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "story": "narrow",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "title": "PageHeader / stacks the actions under the title at 375px"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "title": "PageHeader / stacks the actions at exactly 640px"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.vrt.spec.ts",
+        "title": "PageHeader / keeps the actions beside the title at 641px"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "heading",
+        "roleTest": true,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": false,
+        "present": false,
+        "status": "na"
+      }
+    }
+  },
   "Popover": {
     "level": "lv1",
     "unit": [
@@ -7335,6 +7932,18 @@
           "light",
           "dark"
         ]
+      },
+      {
+        "file": "src/components/lv1/Select/Select.vrt.spec.ts",
+        "story": "open-content-selected",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
       }
     ],
     "interactions": [
@@ -7693,6 +8302,26 @@
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel without notificationCount",
+        "title": "warns when countLabel is given and notificationCount is not"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel without notificationCount",
+        "title": "does not warn when notificationCount is 0, since a count that reaches 0 hides"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel without notificationCount",
+        "title": "does not warn in production"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel without notificationCount",
+        "title": "does not warn when notificationCount is given"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "label",
         "title": "warns when the label is empty and nothing else names the link"
       },
@@ -7724,6 +8353,36 @@
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "notificationCount",
+        "title": "cannot be combined with hasDot"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "adds the meaning after the number in the link name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "puts the meaning in a .st-sidebar__count-label inside the trailing slot"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "is ignored when the count is 0"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "warns when blank, and does not warn when it has text"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
+        "title": "is ignored when blank"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel",
         "title": "cannot be combined with hasDot"
       },
       {
@@ -8804,6 +9463,26 @@
     "unit": [
       {
         "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "list without a baseline",
+        "title": "draws no line under a hovered tab"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "focus ring",
+        "title": "keeps a transparent outline on the ring for forced-colors"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "stacking",
+        "title": "lets a fixed z-index inside the list beat an outside z-index"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
+        "group": "stacking",
+        "title": "isolates each trigger so its hover surface stays behind its label"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.browser.test.tsx",
         "group": "hover surface",
         "title": "stays as tall as the focus ring when a tab is hovered and focused at once"
       },
@@ -8976,6 +9655,18 @@
       }
     ],
     "interactions": [
+      {
+        "file": "src/components/lv1/Tabs/Tabs.interaction.vrt.spec.ts",
+        "title": "Tabs / forced colors paints the focus ring with a visible outline"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.interaction.vrt.spec.ts",
+        "title": "Tabs / outside forced colors the outline stays transparent"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.interaction.vrt.spec.ts",
+        "title": "Tabs / the focus ring stacks above the hover surface"
+      },
       {
         "file": "src/components/lv1/Tabs/Tabs.vrt.spec.ts",
         "title": "Tabs / clicking a tab switches the panel"
@@ -9585,6 +10276,111 @@
     "level": "lv1",
     "unit": [
       {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast past its duration while it has keyboard focus"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast after keyboard focus leaves"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the other toasts in the viewport while one has keyboard focus"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast after a mouse click on its body"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast past its duration while focus arrives without a key or a pointer"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast after a mouse click once the pointer leaves"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses a mouse-clicked toast after update() once the pointer leaves"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast when a touch tap focuses it after the finger lifts"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "pauses again for focus that arrives after a pointer focus has left"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "pauses for focus that returns after the pointer record went stale while no timer ran"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast past its duration while the pointer hovers it"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast past its duration while keyboard focus is inside a shadow root"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast while keyboard focus is in only one of the Toasters"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast while keyboard focus is in a Toaster at another position"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast while the pointer hovers only one of the Toasters"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast after keyboard focus leaves"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast while keyboard focus is only in the shadow root Toaster"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast once focus leaves the shadow root Toaster"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "does not pause for focus in a Sonner Toaster that shows other toasts"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "drops the copies from the registry when the Toasters unmount"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "drops the copy from the registry when the toast is dismissed"
+      },
+      {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "",
         "title": "returns a handle with an id"
@@ -9696,26 +10492,6 @@
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "while focus is inside the viewport",
-        "title": "keeps the toast past its duration"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "while focus is inside the viewport",
-        "title": "dismisses the toast after focus leaves"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "while focus is inside the viewport",
-        "title": "keeps the other toasts in the same viewport"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
-        "group": "when the Toaster is inside a shadow root",
-        "title": "keeps the toast past its duration while focus is inside"
-      },
-      {
-        "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "while the document is hidden",
         "title": "keeps the toast past its duration"
       },
@@ -9733,6 +10509,46 @@
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "<Toaster duration>",
         "title": "prefers a longer per-toast duration"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "closes the toast on the next tick when the duration drops below the counted time"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "keeps the toast past the old duration when the duration becomes longer"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › when it changes while a toast is shown",
+        "title": "continues the timer instead of counting again from the start"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "removes its document listeners once no auto-dismiss timer is left"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › with an Infinity duration",
+        "title": "runs no interval for a toast that never auto-dismisses"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › with an Infinity duration",
+        "title": "adds no document listeners for a toast that never auto-dismisses"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › with an Infinity duration",
+        "title": "starts counting when <Toaster duration> changes from Infinity to a finite value"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › with an Infinity duration",
+        "title": "stops counting when <Toaster duration> changes from finite to Infinity"
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",

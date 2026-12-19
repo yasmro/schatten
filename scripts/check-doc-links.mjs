@@ -22,7 +22,8 @@
 //
 // Links inside fenced/inline code are ignored (they are examples, not links).
 //
-// Scanned sources: `docs/**/*.md` + `.claude/rules/**/*.md` + `README.md` +
+// Scanned sources: `docs/**/*.md` + `.claude/rules/**/*.md` +
+// `.claude/skills/**/*.md` (the skills link into the rules, #666) + `README.md` +
 // the three root entry-point docs (`AGENTS.md` / `CLAUDE.md` /
 // `CONTRIBUTING.md`). Those three are surfaces over `.claude/rules/` that
 // cross-link each other and index the rule files, so scanning them turns a
@@ -42,7 +43,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { dirname, join, relative, resolve } from 'node:path'
 
 const REPO_ROOT = process.cwd()
-const SOURCE_DIRS = ['docs', '.claude/rules']
+const SOURCE_DIRS = ['docs', '.claude/rules', '.claude/skills']
 const SOURCE_FILES = ['README.md', 'AGENTS.md', 'CLAUDE.md', 'CONTRIBUTING.md']
 
 /**

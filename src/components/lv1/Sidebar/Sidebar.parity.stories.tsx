@@ -54,7 +54,10 @@ export const Parity: Story = {
               </li>
               <li className="st-sidebar__item">
                 <a className="st-sidebar__link" href="#billing">
-                  Billing <span className="st-sidebar__trailing">12</span>
+                  Billing{' '}
+                  <span className="st-sidebar__trailing">
+                    12 <span className="st-sidebar__count-label">unpaid</span>
+                  </span>
                 </a>
               </li>
             </ul>

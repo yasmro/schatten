@@ -26,7 +26,7 @@ the manifest extraction, the dist-CSS compile (for `lightningcss`), or (for
 `vite`) the whole VRT baseline set at once.
 
 This skill is **complementary to**, not a replacement for, the
-[`/release` slash command](../../commands/release.md). The split:
+`/release` slash command (`.claude/commands/release.md`, maintainer-local and gitignored, so not linked). The split:
 
 | | `prepare-release` skill (this) | `/release` slash command |
 |---|---|---|
@@ -53,7 +53,7 @@ already absent.
 
 ## Required reading first
 
-1. [`.claude/commands/release.md`](../../commands/release.md) — what
+1. `.claude/commands/release.md` — what
    `/release` does, including the `full` / `publish-only` mode split and the
    pre-flight assumptions it relies on.
 2. [`.claude/rules/vrt-spec-guideline.md`](../../rules/vrt-spec-guideline.md)
@@ -462,7 +462,7 @@ partway. The only artifacts it writes are under `/tmp/` (`changeset-status.json`
 inspect after the abort. Re-running the skill from Step 0 is always safe.
 
 If `/release` itself fails after this skill greenlit, the recovery is in
-[`.claude/commands/release.md`](../../commands/release.md#step-6-execute-post-approval)
+`.claude/commands/release.md`
 — Step 6's "中間失敗が起きたら" section.
 
 ## Gotchas
@@ -547,7 +547,7 @@ If `/release` itself fails after this skill greenlit, the recovery is in
 
 ## Related
 
-- [`.claude/commands/release.md`](../../commands/release.md) — the slash
+- `.claude/commands/release.md` — the slash
   command this skill hands off to. The two-mode (`full` /
   `publish-only`) split, the `OVERRIDE_MODE` argument parsing, and the
   final approval gate live there.

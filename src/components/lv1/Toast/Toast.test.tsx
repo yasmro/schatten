@@ -245,61 +245,8 @@ describe('auto-dismiss', () => {
     )
   })
 
-  describe('while focus is inside the viewport', () => {
-    it('keeps the toast past its duration', async () => {
-      const dismissSpy = spyOnDismiss()
-      render(<Toaster />)
-      toast({ title: 'auto-focus', duration: DURATION })
-      const el = await toastByTitle('auto-focus')
-      act(() => within(el).getByRole('button', { name: 'Close' }).focus())
-      await wait(DURATION * 3)
-      expect(dismissSpy).not.toHaveBeenCalled()
-    })
-
-    it('dismisses the toast after focus leaves', async () => {
-      render(<Toaster />)
-      toast({ title: 'auto-blur', duration: DURATION })
-      const close = within(await toastByTitle('auto-blur')).getByRole('button', { name: 'Close' })
-      act(() => close.focus())
-      await wait(DURATION * 2)
-      act(() => close.blur())
-      await waitUntilGone('auto-blur')
-    })
-
-    it('keeps the other toasts in the same viewport', async () => {
-      const dismissSpy = spyOnDismiss()
-      render(<Toaster />)
-      toast({ title: 'auto-holder', duration: DURATION })
-      toast({ title: 'auto-sibling', duration: DURATION })
-      const el = await toastByTitle('auto-holder')
-      await screen.findByText('auto-sibling')
-      act(() => within(el).getByRole('button', { name: 'Close' }).focus())
-      await wait(DURATION * 3)
-      expect(dismissSpy).not.toHaveBeenCalled()
-    })
-  })
-
-  describe('when the Toaster is inside a shadow root', () => {
-    it('keeps the toast past its duration while focus is inside', async () => {
-      const host = document.body.appendChild(document.createElement('div'))
-      const container = host
-        .attachShadow({ mode: 'open' })
-        .appendChild(document.createElement('div'))
-      const dismissSpy = spyOnDismiss()
-      const { unmount } = render(<Toaster />, { container })
-      try {
-        toast({ title: 'auto-shadow', duration: DURATION })
-        const close = await waitFor(() => within(container).getByRole('button', { name: 'Close' }))
-        act(() => close.focus())
-        expect(document.activeElement).toBe(host)
-        await wait(DURATION * 3)
-        expect(dismissSpy).not.toHaveBeenCalled()
-      } finally {
-        unmount()
-        host.remove()
-      }
-    })
-  })
+  // Focus-driven pause needs `:focus-visible`, which jsdom never matches for
+  // programmatic focus: see Toast.browser.test.tsx.
 
   describe('while the document is hidden', () => {
     it('keeps the toast past its duration', async () => {
@@ -337,6 +284,117 @@ describe('auto-dismiss', () => {
       await screen.findByText('auto-toaster-longer')
       await wait(DURATION * 3)
       expect(dismissSpy).not.toHaveBeenCalled()
+    })
+
+    describe('when it changes while a toast is shown', () => {
+      // Fake `Date` and the interval so the counted time is exact. `findByText` is
+      // avoided because it polls on the faked interval.
+      const showToast = async (duration: number) => {
+        vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] })
+        const view = render(<Toaster duration={duration} />)
+        toast({ title: 'auto-change' })
+        // Real time: Sonner mounts the body on its own timers, which stay real.
+        await wait(100)
+        expect(screen.getByText('auto-change')).toBeInTheDocument()
+        return view
+      }
+      const advance = (ms: number) => act(() => vi.advanceTimersByTime(ms))
+
+      afterEach(() => {
+        vi.useRealTimers()
+      })
+
+      it('closes the toast on the next tick when the duration drops below the counted time', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = await showToast(1000)
+        await advance(600)
+        rerender(<Toaster duration={700} />)
+        // Counting again from the start would need 700ms more.
+        await advance(200)
+        expect(dismissSpy).toHaveBeenCalled()
+      })
+
+      it('keeps the toast past the old duration when the duration becomes longer', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = await showToast(1000)
+        await advance(800)
+        rerender(<Toaster duration={2000} />)
+        await advance(500)
+        expect(dismissSpy).not.toHaveBeenCalled()
+        // 800 + 1200 counted reaches 2000. Counting again would need 2000 more.
+        await advance(800)
+        expect(dismissSpy).toHaveBeenCalled()
+      })
+
+      it('continues the timer instead of counting again from the start', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = await showToast(1000)
+        await advance(600)
+        rerender(<Toaster duration={1200} />)
+        // 600ms counted + 600ms left. Counting again would need the full 1200ms.
+        await advance(700)
+        expect(dismissSpy).toHaveBeenCalled()
+      })
+    })
+
+    it('removes its document listeners once no auto-dismiss timer is left', async () => {
+      const add = vi.spyOn(document, 'addEventListener')
+      const remove = vi.spyOn(document, 'removeEventListener')
+      render(<Toaster />)
+      toast({ title: 'listen-clean', duration: DURATION })
+      await screen.findByText('listen-clean')
+      expect(add.mock.calls.filter(([type]) => type === 'pointerdown')).toHaveLength(1)
+      await waitUntilGone('listen-clean')
+      await waitFor(() =>
+        expect(remove.mock.calls.filter(([type]) => type === 'pointerdown')).toHaveLength(1),
+      )
+    })
+
+    describe('with an Infinity duration', () => {
+      const tickCalls = (spy: { mock: { calls: unknown[][] } }) =>
+        spy.mock.calls.filter(([, ms]) => ms === 100).length
+
+      afterEach(() => {
+        vi.useRealTimers()
+      })
+
+      it('runs no interval for a toast that never auto-dismisses', async () => {
+        const spy = vi.spyOn(globalThis, 'setInterval')
+        render(<Toaster />)
+        toast({ title: 'inf-none', duration: Number.POSITIVE_INFINITY })
+        await screen.findByText('inf-none')
+        await wait(300)
+        expect(tickCalls(spy)).toBe(0)
+      })
+
+      it('adds no document listeners for a toast that never auto-dismisses', async () => {
+        const spy = vi.spyOn(document, 'addEventListener')
+        render(<Toaster />)
+        toast({ title: 'inf-listen', duration: Number.POSITIVE_INFINITY })
+        await screen.findByText('inf-listen')
+        expect(spy.mock.calls.filter(([type]) => type === 'pointerdown')).toHaveLength(0)
+      })
+
+      it('starts counting when <Toaster duration> changes from Infinity to a finite value', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = render(<Toaster duration={Number.POSITIVE_INFINITY} />)
+        toast({ title: 'inf-finite' })
+        await screen.findByText('inf-finite')
+        await wait(300)
+        expect(dismissSpy).not.toHaveBeenCalled()
+        rerender(<Toaster duration={DURATION} />)
+        await waitUntilGone('inf-finite')
+      })
+
+      it('stops counting when <Toaster duration> changes from finite to Infinity', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = render(<Toaster duration={DURATION * 3} />)
+        toast({ title: 'finite-inf' })
+        await screen.findByText('finite-inf')
+        rerender(<Toaster duration={Number.POSITIVE_INFINITY} />)
+        await wait(DURATION * 5)
+        expect(dismissSpy).not.toHaveBeenCalled()
+      })
     })
 
     it('does not time out a loading toast', async () => {

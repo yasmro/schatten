@@ -433,6 +433,19 @@ do not bypass. The skip comment must use the story **id** (`'promise-demo'`
 for `export const PromiseDemo`), not the display name — a comment naming
 `'promise'` did not count, which is how #640 found one.
 
+**The other direction (#372).** `pnpm check:vrt-roster` — in the CI `lint`
+job — fails a roster id that is not a story id. A roster is every quoted id
+(or the `id` of an object entry) in a `[…] as const` array of a
+`*.vrt.spec.ts`; comment lines and theme arrays are ignored. Storybook
+redirects an unknown `?id=<prefix>--<x>` to a story whose id starts with
+`<x>`, so `'error'` once loaded `error-state` and broke the day a second
+`error-*` story appeared. The ids come from the component's `*.stories.tsx`
+with the same derivation as the `vrt.roster` column, so no Storybook build is
+needed. It also reads the ids an interaction spec loads (`open(page, '<id>')`
+and `…--<id>` URL literals), so `*.interaction.vrt.spec.ts` is covered; specs
+under `src/docs/` are not. The failure message names the story a prefix would reach. The
+report carries `file:line`.
+
 ## Parity stories — when to write one, when to skip
 
 The `#154` sweeps that publish the `.st-*` class API also typically ship a

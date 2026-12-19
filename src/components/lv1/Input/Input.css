@@ -72,7 +72,7 @@
   }
   /* Focus ring on the wrapper, triggered by the inner input. */
   .st-input-wrapper:has(.st-input:focus-visible) {
-    outline: none;
+    outline: 2px solid transparent;
     box-shadow:
       0 0 0 2px var(--color-ring-offset),
       0 0 0 4px var(--color-ring);

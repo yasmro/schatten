@@ -59,6 +59,7 @@ import { Textarea } from '../components/lv1/Textarea'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../components/lv1/Tooltip'
 import { DatePicker } from '../components/lv2/DatePicker'
 import { EmptyState } from '../components/lv2/EmptyState'
+import { PageHeader } from '../components/lv2/PageHeader'
 import { WELCOME_DEEP_LINKS, type WelcomeDeepLink } from './Welcome.links'
 
 const meta: Meta = {
@@ -675,6 +676,21 @@ export const Overview: Story = {
           >
             <div className="w-44 scale-90">
               <EmptyState size="sm" icon={Inbox} title="No messages" />
+            </div>
+          </ComponentCard>
+
+          <ComponentCard
+            name="PageHeader"
+            description="Title, description and actions at the top of a page."
+            storyPath="components-lv2-pageheader"
+          >
+            <div className="w-48">
+              <PageHeader
+                size="sm"
+                headingLevel={2}
+                title="Members"
+                description="Manage your team."
+              />
             </div>
           </ComponentCard>
 

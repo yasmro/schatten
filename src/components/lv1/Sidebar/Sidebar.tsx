@@ -178,6 +178,15 @@ type SidebarLinkIndicatorProps =
        */
       notificationCount?: number
       /**
+       * What the count means, e.g. `"unread"`. It is read after the number, as
+       * part of the link's name ("Inbox 12 unread"), and is not shown. Used only
+       * with a `notificationCount` other than `0`. A blank value is ignored and
+       * warns outside production, and so does a `countLabel` given without
+       * `notificationCount`. The type does not forbid that combination: narrowing
+       * it would change the public type.
+       */
+      countLabel?: string
+      /**
        * Show a dot on the right of the link. Requires `dotLabel`, and cannot be
        * combined with `notificationCount`.
        * @default false
@@ -192,15 +201,16 @@ type SidebarLinkIndicatorProps =
     }
   | {
       notificationCount?: never
+      countLabel?: never
       hasDot: boolean
       dotLabel: string
     }
 
 /**
  * Props for {@link SidebarLink} — native `<a>` attributes (without `children`)
- * plus `label`, `icon`, and at most one indicator: `notificationCount`, or
- * `hasDot` with `dotLabel`. Pass `aria-current="page"` on the link to the
- * current page.
+ * plus `label`, `icon`, and at most one indicator: `notificationCount`
+ * (with an optional `countLabel`), or `hasDot` with `dotLabel`. Pass
+ * `aria-current="page"` on the link to the current page.
  */
 export type SidebarLinkProps = SidebarLinkBaseProps & SidebarLinkIndicatorProps
 
@@ -210,6 +220,7 @@ export type SidebarLinkProps = SidebarLinkBaseProps & SidebarLinkIndicatorProps
  *
  * ```tsx
  * <SidebarLink href="/inbox" icon={Inbox} label="Inbox" notificationCount={12} />
+ * <SidebarLink href="/inbox" label="Inbox" notificationCount={12} countLabel="unread" />
  * <SidebarLink href="/news" icon={Bell} label="News" hasDot dotLabel="New articles" />
  * ```
  *
@@ -224,6 +235,12 @@ export type SidebarLinkProps = SidebarLinkBaseProps & SidebarLinkIndicatorProps
  *   Inbox{' '}
  *   <span className="st-sidebar__trailing">12</span>
  * </NextLink>
+ * <NextLink href="/inbox" className={sidebarLinkVariants()}>
+ *   Inbox{' '}
+ *   <span className="st-sidebar__trailing">
+ *     12 <span className="st-sidebar__count-label">unread</span>
+ *   </span>
+ * </NextLink>
  * <NextLink href="/news" className={sidebarLinkVariants()}>
  *   News{' '}
  *   <span className="st-sidebar__trailing">
@@ -233,7 +250,7 @@ export type SidebarLinkProps = SidebarLinkBaseProps & SidebarLinkIndicatorProps
  * ```
  */
 export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
-  ({ label, icon, notificationCount, hasDot, dotLabel, className, ...props }, ref) => {
+  ({ label, icon, notificationCount, countLabel, hasDot, dotLabel, className, ...props }, ref) => {
     // The type requires `dotLabel`, but cannot rule out '' (an empty
     // translation, for example).
     const isDotUnnamed = !!hasDot && !dotLabel?.trim()
@@ -245,6 +262,30 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
         )
       }
     }, [isDotUnnamed])
+
+    // `countLabel=""` (an empty translation, for example) adds nothing to the name.
+    const isCountLabelBlank = !!notificationCount && countLabel !== undefined && !countLabel.trim()
+    useEffect(() => {
+      if (process.env.NODE_ENV !== 'production' && isCountLabelBlank) {
+        console.warn(
+          'SidebarLink: `countLabel` is empty, so the count has no meaning for assistive technology. ' +
+            'Pass what the count means, e.g. `countLabel="unread"`, or omit it.',
+        )
+      }
+    }, [isCountLabelBlank])
+
+    // The type cannot rule this out without narrowing the props (a change to the
+    // public type, so a `major`). `0` is allowed: a count that reaches 0 hides.
+    const isCountLabelOrphan =
+      notificationCount === undefined && countLabel !== undefined && !!countLabel.trim()
+    useEffect(() => {
+      if (process.env.NODE_ENV !== 'production' && isCountLabelOrphan) {
+        console.warn(
+          'SidebarLink: `countLabel` is ignored while `notificationCount` is undefined. ' +
+            'Pass `notificationCount` (`0` is fine), or remove `countLabel`.',
+        )
+      }
+    }, [isCountLabelOrphan])
 
     const isLinkUnnamed =
       !label.trim() && !props['aria-label']?.trim() && !props['aria-labelledby']?.trim()
@@ -266,7 +307,13 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
         <span className="st-sidebar__dot" role="img" aria-label={dotLabel} />
       )
     } else if (notificationCount) {
-      indicator = notificationCount
+      indicator = countLabel?.trim() ? (
+        <>
+          {notificationCount} <span className="st-sidebar__count-label">{countLabel}</span>
+        </>
+      ) : (
+        notificationCount
+      )
     }
 
     return (

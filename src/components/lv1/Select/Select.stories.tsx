@@ -336,6 +336,32 @@ export const OpenContent: Story = {
 }
 
 /**
+ * Open panel with a selected item, so the check indicator is drawn. Pins the
+ * check at 16px: a child selector once missed Radix's `ItemIndicator` span and
+ * left it at lucide's 24px (#805).
+ */
+export const OpenContentSelected: Story = {
+  name: 'Open Content Selected (VRT)',
+  parameters: {
+    layout: 'padded',
+    docs: { disable: true },
+    // Same Radix behavior as 'Open Content (VRT)' above.
+    a11y: { config: { rules: [{ id: 'aria-hidden-focus', enabled: false }] } },
+  },
+  render: () => (
+    <Select defaultOpen defaultValue="apple">
+      <SelectTrigger aria-label="Choose">
+        <SelectValue placeholder="Choose" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectItem value="apple">Apple</SelectItem>
+        <SelectItem value="banana">Banana</SelectItem>
+      </SelectContent>
+    </Select>
+  ),
+}
+
+/**
  * A `required` select in a form, left empty. Submitting shows what the browser
  * does with the hidden select Radix renders for form values. Not in the VRT
  * roster: the page is only for the interaction spec.

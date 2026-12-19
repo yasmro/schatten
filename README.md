@@ -93,8 +93,10 @@ rendering one without React is outside the contract; compose the lv1 classes ins
 
 | Component (lv2) | React | HTML + CSS only |
 | --- | :-: | :-: |
+| `ConfirmDialog` | ✅ | ❌ |
 | `DatePicker` | ✅ | ❌ |
 | `EmptyState` | ✅ | ❌ |
+| `PageHeader` | ✅ | ❌ |
 <!-- generated:lv1-support-matrix:end -->
 
 ### React
@@ -887,7 +889,8 @@ each today; max measured 1026 B for `css/select`, with a `size-limit`
 budget of 1.5 KB enforced in CI).
 
 ```html
-<!-- vanilla HTML — design tokens + just the Button rules -->
+<!-- vanilla HTML — reset + design tokens + just the Button rules -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yasmro/schatten/dist/reset.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yasmro/schatten/dist/core/tokens/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yasmro/schatten/dist/themes/default/index.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@yasmro/schatten/dist/css/button.css">
@@ -897,6 +900,7 @@ budget of 1.5 KB enforced in CI).
 
 ```ts
 // bundler-based — same shape, declared via subpath imports
+import '@yasmro/schatten/reset.css'
 import '@yasmro/schatten/core/tokens'
 import '@yasmro/schatten/themes/default'
 import '@yasmro/schatten/css/button'
@@ -907,19 +911,61 @@ Available components (one subpath per lv1, plus each lv2 that ships CSS of its o
 `accordion` · `avatar` · `badge` · `breadcrumb` · `button` ·
 `callout` · `card` · `checkbox` · `combobox` · `datecalendar` ·
 `datepicker` · `dialog` · `dropdownmenu` · `emptystate` · `field` ·
-`fieldset` · `icon` · `input` · `popover` · `radio` · `select` ·
-`separator` · `sidebar` · `skeleton` · `spinner` · `switch` ·
-`table` · `tabs` · `text` · `textarea` · `toast` · `tooltip`.
+`fieldset` · `icon` · `input` · `pageheader` · `popover` · `radio` ·
+`select` · `separator` · `sidebar` · `skeleton` · `spinner` ·
+`switch` · `table` · `tabs` · `text` · `textarea` · `toast` ·
+`tooltip`.
 <!-- generated:lv1-components:end -->
+
+Import `@yasmro/schatten/reset.css` once, before the component files. The
+per-component files carry no reset, so without it the browser's own styles
+show through: `Input` keeps the native border, and `body` has no surface or
+text color, which turns dark-mode text black on a dark background. The file is
+the preflight plus Schatten's `body` defaults (about 1.2 KB brotli, one
+declaration of the `@layer` order). `@yasmro/schatten/schatten.css` already
+includes it, so do not import both.
+
+The reset applies to the whole page, not only to Schatten components: it
+normalizes every element (heading sizes, list markers, `img` as `display:
+block`, form-control fonts) and sets the `body` background, text color and font.
+It sits in `@layer base` / `@layer reset`, so your own CSS outside a layer wins
+over it. If you only want the component rules and keep your own reset, leave
+`reset.css` out and check the points above.
 
 Tokens must be imported separately — the per-component files reference
 `var(--color-*)` but do not redeclare the variables themselves. The
 integrated `@yasmro/schatten/schatten.css` is still the right default
 for projects that use most of the library; per-component subpaths are
 the escape hatch for "only import what you use" scenarios.
-`css/field` does not include the Badge rules: if you use the
-`.st-field__required-badge` / `.st-field__optional-badge` classes, also import
-`@yasmro/schatten/css/badge`.
+#### CSS that a component needs from other components
+
+A per-component file holds only that component's own rules. A component that
+renders another Schatten component inside itself does not carry that
+component's rules, so import them too. Without them the inner part renders
+with the browser's default style (an unstyled `<button>`, a spinner with no
+size). The list below is every such pair; a component not listed needs
+nothing besides `reset.css` and the tokens.
+
+| Import | Also import | Why |
+|---|---|---|
+| `css/button` | `css/spinner` | The loading overlay is a Spinner |
+| `css/dialog` | `css/button`, `css/spinner`, `css/separator` | Footer buttons and the separator above them |
+| `css/toast` | `css/button`, `css/spinner` | The close and action buttons, and the pending spinner |
+| `css/sidebar` | `css/icon` | The leading icon of a link |
+| `css/field` | `css/badge`, `css/tooltip` | The required and optional badges, and the `tooltip` prop |
+| `css/emptystate` | `css/icon`, `css/text` | The icon and the heading and description text |
+| `css/pageheader` | `css/text` | The title and description text |
+| `css/datepicker` | `css/button`, `css/spinner`, `css/input`, `css/popover`, `css/text`, `css/datecalendar` | The calendar button, the inputs, the panel and the calendar |
+| `css/datepicker`, with `granularity="minute"` | the row above, plus `css/field` | The panel renders a labelled `Field` for the date and for the time |
+
+The rows add up: `css/field` itself needs `css/badge` (the required and optional
+badges) and `css/tooltip` (the `tooltip` prop) only when you use those. Add them
+when you add `css/field` for a date-time picker and use those features.
+
+`ConfirmDialog` (lv2) has no CSS file of its own: import what `css/dialog`
+needs, plus `css/text`. `DateRangePicker` takes the same files as
+`DatePicker`. The classes are listed in the manifest, but the manifest does not
+record these pairs.
 
 A detailed delivery recipe (critical-CSS inlining, defer patterns,
 Lighthouse "Reduce unused CSS" remediation) lives in

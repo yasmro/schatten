@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";import{r as t,t as n}from"./seasonal-CWCDZM9j.js";var r;function i(){return(i=e((()=>{t(),r=Object.values(n).map(e=>{let[t=``,n=``]=(e.description??``).split(`: `);return{id:e.name,label:e.name.replace(`season--`,``).split(`-`).map(e=>e.charAt(0).toUpperCase()+e.slice(1)).join(` `),term:t,colors:n}})})))()}export{i as n,r as t};

@@ -13,31 +13,107 @@
 // catches (the manifest doesn't track reset declarations, and VRT screenshots
 // Storybook, not the dist). This script makes that drift fail at lint time.
 //
-// What it checks: both files contain the same `font-size-adjust: …;`,
-// `-webkit-font-smoothing: …;` and `-moz-osx-font-smoothing: …;`
-// declarations (normalized for whitespace). Run as `pnpm check:body-reset`.
+// What it checks: both files declare the same `font-size-adjust: …;`,
+// `-webkit-font-smoothing: …;` and `-moz-osx-font-smoothing: …;` values
+// (normalized for whitespace), each inside a rule whose selector is exactly
+// `body` and not inside a comment (#784) — Linux Chromium ignores
+// font-smoothing, so VRT cannot catch a moved or commented-out declaration. Run as `pnpm check:body-reset`.
 // Wired into CI's `lint` job alongside `check:layer-order`.
 
 import { existsSync, readFileSync } from 'node:fs'
+import { isCliEntry } from './is-cli-entry.mjs'
 
 const ENTRY_CSS = 'src/styles/reset.css'
 const GLOBALS_CSS = 'src/styles/globals.css'
 
 /** Body declarations that must be identical in the dist reset and Storybook. */
-const PROPERTIES = ['font-size-adjust', '-webkit-font-smoothing', '-moz-osx-font-smoothing']
+export const PROPERTIES = ['font-size-adjust', '-webkit-font-smoothing', '-moz-osx-font-smoothing']
 
 /**
- * Extract a `<property>: …;` declaration value, normalized to a
- * canonical single-spaced form so a stray space can't trip the diff.
+ * Collect the declaration bodies of every rule whose selector is exactly
+ * `body`, descending into at-rules (`@layer`, `@media`, …).
+ *
+ * @param {string} text comment-free CSS
+ * @returns {string[]}
+ */
+function bodyRuleBodies(text) {
+  /** @type {string[]} */
+  const out = []
+  let i = 0
+  let preludeStart = 0
+  while (i < text.length) {
+    if (text[i] === ';' || text[i] === '}') {
+      preludeStart = i + 1
+    } else if (text[i] === '{') {
+      let depth = 1
+      let j = i + 1
+      while (j < text.length && depth > 0) {
+        if (text[j] === '{') depth++
+        else if (text[j] === '}') depth--
+        j++
+      }
+      const prelude = text.slice(preludeStart, i).trim()
+      const inner = text.slice(i + 1, j - 1)
+      if (prelude.startsWith('@')) out.push(...bodyRuleBodies(inner))
+      else if (prelude === 'body') out.push(inner)
+      i = j
+      preludeStart = j
+      continue
+    }
+    i++
+  }
+  return out
+}
+
+/**
+ * Extract a `<property>: …;` declaration value from a `body` rule, normalized
+ * to a canonical single-spaced form so a stray space can't trip the diff.
+ * Comments are ignored; a declaration in any other selector does not count.
  *
  * @param {string} source
  * @param {string} property
  * @returns {string | null}
  */
-function extractDeclaration(source, property) {
-  const match = source.match(new RegExp(`(?<![\\w-])${property}\\s*:\\s*([^;]+);`))
-  if (!match) return null
-  return match[1].trim().replace(/\s+/g, ' ')
+export function extractBodyDeclaration(source, property) {
+  const css = source.replace(/\/\*[\s\S]*?\*\//g, '')
+  let value = null
+  for (const body of bodyRuleBodies(css)) {
+    const match = body.match(new RegExp(`(?<![\\w-])${property}\\s*:\\s*([^;]+);`))
+    if (match) value = match[1].trim().replace(/\s+/g, ' ')
+  }
+  return value
+}
+
+/**
+ * @param {string} entrySource
+ * @param {string} globalsSource
+ * @returns {string[]} one message per drift; empty when in sync
+ */
+export function checkBodyReset(entrySource, globalsSource) {
+  /** @type {string[]} */
+  const problems = []
+  for (const property of PROPERTIES) {
+    const entryValue = extractBodyDeclaration(entrySource, property)
+    const globalsValue = extractBodyDeclaration(globalsSource, property)
+    if (!entryValue || !globalsValue) {
+      for (const [path, value] of [
+        [ENTRY_CSS, entryValue],
+        [GLOBALS_CSS, globalsValue],
+      ]) {
+        if (!value) {
+          problems.push(
+            `no \`${property}\` declaration in a \`body\` rule (outside comments) in ${path}.`,
+          )
+        }
+      }
+    } else if (entryValue !== globalsValue) {
+      problems.push(
+        `body \`${property}\` drift between dist and Storybook: ` +
+          `${ENTRY_CSS} has \`${entryValue}\`, ${GLOBALS_CSS} has \`${globalsValue}\`.`,
+      )
+    }
+  }
+  return problems
 }
 
 /**
@@ -52,40 +128,15 @@ function readOrThrow(path) {
   return readFileSync(path, 'utf8')
 }
 
-const entrySource = readOrThrow(ENTRY_CSS)
-const globalsSource = readOrThrow(GLOBALS_CSS)
-
-let failed = false
-for (const property of PROPERTIES) {
-  const entryValue = extractDeclaration(entrySource, property)
-  const globalsValue = extractDeclaration(globalsSource, property)
-  if (!entryValue || !globalsValue) {
-    for (const [path, value] of [
-      [ENTRY_CSS, entryValue],
-      [GLOBALS_CSS, globalsValue],
-    ]) {
-      if (!value) {
-        console.error(`check-body-reset-sync: no \`${property}\` declaration found in ${path}.`)
-      }
-    }
-    failed = true
-  } else if (entryValue !== globalsValue) {
-    console.error(`check-body-reset-sync: body \`${property}\` drift between dist and Storybook`)
+if (isCliEntry(import.meta.url)) {
+  const problems = checkBodyReset(readOrThrow(ENTRY_CSS), readOrThrow(GLOBALS_CSS))
+  if (problems.length > 0) {
+    for (const p of problems) console.error(`check-body-reset-sync: ${p}`)
     console.error('')
-    console.error(`  ${ENTRY_CSS}:`)
-    console.error(`    ${property}: ${entryValue};`)
-    console.error(`  ${GLOBALS_CSS}:`)
-    console.error(`    ${property}: ${globalsValue};`)
-    console.error('')
-    failed = true
+    console.error('Update both in the same commit. Otherwise Storybook/VRT renders the')
+    console.error('Storybook value while consumers get the dist value — a silent visual')
+    console.error('drift no other gate catches.')
+    process.exit(1)
   }
+  console.log(`check-body-reset-sync: OK — ${PROPERTIES.join(', ')}`)
 }
-
-if (failed) {
-  console.error('Update both in the same commit. Otherwise Storybook/VRT renders the')
-  console.error('Storybook value while consumers get the dist value — a silent visual')
-  console.error('drift no other gate catches.')
-  process.exit(1)
-}
-
-console.log(`check-body-reset-sync: OK — ${PROPERTIES.join(', ')}`)

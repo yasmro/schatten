@@ -16,8 +16,8 @@
  * keeps specificity (0,2,0) and still beats `:root` regardless of load order;
  * on a subtree there is nothing to out-rank, the element's own declaration wins.
  * The machine-readable mirror lives in SEASONAL_THEME_METADATA
- * (./index.ts); a lint script will enforce this contract in Phase 5
- * (scripts/check-theme-allowlist.mjs).
+ * (./index.ts); `pnpm check:theme-allowlist`
+ * (scripts/check-theme-allowlist.mjs) enforces this contract in CI.
  */
 
 /* Spring Early (立春 - 春分前): 桜色・薄紅

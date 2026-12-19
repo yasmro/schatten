@@ -243,14 +243,14 @@ The latter has specificity `(0,3,0)` and beats both `.dark` alone and the
 plain Special selector, giving a deterministic dark-mode-specific value
 without disturbing the light-mode case.
 
-## Allowlist mechanism (design — not yet enforced)
+## Allowlist mechanism
 
 A Special declares *which tokens it is allowed to override*. Tokens
 outside the allowlist are owned by Mode. The allowlist is a contract —
 it makes the partition between axes explicit and testable.
 
 ```ts
-// Design sketch — not implemented yet
+// SEASONAL_THEME_METADATA in src/themes/seasonal/index.ts
 export const springEarlySeasonTheme = {
   name: 'season--spring-early', // matches the data-theme value
   allowedTokens: ['--color-theme-*'],
@@ -259,24 +259,36 @@ export const springEarlySeasonTheme = {
 } as const
 ```
 
-What the allowlist will enable, once implemented:
+**Enforced by `pnpm check:theme-allowlist`** (#664;
+[`scripts/check-theme-allowlist.mjs`](../../scripts/check-theme-allowlist.mjs),
+run in CI's `lint` job, unit-tested by
+`scripts/__tests__/check-theme-allowlist.test.ts` with violating fixtures). It
+reads `SEASONAL_THEME_METADATA` and `FORBIDDEN_SPECIAL_TOKENS` from
+`src/themes/seasonal/index.ts`, parses `src/themes/seasonal/themes.css`, and
+fails (exit 1, one line per token) when:
 
-- **Build-time lint**: scan each `themes/<special>/*.css` and fail if it
-  writes a token that's not in its `allowedTokens`. Prevents accidental
-  bleed from a seasonal palette into surfaces/foregrounds.
-- **Audit output**: surface the effective token-by-token attribution in
-  Storybook (Theming → Theme Audit), so designers can see "this colour
-  came from `season--spring-early`". The Theme Audit story exists today
-  (8 Specials × 2 Modes); the per-token attribution does not.
+- a `[data-theme="<id>"]` block writes a custom property that is not in that
+  Special's `allowedTokens`, or is in `FORBIDDEN_SPECIAL_TOKENS`;
+- a block names a Special that has no metadata entry;
+- any other rule writes a custom property (the check reads every rule in the
+  file, so a stray `.foo { --color-… }` fails too).
 
-**Not enforced today — the allowlist is a hand-checked convention.** The
-v0.7.0 target passed without the lint landing:
-[`scripts/check-theme-allowlist.mjs`](../../scripts/check-theme-allowlist.mjs)
-is a stub that only prints a warning, and CI does not call it. Reviewers
-check the allowlist by hand, and
-[docs/quality-definition.md §5](../../docs/quality-definition.md#5-わかっている穴)
-lists it as a known gap. When authoring a new Special, write the tokens it
-touches at the top of the CSS file as a comment, and only touch those.
+**The one exception — the scoped solid family (#689, #803).** A rule whose
+selectors are all bare `[data-theme]` (no value: `[data-theme]`,
+`.dark[data-theme]`, `:root:not(.light) [data-theme]`, …) may declare exactly
+`--color-solid`, `--color-solid-hover`, `--color-solid-foreground` and
+`--color-solid-foreground-hover`, and each value must be `var(--color-theme-<n>)`.
+It is a copy of `semantic.css`'s rung picks, not a Special writing its own solid
+value. A named Special block that writes solid, a bare block that writes
+anything else, or a solid value that is not a ramp rung still fails.
+`solid-scope.test.ts` pins that the copy equals `semantic.css` and that both
+files declare solid in the same number of blocks (3 today), so a block added on
+one side only fails a test.
+
+Still future: **audit output** — surface the effective token-by-token
+attribution in Storybook (Theming → Theme Audit), so designers can see "this
+colour came from `season--spring-early`". The Theme Audit story exists today
+(8 Specials × 2 Modes); the per-token attribution does not.
 
 ## DOM application
 
@@ -469,7 +481,7 @@ dark surface (or vice versa). The 16-pattern audit story is
 it renders every Special in both Modes side by side. A new Special must be
 added there and checked in both columns.
 
-## Adding a new Special theme (today's process — allowlist not yet enforced)
+## Adding a new Special theme
 
 1. **Pick a `data-theme` value** following the `<theme>` or
    `<theme>--<subtheme>` convention. Examples:
@@ -502,8 +514,9 @@ added there and checked in both columns.
 Today, Specials are internal-only (`yasmro` palettes). A public API for
 consumer-authored Specials is a future possibility, not a current
 commitment. If it ships, it needs two constraints that the allowlist
-mechanism is designed for (the lint itself is not implemented yet —
-[#664](https://github.com/yasmro/schatten/issues/664)):
+mechanism is designed for (the lint exists as `check:theme-allowlist`, #664,
+but only reads the seasonal metadata and stylesheet today — an external Special
+needs it extended to read the consumer's own metadata):
 
 - **Sandboxing**: a consumer Special must not be able to override
   Mode-owned tokens or `info-*`. The allowlist + lint enforces this
@@ -519,13 +532,13 @@ The public API and packaging story are out of scope for this rule.
 
 ## Remaining work toward the full Mode × Special model
 
-The plan was first scheduled for v0.7.0. One of its two changes has
-shipped; the other is still open. Both ride on the `data-theme` /
-`--color-theme-*` names that shipped in v0.6.x.
+The plan was first scheduled for v0.7.0. Both of its changes have now
+shipped; both ride on the `data-theme` / `--color-theme-*` names that
+shipped in v0.6.x.
 
 | # | Change | Status |
 |---|---|---|
-| 1 | Allowlist enforcement — build-time lint that fails when a Special writes a token outside its `allowedTokens` | Not implemented — [#664](https://github.com/yasmro/schatten/issues/664) |
+| 1 | Allowlist enforcement — build-time lint that fails when a Special writes a token outside its `allowedTokens` | Shipped — `pnpm check:theme-allowlist` ([#664](https://github.com/yasmro/schatten/issues/664)) |
 | 2 | 16-pattern Storybook audit story (8 Specials × 2 Modes) | Shipped — `Theming/Theme Audit` |
 
 ## Quick reference

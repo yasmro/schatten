@@ -162,9 +162,9 @@ const TESTID_ASSERT_RE =
 //
 // MAINTENANCE: hand-maintained in alphabetical order, mirroring PARITY_EXEMPT.
 // When a new lv1 or lv2 lands that exposes a role + accessible name on its own
-// root, add it here; otherwise leave it out (the column stays `na`,
-// and no gap is reported). The map is keyed by name and shared by both layers — an lv2
-// such as EmptyState (a heading named by its title) belongs here too.
+// root, add it here; otherwise leave it out (the column stays `na`, and no
+// gap is reported). The map is keyed by name and shared by both layers — an
+// lv2 such as EmptyState (a heading named by its title) belongs here too.
 // Pinned by scripts/__tests__/audit-coverage.test.ts.
 export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
   Badge: 'img',
@@ -773,7 +773,6 @@ const CELL_GLYPH = {
   na: 'n/a',
 }
 
-
 // lv2 rows drop the lv1-only columns: the CSS API fixture and the parity
 // series never apply (lv2 is React-only — lv2-composition-guideline §5.0).
 const LV2_REQUIRED_KEYS = /** @type {const} */ ([
@@ -901,24 +900,32 @@ export function renderTable(rows, opts = {}) {
     lines.push(
       format === 'markdown' ? '### Recommended actions' : 'Recommended actions:',
     )
-    lines.push('- Run `/add-lv1-component` to scaffold missing companions for a new lv1.')
-    lines.push('- Run `/add-lv2-component` to scaffold missing companions for a new lv2.')
-    lines.push(
-      '- For an existing lv1 missing only the VRT spec, run `/add-vrt-spec` then `pnpm test:vrt` to capture baselines.',
-    )
-    lines.push(
-      '- For a 区分 C/D component missing its interaction test, add a non-screenshot Playwright test driving the primary operation (see vrt-spec-guideline §区分 C/D; Toast / Popover / Select are the patterns to copy). No baseline needed.',
-    )
-    if (broken_rows.some((r) => TEST_EXISTENCE_KEYS.some((k) => r.files[k] === 'missing'))) {
+    const testExistenceLine =
+      '- For a test-existence gap (`ref.test` / `testid.test` / `role.test`), add the matching assertion to `{Name}.test.tsx`. If the test already exists and the check is a false positive, widen the predicate in `scripts/audit-coverage.mjs` (and add a test for it).'
+    // A row is gap-only when every `missing` entry is one of its
+    // test-existence gaps; then the scaffolding advice below does not apply.
+    const isGapOnly = (/** @type {AuditRow} */ r) =>
+      r.missing.length === TEST_EXISTENCE_KEYS.filter((k) => r.files[k] === 'missing').length
+    if (broken_rows.every(isGapOnly)) {
+      lines.push(testExistenceLine)
+    } else {
+      lines.push('- Run `/add-lv1-component` to scaffold missing companions for a new lv1.')
+      lines.push('- Run `/add-lv2-component` to scaffold missing companions for a new lv2.')
       lines.push(
-        '- For a test-existence gap (`ref.test` / `testid.test` / `role.test`), add the matching assertion to `{Name}.test.tsx`. If the test already exists and the check is a false positive, widen the predicate in `scripts/audit-coverage.mjs` (and add a test for it).',
+        '- For an existing lv1 missing only the VRT spec, run `/add-vrt-spec` then `pnpm test:vrt` to capture baselines.',
       )
-    }
-    lines.push('- For barrel-export drift, add the matching `export { ... } from \'./{Name}\'` line to `src/components/lv1/index.ts`.')
-    if (broken_rows.some((r) => r.layer === 'lv2')) {
       lines.push(
-        '- For an lv2, follow the companion set in lv2-composition-guideline §6.1 (no `add-lv2-component` skill yet); its barrel is `src/components/lv2/index.ts`.',
+        '- For a 区分 C/D component missing its interaction test, add a non-screenshot Playwright test driving the primary operation (see vrt-spec-guideline §区分 C/D; Toast / Popover / Select are the patterns to copy). No baseline needed.',
       )
+      if (broken_rows.some((r) => TEST_EXISTENCE_KEYS.some((k) => r.files[k] === 'missing'))) {
+        lines.push(testExistenceLine)
+      }
+      lines.push('- For barrel-export drift, add the matching `export { ... } from \'./{Name}\'` line to `src/components/lv1/index.ts`.')
+      if (broken_rows.some((r) => r.layer === 'lv2')) {
+        lines.push(
+          '- For an lv2, follow the companion set in lv2-composition-guideline §6.1 (no `add-lv2-component` skill yet); its barrel is `src/components/lv2/index.ts`.',
+        )
+      }
     }
     lines.push('')
   } else {

@@ -681,9 +681,28 @@ describe('renderTable / renderJson', () => {
     )
     expect(out).toContain('### Missing files (action required)')
     expect(out).toContain('For a test-existence gap')
+    // Gap-only: the scaffolding advice is left out.
+    expect(out).not.toContain('/add-lv1-component')
+    expect(out).not.toContain('barrel-export drift')
     expect(out).toContain("no `getByRole('radio', { name })`")
     expect(out).not.toContain('advisory')
     expect(out).not.toContain('⚠')
+  })
+
+  it('keeps the scaffolding advice and adds the test-existence line when a file is also missing', () => {
+    const lv1Dir = makeLv1Dir()
+    const dir = makeComponent(lv1Dir, 'Radio', {
+      vrt: false,
+      snapshots: ['x-light.png', 'parity-x-light.png'],
+      parityStories: true,
+      parityVrt: true,
+      roleNameTest: false,
+    })
+    const row = auditComponent({ name: 'Radio', componentDir: dir, exported: true, exempt: false })
+    const out = renderTable([row], { generatedAt: fixedAt })
+    expect(out).toContain('Radio.vrt.spec.ts')
+    expect(out).toContain('/add-lv1-component')
+    expect(out).toContain('For a test-existence gap')
   })
 
   it('lists missing files per component when present', () => {
@@ -704,6 +723,7 @@ describe('renderTable / renderJson', () => {
     expect(out).toContain('### Missing files (action required)')
     expect(out).toContain('NewLv1.test.tsx')
     expect(out).not.toContain('For a test-existence gap')
+    expect(out).toContain('/add-lv1-component')
     expect(out).toContain('src/components/lv1/index.ts re-export')
     expect(out).toContain('### Recommended actions')
   })

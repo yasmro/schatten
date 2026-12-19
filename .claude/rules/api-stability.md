@@ -82,6 +82,14 @@ we will not consider their breakage when scoping a release.
 | **1.0+ major** | Breaking changes permitted. Must ship a migration guide. |
 | **Deprecation** | Anything to be removed in a major must be marked deprecated — in TSDoc (`@deprecated`), in console warnings where feasible, and in the CHANGELOG — for at least one minor release before the removal ships in the next major. (Same rule as step 3 of [When you're about to ship a change](#when-youre-about-to-ship-a-change).) |
 
+### Changing the default of an existing prop
+
+A default value is part of what a prop does, so changing it is not free in a `patch`:
+
+- **A px adjustment** (a gap or a size, e.g. `sideOffset`) may be retuned in a `patch` to fix an inconsistency between components. The changeset names the old value and how to keep it, or says that a component takes no such prop (e.g. `DatePicker` takes no `sideOffset`), so the old look cannot be kept.
+- **A default the user picks a meaning with** (`variant`, `size`, `appearance`, …) is `minor` at least.
+- **A change that leaves some consumers no way to keep the old look** is worth weighing as `minor`, even for a px value.
+
 ### What counts as "breaking" for CSS
 
 CSS breakage is easy to miss because TypeScript can't catch it. Treat these as

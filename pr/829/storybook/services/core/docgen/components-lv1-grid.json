@@ -1,0 +1,339 @@
+{
+  "components": {
+    "components-lv1-grid": {
+      "id": "components-lv1-grid",
+      "path": "./src/components/lv1/Grid/Grid.stories.tsx",
+      "name": "Grid",
+      "description": "Grid — a grid container whose columns, gap and alignment are props. It has\nno role of its own; `as` picks the element.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Grid",
+        "exportName": "Grid",
+        "filePath": "src/components/lv1/Grid/Grid.tsx",
+        "props": {
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "1 | 2 | 3 | 4 | 6 | 12",
+              "value": [
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "12"
+                }
+              ]
+            },
+            "description": "A fixed number of equal columns. Another number (5, 7, …) is a type\nerror: write `style={{ gridTemplateColumns }}` for it.\nIgnored when `autoFit` is set.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/lv1/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "src/components/lv1/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "autoFit": {
+            "name": "autoFit",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+              "value": [
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"xl\""
+                }
+              ]
+            },
+            "description": "Fit as many columns as the container allows, each at least this wide, and\nstretch them to fill the row. The grid reflows as its container resizes,\nwith no breakpoint. Wins over `columns`.\n- `sm` — 12rem\n- `md` — 16rem\n- `lg` — 20rem\n- `xl` — 28rem",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/lv1/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "src/components/lv1/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "8"
+                },
+                {
+                  "value": "12"
+                },
+                {
+                  "value": "16"
+                }
+              ]
+            },
+            "description": "Space between rows and columns, as a spacing step (`--spacing-<step>`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/lv1/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "src/components/lv1/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"stretch\""
+                }
+              ]
+            },
+            "description": "Cross-axis alignment of items within their cell — CSS `align-items`, not\n`text-align`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/lv1/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "src/components/lv1/Grid/Grid.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"div\" | \"span\" | \"section\" | \"article\" | \"aside\" | \"nav\" | \"ul\" | \"ol\"",
+              "value": [
+                {
+                  "value": "\"div\""
+                },
+                {
+                  "value": "\"span\""
+                },
+                {
+                  "value": "\"section\""
+                },
+                {
+                  "value": "\"article\""
+                },
+                {
+                  "value": "\"aside\""
+                },
+                {
+                  "value": "\"nav\""
+                },
+                {
+                  "value": "\"ul\""
+                },
+                {
+                  "value": "\"ol\""
+                }
+              ]
+            },
+            "description": "The element to render. A closed set — not `ElementType` (ADR-0009).\nTo put the Grid look on another element, apply `gridVariants()` to it.",
+            "defaultValue": {
+              "value": "'div'"
+            },
+            "parent": {
+              "name": "GridProps",
+              "fileName": "src/components/lv1/Grid/Grid.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GridProps",
+                "fileName": "src/components/lv1/Grid/Grid.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "columns": {
+          "name": "columns",
+          "description": "A fixed number of equal columns. Another number (5, 7, …) is a type\nerror: write `style={{ gridTemplateColumns }}` for it.\nIgnored when `autoFit` is set.",
+          "type": {
+            "required": false,
+            "raw": "1 | 2 | 3 | 4 | 6 | 12",
+            "name": "enum",
+            "value": [
+              1,
+              2,
+              3,
+              4,
+              6,
+              12
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "1 | 2 | 3 | 4 | 6 | 12"
+            }
+          }
+        },
+        "autoFit": {
+          "name": "autoFit",
+          "description": "Fit as many columns as the container allows, each at least this wide, and\nstretch them to fill the row. The grid reflows as its container resizes,\nwith no breakpoint. Wins over `columns`.\n- `sm` — 12rem\n- `md` — 16rem\n- `lg` — 20rem\n- `xl` — 28rem",
+          "type": {
+            "required": false,
+            "raw": "\"sm\" | \"md\" | \"lg\" | \"xl\"",
+            "name": "enum",
+            "value": [
+              "sm",
+              "md",
+              "lg",
+              "xl"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | \"xl\""
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Space between rows and columns, as a spacing step (`--spacing-<step>`).",
+          "type": {
+            "required": false,
+            "raw": "0 | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16",
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              8,
+              12,
+              16
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Cross-axis alignment of items within their cell — CSS `align-items`, not\n`text-align`.",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"stretch\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "stretch"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"stretch\""
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "The element to render. A closed set — not `ElementType` (ADR-0009).\nTo put the Grid look on another element, apply `gridVariants()` to it.",
+          "type": {
+            "required": false,
+            "raw": "\"div\" | \"span\" | \"section\" | \"article\" | \"aside\" | \"nav\" | \"ul\" | \"ol\"",
+            "name": "enum",
+            "value": [
+              "div",
+              "span",
+              "section",
+              "article",
+              "aside",
+              "nav",
+              "ul",
+              "ol"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"div\" | \"span\" | \"section\" | \"article\" | \"aside\" | \"nav\" | \"ul\" | \"ol\""
+            },
+            "defaultValue": {
+              "summary": "'div'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

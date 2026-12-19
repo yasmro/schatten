@@ -126,7 +126,7 @@ export const Directions: Story = {
 export const Gaps: Story = {
   name: 'Gaps',
   render: () => (
-    <div className="flex max-w-full flex-col gap-3 overflow-x-auto">
+    <div className="flex max-w-[calc(100vw-6rem)] flex-col gap-3 overflow-x-auto">
       {STEPS.map((step) => (
         <Flex key={step} gap={step}>
           <Cell>{step}</Cell>
@@ -149,7 +149,7 @@ export const Alignment: Story = {
           key={align}
           align={align}
           gap={2}
-          className="h-20 w-72 max-w-full border border-dashed border-border-strong"
+          className="h-20 w-72 max-w-[calc(100vw-6rem)] border border-dashed border-border-strong"
         >
           <Cell>{align}</Cell>
           <Cell tall>tall</Cell>
@@ -160,7 +160,7 @@ export const Alignment: Story = {
           key={justify}
           justify={justify}
           gap={2}
-          className="w-72 max-w-full border border-dashed border-border-strong"
+          className="w-72 max-w-[calc(100vw-6rem)] border border-dashed border-border-strong"
         >
           <Cell>{justify}</Cell>
           <Cell>b</Cell>

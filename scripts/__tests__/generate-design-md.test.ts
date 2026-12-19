@@ -8,6 +8,7 @@ import {
   generateDesignMd,
   ownerLabel,
   resolveValue,
+  SPACING_STEPS,
   toYaml,
   VARIANT_OWNERS,
 } from '../generate-design-md.mjs'
@@ -108,6 +109,26 @@ describe('extractCvaAxes', () => {
       base: 'st-plain',
       axes: [],
     })
+  })
+})
+
+describe('extractCvaAxes reads numeric keys and spacingClasses()', () => {
+  it('reads a numeric literal key as its text', () => {
+    const src = "export const aVariants = cva('st-a', { variants: { gap: { 0: 'a', 4: 'b' } } })"
+    expect(extractCvaAxes(src)[0].axes[0].values).toEqual(['0', '4'])
+  })
+
+  it('expands spacingClasses() to one value per spacing step', () => {
+    const src =
+      "export const aVariants = cva('st-a', { variants: { gap: spacingClasses('st-a--gap') } })"
+    expect(extractCvaAxes(src)[0].axes[0].values).toEqual(SPACING_STEPS.map(String))
+  })
+
+  it('keeps SPACING_STEPS equal to the keys spacingClasses() returns', () => {
+    const layout = readFileSync(resolve(__dirname, '../../src/variants/layout.ts'), 'utf8')
+    const body = layout.slice(layout.indexOf('export function spacingClasses'))
+    const keys = [...body.matchAll(/^\s+(\d+):/gm)].map((m) => Number(m[1]))
+    expect(keys).toEqual(SPACING_STEPS)
   })
 })
 
@@ -321,7 +342,8 @@ describe('the variant table names the part that takes each prop', () => {
     part === 'toast()'
       ? 'Parameters<typeof L1.toast>[0]'
       : `import('react').ComponentProps<typeof ${levelOf(part)}.${part}>`
-  const literal = (v: string) => (v === 'true' || v === 'false' ? v : JSON.stringify(v))
+  const literal = (v: string) =>
+    v === 'true' || v === 'false' || /^\d+$/.test(v) ? v : JSON.stringify(v)
 
   const header = [
     "import * as L1 from '@yasmro/schatten/components/lv1'",

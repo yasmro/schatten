@@ -50,7 +50,7 @@ describe('Flex', () => {
       expect(screen.getByRole('navigation', { name: 'Main' })).toBeInTheDocument()
     })
 
-    it('passes role="list" through to the ul without overriding it (axe does not detect its loss)', () => {
+    it('passes role="list" through to the ul without overriding it', () => {
       render(
         <Flex as="ul" role="list" direction="column" gap={2} aria-label="Steps">
           <li>First</li>

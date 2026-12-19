@@ -13,6 +13,7 @@ export function toYaml(value: object, indent?: number): string
 
 export function generateDesignMd(): string
 
+export const SPACING_STEPS: number[]
 export function extractCvaAxes(source: string): {
   exportName: string
   base: string

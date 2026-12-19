@@ -266,6 +266,32 @@ describe('Sidebar', () => {
     })
   })
 
+  describe('countLabel without notificationCount', () => {
+    it('warns when countLabel is given and notificationCount is not', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<SidebarLink href="/inbox" label="Inbox" countLabel="unread" />)
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('SidebarLink: `countLabel` is ignored without `notificationCount`'),
+      )
+      expect(screen.getByRole('link')).toHaveAccessibleName('Inbox')
+      warn.mockRestore()
+    })
+
+    it('does not warn when notificationCount is 0, since a count that reaches 0 hides', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<SidebarLink href="/inbox" label="Inbox" notificationCount={0} countLabel="unread" />)
+      expect(warn).not.toHaveBeenCalled()
+      warn.mockRestore()
+    })
+
+    it('does not warn when notificationCount is given', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<SidebarLink href="/inbox" label="Inbox" notificationCount={3} countLabel="unread" />)
+      expect(warn).not.toHaveBeenCalled()
+      warn.mockRestore()
+    })
+  })
+
   describe('label', () => {
     it('warns when the label is empty and nothing else names the link', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})

@@ -78,10 +78,17 @@ export interface ConfirmDialogProps {
  * If the parent closes the dialog while `onConfirm` is pending, that run is dropped:
  * when it finishes it does not close, report or show anything in a later opening.
  *
- * It is a `role="dialog"`, not an `alertdialog`: the dialog stays dismissable by an
- * outside click or Escape (both blocked only while `onConfirm` is pending), which
- * `alertdialog` conventionally is not. Choosing `alertdialog` would need a role and
- * dismiss option on `Dialog`, and is a separate decision.
+ * It is a `role="dialog"`, not an `alertdialog`, and an outside click closes it:
+ * the dialog stays dismissable by an outside click or Escape (both blocked only
+ * while `onConfirm` is pending). APG's `alertdialog` is for a message that needs a
+ * response, and conventionally does not close on an outside click (Radix's
+ * `AlertDialog` does not either). `Dialog`, the lv1 this is built on, has neither
+ * the role switch nor the option to ignore outside clicks, and ConfirmDialog adds
+ * no primitive of its own (lv2-composition-guideline §4.4, component-architecture
+ * §1), so it keeps `dialog`. Starting focus on Cancel is a rule of this component,
+ * not something `role="alertdialog"` would add. If a screen must not close on an
+ * outside click, wrap `onOpenChange` and ignore `false` until the user picks a
+ * button; a role and dismiss option on `Dialog` is a separate decision.
  *
  * The root is `Dialog`, which takes no `...rest`, so `data-testid` cannot be
  * passed here. Find the frame with `getByRole('dialog', { name })` and the

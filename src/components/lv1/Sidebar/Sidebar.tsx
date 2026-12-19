@@ -181,7 +181,9 @@ type SidebarLinkIndicatorProps =
        * What the count means, e.g. `"unread"`. It is read after the number, as
        * part of the link's name ("Inbox 12 unread"), and is not shown. Used only
        * with a `notificationCount` other than `0`. A blank value is ignored and
-       * warns outside production.
+       * warns outside production, and so does a `countLabel` given without
+       * `notificationCount`. The type does not forbid that combination: narrowing
+       * it would change the public type.
        */
       countLabel?: string
       /**
@@ -271,6 +273,19 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
         )
       }
     }, [isCountLabelBlank])
+
+    // The type cannot rule this out without narrowing the props (a change to the
+    // public type, so a `major`). `0` is allowed: a count that reaches 0 hides.
+    const isCountLabelOrphan =
+      notificationCount === undefined && countLabel !== undefined && !!countLabel.trim()
+    useEffect(() => {
+      if (process.env.NODE_ENV !== 'production' && isCountLabelOrphan) {
+        console.warn(
+          'SidebarLink: `countLabel` is ignored without `notificationCount`. ' +
+            'Pass `notificationCount`, or remove `countLabel`.',
+        )
+      }
+    }, [isCountLabelOrphan])
 
     const isLinkUnnamed =
       !label.trim() && !props['aria-label']?.trim() && !props['aria-labelledby']?.trim()

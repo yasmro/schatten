@@ -1,6 +1,7 @@
 import * as AccordionPrimitive from '@radix-ui/react-accordion'
 import { ChevronDown } from 'lucide-react'
 import { type ComponentPropsWithoutRef, forwardRef } from 'react'
+import { resolveHeadingLevel } from '../../../lib/heading-level'
 import { cn } from '../../../lib/utils'
 import './Accordion.css'
 
@@ -144,7 +145,7 @@ export interface AccordionTriggerProps extends ComponentPropsWithoutRef<'button'
  */
 const AccordionTrigger = forwardRef<HTMLButtonElement, AccordionTriggerProps>(
   ({ className, headingLevel = 3, children, ...props }, ref) => {
-    const Heading = `h${headingLevel}` as const
+    const Heading = `h${resolveHeadingLevel(headingLevel, 3, 'AccordionTrigger')}` as const
     return (
       <AccordionPrimitive.Header asChild>
         <Heading className="st-accordion__header">

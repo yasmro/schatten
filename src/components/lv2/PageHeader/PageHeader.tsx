@@ -1,4 +1,5 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
+import { resolveHeadingLevel } from '../../../lib/heading-level'
 import { cn } from '../../../lib/utils'
 import { type PageHeaderVariants, pageHeaderVariants } from '../../../variants/page-header'
 import { Text, type TextProps } from '../../lv1/Text'
@@ -78,7 +79,11 @@ export const PageHeader = forwardRef<HTMLDivElement, PageHeaderProps>(
         {breadcrumb ?? null}
         <div>
           <div>
-            <Text as={`h${headingLevel}`} variant="heading" size={TITLE_SIZE[resolvedSize]}>
+            <Text
+              as={`h${resolveHeadingLevel(headingLevel, 1, 'PageHeader')}`}
+              variant="heading"
+              size={TITLE_SIZE[resolvedSize]}
+            >
               {title}
             </Text>
             {description ? (

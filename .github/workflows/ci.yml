@@ -190,32 +190,53 @@ jobs:
     # Skipped on the develop→main release PR for the same reason as
     # `changeset`: `changeset version` consumes every changeset, so the
     # diff-needs-changeset heuristic in scripts/check-manifest-diff.mjs
-    # produces a misleading error. Dependabot PRs are skipped as well. Note
-    # that a `lightningcss` bump CAN change the manifest
-    # with no source change, though — that case is re-checked before release
-    # by the prepare-release skill (docs/quality-definition.md §5).
+    # produces a misleading error.
+    #
+    # Dependabot PRs used to be skipped here as well, because they carry no
+    # changeset. But a `lightningcss` bump builds dist/schatten.css and CAN
+    # change the manifest with no source change (api-stability.md), so the job
+    # now starts for them too (#667). The `gate` step below decides, from the
+    # PR's package.json, whether there is anything to check: a Dependabot PR
+    # that does not change the `lightningcss` version skips every later step
+    # and the job ends green at once. A person's PR always runs the check.
+    #
+    # When the check fails on a lightningcss bump, the manifest really changed.
+    # Dependabot cannot fix that, so a maintainer pushes to its branch
+    # (`gh pr checkout <n>`, `pnpm update:manifest`, a `CSS API:` changeset)
+    # and reviews the diff as a surface change
+    # (docs/quality-definition.md §5).
     if: |
       github.event_name == 'pull_request' &&
-      github.base_ref != 'main' &&
-      github.event.pull_request.user.login != 'dependabot[bot]'
+      github.base_ref != 'main'
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0          # `changeset status --since=origin/<base>` needs full history
+      - name: Gate (does this PR need the manifest check?)
+        id: gate
+        run: node scripts/manifest-gate.mjs "$AUTHOR" "$BASE_REF"
+        env:
+          AUTHOR: ${{ github.event.pull_request.user.login }}
+          BASE_REF: ${{ github.base_ref }}
       - uses: pnpm/action-setup@v6
+        if: steps.gate.outputs.run == 'true'
       - uses: actions/setup-node@v7
+        if: steps.gate.outputs.run == 'true'
         with:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+        if: steps.gate.outputs.run == 'true'
       # The manifest is generated from dist/schatten.css, so the package
       # must be built before the gate can compare against the committed
       # snapshot. `size` runs an independent build for an independent
       # check; the two are kept as separate jobs so a failure on either
       # is immediately distinguishable in the PR's checks list.
       - name: Build
+        if: steps.gate.outputs.run == 'true'
         run: pnpm build
       - name: Check manifest diff
+        if: steps.gate.outputs.run == 'true'
         run: pnpm check:manifest
         env:
           GITHUB_BASE_REF: ${{ github.base_ref }}
@@ -225,10 +246,12 @@ jobs:
       # publint proves the export target exists; this proves it resolves and
       # parses — the "a consumer can actually import it" half of the contract.
       - name: Check manifest export
+        if: steps.gate.outputs.run == 'true'
         run: pnpm check:manifest:export
       # Re-run of the lint job's exports-map check, now with dist/ present:
       # asserts the build emitted no *.cjs / *.d.cts artifact (#479).
       - name: ESM-only dist contract
+        if: steps.gate.outputs.run == 'true'
         run: pnpm check:esm-only
 
   changeset:

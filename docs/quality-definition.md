@@ -36,7 +36,7 @@ Schatten の品質とは次の2つがそろっていることを言う。
 
 コンポーネント1つずつについて、次の5つを保証する。
 
-「CI 失敗時の挙動」の列は、確かめるテストやチェックが失敗したときに PR がどうなるかを表す。develop には GitHub の ruleset（`protect-default`）で7つの必須チェック（`lint`・`typecheck`・`test`・`size`・`a11y`・`audit`・`manifest`）が指定されていて、このどれかが失敗した PR はマージできない。それ以外のジョブ（`vrt`・`changeset`）は、失敗しても PR をマージできる。`manifest` は main 向けの PR と Dependabot の PR ではスキップされ、スキップは成功として扱われる。
+「CI 失敗時の挙動」の列は、確かめるテストやチェックが失敗したときに PR がどうなるかを表す。develop には GitHub の ruleset（`protect-default`）で7つの必須チェック（`lint`・`typecheck`・`test`・`size`・`a11y`・`audit`・`manifest`）が指定されていて、このどれかが失敗した PR はマージできない。それ以外のジョブ（`vrt`・`changeset`）は、失敗しても PR をマージできる。`manifest` は main 向けの PR ではスキップされる。Dependabot の PR では、`lightningcss` のバージョンを変えるものだけが確かめを行い、ほかは確かめを省いて成功で終わる（`scripts/manifest-gate.mjs`）。スキップは成功として扱われる。
 
 | # | 観点 | 保証すること | 確かめる仕組み | CI 失敗時の挙動 | 決めている文書 |
 |---|---|---|---|---|---|
@@ -111,9 +111,10 @@ Schatten の品質とは次の2つがそろっていることを言う。
 | 3 | VRT は 1% までの差を許すので、小さな要素の変化を見逃す | story の作り方で補う（[vrt-spec-guideline §Sub-threshold drift](../.claude/rules/vrt-spec-guideline.md#sub-threshold-drift--a-stale-baseline-trap)）。根本の対応は #237 |
 | 3・4・5 | `vrt` のジョブは必須チェックではないので、スクリーンショットや操作テストが失敗しても PR をマージできる | #633 で必須チェックに入れると決めた。VRT を Docker の中のブラウザで撮るように移した後に入れる |
 | 6 | `changeset` のジョブは必須チェックではないので、changeset のない PR をマージできる | 必須チェックにしない。changeset が要らない PR もあるので、要るかどうかはレビューで判断する |
-| 6 | `manifest` のジョブは Dependabot の PR ではスキップされる。しかし `lightningcss` の版上げは、ソースを変えずに manifest を変えうる（[api-stability §Visual-contract-affecting dependencies](../.claude/rules/api-stability.md#visual-contract-affecting-dependencies)） | リリース前に prepare-release のスキルが `lightningcss` の版上げを見つけ、`pnpm check:manifest` を動かす。PR の時点で確かめる案は #667 |
+| 6 | `lightningcss` を上げる Dependabot の PR で manifest が変わると、`manifest` のジョブが失敗する。Dependabot は changeset と manifest の更新を足せないので、自動では直らない | 人が PR のブランチに `pnpm update:manifest` の結果と `CSS API:` の changeset を足し、公開面の変更として差分を読む（#667）。PR が `lightningcss` を変えるかどうかは `scripts/manifest-gate.mjs` が判定する |
 | 7 | Special のテーマが、許された CSS 変数だけを上書きしているかを確かめていない。`scripts/check-theme-allowlist.mjs` は中身のない仮置きで、CI からも呼ばれていない | レビューで確かめている（[theme-architecture §Allowlist](../.claude/rules/theme-architecture.md#allowlist-mechanism-design--not-yet-enforced)）。実装は #664 |
-| — | スキルのうち `add-vrt-spec`・`refinement-issue`・`refinement-version` には、手順や雛形を確かめるテストがない。ルールの文書が変わっても、スキルの記述が古いまま残る | テストを足す（#666） |
+| — | スキルのうち `add-vrt-spec`・`refinement-issue`・`refinement-version` のテスト（`SKILL.test.ts`）は、ルールの文書との食い違いのうち、雛形の中身・ルールの一覧・ブランチ名など機械で比べられる所だけを確かめる。手順の文章が正しいかは確かめない | レビューで確かめる。スキルのリンクは `pnpm check:doc-links` が確かめる（#666） |
+| — | リリースの後に `main → develop` の back-merge を忘れても、PR のチェックは失敗しない。`back-merge-check.yml` は確かめるだけで、失敗しても実行結果を赤にしない（観察の段階） | 発火の頻度を見て、必須チェックにするか、back-merge の PR を自動で作るかを決める（#395） |
 | — | AI がスキルとルールに従って作ったコンポーネントが、どれだけ品質を満たすかを測る仕組みがない。今の仕組みは、作られたものを個別に確かめるだけである | 使い捨てのクローンで実際に解かせて測る（#665） |
 | 6 | `peerDependencies` は React 18 と 19 を受け入れると宣言しているが、CI は React 19 でしか動かしていない | なし |
 | — | ルールの文書に書いた外部ライブラリの動きを、確かめる仕組みがない。#346 から #638 まで、Storybook の a11y パネルが使えないことに気づけなかった | 版上げのときに読み直す手順を、prepare-release のスキルに足した（#639） |

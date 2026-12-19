@@ -51,6 +51,13 @@ Extract the following from `{Name}.stories.tsx`:
   visually redundant stories too — keep only ones that show a "clearly
   distinct visual state" such as `AllVariants` / `Sizes` / `States` /
   `Disabled` / `ErrorState`.
+- **Write down every skip.** `pnpm audit:coverage` (the required CI `audit`
+  job) fails a story that is in neither the `stories` array nor a skip
+  comment. For each story you leave out other than `Playground`, add a
+  `// '<id>' — <reason>` line inside the `stories` array, using the story
+  **id** (`'promise-demo'` for `export const PromiseDemo`), not the display
+  name. See "Adding a new story → add it to the VRT roster" in
+  [vrt-spec-guideline.md](../../rules/vrt-spec-guideline.md).
 
 ### 3. Classify the component and pick a template
 
@@ -335,7 +342,8 @@ await page.waitForSelector('[role="dialog"]', { timeout: 10_000 })
 ## Completion checklist
 
 - [ ] `{Name}.vrt.spec.ts` is generated in the same directory as the component
-- [ ] `STORY_ID_PREFIX` and `stories` match stories.tsx (`Playground` excluded)
+- [ ] `STORY_ID_PREFIX` and `stories` match stories.tsx (`Playground` excluded;
+      every other skipped story has a `// '<id>' — <reason>` comment)
 - [ ] axe **INSTALLED** → VRT test and a11y test are paired per story × theme /
       **MISSING** → VRT-only (no axe import) + a TODO comment at the top
 - [ ] Portal / animation components use the matching template (`Select` was

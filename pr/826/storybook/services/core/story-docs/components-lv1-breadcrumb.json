@@ -1,0 +1,70 @@
+{
+  "components": {
+    "components-lv1-breadcrumb": {
+      "id": "components-lv1-breadcrumb",
+      "name": "Breadcrumb",
+      "path": "./src/components/lv1/Breadcrumb/Breadcrumb.stories.tsx",
+      "stories": {
+        "components-lv1-breadcrumb--parity": {
+          "id": "components-lv1-breadcrumb--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"w-72\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <Breadcrumb aria-label=\"Breadcrumb (React)\">\n        <BreadcrumbList>\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n          </BreadcrumbItem>\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#projects\">Projects</BreadcrumbLink>\n          </BreadcrumbItem>\n          <BreadcrumbItem>\n            <BreadcrumbPage>Settings</BreadcrumbPage>\n          </BreadcrumbItem>\n        </BreadcrumbList>\n      </Breadcrumb>\n    </div>\n    <div className=\"w-72\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <nav className=\"st-breadcrumb\" aria-label=\"Breadcrumb (vanilla)\">\n        <ol className=\"st-breadcrumb__list\">\n          <li className=\"st-breadcrumb__item\">\n            <a className=\"st-breadcrumb__link\" href=\"#home\">\n              Home\n            </a>\n          </li>\n          <li className=\"st-breadcrumb__item\">\n            <a className=\"st-breadcrumb__link\" href=\"#projects\">\n              Projects\n            </a>\n          </li>\n          <li className=\"st-breadcrumb__item\">\n            <span className=\"st-breadcrumb__page\" aria-current=\"page\">\n              Settings\n            </span>\n          </li>\n        </ol>\n      </nav>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"w-72\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <Breadcrumb aria-label=\"Breadcrumb (React)\">\n        <BreadcrumbList>\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n          </BreadcrumbItem>\n          <BreadcrumbItem>\n            <BreadcrumbLink href=\"#projects\">Projects</BreadcrumbLink>\n          </BreadcrumbItem>\n          <BreadcrumbItem>\n            <BreadcrumbPage>Settings</BreadcrumbPage>\n          </BreadcrumbItem>\n        </BreadcrumbList>\n      </Breadcrumb>\n    </div>\n    <div className=\"w-72\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <nav className=\"st-breadcrumb\" aria-label=\"Breadcrumb (vanilla)\">\n        <ol className=\"st-breadcrumb__list\">\n          <li className=\"st-breadcrumb__item\">\n            <a className=\"st-breadcrumb__link\" href=\"#home\">\n              Home\n            </a>\n          </li>\n          <li className=\"st-breadcrumb__item\">\n            <a className=\"st-breadcrumb__link\" href=\"#projects\">\n              Projects\n            </a>\n          </li>\n          <li className=\"st-breadcrumb__item\">\n            <span className=\"st-breadcrumb__page\" aria-current=\"page\">\n              Settings\n            </span>\n          </li>\n        </ol>\n      </nav>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-breadcrumb--playground": {
+          "id": "components-lv1-breadcrumb--playground",
+          "name": "Playground",
+          "snippet": "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from '@yasmro/schatten';\n\nconst Playground = () => <Breadcrumb aria-label=\"Breadcrumb\">\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#projects\">Projects</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbItem>\n      <BreadcrumbPage>Settings</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>;",
+          "template": [
+            "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from '@yasmro/schatten';\n\nconst Playground = () => <Breadcrumb",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Breadcrumb\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"#projects\">Projects</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbItem>\n      <BreadcrumbPage>Settings</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>;"
+          ]
+        },
+        "components-lv1-breadcrumb--levels": {
+          "id": "components-lv1-breadcrumb--levels",
+          "name": "Levels",
+          "snippet": "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from '@yasmro/schatten';\n\nconst Levels = () => (\n  <div className=\"flex flex-col gap-6\">\n    <Breadcrumb aria-label=\"One level\">\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbPage>Home</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n    <Breadcrumb aria-label=\"Two levels\">\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbPage>Projects</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n    <Breadcrumb aria-label=\"Four levels\">\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#projects\">Projects</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#schatten\">Schatten</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbPage>Settings</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n    <Breadcrumb aria-label=\"Japanese\">\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#home\">ホーム</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#works\">作品</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbPage>書</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  </div>\n);",
+          "template": [
+            "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from '@yasmro/schatten';\n\nconst Levels = () => (\n  <div className=\"flex flex-col gap-6\">\n    <Breadcrumb aria-label=\"One level\">\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbPage>Home</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n    <Breadcrumb aria-label=\"Two levels\">\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbPage>Projects</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n    <Breadcrumb aria-label=\"Four levels\">\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#projects\">Projects</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#schatten\">Schatten</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbPage>Settings</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n    <Breadcrumb aria-label=\"Japanese\">\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#home\">ホーム</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#works\">作品</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbPage>書</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-breadcrumb--wrapping": {
+          "id": "components-lv1-breadcrumb--wrapping",
+          "name": "Wrapping",
+          "snippet": "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from '@yasmro/schatten';\n\nconst Wrapping = () => (\n  <div className=\"w-64\">\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#documentation\">Documentation</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#components\">Components</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbPage>Accessibility considerations for navigation</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  </div>\n);",
+          "template": [
+            "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from '@yasmro/schatten';\n\nconst Wrapping = () => (\n  <div className=\"w-64\">\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#documentation\">Documentation</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"#components\">Components</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbItem>\n          <BreadcrumbPage>Accessibility considerations for navigation</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-breadcrumb--current-as-link": {
+          "id": "components-lv1-breadcrumb--current-as-link",
+          "name": "Current As Link",
+          "snippet": "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from '@yasmro/schatten';\n\nconst CurrentAsLink = () => (\n  <Breadcrumb>\n    <BreadcrumbList>\n      <BreadcrumbItem>\n        <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n      </BreadcrumbItem>\n      <BreadcrumbItem>\n        <BreadcrumbLink href=\"#settings\" aria-current=\"page\">\n          Settings\n        </BreadcrumbLink>\n      </BreadcrumbItem>\n    </BreadcrumbList>\n  </Breadcrumb>\n);",
+          "template": [
+            "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage } from '@yasmro/schatten';\n\nconst CurrentAsLink = () => (\n  <Breadcrumb>\n    <BreadcrumbList>\n      <BreadcrumbItem>\n        <BreadcrumbLink href=\"#home\">Home</BreadcrumbLink>\n      </BreadcrumbItem>\n      <BreadcrumbItem>\n        <BreadcrumbLink href=\"#settings\" aria-current=\"page\">\n          Settings\n        </BreadcrumbLink>\n      </BreadcrumbItem>\n    </BreadcrumbList>\n  </Breadcrumb>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

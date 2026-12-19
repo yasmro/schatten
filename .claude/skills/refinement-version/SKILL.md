@@ -133,7 +133,6 @@ the critical-path issue.
   they are tracking issues, not work nodes; exclude them from the ordering.
 - Work happens on `develop`, released `develop → main`. This does not affect
   ordering but is worth noting in the plan.
-- The `.claude/rules/` docs (`component-api-conventions`,
-  `component-architecture`, `state-token-guideline`, `theme-architecture`,
-  `api-stability`, …) are the contract issue bodies must be reconciled
-  against.
+- Every document under `.claude/rules/*.md` is the contract issue bodies must
+  be reconciled against. Read the ones the milestone's issues touch; do not
+  rely on a fixed list, since rules are added over time.

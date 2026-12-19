@@ -1,0 +1,47 @@
+name: Back-merge check
+
+# After a release, `main` must be merged back into `develop`. When that step is
+# forgotten, develop's version / changeset / CHANGELOG drift from what was
+# published (v0.11.0, #395). This workflow reports it: main has a commit that
+# develop lacks, i.e. main is not an ancestor of develop.
+#
+# Phase 1 (observe-only), like the `audit` job's Phase 1 (#307). On a PR the job
+# never fails the run (`continue-on-error`): it prints a warning annotation and a
+# job summary with the recovery steps. On the daily schedule and on a push to
+# main it does fail the run, because a green run nobody opens notifies no one,
+# and the failure e-mail is the only signal there. Right after a release merge
+# a push-to-main failure is expected until main is merged back. Watch how often
+# it fires, then decide on Phase 2: a required check on develop PRs, or an
+# automatic back-merge PR. Merge back with a merge commit: a squash or rebase
+# leaves main out of develop's ancestry and keeps the check red.
+#
+# Triggers: a push to main (right after the release merge), a PR to develop
+# (so work is not piled onto a desynced develop unnoticed), a daily schedule
+# (a safety net), and a manual run.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [develop]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  back-merge:
+    runs-on: ubuntu-latest
+    # Phase 1: a PR is observe-only; schedule / push to main fail visibly (see top).
+    continue-on-error: ${{ github.event_name == 'pull_request' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Compare the branches themselves, not the PR's merge ref: a PR checkout
+      # is a merge commit, so origin/main and origin/develop come from the remote.
+      - name: Check that main is contained in develop
+        run: node scripts/check-back-merge.mjs --main origin/main --develop origin/develop

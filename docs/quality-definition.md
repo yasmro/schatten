@@ -36,15 +36,15 @@ Schatten の品質とは次の2つがそろっていることを言う。
 
 コンポーネント1つずつについて、次の5つを保証する。
 
-「CI 失敗時の挙動」の列は、確かめるテストやチェックが失敗したときに PR がどうなるかを表す。develop には GitHub の ruleset（`protect-default`）で8つの必須チェック（`lint`・`typecheck`・`test`・`size`・`a11y`・`audit`・`manifest`・`vrt`）が指定されていて、このどれかが失敗した PR はマージできない。それ以外のジョブ（`changeset`）は、失敗しても PR をマージできる。`manifest` は main 向けの PR ではスキップされる。Dependabot の PR では、`lightningcss` のバージョンを変えるものだけが確かめを行い、ほかは確かめを省いて成功で終わる（`scripts/manifest-gate.mjs`）。スキップは成功として扱われる。
+「CI 失敗時の挙動」の列は、確かめるテストやチェックが失敗したときに PR がどうなるかを表す。develop には GitHub の ruleset（`protect-default`）で8つの必須チェック（`lint`・`typecheck`・`test`・`size`・`a11y`・`audit`・`manifest`・`vrt`）が指定されていて、このどれかが失敗した PR はマージできない。main には ruleset（`protect-main`）で、`manifest` を除く7つが指定されている。`changeset` のジョブは必須チェックではなく、失敗しても PR をマージできる。`manifest` は main 向けの PR ではスキップされる。Dependabot の PR では、`lightningcss` のバージョンを変えるものだけが確かめを行い、ほかは確かめを省いて成功で終わる（`scripts/manifest-gate.mjs`）。スキップは成功として扱われる。
 
 | # | 観点 | 保証すること | 確かめる仕組み | CI 失敗時の挙動 | 決めている文書 |
 |---|---|---|---|---|---|
 | 1 | 振る舞い | props のとおりに DOM と ARIA の属性が出力され、イベントが発火する | 単体テスト（Vitest、jsdom）。種類ごとの必須ケースがある。CSS で決まる見た目と、本物の入力でしか起きない動きは、本物のブラウザで動く単体テスト（`*.browser.test.tsx`）で確かめる | マージできない（`test`）。ただし、必須ケースの一部（`ref`・`data-testid`・`role`）が欠けていても警告だけで、ジョブは成功する（#474） | [testing-guideline](../.claude/rules/testing-guideline.md) |
 | 2 | アクセシビリティ | role・名前・キーボード・状態の `aria-*` | 単体テストの `getByRole(role, { name })`。VRT の story × テーマごとの axe（WCAG 2.1 A/AA） | マージできない（`test`・`a11y`） | [component-architecture §8](../.claude/rules/component-architecture.md#8-accessibility-contract) |
-| 3 | 見た目 | story ごとに、light と dark の両方で、見た目が変わっていない | VRT のスクリーンショット。対象外の story には理由のコメントがあるか（`audit:coverage` の `vrt.roster`） | スクリーンショットが違うときは `vrt` のジョブが失敗してマージできない。理由のない対象外の story があるとマージできない（`audit`） | [vrt-spec-guideline](../.claude/rules/vrt-spec-guideline.md) |
-| 4 | 本物のブラウザでの操作 | 開く・閉じる・選ぶ・消すが、本物のポインタで動く | Playwright の操作テスト。区分 C/D の lv1 と、操作のある lv2 に必要 | テストがないとマージできない（`audit`）。テストが失敗したときは `vrt` のジョブが失敗してマージできない | [vrt-spec-guideline §区分 C/D](../.claude/rules/vrt-spec-guideline.md#区分-cd-js-必須--a-playwright-interaction-test-is-required) |
-| 5 | CSS だけで使ったときの一致 | React で描いたものと、`.st-*` を書いた HTML の見た目が同じ | parity の VRT（区分 A/B の lv1）。配布物の CSS で描く VRT（`CSSApiDist`） | parity の story がないとマージできない（`audit`）。見た目が違うときは `vrt` のジョブが失敗してマージできない | [css-api](../.claude/rules/css-api.md)、[vrt-spec-guideline §Parity](../.claude/rules/vrt-spec-guideline.md#parity-stories--when-to-write-one-when-to-skip) |
+| 3 | 見た目 | story ごとに、light と dark の両方で、見た目が変わっていない | VRT のスクリーンショット。対象外の story には理由のコメントがあるか（`audit:coverage` の `vrt.roster`） | スクリーンショットが違うときは `vrt` のジョブが失敗し、マージできない。理由のない対象外の story があるとマージできない（`audit`） | [vrt-spec-guideline](../.claude/rules/vrt-spec-guideline.md) |
+| 4 | 本物のブラウザでの操作 | 開く・閉じる・選ぶ・消すが、本物のポインタで動く | Playwright の操作テスト。区分 C/D の lv1 と、操作のある lv2 に必要 | テストがないとマージできない（`audit`）。テストが失敗したときは `vrt` のジョブが失敗し、マージできない | [vrt-spec-guideline §区分 C/D](../.claude/rules/vrt-spec-guideline.md#区分-cd-js-必須--a-playwright-interaction-test-is-required) |
+| 5 | CSS だけで使ったときの一致 | React で描いたものと、`.st-*` を書いた HTML の見た目が同じ | parity の VRT（区分 A/B の lv1）。配布物の CSS で描く VRT（`CSSApiDist`） | parity の story がないとマージできない（`audit`）。見た目が違うときは `vrt` のジョブが失敗し、マージできない | [css-api](../.claude/rules/css-api.md)、[vrt-spec-guideline §Parity](../.claude/rules/vrt-spec-guideline.md#parity-stories--when-to-write-one-when-to-skip) |
 
 観点 4 と 5 はコンポーネントの区分で要るかどうかが決まる。区分 A/B は素の HTML でも動くので 5 が要り、区分 C/D は JavaScript がないと動かないので 4 が要る。lv2 は React 専用なので 5 は要らず、操作のあるもの（`LV2_INTERACTIVE`）だけ 4 が要る。
 
@@ -57,7 +57,7 @@ Schatten の品質とは次の2つがそろっていることを言う。
 | # | 観点 | 保証すること | 確かめる仕組み | CI 失敗時の挙動 | 決めている文書 |
 |---|---|---|---|---|---|
 | 6 | 公開 API | props の型、`.st-*` のクラス、CSS 変数、モジュールの形式、サイズが、予告なく変わらない | 型チェック、Radix の型の境界テスト、公開する CSS 変数の登録（`check:registrar`）、ESM だけであることの確認、size-limit、manifest の差分（`check:manifest`）、changeset | 型チェック・境界テスト・CSS 変数の登録・ESM の確認・サイズ・manifest の差分は、マージできない（`typecheck`・`test`・`lint`・`size`・`manifest`）。changeset は、ジョブは失敗するが、マージはできる | [api-stability](../.claude/rules/api-stability.md) |
-| 7 | テーマと状態の色 | トークンが意図した値を指し、状態に合わせて色が変わっても文字が読める | `resolution.test.ts`（トークンが指す値と、状態の文字色のコントラスト）、`solid-contrast.test.ts`（塗りの上の文字のコントラスト、すべての季節で）、`state-color-inheritance.test.ts`（子要素の色が親の状態に従うか） | マージできない（`test`） | [theme-architecture](../.claude/rules/theme-architecture.md)、[state-token-guideline](../.claude/rules/state-token-guideline.md)、[css-api §State-driven color](../.claude/rules/css-api.md#state-driven-color-lives-on-the-block-sub-elements-inherit-currentcolor) |
+| 7 | テーマと状態の色 | トークンが意図した値を指し、状態に合わせて色が変わっても文字が読める | `resolution.test.ts`（トークンが指す値と、状態の文字色のコントラスト）、`solid-contrast.test.ts`（塗りの上の文字のコントラスト、すべての季節で）、`state-color-inheritance.test.ts`（子要素の色が親の状態に従うか）、`check:theme-allowlist`（Special のテーマが許された CSS 変数だけを書いているか） | マージできない（`test`） | [theme-architecture](../.claude/rules/theme-architecture.md)、[state-token-guideline](../.claude/rules/state-token-guideline.md)、[css-api §State-driven color](../.claude/rules/css-api.md#state-driven-color-lives-on-the-block-sub-elements-inherit-currentcolor) |
 
 コンポーネントの PR でも、この2つの観点のテストが失敗することがある。たとえば、新しいクラスを足せば観点 6 の manifest が変わり、子要素の色を固定すれば観点 7 の `state-color-inheritance.test.ts` が失敗する。層を分けるのは、確かめる場所が違うからで、コンポーネントの PR で気にしなくてよいという意味ではない。
 
@@ -81,7 +81,7 @@ Schatten の品質とは次の2つがそろっていることを言う。
 |---|---|---|---|
 | 編集時 | Claude Code のフック（`.claude/settings.json`） | lv1 / lv2 の付属ファイルと、export の漏れ | 警告だけ。作業は止まらない |
 | コミット時 | lefthook の pre-commit | ステージしたファイルの Biome と、型チェック | コミットできない。`--no-verify` で外せる |
-| PR 時 | CI（`ci.yml`・`vrt.yml`） | §1・§2 の表の「確かめる仕組み」のすべて | 必須チェックの8つはマージできない。`changeset` はマージできる |
+| PR 時 | CI（`ci.yml`・`vrt.yml`） | §1・§2 の表の「確かめる仕組み」のすべて | develop 向けは必須チェックの8つ、main 向けは7つが失敗するとマージできない。`changeset` は失敗してもマージできる |
 | リリース時 | prepare-release のスキル | 品質チェックの一式と、見た目に関わる依存の版上げ | 人が手で動かす。結果を見てリリースするかを決める |
 
 フックとコマンドの中身は [CLAUDE.md](../CLAUDE.md#claude-code-hooks) に、コマンドごとの一覧は [CONTRIBUTING.md](../CONTRIBUTING.md#quality-gates) にある。push 時に動く仕組みはない。

@@ -25,7 +25,7 @@ export type SeasonalThemeId = `season--${SeasonTheme}`
  * Mode-owned. The literal union here narrows `allowedTokens` so that
  * future Specials can't quietly add Mode-owned entries (e.g.
  * `'--color-background'`) at the type level; that mistake now fails
- * `tsc` instead of waiting for the Phase 5 lint script.
+ * `tsc`, and `pnpm check:theme-allowlist` checks the stylesheet too.
  *
  * Glob form (`--color-theme-*`) is supported because the wildcard
  * matches `\`--color-theme-${string}\``.
@@ -43,9 +43,10 @@ export type AllowedSpecialToken =
  * "Specials must not override non-interactive state tokens") and
  * `.claude/rules/state-token-guideline.md` (`info` independence).
  *
- * Today this list is informational — Phase 5's lint script
- * (`scripts/check-theme-allowlist.mjs`) will consume it to mechanically
- * reject any Special CSS that writes one of these tokens.
+ * `scripts/check-theme-allowlist.mjs` reads this list (as text) and fails CI
+ * when a Special's CSS block writes one of these tokens. The one exception is
+ * the solid family on bare `[data-theme]` rules (#689, #803), which is a copy
+ * of semantic.css's rung picks and is checked separately.
  *
  * The categories are deliberately grouped so that adding a new
  * Mode-owned token has an obvious home.
@@ -121,8 +122,9 @@ export type ForbiddenSpecialToken = (typeof FORBIDDEN_SPECIAL_TOKENS)[number]
  * for the prose contract.
  *
  * Values may be exact token names (`--color-theme-500`) or glob-like
- * patterns (`--color-theme-*`). Mechanical enforcement is deferred to
- * Phase 5 (see `scripts/check-theme-allowlist.mjs`).
+ * patterns (`--color-theme-*`). `pnpm check:theme-allowlist`
+ * (`scripts/check-theme-allowlist.mjs`) enforces it against themes.css; it reads
+ * this file as text, so keep each entry's `name` and `allowedTokens` literal.
  */
 export interface SeasonalThemeMetadata {
   /** Full `data-theme` attribute value, including the `season--` prefix. */

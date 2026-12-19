@@ -1,5 +1,67 @@
 # @yasmro/schatten
 
+## 1.6.0
+
+### Minor Changes
+
+- [#791](https://github.com/yasmro/schatten/pull/791) [`0c38641`](https://github.com/yasmro/schatten/commit/0c386410d1af1e3893a0ea6a39a611d4cfdc2b06) Thanks [@yasmro](https://github.com/yasmro)! - feat(ConfirmDialog): 確認ダイアログの lv2 コンポーネント `ConfirmDialog` を追加しました（`@yasmro/schatten/components/lv2`）。`Dialog` の上に、確認の決まりごとを固定しています。フォーカスは Cancel から始まり、`onConfirm` が Promise を返すと、スピナーの表示・閉じる操作の抑止・成功時の自動クローズを行います。失敗するとダイアログは開いたままになり、`onError` にエラーが渡ります。`errorMessage` を渡すと、失敗時にダイアログの中へ `role="alert"` で表示し、再試行・成功・閉じる操作で消えます。確定の実行中はフォーカスをダイアログの枠に置き、失敗したあとは Cancel に戻します。実行中に親がダイアログを閉じて開き直しても、アンマウントして作り直しても、古い実行は新しい開き方に影響しません。
+  
+  feat(Dialog): `initialFocus?: 'action' | 'cancel'` を追加しました。開いたときにフォーカスするフッターのボタンを選べます。既定は `'action'` で、これまでの動作と変わりません。`cancelButton` がないときは `'action'` として扱います。
+  
+  CSS API: 追加・変更はありません。`ConfirmDialog` は自前の CSS を持たず、`Dialog` の `.st-dialog__*` をそのまま使います。
+
+- [#793](https://github.com/yasmro/schatten/pull/793) [`4d83b68`](https://github.com/yasmro/schatten/commit/4d83b68dcc76cfde7f62456d1b2aaa3c074128e0) Thanks [@yasmro](https://github.com/yasmro)! - feat(lv2): ページ上部の見出し `PageHeader` を追加しました。title・description・actions・breadcrumb を、固定のレイアウトで並べます。`headingLevel`（1〜6、既定 1）で見出しのレベルを決め、`size`（`sm` / `md` / `lg`）で大きさを変えます。React 専用です。
+  
+  CSS API: `.st-page-header` と、`.st-page-header--sm` / `--md` / `--lg` を追加しました。サブ要素のクラスは公開していません。per-component のサブパス `@yasmro/schatten/css/pageheader` を追加し、サイズ予算 `css/pageheader`（1.5 KB）を足しました。
+
+- [#789](https://github.com/yasmro/schatten/pull/789) [`ca271ab`](https://github.com/yasmro/schatten/commit/ca271ab54a037b35cfd08ad61221322d4034c8c1) Thanks [@yasmro](https://github.com/yasmro)! - CSS API: 部品別の読み込み経路（`core/tokens` + `themes/default` + `css/<component>`）用に、リセット CSS の入口 `@yasmro/schatten/reset.css` を追加しました。preflight と Schatten の `body` の既定値（背景色・文字色・フォント）だけを含み、`@layer` の順序宣言も `schatten.css` と同じです。これまでこの経路には、`Input` にブラウザー標準の枠線が残る、ダークモードで文字が黒のままになる、といった見た目のずれがありました。部品別の経路を使っている場合は、`css/<component>` より前に一度だけ読み込んでください。`schatten.css` を使っている場合は、変更はありません（重ねて読み込む必要はありません）。サイズ予算は `reset.css` が 2 KB（brotli）です。
+
+- [#794](https://github.com/yasmro/schatten/pull/794) [`0141575`](https://github.com/yasmro/schatten/commit/0141575a889404cd7221590692d9f74568713501) Thanks [@yasmro](https://github.com/yasmro)! - feat(theme): 季節テーマを、ページの一部の要素にも当てられるようにしました。`<div data-theme="season--autumn-early">` と書くと、その中のコンポーネントの色が季節の色に変わります。`<html>` に当てたときの表示は変わりません。ライト・ダーク・システムのダーク（`.dark` なし）のどれでも動きます。要素が入れ子のときは、いちばん近い `data-theme` が優先されます。ThemeProvider は変わらず、`<html>` の `data-theme` だけを扱います。
+  
+  CSS API: `themes.css`（`@yasmro/schatten/themes/seasonal`）の季節ごとのセレクタを `:root[data-theme="…"]` から `:root[data-theme="…"], [data-theme="…"]` に広げました。あわせて、同じファイルの末尾で `--color-solid*` を `[data-theme]` の要素で宣言し直します（宣言する段は `semantic.css` と同じです）。`.st-*` クラスと公開 CSS 変数の名前は増減しません。
+  
+  注意: `<html data-theme>` を使っていて、かつ `--color-solid*` を自分の CSS で上書きしている場合は、上書きが負けることがあります。ダーク用の宣言し直しは `.dark[data-theme]`（詳細度 (0,2,0)）と、システムのダーク用の `:root:not(.light)[data-theme]`（(0,3,0)）です。`.dark { --color-solid: … }`（(0,1,0)）のような上書きより強いので、詳細度を上げるか、Schatten の CSS を cascade layer に入れてください。`--color-solid*` を直接上書きするのは公開した使い方ではなく、色を変えるときは `--color-theme-*` のランプを使います。あわせて、solid の宣言し直しは `data-theme` の値を問わず、利用者が別の仕組みで付けた `data-theme="corp"` などにも及びます。
+
+- [#792](https://github.com/yasmro/schatten/pull/792) [`af77aff`](https://github.com/yasmro/schatten/commit/af77aff2ee0ff56bb6f1d96ec16f0fc894068aa3) Thanks [@yasmro](https://github.com/yasmro)! - feat(Sidebar): `SidebarLink` に `countLabel` を足し、件数の意味（「未読」など）を読み上げに足せるようにしました。リンクの名前は「Inbox 12 未読」になり、`countLabel` は画面には表示されません。`notificationCount` が 0 のときと、空白だけのときは無視され、開発時に警告が出ます。`hasDot` とは同時に使えません。
+  
+  CSS API: `.st-sidebar__count-label` を足しました。`.st-sidebar__trailing` の中で、数字の直後に置く視覚的に隠すテキストです。クラスだけで書く場合は `12 <span class="st-sidebar__count-label">未読</span>` と書きます。
+
+### Patch Changes
+
+- [#810](https://github.com/yasmro/schatten/pull/810) [`ae53e21`](https://github.com/yasmro/schatten/commit/ae53e21bad867ba1784a1a90ce566e7a99d797b5) Thanks [@yasmro](https://github.com/yasmro)! - fix(PageHeader): 空白のない長いタイトルや説明文（ID や URL など）が、幅 375px で横にはみ出す不具合を直しました。タイトルと説明文に `overflow-wrap: break-word` を足し、折り返せない語も途中で折り返します。テーブルのセルのように幅が内容で決まる親でも、通常のタイトルが 1 文字幅まで細くなりません。
+  
+  CSS API: 公開するクラス名・属性・変数の増減はありません。
+
+- [#787](https://github.com/yasmro/schatten/pull/787) [`6890031`](https://github.com/yasmro/schatten/commit/6890031236ef4260d08d7ec5401fbd5f6b54b342) Thanks [@yasmro](https://github.com/yasmro)! - fix(Tabs): 基準線を消した Tabs で、タブにホバーしたときだけ線が出る不具合を直しました。ホバーの背景は、横向きのとき基準線（2px）の上で止まり、線を描き直しません。あわせて、タブの一覧 `.st-tabs__list` の `isolation: isolate` をやめ、各タブ `.st-tabs__trigger` に付けました。一覧の中に置いた `z-index` 付きの要素が、一覧の外の要素に勝てるようになります。フォーカスの枠は、タブ本体の `box-shadow` から `.st-tabs__trigger::after` の `box-shadow` に移りました。見た目は変わりません。`.st-tabs__trigger` の `box-shadow` を自分の CSS で上書きしている場合は、`.st-tabs__trigger:focus-visible::after` に当ててください。
+  
+  CSS API: 公開するクラス名・属性・変数の増減はありません。
+
+- [#818](https://github.com/yasmro/schatten/pull/818) [`c620e6e`](https://github.com/yasmro/schatten/commit/c620e6e2fe6ce401103af3e6b63a86e68c96b164) Thanks [@yasmro](https://github.com/yasmro)! - Toast: 別々の shadow root に置いた `<Toaster>` 同士でも、フォーカス中やホバー中の Toast が閉じないようにした。自動で閉じるタイマーの停止条件は、DOM の検索ではなく、同じ Toast の id を持つ複製のビューポートを見る。複製を表示しない Toaster のホバーとフォーカスでは、止まらない。
+
+- [#778](https://github.com/yasmro/schatten/pull/778) [`64f5278`](https://github.com/yasmro/schatten/commit/64f527876fa5231d589659d2f65d1fb08a04c372) Thanks [@yasmro](https://github.com/yasmro)! - Toast: `<Toaster>` を 2 つ置いても、フォーカス中の Toast が閉じないようにした。自動で閉じるタイマーの停止条件が、同じ root にあるすべての Toaster のホバーとフォーカスを見る。このため、別の `position` の Toaster（や、アプリが置いた Sonner 自身の Toaster）にホバーやフォーカスがあるときも、Toast のタイマーは止まる。別々の shadow root に置いた Toaster 同士は、互いを見ない。
+
+- [#788](https://github.com/yasmro/schatten/pull/788) [`3e3418b`](https://github.com/yasmro/schatten/commit/3e3418b6ebe32a3607e8d553ee416afb804e6901) Thanks [@yasmro](https://github.com/yasmro)! - CSS API: fix(a11y): forced-colors（Windows のハイコントラスト）で、フォーカスしたコンポーネントの枠が見えるようにしました。フォーカスの枠を `box-shadow` だけで描いていたため、forced-colors では何も表示されませんでした。`:focus-visible` で `outline: none` にしていたコンポーネント（Button / Badge / Checkbox / Radio / Switch / Input / Textarea / Select / Combobox / Accordion / Tabs / Dialog / Callout / Toast）は、`outline: 2px solid transparent` に変えました。DatePicker・DateRangePicker と Combobox の検索欄にも同じ枠を足し、Select・DropdownMenu・Combobox で、キーボードやポインターで指している項目（`[data-highlighted]` と `:focus`）は、forced-colors で `Highlight` の色にしました。DatePicker・DateRangePicker では、内側の入力欄に枠を重ねて描かないようにしました。通常の表示は変わりません。クラス名と属性の追加・削除はありません。
+
+- [#814](https://github.com/yasmro/schatten/pull/814) [`a597474`](https://github.com/yasmro/schatten/commit/a597474664ddcd54167f56e255244cef6027f935) Thanks [@yasmro](https://github.com/yasmro)! - fix(Popover): `PopoverContent` の `sideOffset` の既定値を 8 から 4 にしました。Select・Combobox・DropdownMenu とトリガーとの間隔（4px）がそろい、`Popover` を使う `DatePicker` と `DateRangePicker` のパネルもトリガーに 4px 近づきます。公開 prop の既定値の変更ですが、公開面の追加・削除・改名はないので patch としました。`Popover` を直接使う場合は、以前の間隔にするには `sideOffset={8}` を渡してください。`DatePicker` と `DateRangePicker` は `sideOffset` を受け取らないため、以前の 8px には戻せず、間隔は 4px に固定されます（パネルがトリガーに 4px 近づくだけで、重なりや見切れはありません）。
+  
+  CSS API: 公開するクラス名・属性・変数の増減はありません。
+
+- [#806](https://github.com/yasmro/schatten/pull/806) [`d6dee10`](https://github.com/yasmro/schatten/commit/d6dee1074b3ab645a831f4343866a8512183d9e6) Thanks [@yasmro](https://github.com/yasmro)! - fix(Select / Combobox / DropdownMenu): 3 つのポップアップの寸法をそろえました。(1) Select と DropdownMenu のチェック（checkbox・radio の項目）が 24px で表示されていたのを、Combobox と同じ 16px にしました。Radix の `ItemIndicator` が間に `<span>` を挟むため、`> svg` の指定が当たっていませんでした。DropdownMenu の radio は、24px の白抜きの円から、本来の 8px の点になります。(2) DropdownMenu の項目の上下 padding を 0.5rem から 0.625rem にし、項目の高さを 37px から 41px にしました。Select・Combobox と同じです。(3) `DropdownMenuContent` の `sideOffset` の既定値を 8 から 4 にしました。Select・Combobox とトリガーとの間隔（4px）が同じになります。以前の間隔にするには `sideOffset={8}` を渡してください。(4) Select のパネルを、トリガーと同じ幅にしました（これまでは枠線の分だけ 2px 広くなっていました）。
+  
+  CSS API: 公開するクラス名・属性・変数の増減はありません。`.st-select__item-indicator` と `.st-combobox__item-indicator`、`.st-dropdown-menu__item-indicator` の中の SVG の大きさの指定を、子セレクター（`> svg`）から子孫セレクターに変えました。
+
+- [#815](https://github.com/yasmro/schatten/pull/815) [`f30bff3`](https://github.com/yasmro/schatten/commit/f30bff3614b2901d3906280370fd112f15f9c2e0) Thanks [@yasmro](https://github.com/yasmro)! - fix(PageHeader, EmptyState, Accordion): `headingLevel` に 1〜6 の範囲外の値（JavaScript の利用者のみ）が渡されると `<h7>` のような未知の要素になり、見出しが消えていました。範囲外の整数と無限大は 1〜6 に丸め、数に直せない値や整数でない値は既定のレベルに戻し、開発時に 1 回だけ `console.warn` します。`"2"` のような数を表す文字列は、従来どおり 2 として扱います。
+  
+  fix(Sidebar): `notificationCount` なしで `countLabel` を渡すと、黙って捨てられていました。開発時に `console.warn` するようにしました。`notificationCount={0}` では警告しません。型は変えていません。型で絞ると利用者の型が変わり、major になるためです。
+
+- [#786](https://github.com/yasmro/schatten/pull/786) [`0247a24`](https://github.com/yasmro/schatten/commit/0247a243cbc515dfa05a0f36335d8e46cd815c3d) Thanks [@yasmro](https://github.com/yasmro)! - fix(Toast): Toast の表示中に `<Toaster duration>` が変わっても、自動で閉じるタイマーを数え直さないようにしました。これまでに数えた時間はそのままで、新しい `duration` に達したときに閉じます。たとえば `duration` が 3000ms の Toast が 2000ms 経ったあとに 10000ms に変わると、あと 8000ms で閉じます。`toast()` や `update()` での再表示では、これまでどおり最初から数え直します。公開 API と CSS の変更はありません。
+
+- [#812](https://github.com/yasmro/schatten/pull/812) [`d360fb9`](https://github.com/yasmro/schatten/commit/d360fb9d2fca1f4af9fdb64d41872070bf7e8f20) Thanks [@yasmro](https://github.com/yasmro)! - fix(Toast): `duration` が `Infinity` の Toast で、100ms ごとのタイマー処理を動かさないようにしました。`<Toaster duration>` が `Infinity` と有限の値のあいだで変わると、タイマーが始まる、または止まります。有限の値どうしの変更では、これまでどおり数え直しません。
+  
+  fix(Toast): スクリーンリーダーの操作で Toast にフォーカスが入ったときも、自動で閉じるタイマーを止めるようにしました。これまでは `:focus-visible` に一致するフォーカス（キーボード）だけが止めていました。マウスやタッチの押下で入ったフォーカスは、これまでどおり止めません。公開 API と CSS の変更はありません。
+
+- [#777](https://github.com/yasmro/schatten/pull/777) [`5b573b0`](https://github.com/yasmro/schatten/commit/5b573b0d8db64608d399204fe722c99b061db61d) Thanks [@yasmro](https://github.com/yasmro)! - fix(Toast): 自動で閉じるタイマーを止めるフォーカスを、キーボードで入れたフォーカス（`:focus-visible`）に限りました。Toast 本体をマウスでクリックしても、タイマーは止まりません。ホバーとキーボードフォーカスでは、これまでどおり止まります。公開 API と CSS の変更はありません。
+
 ## 1.5.0
 
 ### Minor Changes

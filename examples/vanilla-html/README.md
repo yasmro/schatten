@@ -30,7 +30,7 @@ open index.html         # macOS  (or: xdg-open / just double-click)
   on-page note). There is deliberately no vanilla sample that fakes a C/D
   behaviour: it would imply support Schatten does not ship.
 
-The page has one sample per lv1 (30), kept complete by `pnpm check:harness`.
+The page has one sample per lv1, kept complete by `pnpm check:harness`.
 Which lv1 is A, B, C or D is the table in
 [css-api.md](../../.claude/rules/css-api.md#vanilla-html-scope--what-the-class-api-does-without-react).
 Separate `form.html` / `tooltip-static.html` pages are not needed: the form

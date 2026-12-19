@@ -71,9 +71,9 @@ const DATA_COMPONENT_RE = /data-component="([^"]+)"/g
 // Step 3 item 7). The hard-code is acceptable today because the set is
 // small and the source of truth lives in the rule doc next door. The
 // consumer-facing table in css-api.md ("Vanilla HTML scope") lists every lv1
-// with its class; src/docs/VanillaScope.drift.test.ts fails when that table and
-// this set disagree. If tracking gets noisy, promote to a `// schatten-classification: B` header comment that
-// gets parsed.
+// with its class; src/docs/VanillaScope.drift.test.ts fails when that table
+// and this set disagree. If tracking gets noisy, promote to a
+// `// schatten-classification: B` header comment that gets parsed.
 export const PARITY_EXEMPT = new Set([
   'Accordion',
   'Avatar',

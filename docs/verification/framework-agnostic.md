@@ -43,7 +43,7 @@ CDN 版は lightningcss 産 dist が npm に載った最初のリリース（v0.
 
 ### スクリーンショット（Vanilla）
 
-- [`screenshots/vanilla-light.png`](screenshots/vanilla-light.png) — light、区分 A/B 17 個 + 区分 C/D 静的シェル
+- [`screenshots/vanilla-light.png`](screenshots/vanilla-light.png) — light、区分 A/B 17 個 + 区分 C/D 静的シェル（測定時点の数）
 - [`screenshots/vanilla-dark.png`](screenshots/vanilla-dark.png) — `.dark`
 - [`screenshots/vanilla-seasonal.png`](screenshots/vanilla-seasonal.png) — `data-theme="season--spring-early"`
 
@@ -55,8 +55,8 @@ CDN 版は lightningcss 産 dist が npm に載った最初のリリース（v0.
 [`css-api.md` の "Vanilla HTML scope"](../../.claude/rules/css-api.md#vanilla-html-scope--what-the-class-api-does-without-react)
 にある。表と `PARITY_EXEMPT` の一致は `src/docs/VanillaScope.drift.test.ts` が検査する。
 この記録の実測時点（v1.0 候補、25 lv1）の C/D は 8 個（Avatar / Dialog /
-DropdownMenu / Popover / Select / Tabs / Toast / Tooltip）で、現在（30 lv1）は
-11 個である。
+DropdownMenu / Popover / Select / Tabs / Toast / Tooltip）である。その後に増えた分は
+`PARITY_EXEMPT` を見る。
 
 ## a11y（vanilla 特有）
 

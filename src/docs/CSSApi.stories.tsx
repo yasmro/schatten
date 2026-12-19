@@ -109,6 +109,9 @@ const ChromeStyles = () => (
       border-bottom: 1px solid var(--color-border);
     }
     .cssapi-doc__attr-table th { font-weight: 500; }
+    .cssapi-doc__attr-table--wide { max-width: none; min-width: 40rem; }
+    .cssapi-doc__scroll { overflow-x: auto; margin-bottom: 1rem; }
+    .cssapi-doc__link { text-decoration: underline; text-underline-offset: 0.2em; }
     .cssapi-doc__attr-table td:last-child,
     .cssapi-doc__attr-table th:last-child {
       padding-right: 0;
@@ -2472,7 +2475,14 @@ const VERIFIED_RUNS: { env: string; how: string; result: string; when: string }[
   {
     env: 'Vanilla HTML',
     how: 'Local dist/schatten.css, opened as a static file',
-    result: 'Styles, light / dark, seasonal, hover / focus, disabled, error, Spinner: pass',
+    result:
+      'Styles, light / dark, seasonal, hover / focus, disabled, error, Spinner: pass (7 checks)',
+    when: 'v0.14.0, 2026-07-09',
+  },
+  {
+    env: 'Vanilla HTML',
+    how: 'The same page, local dist',
+    result: 'All 25 sections render; Mode × Special (4 combinations) resolve as expected',
     when: 'v1.0 candidate, 2026-07-18 (25 lv1)',
   },
   {
@@ -2485,13 +2495,13 @@ const VERIFIED_RUNS: { env: string; how: string; result: string; when: string }[
     env: 'Astro',
     how: 'import "@yasmro/schatten/schatten.css"',
     result: 'Build passes; the generated HTML and bundle CSS carry the classes and tokens',
-    when: 'v1.0 candidate, 2026-07-18',
+    when: 'v0.14.0, 2026-07-09 (build and output check)',
   },
   {
     env: 'Vue',
     how: 'import "@yasmro/schatten/schatten.css", plus a per-component subpath',
     result: 'Build passes; the CSS bundle is 77 KB (11.7 KB gzip)',
-    when: 'v1.0 candidate, 2026-07-18',
+    when: 'v0.14.0, 2026-07-09 (build and output check)',
   },
 ]
 
@@ -2512,42 +2522,49 @@ export const VerifiedEnvironments: Story = {
         <p className="st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing">
           The class API has been run in Vanilla HTML, Astro, Vue and over the jsdelivr CDN. The
           results below are a dated summary; the full record, with the measured values, is{' '}
-          <a href={RECORD_URL} target="_blank" rel="noreferrer">
+          <a className="cssapi-doc__link" href={RECORD_URL} target="_blank" rel="noreferrer">
             docs/verification/framework-agnostic.md
           </a>
           .
         </p>
 
-        <table className="cssapi-doc__attr-table cssapi-doc__attr-wrapper">
-          <thead>
-            <tr>
-              <th scope="col">Environment</th>
-              <th scope="col">How</th>
-              <th scope="col">Result</th>
-              <th scope="col">Measured on</th>
-            </tr>
-          </thead>
-          <tbody>
-            {VERIFIED_RUNS.map((r) => (
-              <tr key={r.env}>
-                <td>{r.env}</td>
-                <td>{r.how}</td>
-                <td>{r.result}</td>
-                <td>{r.when}</td>
+        <section
+          className="cssapi-doc__scroll"
+          aria-label="Verified environments"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region — keyboard users need focus to scroll it (axe scrollable-region-focusable)
+          tabIndex={0}
+        >
+          <table className="cssapi-doc__attr-table cssapi-doc__attr-table--wide">
+            <thead>
+              <tr>
+                <th scope="col">Environment</th>
+                <th scope="col">How</th>
+                <th scope="col">Result</th>
+                <th scope="col">Measured on</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {VERIFIED_RUNS.map((r) => (
+                <tr key={r.env}>
+                  <td>{r.env}</td>
+                  <td>{r.how}</td>
+                  <td>{r.result}</td>
+                  <td>{r.when}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
 
         <p className="st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing">
-          These runs are not repeated on every release. The CDN run is against v0.15.0 and the
-          browser runs against a v1.0 candidate that had 25 lv1; the library has 30 lv1 now. A CI
-          check (<code>pnpm check:harness</code>) keeps the vanilla sample page complete for every
-          lv1, but it does not open it in a browser.
+          These runs are not repeated on every release. Each row carries its own version and date.
+          The newest browser run covers the 25 lv1 of that v1.0 candidate; lv1 added since are not
+          in any run. A CI check (<code>pnpm check:harness</code>) keeps the vanilla sample page
+          complete for every lv1, but it does not open it in a browser.
         </p>
         <p className="st-text st-text--body st-text--md st-text--muted">
           Which lv1 work from the class API alone, and which need the React layer, is the{' '}
-          <a href={SCOPE_URL} target="_blank" rel="noreferrer">
+          <a className="cssapi-doc__link" href={SCOPE_URL} target="_blank" rel="noreferrer">
             Vanilla HTML scope table
           </a>{' '}
           in css-api.md.

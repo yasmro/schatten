@@ -700,9 +700,13 @@ framework-agnostic behaviour layer that reproduces Radix in vanilla JS, and does
 not plan to; a separate package is the place for one if demand appears. Adding
 one later is additive.
 
-The runs that check this table against real consumers (Vanilla HTML, Astro, Vue,
-and the jsdelivr CDN) are recorded in
+The record of what was measured in Vanilla HTML, Astro, Vue and over the
+jsdelivr CDN is
 [docs/verification/framework-agnostic.md](../../docs/verification/framework-agnostic.md).
+It was measured at 25 lv1, so it does not cover every row above: Accordion,
+Breadcrumb, Combobox, DateCalendar and Sidebar came later, and the Astro and Vue
+runs checked the build output, not individual rows. The table is not a
+measurement of all 30 rows.
 The vanilla sample for classes A and B is
 [`examples/vanilla-html/`](../../examples/vanilla-html/).
 

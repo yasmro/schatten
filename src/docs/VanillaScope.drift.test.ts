@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { PARITY_EXEMPT } from '../../scripts/audit-coverage.mjs'
 import { discoverLv1 } from '../../scripts/lv1-slugs.mjs'
@@ -13,7 +13,12 @@ import { discoverLv1 } from '../../scripts/lv1-slugs.mjs'
  * exists). This test keeps the consumer-facing copy from drifting:
  *
  *   - every lv1 on disk has exactly one row, and no row names a missing lv1;
- *   - a row is C / D exactly when the lv1 is in PARITY_EXEMPT.
+ *   - a row is C / D exactly when the lv1 is in PARITY_EXEMPT;
+ *   - an A / B row has a `*.parity.stories.tsx`, and a C / D row has none.
+ *
+ * Not checked: A vs B, and C vs D. Those differ only in who owns the state
+ * (native element vs. JS) and in whether a static shell exists, which no file on
+ * disk records, so the prose in the table is the only statement of it.
  */
 
 const DOC_PATH = '.claude/rules/css-api.md'
@@ -50,5 +55,13 @@ describe('css-api.md Vanilla HTML scope table', () => {
       .map((r) => r.name)
       .sort()
     expect(fromTable).toEqual([...PARITY_EXEMPT].sort())
+  })
+
+  it('gives an A / B row a parity story and a C / D row none', () => {
+    const wrong = rows.filter((r) => {
+      const hasParity = existsSync(`src/components/lv1/${r.name}/${r.name}.parity.stories.tsx`)
+      return hasParity !== (r.cls === 'A' || r.cls === 'B')
+    })
+    expect(wrong.map((r) => r.name)).toEqual([])
   })
 })

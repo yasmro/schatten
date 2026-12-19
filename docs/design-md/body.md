@@ -398,7 +398,7 @@ in Schatten; use the replacement.
 | `<Button as="a" href>` | `<a className={buttonVariants({ variant })}>`, or `asChild`. |
 | `<Dialog><DialogTrigger/><DialogContent/></Dialog>` | `<Dialog isOpen onOpenChange title actionButton>`. |
 | `<Toast />` in JSX, `toast.success('…')` | `toast({ title, variant: 'success' })`. |
-| `<FormField>`, `<Stack>` | `Field`; for a column of children, `<Flex direction="column" gap={4}>`. (ADR-0011 replaced ADR-0010, which had ruled out layout components.) |
+| `<FormField>`, `<Stack>` | `Field`; for a column of children, `<Flex direction="column" gap={4}>`. Schatten now ships `Box`, `Flex` and `Grid`, so do not reach for your own layout wrapper. |
 | `class="st-input st-input--error"`, `st-btn--loading` | `aria-invalid="true"`, `aria-busy="true"`. State is an attribute. |
 | `class="st-btn st-btn--primary"` with no size | Add the size: `st-btn st-btn--primary st-btn--md`. |
 | `class="st-callout--error-subtle"` | Side by side: `st-callout st-callout--error st-callout--subtle`. |

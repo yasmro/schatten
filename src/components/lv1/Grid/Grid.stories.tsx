@@ -73,7 +73,7 @@ export const Playground: Story = {
   args: {
     columns: 3,
     gap: 4,
-    className: 'w-96',
+    className: 'w-96 max-w-[calc(100vw-6rem)]',
     children: cells(6),
   },
 }

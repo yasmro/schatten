@@ -214,6 +214,12 @@ function componentNames(level) {
 
 
 /**
+ * The steps `spacingClasses()` returns in `src/variants/layout.ts`. A test
+ * compares this list with that file, so the two cannot drift.
+ */
+export const SPACING_STEPS = [0, 1, 2, 3, 4, 6, 8, 12, 16]
+
+/**
  * Every `cva('<base>', { variants: { <axis>: { <value>: … } } })` in one
  * variants file, as `{ exportName, base, axes: [{ axis, values, default }] }`.
  * Read from the AST, so the table below cannot disagree with the class
@@ -228,12 +234,6 @@ function componentNames(level) {
  * @param {string} source
  * @returns {{ exportName: string, base: string, axes: { axis: string, values: string[], default: string | undefined }[] }[]}
  */
-/**
- * The steps `spacingClasses()` returns in `src/variants/layout.ts`. A test
- * compares this list with that file, so the two cannot drift.
- */
-export const SPACING_STEPS = [0, 1, 2, 3, 4, 6, 8, 12, 16]
-
 export function extractCvaAxes(source) {
   const sf = ts.createSourceFile('variants.ts', source, ts.ScriptTarget.Latest, true)
   const keyName = (n) =>

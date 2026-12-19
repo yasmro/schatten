@@ -159,10 +159,10 @@ already reads the deployed Storybook's `index.json`, so the site depends on it.
   class contract).
 - **The site** is the entry point for a consumer who wants to learn how to use Schatten.
 - **`Welcome` points to the site once**, in the hero, with a plain link (the site root,
-  not a deep link, so `Welcome.links.ts` and `Welcome.drift.test.ts` do not cover it).
-  Do not restate the site's explanations on `Welcome`. The link uses `SITE_URL` from
-  `docs-ui.tsx`, pinned by `Welcome.drift.test.ts`. `SiteLink` is for a page of the site;
-  a link to the site root is a plain `<a>`.
+  not a deep link, so `Welcome.links.ts` does not cover it). Do not restate the site's
+  explanations on `Welcome`.
+- **The hero link uses `SITE_URL` from `docs-ui.tsx`**, checked by `Welcome.drift.test.ts`.
+  `SiteLink` is for a page of the site; a link to the site root is a plain `<a>`.
 - **The IA below and the reserved `Getting Started` group are unchanged** by this split.
   Onboarding prose still goes to the README and the site, not to `Getting Started`.
 

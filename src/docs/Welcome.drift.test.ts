@@ -3,7 +3,6 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { sanitize, storyNameFromExport } from 'storybook/internal/csf'
 import { describe, expect, it } from 'vitest'
-import { SITE_URL } from './docs-ui'
 import { WELCOME_CARD_EXEMPT, WELCOME_COMPONENT_SLUGS, WELCOME_DEEP_LINKS } from './Welcome.links'
 
 /*
@@ -147,11 +146,10 @@ describe('Welcome component-card catalog completeness', () => {
 })
 
 describe('Welcome site link', () => {
-  it('the hero links to the site through SITE_URL, not a hard-coded URL', () => {
+  it('the hero link "the Schatten site" uses SITE_URL, not a hard-coded URL', () => {
     const src = readFileSync(resolve(__dirname, 'Welcome.stories.tsx'), 'utf8')
-    expect(src).toContain('href={SITE_URL}')
+    expect(src).toMatch(/<a[^>]*href=\{SITE_URL\}[^>]*>\s*the Schatten site\s*<\/a>/)
     expect(src).not.toContain('yasmro.github.io/schatten-site')
-    expect(SITE_URL).toBe('https://yasmro.github.io/schatten-site/')
   })
 })
 

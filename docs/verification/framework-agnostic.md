@@ -41,9 +41,15 @@ CDN 版は lightningcss 産 dist が npm に載った最初のリリース（v0.
 | Portal/interactive は class API 単体で動かない | ⚠️ | ⚠️ | ⚠️ | 下記「React 必須リスト」参照。静的シェルは描画されるが機能しない |
 | per-component subpath（`@yasmro/schatten/css/button`） | — | — | ✅ | Vue の `src/main.ts` に個別 import のパスを明記（全 CSS 不要の配信例） |
 
+> **注（Astro・Vue の列）**: Astro・Vue の列は、ビルドの通過と生成物（HTML・bundle CSS）の確認だけである。
+> ブラウザでの測定（computed style の assert、トグル、hover / focus、スクリーンショット）が
+> 確かめられるのは Vanilla の列だけである。測定コミット `bb206a834`（#466）のメッセージは
+> Astro・Vue について「pnpm build 通過」と書くのみで、Astro・Vue の列の ✅ のうち、
+> ブラウザでの確認の根拠は記録にない（確認していない）。✅ は元の記録のまま残している。
+
 ### スクリーンショット（Vanilla）
 
-- [`screenshots/vanilla-light.png`](screenshots/vanilla-light.png) — light、区分 A/B 17 個 + 区分 C/D 静的シェル
+- [`screenshots/vanilla-light.png`](screenshots/vanilla-light.png) — light、区分 A/B 17 個 + 区分 C/D 静的シェル（測定時点の数）
 - [`screenshots/vanilla-dark.png`](screenshots/vanilla-dark.png) — `.dark`
 - [`screenshots/vanilla-seasonal.png`](screenshots/vanilla-seasonal.png) — `data-theme="season--spring-early"`
 
@@ -51,28 +57,12 @@ CDN 版は lightningcss 産 dist が npm に載った最初のリリース（v0.
 
 `scripts/audit-coverage.mjs` の `PARITY_EXEMPT` と parity story の有無が正典。
 
-### 区分 A/B — vanilla 完全可（18 個）
-
-Badge, Button, Callout, Card, Checkbox, Field, FieldSet, Icon, Input, Radio,
-Separator, Sidebar, Skeleton, Spinner, Switch, Table, Text, Textarea。
-
-class + HTML/ARIA 属性だけで成立し、React 側と parity VRT でピクセル一致保証済。
-
-### 区分 C/D — React 必須（8 個、静的描画のみ）
-
-| コンポーネント | vanilla での状態 | React が必要な理由 |
-|---|---|---|
-| **Avatar** | fallback（イニシャル）のみ表示 | image→fallback スワップに Radix の JS |
-| **Dialog** | overlay + content の静的描画 | portal / focus trap / open-close |
-| **DropdownMenu** | メニューパネルの静的描画 | portal / positioning / keyboard / open-close |
-| **Popover** | パネルの静的描画 | portal / positioning / open-close |
-| **Select** | trigger（closed）の静的描画 | portal / listbox / keyboard / open-close |
-| **Tabs** | タブ + パネルの静的描画 | パネル切替 JS |
-| **Toast** | 1 件の静的描画 | Sonner の portal / live region / swipe / animation |
-| **Tooltip** | content（開いた状態）の静的描画 | hover/focus トリガ / Floating UI positioning |
-
-これらは `@yasmro/schatten`（React 層）を使う。class API は静的な見た目の契約
-のみ提供する。
+消費者向けの区分表（lv1 の全件）は
+[`css-api.md` の "Vanilla HTML scope"](../../.claude/rules/css-api.md#vanilla-html-scope--what-the-class-api-does-without-react)
+にある。表と `PARITY_EXEMPT` の一致は `src/docs/VanillaScope.drift.test.ts` が検査する。
+この記録の実測時点（v1.0 候補、25 lv1）の C/D は 8 個（Avatar / Dialog /
+DropdownMenu / Popover / Select / Tabs / Toast / Tooltip）である。その後に増えた分は
+`PARITY_EXEMPT` を見る。
 
 ## a11y（vanilla 特有）
 
@@ -167,7 +157,6 @@ computed style）と、Mode（`.dark`）× Special（`data-theme`）の 4 象限
 
 ## TODO
 
-- [ ] （後続 [#483](https://github.com/yasmro/schatten/issues/483)）この記録の
-  スクリーンショット + コードサンプル（CDN スモーク含む）を公開 Storybook
-  ページへ反映。旧参照先の #160 は本反映をスコープに含まないまま closed
-  だったため、#483 へ張り替え。
+- [x] 公開 Storybook への反映（[#483](https://github.com/yasmro/schatten/issues/483)）:
+  `CSS API/Overview` の "Verified environments" に結果の要約と、この記録への
+  リンクを載せた。スクリーンショットとコードサンプルは載せていない。

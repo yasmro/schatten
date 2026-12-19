@@ -69,10 +69,11 @@ const DATA_COMPONENT_RE = /data-component="([^"]+)"/g
 // component to an alphabetical insert here instead of generating the
 // parity story+spec (see .claude/skills/add-lv1-component/SKILL.md
 // Step 3 item 7). The hard-code is acceptable today because the set is
-// small (7 components) and the source of truth lives in the rule doc
-// next door. If lv1 count grows past ~30 and tracking gets noisy,
-// promote to a `// schatten-classification: B` header comment that
-// gets parsed.
+// small and the source of truth lives in the rule doc next door. The
+// consumer-facing table in css-api.md ("Vanilla HTML scope") lists every lv1
+// with its class; src/docs/VanillaScope.drift.test.ts fails when that table
+// and this set disagree. If tracking gets noisy, promote to a
+// `// schatten-classification: B` header comment that gets parsed.
 export const PARITY_EXEMPT = new Set([
   'Accordion',
   'Avatar',

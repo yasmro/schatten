@@ -122,6 +122,37 @@ describe('checkThemeAllowlist', () => {
   })
 })
 
+describe('a stylesheet that is not themes.css (backdrop.css)', () => {
+  const opts = { extraAllowedTokens: ['--schatten-backdrop-season-*'], ignoreUnnamed: true }
+  const run = (css: string) =>
+    checkThemeAllowlist({ css, specials: [SPRING], forbidden: FORBIDDEN, ...opts })
+  const season = (body: string) => `[data-theme="season--spring-early"] { ${body} }`
+
+  it('allows the extra private tokens in a Special block', () => {
+    expect(run(season('--schatten-backdrop-season-1: oklch(0.1 0 0);'))).toEqual([])
+  })
+
+  it('fails a Mode-owned token in a Special block (the --color-error case)', () => {
+    expect(run(season('--color-error: red;'))).toMatchObject([{ token: '--color-error' }])
+  })
+
+  it('fails a token that is neither allowed nor an extra', () => {
+    expect(run(season('--schatten-backdrop-other: red;'))).toMatchObject([
+      { token: '--schatten-backdrop-other' },
+    ])
+  })
+
+  it('ignores custom properties in rules that name no Special', () => {
+    expect(run('.st-backdrop { --schatten-backdrop-grain: 0.1; }')).toEqual([])
+  })
+
+  it('does not relax themes.css: without the extras the same token fails', () => {
+    expect(check(season('--schatten-backdrop-season-1: red;'))).toMatchObject([
+      { token: '--schatten-backdrop-season-1' },
+    ])
+  })
+})
+
 describe('source parsers', () => {
   it('reads name and allowedTokens from the metadata source', () => {
     const source = `export const SEASONAL_THEME_METADATA = {
@@ -145,6 +176,17 @@ describe('the real seasonal themes', () => {
 
   it('reads all eight Specials from index.ts', () => {
     expect(parseSpecialMetadata(indexSource)).toHaveLength(8)
+  })
+
+  it('has no violations in backdrop.css Special blocks', () => {
+    const violations = checkThemeAllowlist({
+      css: readFileSync('src/styles/backdrop.css', 'utf8'),
+      specials: parseSpecialMetadata(indexSource),
+      forbidden: parseForbiddenTokens(indexSource),
+      extraAllowedTokens: ['--schatten-backdrop-season-*'],
+      ignoreUnnamed: true,
+    })
+    expect(violations).toEqual([])
   })
 
   it('has no violations', () => {

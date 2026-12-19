@@ -36,4 +36,8 @@ export function checkThemeAllowlist(input: {
   css: string
   specials: readonly SpecialAllowlist[]
   forbidden: readonly string[]
+  /** Globs every Special block in this stylesheet may also write. */
+  extraAllowedTokens?: readonly string[]
+  /** Skip rules that name no Special. */
+  ignoreUnnamed?: boolean
 }): AllowlistViolation[]

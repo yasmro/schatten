@@ -9,7 +9,8 @@
 // What it does:
 //   1. Reads SEASONAL_THEME_METADATA (name + allowedTokens) and
 //      FORBIDDEN_SPECIAL_TOKENS from src/themes/seasonal/index.ts.
-//   2. Parses src/themes/seasonal/themes.css into rules (comments stripped,
+//   2. Parses src/themes/seasonal/themes.css (and the Special blocks of
+//      src/styles/backdrop.css, which may also write `--schatten-backdrop-season-*`) into rules (comments stripped,
 //      @media bodies flattened) and lists the custom properties each declares.
 //   3. A rule whose selector names `[data-theme="<id>"]` may only declare tokens
 //      matching that Special's allowedTokens, and never one in the forbidden list.
@@ -23,6 +24,9 @@
 // is still a violation. `solid-scope.test.ts` pins that the copy matches
 // semantic.css and how many such blocks exist.
 //
+// Values are not checked (only solid's): a Special may point an allowed token at
+// any value; the allowlist is a contract about which names it may write.
+//
 // Run as `pnpm check:theme-allowlist`. Wired into CI's `lint` job. No build
 // dependency.
 
@@ -31,6 +35,11 @@ import { isCliEntry } from './is-cli-entry.mjs'
 
 const INDEX_TS = 'src/themes/seasonal/index.ts'
 const THEMES_CSS = 'src/themes/seasonal/themes.css'
+// backdrop.css also writes custom properties on `[data-theme="season--…"]`
+// (the vivid stops). Its Special blocks are checked too; its own block rules
+// are not Specials, so they are skipped.
+const BACKDROP_CSS = 'src/styles/backdrop.css'
+const BACKDROP_EXTRA_TOKENS = ['--schatten-backdrop-season-*']
 
 /** The solid family a bare `[data-theme]` rule may re-declare (#689). */
 export const SOLID_FAMILY_TOKENS = [
@@ -144,10 +153,24 @@ export function parseForbiddenTokens(source) {
 }
 
 /**
- * @param {{ css: string, specials: readonly { name: string, allowedTokens: readonly string[] }[], forbidden: readonly string[] }} input
+ * `extraAllowedTokens` adds globs every Special block in this stylesheet may also
+ * write (backdrop.css's private `--schatten-backdrop-season-*`). `ignoreUnnamed`
+ * skips rules that name no Special — for a component stylesheet that also
+ * declares its own variables. themes.css uses neither.
+ *
+ * Values are not checked (except solid): `--color-theme-500: var(--color-error)`
+ * passes, because the allowlist is a contract about names a Special may write.
+ *
+ * @param {{ css: string, specials: readonly { name: string, allowedTokens: readonly string[] }[], forbidden: readonly string[], extraAllowedTokens?: readonly string[], ignoreUnnamed?: boolean }} input
  * @returns {{ selector: string, token: string, reason: string }[]}
  */
-export function checkThemeAllowlist({ css, specials, forbidden }) {
+export function checkThemeAllowlist({
+  css,
+  specials,
+  forbidden,
+  extraAllowedTokens = [],
+  ignoreUnnamed = false,
+}) {
   const byName = new Map(specials.map((s) => [s.name, s]))
   /** @type {{ selector: string, token: string, reason: string }[]} */
   const violations = []
@@ -158,6 +181,8 @@ export function checkThemeAllowlist({ css, specials, forbidden }) {
       ...new Set(block.selectors.map((s) => s.match(NAMED_DATA_THEME_RE)?.[1]).filter(Boolean)),
     ]
     const allBare = block.selectors.every((s) => BARE_DATA_THEME_RE.test(s) && !NAMED_DATA_THEME_RE.test(s))
+
+    if (named.length === 0 && ignoreUnnamed) continue
 
     if (named.length === 0 && allBare) {
       // The solid re-declaration (#689): four tokens, theme-ramp rungs only.
@@ -201,7 +226,7 @@ export function checkThemeAllowlist({ css, specials, forbidden }) {
           })
         } else if (forbidden.includes(token)) {
           violations.push({ selector, token, reason: 'Mode-owned token (forbidden for Specials)' })
-        } else if (!matchesAllowedToken(token, special.allowedTokens)) {
+        } else if (!matchesAllowedToken(token, [...special.allowedTokens, ...extraAllowedTokens])) {
           violations.push({
             selector,
             token,
@@ -224,17 +249,28 @@ if (isCliEntry(import.meta.url)) {
     process.exit(1)
   }
 
-  const violations = checkThemeAllowlist({
-    css: readFileSync(THEMES_CSS, 'utf8'),
-    specials,
-    forbidden,
-  })
-  if (violations.length > 0) {
-    console.error(`✗ Special theme allowlist violations in ${THEMES_CSS}:\n`)
+  const results = [
+    [THEMES_CSS, checkThemeAllowlist({ css: readFileSync(THEMES_CSS, 'utf8'), specials, forbidden })],
+    [
+      BACKDROP_CSS,
+      checkThemeAllowlist({
+        css: readFileSync(BACKDROP_CSS, 'utf8'),
+        specials,
+        forbidden,
+        extraAllowedTokens: BACKDROP_EXTRA_TOKENS,
+        ignoreUnnamed: true,
+      }),
+    ],
+  ]
+  let failed = false
+  for (const [file, violations] of results) {
+    if (violations.length === 0) continue
+    failed = true
+    console.error(`✗ Special theme allowlist violations in ${file}:\n`)
     for (const v of violations) {
       console.error(`  - ${v.selector}\n      ${v.token}: ${v.reason}`)
     }
-    process.exit(1)
   }
+  if (failed) process.exit(1)
   console.log(`✓ check-theme-allowlist: ${specials.length} Specials write only their allowedTokens`)
 }

@@ -57,7 +57,7 @@ Schatten の品質とは次の2つがそろっていることを言う。
 | # | 観点 | 保証すること | 確かめる仕組み | CI 失敗時の挙動 | 決めている文書 |
 |---|---|---|---|---|---|
 | 6 | 公開 API | props の型、`.st-*` のクラス、CSS 変数、モジュールの形式、サイズが、予告なく変わらない | 型チェック、Radix の型の境界テスト、公開する CSS 変数の登録（`check:registrar`）、ESM だけであることの確認、size-limit、manifest の差分（`check:manifest`）、changeset | 型チェック・境界テスト・CSS 変数の登録・ESM の確認・サイズ・manifest の差分は、マージできない（`typecheck`・`test`・`lint`・`size`・`manifest`）。changeset は、ジョブは失敗するが、マージはできる | [api-stability](../.claude/rules/api-stability.md) |
-| 7 | テーマと状態の色 | トークンが意図した値を指し、状態に合わせて色が変わっても文字が読める | `resolution.test.ts`（トークンが指す値と、状態の文字色のコントラスト）、`solid-contrast.test.ts`（塗りの上の文字のコントラスト、すべての季節で）、`state-color-inheritance.test.ts`（子要素の色が親の状態に従うか） | マージできない（`test`） | [theme-architecture](../.claude/rules/theme-architecture.md)、[state-token-guideline](../.claude/rules/state-token-guideline.md)、[css-api §State-driven color](../.claude/rules/css-api.md#state-driven-color-lives-on-the-block-sub-elements-inherit-currentcolor) |
+| 7 | テーマと状態の色 | トークンが意図した値を指し、状態に合わせて色が変わっても文字が読める | `resolution.test.ts`（トークンが指す値と、状態の文字色のコントラスト）、`solid-contrast.test.ts`（塗りの上の文字のコントラスト、すべての季節で）、`state-color-inheritance.test.ts`（子要素の色が親の状態に従うか）、`check:theme-allowlist`（Special のテーマが許された CSS 変数だけを書いているか） | マージできない（`test`） | [theme-architecture](../.claude/rules/theme-architecture.md)、[state-token-guideline](../.claude/rules/state-token-guideline.md)、[css-api §State-driven color](../.claude/rules/css-api.md#state-driven-color-lives-on-the-block-sub-elements-inherit-currentcolor) |
 
 コンポーネントの PR でも、この2つの観点のテストが失敗することがある。たとえば、新しいクラスを足せば観点 6 の manifest が変わり、子要素の色を固定すれば観点 7 の `state-color-inheritance.test.ts` が失敗する。層を分けるのは、確かめる場所が違うからで、コンポーネントの PR で気にしなくてよいという意味ではない。
 

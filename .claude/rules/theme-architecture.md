@@ -264,14 +264,19 @@ export const springEarlySeasonTheme = {
 run in CI's `lint` job, unit-tested by
 `scripts/__tests__/check-theme-allowlist.test.ts` with violating fixtures). It
 reads `SEASONAL_THEME_METADATA` and `FORBIDDEN_SPECIAL_TOKENS` from
-`src/themes/seasonal/index.ts`, parses `src/themes/seasonal/themes.css`, and
-fails (exit 1, one line per token) when:
+`src/themes/seasonal/index.ts`, parses `src/themes/seasonal/themes.css` and the
+`[data-theme="season--…"]` blocks of `src/styles/backdrop.css` (which may also
+write its private `--schatten-backdrop-season-*`; its other rules are skipped),
+and fails (exit 1, one line per token) when:
 
 - a `[data-theme="<id>"]` block writes a custom property that is not in that
   Special's `allowedTokens`, or is in `FORBIDDEN_SPECIAL_TOKENS`;
 - a block names a Special that has no metadata entry;
-- any other rule writes a custom property (the check reads every rule in the
-  file, so a stray `.foo { --color-… }` fails too).
+- any other rule in `themes.css` writes a custom property (a stray
+  `.foo { --color-… }` fails too).
+
+Values are not checked, except solid's below: `--color-theme-500: var(--color-error)`
+passes, because the allowlist is a contract about names.
 
 **The one exception — the scoped solid family (#689, #803).** A rule whose
 selectors are all bare `[data-theme]` (no value: `[data-theme]`,

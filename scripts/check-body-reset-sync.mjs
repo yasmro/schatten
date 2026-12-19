@@ -17,7 +17,10 @@
 // `-webkit-font-smoothing: …;` and `-moz-osx-font-smoothing: …;` values
 // (normalized for whitespace), each inside a rule whose selector is exactly
 // `body` and not inside a comment (#784) — Linux Chromium ignores
-// font-smoothing, so VRT cannot catch a moved or commented-out declaration. Run as `pnpm check:body-reset`.
+// font-smoothing, so VRT cannot catch a moved or commented-out declaration.
+// Limits: the selector must be exactly `body`, so regrouping as `html, body`
+// fails (safe direction, the message names the cause); a `body` inside
+// `@media` / `@supports` counts as an unconditional declaration. Run as `pnpm check:body-reset`.
 // Wired into CI's `lint` job alongside `check:layer-order`.
 
 import { existsSync, readFileSync } from 'node:fs'

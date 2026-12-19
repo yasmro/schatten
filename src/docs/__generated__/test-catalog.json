@@ -9611,6 +9611,18 @@
     ],
     "interactions": [
       {
+        "file": "src/components/lv1/Tabs/Tabs.interaction.vrt.spec.ts",
+        "title": "Tabs / forced colors paints the focus ring with a visible outline"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.interaction.vrt.spec.ts",
+        "title": "Tabs / outside forced colors the outline stays transparent"
+      },
+      {
+        "file": "src/components/lv1/Tabs/Tabs.interaction.vrt.spec.ts",
+        "title": "Tabs / the focus ring stacks above the hover surface"
+      },
+      {
         "file": "src/components/lv1/Tabs/Tabs.vrt.spec.ts",
         "title": "Tabs / clicking a tab switches the panel"
       },

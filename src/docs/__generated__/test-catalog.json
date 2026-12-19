@@ -8388,6 +8388,16 @@
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "formatCount",
+        "title": "shows no count and warns when it returns a non-string"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "formatCount",
+        "title": "does not show countLabel when the count is blank"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "formatCount",
         "title": "cannot be combined with a dot"
       },
       {

@@ -414,6 +414,38 @@ describe('Sidebar', () => {
       expect(container.querySelector('.st-sidebar__trailing')).toBeNull()
     })
 
+    it('shows no count and warns when it returns a non-string', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      const { container } = render(
+        <SidebarLink
+          href="/inbox"
+          label="Inbox"
+          notificationCount={5}
+          // @ts-expect-error — a formatter that forgot to return
+          formatCount={() => undefined}
+        />,
+      )
+      expect(screen.getByRole('link')).toHaveAccessibleName('Inbox')
+      expect(container.querySelector('.st-sidebar__trailing')).toBeNull()
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('SidebarLink: `formatCount` did not return a string'),
+      )
+      warn.mockRestore()
+    })
+
+    it('does not show countLabel when the count is blank', () => {
+      const { container } = render(
+        <SidebarLink
+          href="/inbox"
+          label="Inbox"
+          notificationCount={5}
+          formatCount={() => ''}
+          countLabel="unread"
+        />,
+      )
+      expect(container.querySelector('.st-sidebar__count-label')).toBeNull()
+    })
+
     it('cannot be combined with a dot', () => {
       render(
         // @ts-expect-error — a formatter belongs to a count, not a dot

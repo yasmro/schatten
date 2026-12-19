@@ -187,7 +187,9 @@ type SidebarLinkIndicatorProps =
        * it matters: `countLabel="unread, over 99"`.
        *
        * Locale is the caller's: Sidebar embeds no wording and no locale, so it
-       * does not group digits on its own. A blank result shows no count.
+       * does not group digits on its own. A blank result shows no count, and then
+       * `countLabel` is not shown either. A result that is not a string is treated
+       * as blank, and warns outside production.
        * @default String(count)
        * @example
        * formatCount={(n) => (n > 99 ? '99+' : n.toLocaleString('en-US'))}
@@ -294,6 +296,12 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
       }
     }, [isDotUnnamed])
 
+    const formatted: unknown = notificationCount
+      ? formatCount
+        ? formatCount(notificationCount)
+        : String(notificationCount)
+      : undefined
+
     // `countLabel=""` (an empty translation, for example) adds nothing to the name.
     const isCountLabelBlank = !!notificationCount && countLabel !== undefined && !countLabel.trim()
     useEffect(() => {
@@ -318,6 +326,16 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
       }
     }, [isCountLabelOrphan])
 
+    const isFormatInvalid = !!notificationCount && typeof formatted !== 'string'
+    useEffect(() => {
+      if (process.env.NODE_ENV !== 'production' && isFormatInvalid) {
+        console.warn(
+          'SidebarLink: `formatCount` did not return a string, so no count is shown. ' +
+            'Return the text to show, e.g. `String(count)`.',
+        )
+      }
+    }, [isFormatInvalid])
+
     const isLinkUnnamed =
       !label.trim() && !props['aria-label']?.trim() && !props['aria-labelledby']?.trim()
     useEffect(() => {
@@ -338,7 +356,8 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
         <span className="st-sidebar__dot" role="img" aria-label={dotLabel} />
       )
     } else if (notificationCount) {
-      const countText = formatCount ? formatCount(notificationCount) : String(notificationCount)
+      // A non-string (a formatter that forgot to return) must not stop rendering.
+      const countText = typeof formatted === 'string' ? formatted : ''
       // A formatter that returns '' hides the count, like `0` does.
       if (countText.trim()) {
         indicator = countLabel?.trim() ? (

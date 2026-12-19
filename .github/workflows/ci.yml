@@ -66,6 +66,12 @@ jobs:
       - name: CSS @layer order drift
         run: pnpm check:layer-order
 
+      # A VRT roster id must be a real story id, not one Storybook's prefix
+      # redirect happens to resolve (#372). Reads the stories as source, so it
+      # needs no Storybook build.
+      - name: VRT roster story ids
+        run: pnpm check:vrt-roster
+
       # The JP/EN `font-size-adjust` compensation (#184) lives on the `body`
       # reset, duplicated in `entry.css` (dist) and `globals.css` (Storybook).
       # If they drift, Storybook/VRT stays green while shipped dist differs —

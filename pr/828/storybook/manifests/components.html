@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/56 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">43/56 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/56 without API description</a><span class="filter-pill ok" aria-disabled="true">346 stories ok</span></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/56 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">43/56 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/56 without API description</a><span class="filter-pill ok" aria-disabled="true">348 stories ok</span></div>
   </div>
 </header>
 <main>
@@ -14088,7 +14088,7 @@ export const SemanticTokens: Story = {
       <div class="badges">
         <label for="c-30-css-api-overview-err" class="badge err as-toggle">API error</label>
         <label for="c-30-css-api-overview-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-30-css-api-overview-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-30-css-api-overview-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -16489,6 +16489,82 @@ const Reference = () =&gt; (
      __item-icon / __item-indicator / __checkbox-item / __radio-item /
      __sub-trigger / __sub-trigger-chevron --&gt;`}&lt;/CodeBlock&gt;
       &lt;/Section&gt;
+    &lt;/div&gt;
+  &lt;/&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Verified environments</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Where the framework-agnostic measurements are, and which components the class
+API covers on its own. Prose and tables only — usage guidance lives on the
+site (storybook-guideline &quot;Usage prose lives on the site&quot;).</div>
+              <pre><code>import { DateRangeCalendar } from &#39;@yasmro/schatten&#39;;
+
+const VerifiedEnvironments = () =&gt; (
+  &lt;&gt;
+    &lt;ChromeStyles /&gt;
+    &lt;div className=&quot;cssapi-doc&quot;&gt;
+      &lt;h1 className=&quot;st-text st-text--heading st-text--2xl st-text--default cssapi-doc__title-spacing&quot;&gt;
+        CSS API — verified environments
+      &lt;/h1&gt;
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        The class API has been run in Vanilla HTML, Astro, Vue and over the jsdelivr CDN. The
+        results below are a dated summary; the full record, with the measured values, is{&#39; &#39;}
+        &lt;a className=&quot;cssapi-doc__link&quot; href={RECORD_URL} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;
+          docs/verification/framework-agnostic.md
+        &lt;/a&gt;
+        .
+      &lt;/p&gt;
+
+      &lt;p className=&quot;st-text st-text--body st-text--sm st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        On a narrow screen the table scrolls sideways.
+      &lt;/p&gt;
+      &lt;section
+        className=&quot;cssapi-doc__scroll&quot;
+        aria-label=&quot;Verified environments&quot;
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region — keyboard users need focus to scroll it (axe scrollable-region-focusable)
+        tabIndex={0}
+      &gt;
+        &lt;table className=&quot;cssapi-doc__attr-table cssapi-doc__attr-table--wide&quot;&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;col&quot;&gt;Environment&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;How&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;Result&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;Measured on&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            {VERIFIED_RUNS.map((r) =&gt; (
+              &lt;tr key={r.env}&gt;
+                &lt;td&gt;{r.env}&lt;/td&gt;
+                &lt;td&gt;{r.how}&lt;/td&gt;
+                &lt;td&gt;{r.result}&lt;/td&gt;
+                &lt;td className=&quot;cssapi-doc__nowrap&quot;&gt;{r.when}&lt;/td&gt;
+              &lt;/tr&gt;
+            ))}
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/section&gt;
+
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        These runs are not repeated on every release. Each row carries its own version and date.
+        The newest browser run covers the 25 lv1 of that v1.0 candidate; lv1 added since are not
+        in any run. A CI check (&lt;code&gt;pnpm check:harness&lt;/code&gt;) keeps the vanilla sample page
+        complete for every lv1, but it does not open it in a browser.
+      &lt;/p&gt;
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted&quot;&gt;
+        Which lv1 work from the class API alone, and which need the React layer, is the{&#39; &#39;}
+        &lt;a className=&quot;cssapi-doc__link&quot; href={SCOPE_URL} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;
+          Vanilla HTML scope table
+        &lt;/a&gt;{&#39; &#39;}
+        in css-api.md.
+      &lt;/p&gt;
     &lt;/div&gt;
   &lt;/&gt;
 );</code></pre>
@@ -19348,7 +19424,7 @@ const Vertical = () =&gt; (
       <div class="badges">
         <span class="badge">no API description</span>
         <label for="c-38-components-lv1-sidebar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-38-components-lv1-sidebar-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-38-components-lv1-sidebar-stories" class="badge ok as-toggle">11 stories</label>
         
         
       </div>
@@ -19671,6 +19747,42 @@ const Counts = () =&gt; (
       &lt;/SidebarItem&gt;
       &lt;SidebarItem&gt;
         &lt;SidebarLink href=&quot;#trash&quot; label=&quot;Trash&quot; notificationCount={0} /&gt;
+      &lt;/SidebarItem&gt;
+    &lt;/SidebarGroup&gt;
+  &lt;/Sidebar&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Count formats</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">`formatCount` turns the count into the text that is shown and read: a cap (`99+`) or grouped
+digits (`1,024`). The link&#39;s name reads the same text (&quot;Inbox 99+&quot;); put the real number in
+`countLabel` when it matters.</div>
+              <pre><code>import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from &#39;@yasmro/schatten&#39;;
+
+const CountFormats = () =&gt; (
+  &lt;Sidebar aria-label=&quot;Formatted mail&quot; className=&quot;w-56&quot;&gt;
+    &lt;SidebarGroup label=&quot;Mail&quot;&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink
+          href=&quot;#capped&quot;
+          label=&quot;Inbox&quot;
+          notificationCount={240}
+          formatCount={(n) =&gt; (n &gt; 99 ? &#39;99+&#39; : String(n))}
+          countLabel=&quot;unread, over 99&quot;
+        /&gt;
+      &lt;/SidebarItem&gt;
+      &lt;SidebarItem&gt;
+        &lt;SidebarLink
+          href=&quot;#grouped&quot;
+          label=&quot;Archive&quot;
+          notificationCount={1024}
+          formatCount={(n) =&gt; n.toLocaleString(&#39;en-US&#39;)}
+        /&gt;
       &lt;/SidebarItem&gt;
     &lt;/SidebarGroup&gt;
   &lt;/Sidebar&gt;
@@ -25153,8 +25265,8 @@ export const Typography: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Welcome.stories.tsx: (65:0)
-&gt; 65 | const meta: Meta = {
+src/docs/Welcome.stories.tsx: (66:0)
+&gt; 66 | const meta: Meta = {
      | ^
 
 ./src/docs/Welcome.stories.tsx:
@@ -25220,6 +25332,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from &#39;..
 import { DatePicker } from &#39;../components/lv2/DatePicker&#39;
 import { EmptyState } from &#39;../components/lv2/EmptyState&#39;
 import { PageHeader } from &#39;../components/lv2/PageHeader&#39;
+import { SITE_URL } from &#39;./docs-ui&#39;
 import { WELCOME_DEEP_LINKS, type WelcomeDeepLink } from &#39;./Welcome.links&#39;
 
 const meta: Meta = {
@@ -25386,6 +25499,19 @@ export const Overview: Story = {
           Built with React, Radix UI, and class-variance-authority — Tailwind-free on the consumer
           side.
         &lt;/p&gt;
+        &lt;p className=&quot;text-sm text-foreground-muted leading-relaxed mt-4&quot;&gt;
+          This Storybook is the live catalog: every component, token, and theme, rendered. To learn
+          how to use them, read{&#39; &#39;}
+          &lt;a
+            href={SITE_URL}
+            target=&quot;_blank&quot;
+            rel=&quot;noopener noreferrer&quot;
+            className=&quot;text-info-emphasis underline&quot;
+          &gt;
+            the Schatten site
+          &lt;/a&gt;
+          .
+        &lt;/p&gt;
       &lt;/div&gt;
 
       {/* 2. What &amp; Why — the evaluator&#39;s &quot;what is this / why does it exist&quot; */}
@@ -25397,7 +25523,7 @@ export const Overview: Story = {
             href=&quot;https://ui.shadcn.com/&quot;
             target=&quot;_blank&quot;
             rel=&quot;noopener noreferrer&quot;
-            className=&quot;text-info underline&quot;
+            className=&quot;text-info-emphasis underline&quot;
           &gt;
             shadcn/ui
           &lt;/a&gt;{&#39; &#39;}
@@ -26004,6 +26130,19 @@ import { CircleCheck } from 'lucide-react';</code></pre>
         Built with React, Radix UI, and class-variance-authority — Tailwind-free on the consumer
         side.
       &lt;/p&gt;
+      &lt;p className=&quot;text-sm text-foreground-muted leading-relaxed mt-4&quot;&gt;
+        This Storybook is the live catalog: every component, token, and theme, rendered. To learn
+        how to use them, read{&#39; &#39;}
+        &lt;a
+          href={SITE_URL}
+          target=&quot;_blank&quot;
+          rel=&quot;noopener noreferrer&quot;
+          className=&quot;text-info-emphasis underline&quot;
+        &gt;
+          the Schatten site
+        &lt;/a&gt;
+        .
+      &lt;/p&gt;
     &lt;/div&gt;
 
     {/* 2. What &amp; Why — the evaluator&#39;s &quot;what is this / why does it exist&quot; */}
@@ -26015,7 +26154,7 @@ import { CircleCheck } from 'lucide-react';</code></pre>
           href=&quot;https://ui.shadcn.com/&quot;
           target=&quot;_blank&quot;
           rel=&quot;noopener noreferrer&quot;
-          className=&quot;text-info underline&quot;
+          className=&quot;text-info-emphasis underline&quot;
         &gt;
           shadcn/ui
         &lt;/a&gt;{&#39; &#39;}
@@ -31995,7 +32134,7 @@ export const SemanticTokens: Story = {
       <div class="badges">
         <label for="c-error-9-css-api-overview-err" class="badge err as-toggle">API error</label>
         <label for="c-error-9-css-api-overview-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-9-css-api-overview-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-9-css-api-overview-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -34396,6 +34535,82 @@ const Reference = () =&gt; (
      __item-icon / __item-indicator / __checkbox-item / __radio-item /
      __sub-trigger / __sub-trigger-chevron --&gt;`}&lt;/CodeBlock&gt;
       &lt;/Section&gt;
+    &lt;/div&gt;
+  &lt;/&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Verified environments</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Where the framework-agnostic measurements are, and which components the class
+API covers on its own. Prose and tables only — usage guidance lives on the
+site (storybook-guideline &quot;Usage prose lives on the site&quot;).</div>
+              <pre><code>import { DateRangeCalendar } from &#39;@yasmro/schatten&#39;;
+
+const VerifiedEnvironments = () =&gt; (
+  &lt;&gt;
+    &lt;ChromeStyles /&gt;
+    &lt;div className=&quot;cssapi-doc&quot;&gt;
+      &lt;h1 className=&quot;st-text st-text--heading st-text--2xl st-text--default cssapi-doc__title-spacing&quot;&gt;
+        CSS API — verified environments
+      &lt;/h1&gt;
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        The class API has been run in Vanilla HTML, Astro, Vue and over the jsdelivr CDN. The
+        results below are a dated summary; the full record, with the measured values, is{&#39; &#39;}
+        &lt;a className=&quot;cssapi-doc__link&quot; href={RECORD_URL} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;
+          docs/verification/framework-agnostic.md
+        &lt;/a&gt;
+        .
+      &lt;/p&gt;
+
+      &lt;p className=&quot;st-text st-text--body st-text--sm st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        On a narrow screen the table scrolls sideways.
+      &lt;/p&gt;
+      &lt;section
+        className=&quot;cssapi-doc__scroll&quot;
+        aria-label=&quot;Verified environments&quot;
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region — keyboard users need focus to scroll it (axe scrollable-region-focusable)
+        tabIndex={0}
+      &gt;
+        &lt;table className=&quot;cssapi-doc__attr-table cssapi-doc__attr-table--wide&quot;&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;col&quot;&gt;Environment&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;How&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;Result&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;Measured on&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            {VERIFIED_RUNS.map((r) =&gt; (
+              &lt;tr key={r.env}&gt;
+                &lt;td&gt;{r.env}&lt;/td&gt;
+                &lt;td&gt;{r.how}&lt;/td&gt;
+                &lt;td&gt;{r.result}&lt;/td&gt;
+                &lt;td className=&quot;cssapi-doc__nowrap&quot;&gt;{r.when}&lt;/td&gt;
+              &lt;/tr&gt;
+            ))}
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/section&gt;
+
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        These runs are not repeated on every release. Each row carries its own version and date.
+        The newest browser run covers the 25 lv1 of that v1.0 candidate; lv1 added since are not
+        in any run. A CI check (&lt;code&gt;pnpm check:harness&lt;/code&gt;) keeps the vanilla sample page
+        complete for every lv1, but it does not open it in a browser.
+      &lt;/p&gt;
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted&quot;&gt;
+        Which lv1 work from the class API alone, and which need the React layer, is the{&#39; &#39;}
+        &lt;a className=&quot;cssapi-doc__link&quot; href={SCOPE_URL} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;
+          Vanilla HTML scope table
+        &lt;/a&gt;{&#39; &#39;}
+        in css-api.md.
+      &lt;/p&gt;
     &lt;/div&gt;
   &lt;/&gt;
 );</code></pre>
@@ -37933,8 +38148,8 @@ export const Typography: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Welcome.stories.tsx: (65:0)
-&gt; 65 | const meta: Meta = {
+src/docs/Welcome.stories.tsx: (66:0)
+&gt; 66 | const meta: Meta = {
      | ^
 
 ./src/docs/Welcome.stories.tsx:
@@ -38000,6 +38215,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from &#39;..
 import { DatePicker } from &#39;../components/lv2/DatePicker&#39;
 import { EmptyState } from &#39;../components/lv2/EmptyState&#39;
 import { PageHeader } from &#39;../components/lv2/PageHeader&#39;
+import { SITE_URL } from &#39;./docs-ui&#39;
 import { WELCOME_DEEP_LINKS, type WelcomeDeepLink } from &#39;./Welcome.links&#39;
 
 const meta: Meta = {
@@ -38166,6 +38382,19 @@ export const Overview: Story = {
           Built with React, Radix UI, and class-variance-authority — Tailwind-free on the consumer
           side.
         &lt;/p&gt;
+        &lt;p className=&quot;text-sm text-foreground-muted leading-relaxed mt-4&quot;&gt;
+          This Storybook is the live catalog: every component, token, and theme, rendered. To learn
+          how to use them, read{&#39; &#39;}
+          &lt;a
+            href={SITE_URL}
+            target=&quot;_blank&quot;
+            rel=&quot;noopener noreferrer&quot;
+            className=&quot;text-info-emphasis underline&quot;
+          &gt;
+            the Schatten site
+          &lt;/a&gt;
+          .
+        &lt;/p&gt;
       &lt;/div&gt;
 
       {/* 2. What &amp; Why — the evaluator&#39;s &quot;what is this / why does it exist&quot; */}
@@ -38177,7 +38406,7 @@ export const Overview: Story = {
             href=&quot;https://ui.shadcn.com/&quot;
             target=&quot;_blank&quot;
             rel=&quot;noopener noreferrer&quot;
-            className=&quot;text-info underline&quot;
+            className=&quot;text-info-emphasis underline&quot;
           &gt;
             shadcn/ui
           &lt;/a&gt;{&#39; &#39;}
@@ -38784,6 +39013,19 @@ import { CircleCheck } from 'lucide-react';</code></pre>
         Built with React, Radix UI, and class-variance-authority — Tailwind-free on the consumer
         side.
       &lt;/p&gt;
+      &lt;p className=&quot;text-sm text-foreground-muted leading-relaxed mt-4&quot;&gt;
+        This Storybook is the live catalog: every component, token, and theme, rendered. To learn
+        how to use them, read{&#39; &#39;}
+        &lt;a
+          href={SITE_URL}
+          target=&quot;_blank&quot;
+          rel=&quot;noopener noreferrer&quot;
+          className=&quot;text-info-emphasis underline&quot;
+        &gt;
+          the Schatten site
+        &lt;/a&gt;
+        .
+      &lt;/p&gt;
     &lt;/div&gt;
 
     {/* 2. What &amp; Why — the evaluator&#39;s &quot;what is this / why does it exist&quot; */}
@@ -38795,7 +39037,7 @@ import { CircleCheck } from 'lucide-react';</code></pre>
           href=&quot;https://ui.shadcn.com/&quot;
           target=&quot;_blank&quot;
           rel=&quot;noopener noreferrer&quot;
-          className=&quot;text-info underline&quot;
+          className=&quot;text-info-emphasis underline&quot;
         &gt;
           shadcn/ui
         &lt;/a&gt;{&#39; &#39;}

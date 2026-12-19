@@ -85,6 +85,15 @@
           ],
           "description": "`notificationCount` is shown on the right and read as part of the link's name. `0` shows nothing.\n`countLabel` adds what the count means to the name (\"Drafts 3 unsent\"); it is not shown."
         },
+        "components-lv1-sidebar--count-formats": {
+          "id": "components-lv1-sidebar--count-formats",
+          "name": "Count formats",
+          "snippet": "import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from '@yasmro/schatten';\n\nconst CountFormats = () => (\n  <Sidebar aria-label=\"Formatted mail\" className=\"w-56\">\n    <SidebarGroup label=\"Mail\">\n      <SidebarItem>\n        <SidebarLink\n          href=\"#capped\"\n          label=\"Inbox\"\n          notificationCount={240}\n          formatCount={(n) => (n > 99 ? '99+' : String(n))}\n          countLabel=\"unread, over 99\"\n        />\n      </SidebarItem>\n      <SidebarItem>\n        <SidebarLink\n          href=\"#grouped\"\n          label=\"Archive\"\n          notificationCount={1024}\n          formatCount={(n) => n.toLocaleString('en-US')}\n        />\n      </SidebarItem>\n    </SidebarGroup>\n  </Sidebar>\n);",
+          "template": [
+            "import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from '@yasmro/schatten';\n\nconst CountFormats = () => (\n  <Sidebar aria-label=\"Formatted mail\" className=\"w-56\">\n    <SidebarGroup label=\"Mail\">\n      <SidebarItem>\n        <SidebarLink\n          href=\"#capped\"\n          label=\"Inbox\"\n          notificationCount={240}\n          formatCount={(n) => (n > 99 ? '99+' : String(n))}\n          countLabel=\"unread, over 99\"\n        />\n      </SidebarItem>\n      <SidebarItem>\n        <SidebarLink\n          href=\"#grouped\"\n          label=\"Archive\"\n          notificationCount={1024}\n          formatCount={(n) => n.toLocaleString('en-US')}\n        />\n      </SidebarItem>\n    </SidebarGroup>\n  </Sidebar>\n);"
+          ],
+          "description": "`formatCount` turns the count into the text that is shown and read: a cap (`99+`) or grouped\ndigits (`1,024`). The link's name reads the same text (\"Inbox 99+\"); put the real number in\n`countLabel` when it matters."
+        },
         "components-lv1-sidebar--dots": {
           "id": "components-lv1-sidebar--dots",
           "name": "Dots",

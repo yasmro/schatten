@@ -10253,6 +10253,36 @@
       {
         "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
         "group": "",
+        "title": "keeps the toast past its duration while focus arrives without a key or a pointer"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast after a mouse click once the pointer leaves"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses a mouse-clicked toast after update() once the pointer leaves"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast when a touch tap focuses it after the finger lifts"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "pauses again for focus that arrives after a pointer focus has left"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "pauses for focus that returns after the pointer record went stale while no timer ran"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
         "title": "keeps the toast past its duration while the pointer hovers it"
       },
       {
@@ -10424,6 +10454,31 @@
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "<Toaster duration> › when it changes while a toast is shown",
         "title": "continues the timer instead of counting again from the start"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration>",
+        "title": "removes its document listeners once no auto-dismiss timer is left"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › with an Infinity duration",
+        "title": "runs no interval for a toast that never auto-dismisses"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › with an Infinity duration",
+        "title": "adds no document listeners for a toast that never auto-dismisses"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › with an Infinity duration",
+        "title": "starts counting when <Toaster duration> changes from Infinity to a finite value"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.test.tsx",
+        "group": "<Toaster duration> › with an Infinity duration",
+        "title": "stops counting when <Toaster duration> changes from finite to Infinity"
       },
       {
         "file": "src/components/lv1/Toast/Toast.test.tsx",

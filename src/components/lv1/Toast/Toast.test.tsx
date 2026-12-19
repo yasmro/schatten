@@ -337,6 +337,66 @@ describe('auto-dismiss', () => {
       })
     })
 
+    it('removes its document listeners once no auto-dismiss timer is left', async () => {
+      const add = vi.spyOn(document, 'addEventListener')
+      const remove = vi.spyOn(document, 'removeEventListener')
+      render(<Toaster />)
+      toast({ title: 'listen-clean', duration: DURATION })
+      await screen.findByText('listen-clean')
+      expect(add.mock.calls.filter(([type]) => type === 'pointerdown')).toHaveLength(1)
+      await waitUntilGone('listen-clean')
+      await waitFor(() =>
+        expect(remove.mock.calls.filter(([type]) => type === 'pointerdown')).toHaveLength(1),
+      )
+    })
+
+    describe('with an Infinity duration', () => {
+      const tickCalls = (spy: { mock: { calls: unknown[][] } }) =>
+        spy.mock.calls.filter(([, ms]) => ms === 100).length
+
+      afterEach(() => {
+        vi.useRealTimers()
+      })
+
+      it('runs no interval for a toast that never auto-dismisses', async () => {
+        const spy = vi.spyOn(globalThis, 'setInterval')
+        render(<Toaster />)
+        toast({ title: 'inf-none', duration: Number.POSITIVE_INFINITY })
+        await screen.findByText('inf-none')
+        await wait(300)
+        expect(tickCalls(spy)).toBe(0)
+      })
+
+      it('adds no document listeners for a toast that never auto-dismisses', async () => {
+        const spy = vi.spyOn(document, 'addEventListener')
+        render(<Toaster />)
+        toast({ title: 'inf-listen', duration: Number.POSITIVE_INFINITY })
+        await screen.findByText('inf-listen')
+        expect(spy.mock.calls.filter(([type]) => type === 'pointerdown')).toHaveLength(0)
+      })
+
+      it('starts counting when <Toaster duration> changes from Infinity to a finite value', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = render(<Toaster duration={Number.POSITIVE_INFINITY} />)
+        toast({ title: 'inf-finite' })
+        await screen.findByText('inf-finite')
+        await wait(300)
+        expect(dismissSpy).not.toHaveBeenCalled()
+        rerender(<Toaster duration={DURATION} />)
+        await waitUntilGone('inf-finite')
+      })
+
+      it('stops counting when <Toaster duration> changes from finite to Infinity', async () => {
+        const dismissSpy = spyOnDismiss()
+        const { rerender } = render(<Toaster duration={DURATION * 3} />)
+        toast({ title: 'finite-inf' })
+        await screen.findByText('finite-inf')
+        rerender(<Toaster duration={Number.POSITIVE_INFINITY} />)
+        await wait(DURATION * 5)
+        expect(dismissSpy).not.toHaveBeenCalled()
+      })
+    })
+
     it('does not time out a loading toast', async () => {
       const dismissSpy = spyOnDismiss()
       render(<Toaster duration={DURATION} />)

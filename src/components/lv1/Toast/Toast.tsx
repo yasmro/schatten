@@ -37,9 +37,11 @@ export interface ToastInput {
   appearance?: ToastAppearance
   /**
    * Auto-dismiss after this many milliseconds. The timer pauses while the toast
-   * viewport is hovered or has keyboard focus (`:focus-visible`), and while the
-   * document is hidden. A mouse click does not pause it: a toast that stays after
+   * viewport is hovered or has focus, and while the document is hidden. Focus
+   * pauses it unless a mouse or touch press caused it, so keyboard and screen
+   * reader focus both pause it. A mouse click does not pause it: a toast that stays after
    * a click, such as a toggle action, resumes counting once the pointer leaves.
+   * `Infinity` never auto-dismisses and runs no timer.
    * Defaults to `<Toaster duration>`, or 5000 when that is not set either. A
    * loading toast does not auto-dismiss unless it sets its own `duration`.
    * @default 5000
@@ -120,19 +122,118 @@ export const ToasterContext = createContext<{ duration?: number; showTimer: bool
 })
 
 /**
- * Whether focus is inside `viewport` the way a keyboard user puts it there (#747).
+ * The element a pointer press just focused, if any (#779).
+ *
+ * `:focus-visible` alone cannot tell a screen reader's focus from a mouse
+ * click's: assistive technology moves focus without a key press, and Chromium
+ * then may not match `:focus-visible`. So the question is asked the other way
+ * round: focus is "from the pointer" only when a pointer press led to it, and
+ * every other focus pauses the timer. Written by the listeners below, which run
+ * while at least one auto-dismiss timer is mounted.
+ */
+interface PointerFocusState {
+  /** The element a press focused. Weak, so a removed toast is not kept alive. */
+  focused: WeakRef<EventTarget> | null
+  /** Timers asking for the press listeners. */
+  listeners: number
+  start(): void
+  stop(): void
+}
+
+/** How long after a touch lifts the browser may still focus the tapped element. */
+const TOUCH_FOCUS_GRACE_MS = 600
+
+// One state per document, so a Toaster in an iframe does not read the press of
+// another document.
+const pointerStates = new WeakMap<Document, PointerFocusState>()
+
+/**
+ * The press state of `doc`, made on first use.
+ *
+ * The record of the focused element outlives the press listeners on purpose:
+ * `update()` restarts every timer, which removes and re-adds them when the toast
+ * is the only one, and the record of a clicked toast has to survive that (#747).
+ * Its own `focusout` listener stays until the record is cleared, so the record
+ * cannot go stale while the others are off.
+ */
+function pointerState(doc: Document): PointerFocusState {
+  const existing = pointerStates.get(doc)
+  if (existing) return existing
+  let pending = false
+  let clear = 0
+  const onFocusOut = (event: FocusEvent) => {
+    if (event.composedPath()[0] !== state.focused?.deref()) return
+    state.focused = null
+    doc.removeEventListener('focusout', onFocusOut, true)
+  }
+  const onPointerDown = () => {
+    pending = true
+    clearTimeout(clear)
+  }
+  const onPointerEnd = (event: PointerEvent) => {
+    // A mouse press focuses at `mousedown`, before `pointerup`. A touch tap focuses
+    // later, from the compatibility `mousedown` after the finger lifts. Until then
+    // (or the grace), a focus is the press's. A press on something that cannot take
+    // focus produces no `focusin`, so the flag must not outlive this window.
+    clearTimeout(clear)
+    clear = window.setTimeout(
+      () => {
+        pending = false
+      },
+      event.pointerType === 'mouse' ? 0 : TOUCH_FOCUS_GRACE_MS,
+    )
+  }
+  const onFocusIn = (event: FocusEvent) => {
+    if (!pending) return
+    pending = false
+    const target = event.composedPath()[0]
+    if (!target) return
+    state.focused = new WeakRef(target)
+    // The same function is not added twice.
+    doc.addEventListener('focusout', onFocusOut, true)
+  }
+  const state: PointerFocusState = {
+    focused: null,
+    listeners: 0,
+    start() {
+      if (state.listeners++ > 0) return
+      doc.addEventListener('pointerdown', onPointerDown, true)
+      doc.addEventListener('pointerup', onPointerEnd, true)
+      doc.addEventListener('pointercancel', onPointerEnd, true)
+      doc.addEventListener('focusin', onFocusIn, true)
+    },
+    stop() {
+      if (--state.listeners > 0) return
+      doc.removeEventListener('pointerdown', onPointerDown, true)
+      doc.removeEventListener('pointerup', onPointerEnd, true)
+      doc.removeEventListener('pointercancel', onPointerEnd, true)
+      doc.removeEventListener('focusin', onFocusIn, true)
+      pending = false
+    },
+  }
+  pointerStates.set(doc, state)
+  return state
+}
+
+/**
+ * Whether focus is inside `viewport` and did not come from a mouse or touch
+ * press (#747, #779).
  *
  * Sonner's `<li>` has `tabIndex=0`, so a mouse click on a toast focuses it too.
  * Pausing for that focus would hold the toast, and every toast beside it, until
- * the user clicks elsewhere. `:focus-visible` is true for keyboard focus and
- * false for a click on a non-text element.
+ * the user clicks elsewhere. Keyboard focus matches `:focus-visible`; focus
+ * moved by a screen reader may not, so any focus that no pointer press caused
+ * also pauses. Known limit: after a mouse click focused a toast, a screen reader
+ * moving to that same toast fires no event, so the timer still resumes.
  */
 function hasKeyboardFocus(viewport: Element | null | undefined): boolean {
   if (!viewport) return false
   // Read from the viewport's own root: inside a shadow root,
   // `document.activeElement` is the shadow host.
   const active = (viewport.getRootNode() as Document | ShadowRoot).activeElement
-  return !!active && viewport.contains(active) && active.matches(':focus-visible')
+  if (!active || !viewport.contains(active)) return false
+  const fromPointer = pointerStates.get(viewport.ownerDocument)?.focused?.deref() === active
+  return active.matches(':focus-visible') || !fromPointer
 }
 
 /** How often a running auto-dismiss timer samples the pause conditions. */
@@ -175,8 +276,17 @@ function useAutoDismiss(
   // timer. The time already counted stays counted against the new duration.
   const durationRef = useRef(duration)
   durationRef.current = duration
+  // An `Infinity` duration never dismisses, so no interval runs for it. The flag
+  // is a dependency, so `<Toaster duration>` crossing between Infinity and a
+  // finite value starts or stops the timer; a change between finite values does
+  // not restart it.
+  const finite = Number.isFinite(duration)
   // biome-ignore lint/correctness/useExhaustiveDependencies: `revision` is not read; it restarts the timer on update()
   useEffect(() => {
+    if (!finite) return
+    const doc = ref.current?.ownerDocument ?? document
+    const press = pointerState(doc)
+    press.start()
     let counted = 0
     let last = Date.now()
     const bar = timerRef.current
@@ -195,7 +305,6 @@ function useAutoDismiss(
       // against the toast on the first tick after the tab becomes visible.
       const elapsed = Math.min(now - last, TIMER_TICK_MS * 2)
       last = now
-      if (!Number.isFinite(duration)) return
       const node = ref.current
       // Every Toaster in the same root, not only this toast's own: with two
       // Toasters mounted, each renders every toast and runs its own timer, so
@@ -223,8 +332,11 @@ function useAutoDismiss(
         sonnerToast.dismiss(id)
       }
     }, TIMER_TICK_MS)
-    return () => clearInterval(interval)
-  }, [ref, timerRef, id, revision])
+    return () => {
+      clearInterval(interval)
+      press.stop()
+    }
+  }, [ref, timerRef, id, revision, finite])
 }
 
 const iconByVariant: Record<ToastVariant, LucideIcon> = {

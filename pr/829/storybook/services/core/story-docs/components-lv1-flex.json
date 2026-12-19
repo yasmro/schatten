@@ -64,7 +64,7 @@
           "template": [
             "import { Flex } from '@yasmro/schatten';\n\nconst Gaps = () => (\n  <div className=\"flex flex-col gap-3\">\n    {STEPS.map((step) => (\n      <Flex key={step} gap={step}>\n        <Cell>{step}</Cell>\n        <Cell>a</Cell>\n        <Cell>b</Cell>\n        <Cell>c</Cell>\n      </Flex>\n    ))}\n  </div>\n);"
           ],
-          "description": "Every spacing step as `gap`. All the rows sit in one frame so a one-step drift shows."
+          "description": "Every spacing step as `gap`, in one frame. The pixel values of each step are pinned by the browser test (`*.browser.test.tsx`), not by this screenshot: a 4px drift is too small for the VRT threshold."
         },
         "components-lv1-flex--alignment": {
           "id": "components-lv1-flex--alignment",

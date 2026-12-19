@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/59 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">46/59 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/59 without API description</a><span class="filter-pill ok" aria-disabled="true">363 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/363 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/59 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">46/59 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/59 without API description</a><span class="filter-pill ok" aria-disabled="true">364 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">2/364 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -3008,7 +3008,7 @@ const Playground = () =&gt; &lt;Box padding={4}&gt;Box&lt;/Box&gt;;</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every spacing step on all four sides. The dashed frame is the Box; the solid cell is its content.</div>
+              <div class="hint">Every spacing step on all four sides. The dashed frame is the Box; the solid cell is its content. The pixel value of each step is pinned by the browser test, not by this screenshot.</div>
               <pre><code>import { Box } from &#39;@yasmro/schatten&#39;;
 
 const Padding = () =&gt; (
@@ -12055,7 +12055,7 @@ const Directions = () =&gt; (
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every spacing step as `gap`. All the rows sit in one frame so a one-step drift shows.</div>
+              <div class="hint">Every spacing step as `gap`, in one frame. The pixel values of each step are pinned by the browser test (`*.browser.test.tsx`), not by this screenshot: a 4px drift is too small for the VRT threshold.</div>
               <pre><code>import { Flex } from &#39;@yasmro/schatten&#39;;
 
 const Gaps = () =&gt; (
@@ -13001,7 +13001,9 @@ as?: &quot;div&quot; | &quot;span&quot; | &quot;section&quot; | &quot;article&qu
 /**
  * Fit as many columns as the container allows, each at least this wide, and
  * stretch them to fill the row. The grid reflows as its container resizes,
- * with no breakpoint. Wins over `columns`.
+ * with no breakpoint. Wins over `columns`. With few items the columns grow
+ * to fill the row (`auto-fit`); for columns of one fixed width, `auto-fill`
+ * would fit, and this component does not offer it.
  * - `sm` — 12rem
  * - `md` — 16rem
  * - `lg` — 20rem
@@ -13149,7 +13151,7 @@ const AutoFit = () =&gt; (
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Every spacing step as `gap`. All the grids sit in one frame so a one-step drift shows.</div>
+              <div class="hint">Every spacing step as `gap`, in one frame. The pixel values of each step are pinned by the browser test (`*.browser.test.tsx`), not by this screenshot: a 4px drift is too small for the VRT threshold.</div>
               <pre><code>import { Grid } from &#39;@yasmro/schatten&#39;;
 
 const Gaps = () =&gt; (
@@ -14894,7 +14896,7 @@ export const SemanticTokens: Story = {
       <div class="badges">
         <label for="c-33-css-api-overview-err" class="badge err as-toggle">API error</label>
         <label for="c-33-css-api-overview-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-33-css-api-overview-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-33-css-api-overview-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -17345,6 +17347,82 @@ const Reference = () =&gt; (
      __item-icon / __item-indicator / __checkbox-item / __radio-item /
      __sub-trigger / __sub-trigger-chevron --&gt;`}&lt;/CodeBlock&gt;
       &lt;/Section&gt;
+    &lt;/div&gt;
+  &lt;/&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Verified environments</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Where the framework-agnostic measurements are, and which components the class
+API covers on its own. Prose and tables only — usage guidance lives on the
+site (storybook-guideline &quot;Usage prose lives on the site&quot;).</div>
+              <pre><code>import { DateRangeCalendar } from &#39;@yasmro/schatten&#39;;
+
+const VerifiedEnvironments = () =&gt; (
+  &lt;&gt;
+    &lt;ChromeStyles /&gt;
+    &lt;div className=&quot;cssapi-doc&quot;&gt;
+      &lt;h1 className=&quot;st-text st-text--heading st-text--2xl st-text--default cssapi-doc__title-spacing&quot;&gt;
+        CSS API — verified environments
+      &lt;/h1&gt;
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        The class API has been run in Vanilla HTML, Astro, Vue and over the jsdelivr CDN. The
+        results below are a dated summary; the full record, with the measured values, is{&#39; &#39;}
+        &lt;a className=&quot;cssapi-doc__link&quot; href={RECORD_URL} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;
+          docs/verification/framework-agnostic.md
+        &lt;/a&gt;
+        .
+      &lt;/p&gt;
+
+      &lt;p className=&quot;st-text st-text--body st-text--sm st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        On a narrow screen the table scrolls sideways.
+      &lt;/p&gt;
+      &lt;section
+        className=&quot;cssapi-doc__scroll&quot;
+        aria-label=&quot;Verified environments&quot;
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region — keyboard users need focus to scroll it (axe scrollable-region-focusable)
+        tabIndex={0}
+      &gt;
+        &lt;table className=&quot;cssapi-doc__attr-table cssapi-doc__attr-table--wide&quot;&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;col&quot;&gt;Environment&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;How&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;Result&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;Measured on&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            {VERIFIED_RUNS.map((r) =&gt; (
+              &lt;tr key={r.env}&gt;
+                &lt;td&gt;{r.env}&lt;/td&gt;
+                &lt;td&gt;{r.how}&lt;/td&gt;
+                &lt;td&gt;{r.result}&lt;/td&gt;
+                &lt;td className=&quot;cssapi-doc__nowrap&quot;&gt;{r.when}&lt;/td&gt;
+              &lt;/tr&gt;
+            ))}
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/section&gt;
+
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        These runs are not repeated on every release. Each row carries its own version and date.
+        The newest browser run covers the 25 lv1 of that v1.0 candidate; lv1 added since are not
+        in any run. A CI check (&lt;code&gt;pnpm check:harness&lt;/code&gt;) keeps the vanilla sample page
+        complete for every lv1, but it does not open it in a browser.
+      &lt;/p&gt;
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted&quot;&gt;
+        Which lv1 work from the class API alone, and which need the React layer, is the{&#39; &#39;}
+        &lt;a className=&quot;cssapi-doc__link&quot; href={SCOPE_URL} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;
+          Vanilla HTML scope table
+        &lt;/a&gt;{&#39; &#39;}
+        in css-api.md.
+      &lt;/p&gt;
     &lt;/div&gt;
   &lt;/&gt;
 );</code></pre>
@@ -32990,7 +33068,7 @@ export const SemanticTokens: Story = {
       <div class="badges">
         <label for="c-error-9-css-api-overview-err" class="badge err as-toggle">API error</label>
         <label for="c-error-9-css-api-overview-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-error-9-css-api-overview-stories" class="badge ok as-toggle">2 stories</label>
+        <label for="c-error-9-css-api-overview-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -35441,6 +35519,82 @@ const Reference = () =&gt; (
      __item-icon / __item-indicator / __checkbox-item / __radio-item /
      __sub-trigger / __sub-trigger-chevron --&gt;`}&lt;/CodeBlock&gt;
       &lt;/Section&gt;
+    &lt;/div&gt;
+  &lt;/&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Verified environments</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Where the framework-agnostic measurements are, and which components the class
+API covers on its own. Prose and tables only — usage guidance lives on the
+site (storybook-guideline &quot;Usage prose lives on the site&quot;).</div>
+              <pre><code>import { DateRangeCalendar } from &#39;@yasmro/schatten&#39;;
+
+const VerifiedEnvironments = () =&gt; (
+  &lt;&gt;
+    &lt;ChromeStyles /&gt;
+    &lt;div className=&quot;cssapi-doc&quot;&gt;
+      &lt;h1 className=&quot;st-text st-text--heading st-text--2xl st-text--default cssapi-doc__title-spacing&quot;&gt;
+        CSS API — verified environments
+      &lt;/h1&gt;
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        The class API has been run in Vanilla HTML, Astro, Vue and over the jsdelivr CDN. The
+        results below are a dated summary; the full record, with the measured values, is{&#39; &#39;}
+        &lt;a className=&quot;cssapi-doc__link&quot; href={RECORD_URL} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;
+          docs/verification/framework-agnostic.md
+        &lt;/a&gt;
+        .
+      &lt;/p&gt;
+
+      &lt;p className=&quot;st-text st-text--body st-text--sm st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        On a narrow screen the table scrolls sideways.
+      &lt;/p&gt;
+      &lt;section
+        className=&quot;cssapi-doc__scroll&quot;
+        aria-label=&quot;Verified environments&quot;
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region — keyboard users need focus to scroll it (axe scrollable-region-focusable)
+        tabIndex={0}
+      &gt;
+        &lt;table className=&quot;cssapi-doc__attr-table cssapi-doc__attr-table--wide&quot;&gt;
+          &lt;thead&gt;
+            &lt;tr&gt;
+              &lt;th scope=&quot;col&quot;&gt;Environment&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;How&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;Result&lt;/th&gt;
+              &lt;th scope=&quot;col&quot;&gt;Measured on&lt;/th&gt;
+            &lt;/tr&gt;
+          &lt;/thead&gt;
+          &lt;tbody&gt;
+            {VERIFIED_RUNS.map((r) =&gt; (
+              &lt;tr key={r.env}&gt;
+                &lt;td&gt;{r.env}&lt;/td&gt;
+                &lt;td&gt;{r.how}&lt;/td&gt;
+                &lt;td&gt;{r.result}&lt;/td&gt;
+                &lt;td className=&quot;cssapi-doc__nowrap&quot;&gt;{r.when}&lt;/td&gt;
+              &lt;/tr&gt;
+            ))}
+          &lt;/tbody&gt;
+        &lt;/table&gt;
+      &lt;/section&gt;
+
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing&quot;&gt;
+        These runs are not repeated on every release. Each row carries its own version and date.
+        The newest browser run covers the 25 lv1 of that v1.0 candidate; lv1 added since are not
+        in any run. A CI check (&lt;code&gt;pnpm check:harness&lt;/code&gt;) keeps the vanilla sample page
+        complete for every lv1, but it does not open it in a browser.
+      &lt;/p&gt;
+      &lt;p className=&quot;st-text st-text--body st-text--md st-text--muted&quot;&gt;
+        Which lv1 work from the class API alone, and which need the React layer, is the{&#39; &#39;}
+        &lt;a className=&quot;cssapi-doc__link&quot; href={SCOPE_URL} target=&quot;_blank&quot; rel=&quot;noreferrer&quot;&gt;
+          Vanilla HTML scope table
+        &lt;/a&gt;{&#39; &#39;}
+        in css-api.md.
+      &lt;/p&gt;
     &lt;/div&gt;
   &lt;/&gt;
 );</code></pre>

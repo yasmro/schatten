@@ -72,7 +72,7 @@
                 }
               ]
             },
-            "description": "Fit as many columns as the container allows, each at least this wide, and\nstretch them to fill the row. The grid reflows as its container resizes,\nwith no breakpoint. Wins over `columns`.\n- `sm` — 12rem\n- `md` — 16rem\n- `lg` — 20rem\n- `xl` — 28rem",
+            "description": "Fit as many columns as the container allows, each at least this wide, and\nstretch them to fill the row. The grid reflows as its container resizes,\nwith no breakpoint. Wins over `columns`. With few items the columns grow\nto fill the row (`auto-fit`); for columns of one fixed width, `auto-fill`\nwould fit, and this component does not offer it.\n- `sm` — 12rem\n- `md` — 16rem\n- `lg` — 20rem\n- `xl` — 28rem",
             "defaultValue": null,
             "parent": {
               "name": "GridProps",
@@ -243,7 +243,7 @@
         },
         "autoFit": {
           "name": "autoFit",
-          "description": "Fit as many columns as the container allows, each at least this wide, and\nstretch them to fill the row. The grid reflows as its container resizes,\nwith no breakpoint. Wins over `columns`.\n- `sm` — 12rem\n- `md` — 16rem\n- `lg` — 20rem\n- `xl` — 28rem",
+          "description": "Fit as many columns as the container allows, each at least this wide, and\nstretch them to fill the row. The grid reflows as its container resizes,\nwith no breakpoint. Wins over `columns`. With few items the columns grow\nto fill the row (`auto-fit`); for columns of one fixed width, `auto-fill`\nwould fit, and this component does not offer it.\n- `sm` — 12rem\n- `md` — 16rem\n- `lg` — 20rem\n- `xl` — 28rem",
           "type": {
             "required": false,
             "raw": "\"sm\" | \"md\" | \"lg\" | \"xl\"",

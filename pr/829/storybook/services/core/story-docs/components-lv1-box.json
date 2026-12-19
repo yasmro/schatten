@@ -53,7 +53,7 @@
           "template": [
             "import { Box } from '@yasmro/schatten';\n\nconst Padding = () => (\n  <div className=\"flex flex-wrap items-start gap-4\">\n    {STEPS.map((step) => (\n      <Frame key={step}>\n        <Box padding={step}>\n          <Inner>{step}</Inner>\n        </Box>\n      </Frame>\n    ))}\n  </div>\n);"
           ],
-          "description": "Every spacing step on all four sides. The dashed frame is the Box; the solid cell is its content."
+          "description": "Every spacing step on all four sides. The dashed frame is the Box; the solid cell is its content. The pixel value of each step is pinned by the browser test, not by this screenshot."
         },
         "components-lv1-box--padding-xy": {
           "id": "components-lv1-box--padding-xy",

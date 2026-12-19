@@ -244,6 +244,15 @@ function hasKeyboardFocus(viewport: Element | null | undefined): boolean {
  */
 const copies = new Map<string | number, Set<HTMLElement>>()
 
+/**
+ * How many copies of toast `id` are registered. For tests only; not exported
+ * from the package entry points.
+ * @internal
+ */
+export function registeredCopyCount(id: string | number): number {
+  return copies.get(id)?.size ?? 0
+}
+
 /** How often a running auto-dismiss timer samples the pause conditions. */
 const TIMER_TICK_MS = 100
 
@@ -259,7 +268,11 @@ const TIMER_TICK_MS = 100
  * the copies of that toast in every other Toaster (#746). That includes a Toaster
  * at another `position`, Sonner's own `<Toaster>` placed by the app, and a
  * Toaster in another shadow root (#780). The copies are found by toast id (#781),
- * so the pause reaches only the viewports that show this toast.
+ * so the pause reaches only the viewports that show this toast. Schatten's
+ * `toast()` and `<Toaster>` take no Sonner `toasterId`, so every Schatten
+ * Toaster shows every Schatten toast. The pause narrows only when the app also
+ * mounts its own Sonner `<Toaster id>` and shows other toasts there: hovering or
+ * focusing those does not hold a Schatten toast.
  *
  * `revision` changes on every `toast()` / `update()`, which restarts the timer.
  * A change to `duration` alone (the Toaster's `duration` prop, while the toast is

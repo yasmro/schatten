@@ -123,6 +123,12 @@
  * authors only its own block rules, so layer placement is not order-sensitive.
  * First consumer of `--shadow-card` (#361). */
 @import "../components/lv1/Card/Card.css";
+/* #823 — Box / Flex / Grid (`.st-box` / `.st-flex` / `.st-grid` class API,
+ * ADR-0011). Leaf layout primitives; each authors only its own block rules, so
+ * layer placement is not order-sensitive. */
+@import "../components/lv1/Box/Box.css";
+@import "../components/lv1/Flex/Flex.css";
+@import "../components/lv1/Grid/Grid.css";
 /* #36 — Avatar (`.st-avatar*` class API). Flat wrapper over
  * @radix-ui/react-avatar; authors only its own block rules (no `.st-btn`
  * rules), so layer placement is not order-sensitive. */

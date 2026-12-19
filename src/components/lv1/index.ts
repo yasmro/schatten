@@ -12,6 +12,7 @@ export {
 } from './Accordion'
 export { Avatar, type AvatarProps } from './Avatar'
 export { Badge, type BadgeProps } from './Badge'
+export { Box, type BoxProps } from './Box'
 export {
   Breadcrumb,
   BreadcrumbItem,
@@ -117,6 +118,8 @@ export {
   type FieldSetProps,
   useFieldSetContext,
 } from './FieldSet'
+export { Flex, type FlexProps } from './Flex'
+export { Grid, type GridProps } from './Grid'
 export { Icon, type IconProps } from './Icon'
 export { Input, type InputProps } from './Input'
 export {

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CircleCheck, Inbox, Search } from 'lucide-react'
+import { Check, CircleCheck, Inbox, Search } from 'lucide-react'
 import {
   Accordion,
   AccordionContent,
@@ -8,6 +8,7 @@ import {
 } from '../components/lv1/Accordion'
 import { Avatar } from '../components/lv1/Avatar'
 import { Badge } from '../components/lv1/Badge'
+import { Box } from '../components/lv1/Box'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -30,6 +31,8 @@ import {
 } from '../components/lv1/Combobox'
 import { Field } from '../components/lv1/Field'
 import { FieldSet } from '../components/lv1/FieldSet'
+import { Flex } from '../components/lv1/Flex'
+import { Grid } from '../components/lv1/Grid'
 import { Icon } from '../components/lv1/Icon'
 import { Input } from '../components/lv1/Input'
 import { Radio, RadioGroup } from '../components/lv1/Radio'
@@ -484,6 +487,39 @@ export const Overview: Story = {
                 <Skeleton className="h-3 w-16" />
               </div>
             </div>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Box"
+            description="Container that sets padding from the spacing scale."
+            storyPath="components-lv1-box"
+          >
+            <Box padding={3} className="border border-border text-xs text-foreground-muted">
+              padding 3
+            </Box>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Flex"
+            description="Row or column with a spacing-scale gap."
+            storyPath="components-lv1-flex"
+          >
+            <Flex gap={2} align="center" className="text-xs text-foreground-muted">
+              <Icon icon={Check} size="sm" />
+              <span>Saved</span>
+            </Flex>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Grid"
+            description="Equal columns, or as many as fit, with a spacing-scale gap."
+            storyPath="components-lv1-grid"
+          >
+            <Grid columns={3} gap={2} className="w-40 text-xs text-foreground-muted">
+              <span>1</span>
+              <span>2</span>
+              <span>3</span>
+            </Grid>
           </ComponentCard>
 
           <ComponentCard

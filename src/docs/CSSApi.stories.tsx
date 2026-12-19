@@ -10,6 +10,7 @@
 import '../components/lv1/Accordion/Accordion.css'
 import '../components/lv1/Avatar/Avatar.css'
 import '../components/lv1/Badge/Badge.css'
+import '../components/lv1/Box/Box.css'
 import '../components/lv1/Breadcrumb/Breadcrumb.css'
 import '../components/lv1/Button/Button.css'
 import '../components/lv1/Callout/Callout.css'
@@ -21,6 +22,8 @@ import '../components/lv1/Dialog/Dialog.css'
 import '../components/lv1/DropdownMenu/DropdownMenu.css'
 import '../components/lv1/Field/Field.css'
 import '../components/lv1/FieldSet/FieldSet.css'
+import '../components/lv1/Flex/Flex.css'
+import '../components/lv1/Grid/Grid.css'
 import '../components/lv1/Icon/Icon.css'
 import '../components/lv1/Input/Input.css'
 import '../components/lv1/Popover/Popover.css'
@@ -141,6 +144,13 @@ const ChromeStyles = () => (
       gap: 0.75rem;
     }
     .cssapi-doc__stack--tight { gap: 0.5rem; }
+    .cssapi-doc__layout-frame {
+      padding: 0.25rem 0.5rem;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+      color: var(--color-foreground-muted);
+      font-size: 0.75rem;
+    }
     .cssapi-doc__col-narrow { width: 5rem; }
     .cssapi-doc__col-wide   { width: 18rem; }
     .cssapi-doc__col-form   { width: 20rem; }
@@ -218,7 +228,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 30 lv1 components)',
+  name: 'Reference (all 33 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -2052,6 +2062,56 @@ export const Reference: Story = {
   <div class="st-skeleton" style="height:1rem;width:200px" aria-hidden="true"></div>
   <div class="st-skeleton" style="height:3rem;width:3rem;border-radius:9999px" aria-hidden="true"></div>
 </div>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="box"
+          title="Box — .st-box"
+          intro="Padding container. Padding is author configuration and goes through modifier classes: --p-<step> (all sides), --px-<step> (left / right), --py-<step> (top / bottom). The step is a --spacing-<step> token: 0 | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16. A Box has no role of its own; the element you choose decides it."
+        >
+          <div className="cssapi-doc__stack">
+            <div className="st-box st-box--p-4 st-box--py-2 cssapi-doc__layout-frame">
+              p-4, py-2
+            </div>
+          </div>
+          <CodeBlock>{`<!-- padding: --p-<step>; one axis: --px-<step> / --py-<step> (the axis wins over --p-*) -->
+<div class="st-box st-box--p-4 st-box--py-2">…</div>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="flex"
+          title="Flex — .st-flex"
+          intro="Flex container. Modifiers: --row | --column, --wrap, --inline (inline-flex), --gap-<step>, --align-<start|center|end|stretch|baseline> (align-items), --justify-<start|center|end|between> (justify-content). Reverse directions and order are not provided: they split the visual order from the DOM and focus order. On a ul / ol, add role='list': the preflight removes list-style and Safari then drops the list semantics."
+        >
+          <div className="cssapi-doc__stack">
+            <div className="st-flex st-flex--row st-flex--gap-4 st-flex--align-center">
+              <span className="cssapi-doc__layout-frame">One</span>
+              <span className="cssapi-doc__layout-frame">Two</span>
+              <span className="cssapi-doc__layout-frame">Three</span>
+            </div>
+          </div>
+          <CodeBlock>{`<div class="st-flex st-flex--row st-flex--gap-4 st-flex--align-center">…</div>
+
+<!-- a list: keep the semantics Safari drops when list-style is none -->
+<ul class="st-flex st-flex--column st-flex--gap-2" role="list">
+  <li>…</li>
+</ul>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="grid"
+          title="Grid — .st-grid"
+          intro="Grid container. Modifiers: --cols-<1|2|3|4|6|12> (equal columns), --fit-<sm|md|lg|xl> (as many columns of at least 12rem | 16rem | 20rem | 28rem as fit, reflowing without a breakpoint), --gap-<step>, --align-<start|center|end|stretch> (align-items). Use one of --cols-* and --fit-*, not both."
+        >
+          <div className="cssapi-doc__stack">
+            <div className="st-grid st-grid--cols-3 st-grid--gap-2">
+              <span className="cssapi-doc__layout-frame">1</span>
+              <span className="cssapi-doc__layout-frame">2</span>
+              <span className="cssapi-doc__layout-frame">3</span>
+            </div>
+          </div>
+          <CodeBlock>{`<div class="st-grid st-grid--cols-3 st-grid--gap-2">…</div>
+<div class="st-grid st-grid--fit-md st-grid--gap-4">…</div>`}</CodeBlock>
         </Section>
 
         <Section

@@ -1,0 +1,94 @@
+/*
+ * Flex — `.st-flex` class API (#823, ADR-0011).
+ *
+ * Block `.st-flex` is `display: flex`; `--inline` makes it `inline-flex`.
+ * Modifiers: `--row` / `--column`, `--wrap`, `--gap-<step>`,
+ * `--align-<start|center|end|stretch|baseline>` (align-items),
+ * `--justify-<start|center|end|between>` (justify-content).
+ * There is no reverse direction and no `order`: they split the visual order
+ * from the DOM and focus order (WCAG 1.3.2, 2.4.3).
+ * Spacing values read the public `--spacing-<step>` tokens, and repeat the value
+ * as the fallback so the per-component subpath (`css/flex`), which ships no
+ * tokens, still resolves. One axis per modifier, emitted side by side; a prop
+ * that is not given emits no class. Raw CSS inside `@layer components` only —
+ * the `utilities` layer stays empty for the consumer.
+ *
+ * See: .claude/rules/css-api.md, docs/decisions/ADR-0011-layout-primitives.md.
+ */
+@layer components {
+  .st-flex {
+    display: flex;
+  }
+
+  .st-flex--inline {
+    display: inline-flex;
+  }
+
+  .st-flex--row {
+    flex-direction: row;
+  }
+  .st-flex--column {
+    flex-direction: column;
+  }
+
+  .st-flex--wrap {
+    flex-wrap: wrap;
+  }
+
+  .st-flex--gap-0 {
+    gap: 0;
+  }
+  .st-flex--gap-1 {
+    gap: var(--spacing-1, 0.25rem);
+  }
+  .st-flex--gap-2 {
+    gap: var(--spacing-2, 0.5rem);
+  }
+  .st-flex--gap-3 {
+    gap: var(--spacing-3, 0.75rem);
+  }
+  .st-flex--gap-4 {
+    gap: var(--spacing-4, 1rem);
+  }
+  .st-flex--gap-6 {
+    gap: var(--spacing-6, 1.5rem);
+  }
+  .st-flex--gap-8 {
+    gap: var(--spacing-8, 2rem);
+  }
+  .st-flex--gap-12 {
+    gap: var(--spacing-12, 3rem);
+  }
+  .st-flex--gap-16 {
+    gap: var(--spacing-16, 4rem);
+  }
+
+  .st-flex--align-start {
+    align-items: flex-start;
+  }
+  .st-flex--align-center {
+    align-items: center;
+  }
+  .st-flex--align-end {
+    align-items: flex-end;
+  }
+  .st-flex--align-stretch {
+    align-items: stretch;
+  }
+  .st-flex--align-baseline {
+    align-items: baseline;
+  }
+
+  .st-flex--justify-start {
+    justify-content: flex-start;
+  }
+  .st-flex--justify-center {
+    justify-content: center;
+  }
+  .st-flex--justify-end {
+    justify-content: flex-end;
+  }
+  .st-flex--justify-between {
+    justify-content: space-between;
+  }
+}

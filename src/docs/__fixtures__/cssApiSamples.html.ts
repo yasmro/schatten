@@ -642,6 +642,41 @@ export const vanillaHtml = `
   </div>
 </section>
 
+<section class="cssapi-fixture__sample" data-component="box">
+  <span class="cssapi-fixture__sample-label">Box — .st-box</span>
+  <div class="st-box st-box--p-4 st-box--py-2" style="border: 1px solid var(--color-border); color: var(--color-foreground-muted); font-size: 0.75rem; width: 16rem;">Padded 16px, 8px top and bottom</div>
+</section>
+
+<section class="cssapi-fixture__sample" data-component="flex">
+  <span class="cssapi-fixture__sample-label">Flex — .st-flex</span>
+  <div class="st-flex st-flex--row st-flex--gap-4 st-flex--align-center st-flex--justify-between" style="width: 24rem;">
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">One</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem; padding-top: 1.5rem; padding-bottom: 1.5rem;">Two</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Three</div>
+  </div>
+  <div class="st-flex st-flex--column st-flex--gap-2" style="width: 8rem; margin-top: 1rem;">
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Stacked 1</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Stacked 2</div>
+  </div>
+</section>
+
+<section class="cssapi-fixture__sample" data-component="grid">
+  <span class="cssapi-fixture__sample-label">Grid — .st-grid</span>
+  <div class="st-grid st-grid--cols-3 st-grid--gap-2" style="width: 24rem;">
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">1</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">2</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">3</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">4</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">5</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">6</div>
+  </div>
+  <div class="st-grid st-grid--fit-sm st-grid--gap-4" style="width: 30rem; margin-top: 1rem;">
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Fit 1</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Fit 2</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Fit 3</div>
+  </div>
+</section>
+
 <section class="cssapi-fixture__sample" data-component="datecalendar">
   <span class="cssapi-fixture__sample-label">DateCalendar — .st-date-calendar (static markup; navigation and selection need JS)</span>
   <div class="st-date-calendar" role="group" aria-label="Date">

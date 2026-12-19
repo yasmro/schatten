@@ -18075,8 +18075,10 @@ adds the look.
 
 **Give it a name.** Unlike a `div role=&quot;progressbar&quot;`, a native `&lt;progress&gt;`
 with no name is not reported by axe, so the check is ours: pass `aria-label`
-or `aria-labelledby`, or point a `&lt;label htmlFor&gt;` at its `id`. It warns in
-development when none of `aria-label`, `aria-labelledby` and `id` is given.
+or `aria-labelledby`, or point a `&lt;label htmlFor&gt;` at its `id`. It warns once,
+in development, when no `aria-label`, `aria-labelledby` or `&lt;label&gt;` names it.
+(The check runs after the first render, so a `&lt;label&gt;` added later still
+triggers it.)
 
 - **Determinate** — `&lt;Progress aria-label=&quot;Upload&quot; value={60} /&gt;`.
 - **Steps** — the default announcement is a percentage (&quot;60%&quot;). To read it as
@@ -18084,6 +18086,9 @@ development when none of `aria-label`, `aria-labelledby` and `id` is given.
   `&lt;Progress value={3} max={5} aria-valuetext=&quot;3 of 5 steps&quot; aria-label=&quot;Setup&quot; /&gt;`.
 - **Indeterminate** — leave `value` out (or `null`). The bar moves until
   something finishes.
+
+The track is a faint tint, so at `value={0}` the bar&#39;s full length is hard to
+see. Put a label beside it where that matters.
 
 Progress shows no text of its own. Put a `&lt;label&gt;` or `Text` beside it for a
 visible &quot;60%&quot;. It does not announce changes either: for a completion

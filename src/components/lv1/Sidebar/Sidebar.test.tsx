@@ -271,7 +271,9 @@ describe('Sidebar', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
       render(<SidebarLink href="/inbox" label="Inbox" countLabel="unread" />)
       expect(warn).toHaveBeenCalledWith(
-        expect.stringContaining('SidebarLink: `countLabel` is ignored without `notificationCount`'),
+        expect.stringContaining(
+          'SidebarLink: `countLabel` is ignored while `notificationCount` is undefined',
+        ),
       )
       expect(screen.getByRole('link')).toHaveAccessibleName('Inbox')
       warn.mockRestore()
@@ -282,6 +284,15 @@ describe('Sidebar', () => {
       render(<SidebarLink href="/inbox" label="Inbox" notificationCount={0} countLabel="unread" />)
       expect(warn).not.toHaveBeenCalled()
       warn.mockRestore()
+    })
+
+    it('does not warn in production', () => {
+      vi.stubEnv('NODE_ENV', 'production')
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<SidebarLink href="/inbox" label="Inbox" countLabel="unread" />)
+      expect(warn).not.toHaveBeenCalled()
+      warn.mockRestore()
+      vi.unstubAllEnvs()
     })
 
     it('does not warn when notificationCount is given', () => {

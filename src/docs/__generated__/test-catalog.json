@@ -8313,6 +8313,11 @@
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "countLabel without notificationCount",
+        "title": "does not warn in production"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel without notificationCount",
         "title": "does not warn when notificationCount is given"
       },
       {

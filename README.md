@@ -956,6 +956,11 @@ nothing besides `reset.css` and the tokens.
 | `css/emptystate` | `css/icon`, `css/text` | The icon and the heading and description text |
 | `css/pageheader` | `css/text` | The title and description text |
 | `css/datepicker` | `css/button`, `css/spinner`, `css/input`, `css/popover`, `css/text`, `css/datecalendar` | The calendar button, the inputs, the panel and the calendar |
+| `css/datepicker`, with `granularity="minute"` | the row above, plus `css/field` | The panel renders a labelled `Field` for the date and for the time |
+
+The rows add up: `css/field` itself needs `css/badge` (the required and optional
+badges) and `css/tooltip` (the `tooltip` prop) only when you use those. Add them
+when you add `css/field` for a date-time picker and use those features.
 
 `ConfirmDialog` (lv2) has no CSS file of its own: import what `css/dialog`
 needs, plus `css/text`. `DateRangePicker` takes the same files as

@@ -2,7 +2,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { resolveHeadingLevel } from './heading-level'
 
 describe('resolveHeadingLevel', () => {
-  afterEach(() => vi.restoreAllMocks())
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllEnvs()
+  })
 
   it('returns a level from 1 to 6 as it is, without a warning', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
@@ -28,7 +31,7 @@ describe('resolveHeadingLevel', () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     expect(resolveHeadingLevel(Number.NaN, 3, 'T-nan')).toBe(3)
     expect(resolveHeadingLevel(2.5, 3, 'T-frac')).toBe(3)
-    expect(resolveHeadingLevel('2' as unknown as number, 3, 'T-str')).toBe(3)
+    expect(resolveHeadingLevel('abc' as unknown as number, 3, 'T-str')).toBe(3)
     expect(warn).toHaveBeenCalledTimes(3)
   })
 
@@ -37,5 +40,29 @@ describe('resolveHeadingLevel', () => {
     resolveHeadingLevel(9, 2, 'T-once')
     resolveHeadingLevel(9, 2, 'T-once')
     expect(warn).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps reading a numeric string as before, without a warning', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    expect(resolveHeadingLevel('2' as unknown as number, 3, 'T-numstr')).toBe(2)
+    expect(warn).not.toHaveBeenCalled()
+  })
+
+  it('clamps a numeric string outside 1 to 6', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    expect(resolveHeadingLevel('7' as unknown as number, 3, 'T-numstr-high')).toBe(6)
+  })
+
+  it('clamps Infinity and -Infinity to the ends', () => {
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+    expect(resolveHeadingLevel(Number.POSITIVE_INFINITY, 3, 'T-inf')).toBe(6)
+    expect(resolveHeadingLevel(Number.NEGATIVE_INFINITY, 3, 'T-ninf')).toBe(1)
+  })
+
+  it('does not warn in production', () => {
+    vi.stubEnv('NODE_ENV', 'production')
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    expect(resolveHeadingLevel(7, 2, 'T-prod')).toBe(6)
+    expect(warn).not.toHaveBeenCalled()
   })
 })

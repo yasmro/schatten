@@ -281,8 +281,8 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
     useEffect(() => {
       if (process.env.NODE_ENV !== 'production' && isCountLabelOrphan) {
         console.warn(
-          'SidebarLink: `countLabel` is ignored without `notificationCount`. ' +
-            'Pass `notificationCount`, or remove `countLabel`.',
+          'SidebarLink: `countLabel` is ignored while `notificationCount` is undefined. ' +
+            'Pass `notificationCount` (`0` is fine), or remove `countLabel`.',
         )
       }
     }, [isCountLabelOrphan])

@@ -164,6 +164,20 @@ describe('AvatarGroup', () => {
     })
   })
 
+  describe('keys (id mixed with position)', () => {
+    it('does not collide when one id equals the position of an item without id', () => {
+      const error = vi.spyOn(console, 'error').mockImplementation(() => {})
+      render(
+        <AvatarGroup
+          items={[{ name: 'A' }, { name: 'B' }, { id: '1', name: 'C' }]}
+          aria-label="T"
+        />,
+      )
+      expect(error).not.toHaveBeenCalled()
+      error.mockRestore()
+    })
+  })
+
   it('does not trigger the Avatar alt warning for members with an image', () => {
     const warn = spyWarn()
     render(

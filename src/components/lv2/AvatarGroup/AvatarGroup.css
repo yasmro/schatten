@@ -15,7 +15,8 @@
  *   clips its content with `overflow: hidden`, but a shadow is drawn outside the
  *   box, so it is not clipped.
  * - forced-colors: a `box-shadow` is not painted, so an `outline` in `Canvas`
- *   draws the cut instead.
+ *   draws the cut instead. The fill turns into Canvas, so a `CanvasText` border
+ *   keeps each circle visible.
  *
  * Nothing moves, so there is no transition, no animation and no hover or focus
  * state, and no reduced-motion rule.
@@ -52,6 +53,9 @@
   @media (forced-colors: active) {
     .st-avatar-group > .st-avatar {
       outline: 2px solid Canvas;
+      /* The fill becomes Canvas here, so without a border an initials-only avatar
+       * and the "+N" chip lose their circle. */
+      border: 1px solid CanvasText;
     }
   }
 }

@@ -495,6 +495,11 @@
       },
       {
         "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "keys (id mixed with position)",
+        "title": "does not collide when one id equals the position of an item without id"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
         "group": "",
         "title": "does not trigger the Avatar alt warning for members with an image"
       },

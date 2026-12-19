@@ -72,8 +72,20 @@ test('AvatarGroup / forced-colors draws the cut as an outline', async ({ browser
   await avatar.waitFor({ state: 'visible', timeout: 10_000 })
   const outline = await avatar.evaluate((el) => {
     const s = getComputedStyle(el)
-    return { style: s.outlineStyle, width: s.outlineWidth }
+    return { style: s.outlineStyle, width: s.outlineWidth, color: s.outlineColor }
   })
-  expect(outline).toEqual({ style: 'solid', width: '2px' })
+  // The cut must be drawn in the Canvas colour, not just any colour.
+  const canvas = await page.evaluate(() => {
+    const probe = document.createElement('span')
+    probe.style.cssText = 'forced-color-adjust: none; color: Canvas'
+    document.body.append(probe)
+    const color = getComputedStyle(probe).color
+    probe.remove()
+    return color
+  })
+  expect(outline).toEqual({ style: 'solid', width: '2px', color: canvas })
+  // Each circle keeps a visible edge: the fill is Canvas here, so only the border draws it.
+  const border = await avatar.evaluate((el) => getComputedStyle(el).borderTopStyle)
+  expect(border).toBe('solid')
   await context.close()
 })

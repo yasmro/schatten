@@ -7,7 +7,10 @@ import './AvatarGroup.css'
 export interface AvatarGroupItem {
   /** Stable id, so the same member keeps the same element when the list is reordered. Falls back to the position. */
   id?: string
-  /** The person's name. It becomes the accessible name of the avatar. */
+  /**
+   * The person's name. It becomes the accessible name of the avatar. Members with the
+   * same name are listed as they are, so a screen reader reads the name twice.
+   */
   name: string
   /** Image URL. When omitted, or when it fails to load, `fallback` is shown. */
   src?: string
@@ -22,6 +25,7 @@ export interface AvatarGroupProps
   items: AvatarGroupItem[]
   /**
    * The most avatars to show. The "+N" chip is not counted. Omit it to show everyone.
+   * The row does not wrap, so on a narrow screen pass `max`: 12 `lg` avatars are 444px wide.
    * A value that is not a whole number of 1 or more warns outside production and is ignored.
    */
   max?: number
@@ -57,6 +61,9 @@ const defaultFormatCount = (count: number) => (count > 99 ? '99+' : `+${count}`)
  * member's `name`; the chip is named by `overflowLabel`. The names of the
  * folded members are not read out, only their count. Nothing in it takes focus,
  * so a screen that needs a link or a Tooltip per member should not use it.
+ *
+ * The 2px ring between avatars is a `box-shadow` outside the box, so it also shows
+ * around the first avatar: inside a parent with `overflow: hidden`, leave a margin.
  *
  * lv2 — React only. Without React, compose the `.st-avatar` classes directly.
  */
@@ -102,7 +109,7 @@ export const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
       >
         {shown.map((item, index) => (
           <Avatar
-            key={item.id ?? index}
+            key={item.id ?? `index-${index}`}
             size={size}
             src={item.src}
             alt=""

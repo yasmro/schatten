@@ -12059,7 +12059,7 @@ const Directions = () =&gt; (
               <pre><code>import { Flex } from &#39;@yasmro/schatten&#39;;
 
 const Gaps = () =&gt; (
-  &lt;div className=&quot;flex max-w-full flex-col gap-3 overflow-x-auto&quot;&gt;
+  &lt;div className=&quot;flex max-w-[calc(100vw-6rem)] flex-col gap-3 overflow-x-auto&quot;&gt;
     {STEPS.map((step) =&gt; (
       &lt;Flex key={step} gap={step}&gt;
         &lt;Cell&gt;{step}&lt;/Cell&gt;
@@ -12088,7 +12088,7 @@ const Alignment = () =&gt; (
         key={align}
         align={align}
         gap={2}
-        className=&quot;h-20 w-72 max-w-full border border-dashed border-border-strong&quot;
+        className=&quot;h-20 w-72 max-w-[calc(100vw-6rem)] border border-dashed border-border-strong&quot;
       &gt;
         &lt;Cell&gt;{align}&lt;/Cell&gt;
         &lt;Cell tall&gt;tall&lt;/Cell&gt;
@@ -12099,7 +12099,7 @@ const Alignment = () =&gt; (
         key={justify}
         justify={justify}
         gap={2}
-        className=&quot;w-72 max-w-full border border-dashed border-border-strong&quot;
+        className=&quot;w-72 max-w-[calc(100vw-6rem)] border border-dashed border-border-strong&quot;
       &gt;
         &lt;Cell&gt;{justify}&lt;/Cell&gt;
         &lt;Cell&gt;b&lt;/Cell&gt;
@@ -13109,7 +13109,7 @@ const Playground = () =&gt; (
               <pre><code>import { Grid } from &#39;@yasmro/schatten&#39;;
 
 const Columns = () =&gt; (
-  &lt;div className=&quot;flex w-96 max-w-full flex-col gap-4&quot;&gt;
+  &lt;div className=&quot;flex w-96 max-w-[calc(100vw-6rem)] flex-col gap-4&quot;&gt;
     {([1, 2, 3, 4, 6, 12] as const).map((columns) =&gt; (
       &lt;Grid key={columns} columns={columns} gap={1}&gt;
         {cells(12)}
@@ -13133,10 +13133,10 @@ const AutoFit = () =&gt; (
   &lt;div className=&quot;flex flex-col gap-4&quot;&gt;
     {([&#39;sm&#39;, &#39;md&#39;, &#39;lg&#39;, &#39;xl&#39;] as const).map((size) =&gt; (
       &lt;div key={size} className=&quot;flex flex-col gap-2&quot;&gt;
-        &lt;Grid autoFit={size} gap={2} className=&quot;w-[44rem] max-w-full&quot;&gt;
+        &lt;Grid autoFit={size} gap={2} className=&quot;w-[44rem] max-w-[calc(100vw-6rem)]&quot;&gt;
           {cells(5)}
         &lt;/Grid&gt;
-        &lt;Grid autoFit={size} gap={2} className=&quot;w-[22rem] max-w-full&quot;&gt;
+        &lt;Grid autoFit={size} gap={2} className=&quot;w-[22rem] max-w-[calc(100vw-6rem)]&quot;&gt;
           {cells(5)}
         &lt;/Grid&gt;
       &lt;/div&gt;
@@ -13157,7 +13157,7 @@ const AutoFit = () =&gt; (
 const Gaps = () =&gt; (
   &lt;div className=&quot;flex flex-col gap-3&quot;&gt;
     {STEPS.map((step) =&gt; (
-      &lt;Grid key={step} columns={4} gap={step} className=&quot;w-80 max-w-full&quot;&gt;
+      &lt;Grid key={step} columns={4} gap={step} className=&quot;w-80 max-w-[calc(100vw-6rem)]&quot;&gt;
         {cells(4)}
       &lt;/Grid&gt;
     ))}
@@ -13177,7 +13177,13 @@ const Gaps = () =&gt; (
 const Alignment = () =&gt; (
   &lt;div className=&quot;flex flex-col gap-3&quot;&gt;
     {([&#39;start&#39;, &#39;center&#39;, &#39;end&#39;, &#39;stretch&#39;] as const).map((align) =&gt; (
-      &lt;Grid key={align} columns={3} align={align} gap={2} className=&quot;w-80 max-w-full&quot;&gt;
+      &lt;Grid
+        key={align}
+        columns={3}
+        align={align}
+        gap={2}
+        className=&quot;w-80 max-w-[calc(100vw-6rem)]&quot;
+      &gt;
         &lt;Cell&gt;{align}&lt;/Cell&gt;
         &lt;Cell tall&gt;tall&lt;/Cell&gt;
         &lt;Cell&gt;c&lt;/Cell&gt;

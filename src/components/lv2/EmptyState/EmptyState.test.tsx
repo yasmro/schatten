@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { render, screen } from '@testing-library/react'
 import { Inbox } from 'lucide-react'
 import { createRef } from 'react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { Button } from '../../lv1/Button'
 import { EmptyState } from './EmptyState'
 
@@ -38,6 +38,21 @@ describe('EmptyState', () => {
     it.each([1, 2, 3, 4, 5, 6] as const)('renders headingLevel %i', (level) => {
       render(<EmptyState title="Empty" headingLevel={level} />)
       expect(screen.getByRole('heading', { name: 'Empty', level })).toBeInTheDocument()
+    })
+
+    it('keeps the heading when headingLevel is outside 1 to 6', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<EmptyState title="Empty" headingLevel={7 as never} />)
+      expect(screen.getByRole('heading', { name: 'Empty', level: 6 })).toBeInTheDocument()
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('EmptyState: `headingLevel` 7'))
+      warn.mockRestore()
+    })
+
+    it('keeps the heading when headingLevel is below 1', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<EmptyState title="Empty" headingLevel={0 as never} />)
+      expect(screen.getByRole('heading', { name: 'Empty', level: 1 })).toBeInTheDocument()
+      warn.mockRestore()
     })
 
     it('gets the heading from Text instead of writing its own element', () => {

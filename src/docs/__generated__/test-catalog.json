@@ -44,6 +44,11 @@
       },
       {
         "file": "src/components/lv1/Accordion/Accordion.test.tsx",
+        "group": "heading",
+        "title": "keeps the heading when headingLevel is outside 1 to 6"
+      },
+      {
+        "file": "src/components/lv1/Accordion/Accordion.test.tsx",
         "group": "type=\\\"single\\\"",
         "title": "opens an item and names its region after the trigger"
       },
@@ -5391,6 +5396,16 @@
       {
         "file": "src/components/lv2/EmptyState/EmptyState.test.tsx",
         "group": "heading",
+        "title": "keeps the heading when headingLevel is outside 1 to 6"
+      },
+      {
+        "file": "src/components/lv2/EmptyState/EmptyState.test.tsx",
+        "group": "heading",
+        "title": "keeps the heading when headingLevel is below 1"
+      },
+      {
+        "file": "src/components/lv2/EmptyState/EmptyState.test.tsx",
+        "group": "heading",
         "title": "gets the heading from Text instead of writing its own element"
       },
       {
@@ -7034,6 +7049,16 @@
       {
         "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
         "group": "heading",
+        "title": "keeps the heading when headingLevel is outside 1 to 6"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
+        "title": "keeps the heading when headingLevel is below 1"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
+        "group": "heading",
         "title": "gets the heading from Text instead of writing its own element"
       },
       {
@@ -8274,6 +8299,26 @@
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "current page",
         "title": "exposes aria-current=\\\"page\\\" on the current link only"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel without notificationCount",
+        "title": "warns when countLabel is given and notificationCount is not"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel without notificationCount",
+        "title": "does not warn when notificationCount is 0, since a count that reaches 0 hides"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel without notificationCount",
+        "title": "does not warn in production"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "countLabel without notificationCount",
+        "title": "does not warn when notificationCount is given"
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",

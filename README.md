@@ -937,9 +937,35 @@ Tokens must be imported separately — the per-component files reference
 integrated `@yasmro/schatten/schatten.css` is still the right default
 for projects that use most of the library; per-component subpaths are
 the escape hatch for "only import what you use" scenarios.
-`css/field` does not include the Badge rules: if you use the
-`.st-field__required-badge` / `.st-field__optional-badge` classes, also import
-`@yasmro/schatten/css/badge`.
+#### CSS that a component needs from other components
+
+A per-component file holds only that component's own rules. A component that
+renders another Schatten component inside itself does not carry that
+component's rules, so import them too. Without them the inner part renders
+with the browser's default style (an unstyled `<button>`, a spinner with no
+size). The list below is every such pair; a component not listed needs
+nothing besides `reset.css` and the tokens.
+
+| Import | Also import | Why |
+|---|---|---|
+| `css/button` | `css/spinner` | The loading overlay is a Spinner |
+| `css/dialog` | `css/button`, `css/spinner`, `css/separator` | Footer buttons and the separator above them |
+| `css/toast` | `css/button`, `css/spinner` | The close and action buttons, and the pending spinner |
+| `css/sidebar` | `css/icon` | The leading icon of a link |
+| `css/field` | `css/badge`, `css/tooltip` | The required and optional badges, and the `tooltip` prop |
+| `css/emptystate` | `css/icon`, `css/text` | The icon and the heading and description text |
+| `css/pageheader` | `css/text` | The title and description text |
+| `css/datepicker` | `css/button`, `css/spinner`, `css/input`, `css/popover`, `css/text`, `css/datecalendar` | The calendar button, the inputs, the panel and the calendar |
+| `css/datepicker`, with `granularity="minute"` | the row above, plus `css/field` | The panel renders a labelled `Field` for the date and for the time |
+
+The rows add up: `css/field` itself needs `css/badge` (the required and optional
+badges) and `css/tooltip` (the `tooltip` prop) only when you use those. Add them
+when you add `css/field` for a date-time picker and use those features.
+
+`ConfirmDialog` (lv2) has no CSS file of its own: import what `css/dialog`
+needs, plus `css/text`. `DateRangePicker` takes the same files as
+`DatePicker`. The classes are listed in the manifest, but the manifest does not
+record these pairs.
 
 A detailed delivery recipe (critical-CSS inlining, defer patterns,
 Lighthouse "Reduce unused CSS" remediation) lives in

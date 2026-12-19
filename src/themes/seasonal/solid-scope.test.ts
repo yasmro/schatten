@@ -59,6 +59,16 @@ describe('themes.css scoped solid family', () => {
     expect(declaring).toHaveLength(3)
   })
 
+  it('declares solid in exactly as many blocks as semantic.css does (#803)', () => {
+    // The copy is a second place to maintain. If one side gains a block (a new
+    // Mode, a new selector form) and the other does not, the two drift without
+    // any value differing, so pin both counts. Update both in the same commit.
+    const count = (css: string) =>
+      blocks(css).filter((b) => '--color-solid' in solidDecls(b.body)).length
+    expect(count(seasonalCss)).toBe(3)
+    expect(count(seasonalCss)).toBe(count(semanticCss))
+  })
+
   it('declares the full solid family in every scoped block', () => {
     for (const selector of ['[data-theme]', '.dark[data-theme]', SYSTEM_DARK]) {
       expect(Object.keys(solidOf(seasonalCss, selector)).sort()).toEqual([...FAMILY].sort())

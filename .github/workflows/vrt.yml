@@ -1,5 +1,10 @@
 name: VRT
 
+# A run of a PR ends its name with the PR number. A title / body edit looks for
+# earlier runs of the same PR by it (#752): the commit alone is shared by every
+# PR opened from the same branch, whatever its base.
+run-name: ${{ github.event_name == 'pull_request' && format('{0} (#{1})', github.event.pull_request.title, github.event.pull_request.number) || 'VRT' }}
+
 on:
   pull_request:
     branches: [main, develop]
@@ -45,48 +50,58 @@ jobs:
     runs-on: ubuntu-latest
     # Covers the 12 minutes a title / body edit may wait for the previous run.
     timeout-minutes: 15
-    # `actions: read` is for reading the previous run (#726).
+    # `actions: read` is for reading the previous run (#726); `contents: read`
+    # is for the checkout that provides scripts/vrt-reuse.mjs (#752).
     permissions:
       actions: read
+      contents: read
     outputs:
       passed: ${{ steps.reuse.outputs.passed }}
     steps:
       # A re-run of all jobs (attempt 2+) always runs VRT, so it stays a way to
       # get a fresh result.
+      - uses: actions/checkout@v7
+        if: github.event.action == 'edited' && !github.event.changes.base && github.run_attempt == 1
+
       - name: Reuse the previous result for this commit
         id: reuse
         if: github.event.action == 'edited' && !github.event.changes.base && github.run_attempt == 1
         uses: actions/github-script@v9
         with:
           script: |
-            const { head } = context.payload.pull_request
-            const { data } = await github.rest.actions.listWorkflowRuns({
-              ...context.repo,
-              workflow_id: 'vrt.yml',
-              event: 'pull_request',
-              head_sha: head.sha,
-              per_page: 100,
-            })
-            let previous = data.workflow_runs
-              .filter(r => r.head_branch === head.ref && r.run_number < context.runNumber)
-              .sort((a, b) => b.run_number - a.run_number)[0]
-            if (!previous) return core.info('No previous run for this commit. Running VRT.')
-
+            // The decision is in scripts/vrt-reuse.mjs, which has unit tests (#752).
+            const { decideVrtReuse } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/vrt-reuse.mjs`)
+            const { pull_request: pr } = context.payload
             const deadline = Date.now() + 12 * 60_000
-            while (previous.status !== 'completed') {
-              if (Date.now() > deadline) return core.info(`${previous.html_url} is still running. Running VRT.`)
-              await new Promise(resolve => setTimeout(resolve, 15_000))
-              previous = (await github.rest.actions.getWorkflowRun({ ...context.repo, run_id: previous.id })).data
+            while (true) {
+              const { data } = await github.rest.actions.listWorkflowRuns({
+                ...context.repo,
+                workflow_id: 'vrt.yml',
+                event: 'pull_request',
+                head_sha: pr.head.sha,
+                per_page: 100,
+              })
+              const runs = data.workflow_runs.filter(r => r.head_branch === pr.head.ref)
+              const jobsByRunId = {}
+              for (const r of runs) {
+                // `latest` is the newest attempt of the run, so a Re-run counts.
+                jobsByRunId[r.id] = (await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+                  ...context.repo,
+                  run_id: r.id,
+                  filter: 'latest',
+                  per_page: 100,
+                }))
+              }
+              const decision = decideVrtReuse({ runs, jobsByRunId, prNumber: pr.number, currentRunId: context.runId })
+              if (decision.action === 'wait') {
+                if (Date.now() > deadline) return core.info(`${decision.reason} Running VRT.`)
+                await new Promise(resolve => setTimeout(resolve, 15_000))
+                continue
+              }
+              core.info(`${decision.reason} ${decision.action === 'reuse' ? 'Reusing it.' : 'Running VRT.'}`)
+              if (decision.action === 'reuse') core.setOutput('passed', 'true')
+              return
             }
-
-            const { data: { jobs } } = await github.rest.actions.listJobsForWorkflowRun({
-              ...context.repo,
-              run_id: previous.id,
-            })
-            const vrt = jobs.find(j => j.name === 'vrt')
-            if (vrt?.conclusion !== 'success') return core.info(`No passing vrt in ${previous.html_url}. Running VRT.`)
-            core.info(`vrt passed in ${previous.html_url}.`)
-            core.setOutput('passed', 'true')
 
   vrt-shard:
     needs: vrt-prepare

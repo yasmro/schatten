@@ -36,19 +36,19 @@ export interface AuditFiles {
   readonly parityVrt: CellState
   readonly paritySnap: CellState
   /**
-   * Advisory (non-blocking): a `forwardRef` component whose test asserts the
+   * Blocking since #474: a `forwardRef` component whose test asserts the
    * ref lands on the DOM node. `na` when the component is not a forwardRef.
    * See testing-guideline "ref reaches the underlying DOM node".
    */
   readonly refTest: CellState
   /**
-   * Advisory (non-blocking): a `{...props}`-spreading component whose test
+   * Blocking since #474: a `{...props}`-spreading component whose test
    * asserts `data-testid` pass-through. `na` when the component does not
    * spread props. See component-testid-guideline "Verifying compliance".
    */
   readonly testidTest: CellState
   /**
-   * Advisory (non-blocking): a component in {@link ROLE_NAME_CONTRACT} whose
+   * Blocking since #474: a component in {@link ROLE_NAME_CONTRACT} whose
    * test asserts a `getByRole(<role>, { name })`. `na` when the component is
    * not in the map. See component-architecture §8.
    */
@@ -65,12 +65,6 @@ export interface AuditRow {
   readonly layer: Layer
   readonly files: AuditFiles
   readonly missing: readonly string[]
-  /**
-   * Advisory (non-blocking) test-existence gaps. Reported separately from
-   * `missing` and NOT counted by `hasFailures` — a false positive here can
-   * never fail `--check`.
-   */
-  readonly advisories: readonly string[]
   readonly exempt: boolean
 }
 
@@ -116,7 +110,7 @@ export const LV2_INTERACTIVE: ReadonlySet<string>
 
 /**
  * Components whose a11y contract exposes a role + accessible name on their own
- * primary element, mapped to that role. The advisory `roleTest` column is `na`
+ * primary element, mapped to that role. The `roleTest` column is `na`
  * for any component not listed here. Hand-maintained in alphabetical order;
  * pinned by scripts/__tests__/audit-coverage.test.ts.
  */

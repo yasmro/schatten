@@ -1,0 +1,1 @@
+import{n as e}from"./rolldown-runtime-sJBDdmOt.js";function t(e,t,n){let r=e,i=typeof r==`number`?r:typeof r==`string`&&r.trim()!==``?Number(r):NaN;return Number.isInteger(i)&&i>=1&&i<=6?i:Number.isInteger(i)||i===1/0||i===-1/0?i<1?1:6:t}function n(){return(n=e((()=>{})))()}export{t as n,n as t};

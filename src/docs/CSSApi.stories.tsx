@@ -27,6 +27,7 @@ import '../components/lv1/Grid/Grid.css'
 import '../components/lv1/Icon/Icon.css'
 import '../components/lv1/Input/Input.css'
 import '../components/lv1/Popover/Popover.css'
+import '../components/lv1/Progress/Progress.css'
 import '../components/lv1/Radio/Radio.css'
 import '../components/lv1/Select/Select.css'
 import '../components/lv1/Separator/Separator.css'
@@ -232,7 +233,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 33 lv1 components)',
+  name: 'Reference (all 34 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -2116,6 +2117,46 @@ export const Reference: Story = {
           </div>
           <CodeBlock>{`<div class="st-grid st-grid--cols-3 st-grid--gap-2">…</div>
 <div class="st-grid st-grid--fit-md st-grid--gap-4">…</div>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="progress"
+          title="Progress — .st-progress"
+          intro="Progress bar on the native <progress> element: the browser supplies the progressbar role and the value. Modifiers: --sm | --md | --lg (4 / 8 / 12px thick; the size modifier is required). Indeterminate is the HTML state :indeterminate, so leave the value attribute out. Write max next to value (the native default is 1, not 100). Name it with aria-label, aria-labelledby or a <label for>: axe does not report a nameless <progress>. Use aria-valuetext to announce steps ('3 of 5 steps') instead of a percentage. There is no state colour (success / error) and no value text."
+        >
+          <div className="cssapi-doc__stack">
+            <progress
+              className="st-progress st-progress--sm"
+              value={25}
+              max={100}
+              aria-label="Small, 25%"
+            />
+            <progress
+              className="st-progress st-progress--md"
+              value={60}
+              max={100}
+              aria-label="Medium, 60%"
+            />
+            <progress
+              className="st-progress st-progress--lg"
+              value={100}
+              max={100}
+              aria-label="Large, 100%"
+            />
+            <progress
+              className="st-progress st-progress--md"
+              max={100}
+              aria-label="Indeterminate"
+            />
+          </div>
+          <CodeBlock>{`<progress class="st-progress st-progress--md" value="60" max="100" aria-label="Upload"></progress>
+
+<!-- indeterminate: no value attribute -->
+<progress class="st-progress st-progress--md" max="100" aria-label="Loading"></progress>
+
+<!-- named by a visible label -->
+<label for="setup">Setup</label>
+<progress id="setup" class="st-progress st-progress--md" value="3" max="5" aria-valuetext="3 of 5 steps"></progress>`}</CodeBlock>
         </Section>
 
         <Section

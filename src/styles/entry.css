@@ -129,6 +129,9 @@
 @import "../components/lv1/Box/Box.css";
 @import "../components/lv1/Flex/Flex.css";
 @import "../components/lv1/Grid/Grid.css";
+/* #39 — Progress (`.st-progress` class API). Native `<progress>` leaf; authors
+ * only its own block rules, so layer placement is not order-sensitive. */
+@import "../components/lv1/Progress/Progress.css";
 /* #36 — Avatar (`.st-avatar*` class API). Flat wrapper over
  * @radix-ui/react-avatar; authors only its own block rules (no `.st-btn`
  * rules), so layer placement is not order-sensitive. */

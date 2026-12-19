@@ -200,6 +200,7 @@ directly:
 | State | Attribute | Selector example |
 |---|---|---|
 | Disabled | `:disabled` (HTML) | `.st-btn:disabled` |
+| Indeterminate progress | `:indeterminate` (HTML, a `<progress>` with no `value`) | `.st-progress:indeterminate` |
 | Read-only | `:read-only` (HTML) | `.st-input:read-only` |
 | Error / invalid | `[aria-invalid="true"]` | `.st-input[aria-invalid="true"]` |
 | Loading / busy | `[aria-busy="true"]` | `.st-btn[aria-busy="true"]` |
@@ -676,6 +677,7 @@ fails otherwise, so a new lv1 cannot land without a row.
 | Icon | A | Complete. |
 | Input | B | Native `<input>`. Set `aria-invalid` for the error look. |
 | Popover | D | Static panel only. Portal, positioning and open / close need JS. |
+| Progress | A | Native `<progress>`. Write `value` and `max` (leave `value` out for indeterminate) and name it with `aria-label`, `aria-labelledby` or `<label for>`. |
 | Radio | B | Native `<input type="radio">`; the consumer wires the group and `aria-*`. |
 | Select | D | Closed trigger only. Listbox, keyboard and open / close need JS. |
 | Separator | A | Complete. |
@@ -707,7 +709,7 @@ The record of what was measured in Vanilla HTML, Astro, Vue and over the
 jsdelivr CDN is
 [docs/verification/framework-agnostic.md](../../docs/verification/framework-agnostic.md).
 It was measured at 25 lv1, so it does not cover every row above: Accordion,
-Box, Breadcrumb, Combobox, DateCalendar, Flex, Grid and Sidebar came later, and the Astro and Vue
+Box, Breadcrumb, Combobox, DateCalendar, Flex, Grid, Progress and Sidebar came later, and the Astro and Vue
 runs checked the build output, not individual rows. The table is not a
 measurement of every row.
 The vanilla sample for classes A and B is

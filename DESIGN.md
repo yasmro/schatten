@@ -362,7 +362,7 @@ hover and state changes use `feedback`. Each key maps to `--motion-<key>`. With
 
 Build UI from Schatten's components before writing new CSS.
 
-- **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Box`, `Breadcrumb`, `Button`, `Callout`, `Card`, `Checkbox`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Flex`, `Grid`, `Icon`, `Input`, `Popover`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Text`, `Textarea`, `Toast`, `Tooltip`
+- **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Box`, `Breadcrumb`, `Button`, `Callout`, `Card`, `Checkbox`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Flex`, `Grid`, `Icon`, `Input`, `Popover`, `Progress`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Text`, `Textarea`, `Toast`, `Tooltip`
 - **Composites (lv2)** — React only: `ConfirmDialog`, `DatePicker`, `EmptyState`, `PageHeader`
 
 **React**: `import '@yasmro/schatten/schatten.css'` once, then
@@ -425,6 +425,7 @@ only the `true` side, and `false` is the same as leaving them out.
 | `Icon` | `.st-icon` | `color` | `inherit` (default), `default`, `muted`, `subtle`, `vermillion`, `indigo`, `error`, `success`, `warning`, `info`, `inverted`, `inverted-muted`, `inverted-subtle` |
 | `Input` | `.st-input-wrapper` | `size` | `sm`, `md` (default), `lg` |
 | `PageHeader` | `.st-page-header` | `size` | `sm`, `md` (default), `lg` |
+| `Progress` | `.st-progress` | `size` | `sm`, `md` (default), `lg` |
 | `Radio` | `.st-radio` | `size` | `sm`, `md` (default), `lg` |
 | `SelectTrigger` | `.st-select__trigger` | `size` | `sm`, `md` (default), `lg` |
 | `Spinner` | `.st-spinner` | `variant` | `default` (default), `inverted` |

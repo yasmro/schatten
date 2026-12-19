@@ -677,6 +677,16 @@ export const vanillaHtml = `
   </div>
 </section>
 
+<section class="cssapi-fixture__sample" data-component="progress">
+  <span class="cssapi-fixture__sample-label">Progress — .st-progress</span>
+  <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 20rem;">
+    <progress class="st-progress st-progress--sm" value="25" max="100" aria-label="Small, 25%"></progress>
+    <progress class="st-progress st-progress--md" value="60" max="100" aria-label="Medium, 60%"></progress>
+    <progress class="st-progress st-progress--lg" value="100" max="100" aria-label="Large, 100%"></progress>
+    <progress class="st-progress st-progress--md" max="100" aria-label="Indeterminate"></progress>
+  </div>
+</section>
+
 <section class="cssapi-fixture__sample" data-component="datecalendar">
   <span class="cssapi-fixture__sample-label">DateCalendar — .st-date-calendar (static markup; navigation and selection need JS)</span>
   <div class="st-date-calendar" role="group" aria-label="Date">

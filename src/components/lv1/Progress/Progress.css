@@ -1,0 +1,151 @@
+/*
+ * Progress — `.st-progress` class API.
+ *
+ * Built on the native `<progress>` element, so the role (`progressbar`) and the
+ * value come from the browser. One modifier axis:
+ * - size: sm | md | lg  (4 / 8 / 12 px thick)
+ * No sub-element classes: the bar is a pseudo-element of the `<progress>`.
+ *
+ * Minimum renderable chain: `st-progress st-progress--md` (block + size), as for
+ * every block with a size axis (css-api.md). Indeterminate is the HTML state
+ * `:indeterminate` (no `value` attribute), not a class.
+ *
+ * Colours: the track is `--color-surface-hover` and the bar `--color-solid`, so
+ * a seasonal Special tints the bar through the theme ramp. No state colour
+ * (success / error): the amount is carried by the length, never by colour.
+ *
+ * The three vendor pseudo-elements draw the same thing:
+ * - `::-webkit-progress-bar`   — the track (Chromium, WebKit)
+ * - `::-webkit-progress-value` — the bar   (Chromium, WebKit)
+ * - `::-moz-progress-bar`      — the bar   (Firefox; the track is the element)
+ * They cannot share a selector list: a browser drops the whole rule when one
+ * selector in it is unknown.
+ *
+ * Indeterminate: the element's own background carries a short band that slides
+ * across the track (period 1.6s, fixed in the component, no public variable;
+ * adding one later is additive). Continuous loops are outside the motion-token
+ * rules (css-api.md "Loops are exempt").
+ *
+ * Reduced motion: the slide stops. A bar that freezes reads as stuck, so the
+ * band rests at a fixed place and pulses in opacity only (the Spinner
+ * precedent).
+ *
+ * Forced colours: a background-colour-only bar disappears (measured), so the
+ * track gets a Canvas fill and a CanvasText border, and the bar uses Highlight.
+ *
+ * Raw CSS + var(--color-*), per css-api.md "raw CSS over @apply".
+ * Public CSS variables: none.
+ *
+ * See: .claude/rules/css-api.md, #39.
+ */
+
+@keyframes schatten-progress-slide {
+  from {
+    background-position: -67% 0;
+  }
+  to {
+    background-position: 167% 0;
+  }
+}
+
+@keyframes schatten-progress-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@layer components {
+  .st-progress {
+    display: block;
+    inline-size: 100%;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill, 9999px);
+    overflow: hidden;
+    appearance: none;
+    -webkit-appearance: none;
+    /* Firefox paints the track on the element itself. */
+    background-color: var(--color-surface-hover);
+    /* Some engines draw the bar in `color` when no pseudo-element rule applies. */
+    color: var(--color-solid);
+  }
+
+  /* ===== size (4 / 8 / 12 px) ===== */
+  .st-progress--sm {
+    block-size: 0.25rem;
+  }
+  .st-progress--md {
+    block-size: 0.5rem;
+  }
+  .st-progress--lg {
+    block-size: 0.75rem;
+  }
+
+  /* ===== track and bar ===== */
+  .st-progress::-webkit-progress-bar {
+    background-color: var(--color-surface-hover);
+    border-radius: var(--radius-pill, 9999px);
+  }
+  .st-progress::-webkit-progress-value {
+    background-color: var(--color-solid);
+    border-radius: var(--radius-pill, 9999px);
+    transition: inline-size var(--motion-feedback, 200ms);
+  }
+  .st-progress::-moz-progress-bar {
+    background-color: var(--color-solid);
+    border-radius: var(--radius-pill, 9999px);
+    transition: inline-size var(--motion-feedback, 200ms);
+  }
+
+  /* ===== indeterminate (no `value` attribute) ===== */
+  .st-progress:indeterminate {
+    background-image: linear-gradient(90deg, var(--color-solid), var(--color-solid));
+    background-size: 40% 100%;
+    background-repeat: no-repeat;
+    animation: schatten-progress-slide 1.6s ease-in-out infinite;
+  }
+  /* The band is the element's background, so the WebKit track must not cover it. */
+  .st-progress:indeterminate::-webkit-progress-bar {
+    background-color: transparent;
+  }
+  .st-progress:indeterminate::-webkit-progress-value,
+  .st-progress:indeterminate::-moz-progress-bar {
+    background-color: transparent;
+  }
+
+  /* Reduced motion: no slide, no transition. The band rests mid-track and the
+   * bar pulses in opacity so it does not read as frozen. */
+  @media (prefers-reduced-motion: reduce) {
+    .st-progress::-webkit-progress-value,
+    .st-progress::-moz-progress-bar {
+      transition: none;
+    }
+    .st-progress:indeterminate {
+      background-position: 30% 0;
+      animation: schatten-progress-pulse 2.4s ease-in-out infinite;
+    }
+  }
+
+  /* Forced colours: system colours only. */
+  @media (forced-colors: active) {
+    .st-progress {
+      border: 1px solid CanvasText;
+      background-color: Canvas;
+      forced-color-adjust: none;
+    }
+    .st-progress::-webkit-progress-bar {
+      background-color: Canvas;
+    }
+    .st-progress::-webkit-progress-value,
+    .st-progress::-moz-progress-bar {
+      background-color: Highlight;
+    }
+    .st-progress:indeterminate {
+      background-image: linear-gradient(90deg, Highlight, Highlight);
+    }
+    .st-progress:indeterminate::-webkit-progress-bar {
+      background-color: transparent;
+    }
+  }
+}

@@ -165,6 +165,7 @@ export const WELCOME_COMPONENT_SLUGS = [
   'components-lv1-box',
   'components-lv1-flex',
   'components-lv1-grid',
+  'components-lv1-progress',
   'components-lv1-table',
   'components-lv1-tabs',
   'components-lv1-breadcrumb',

@@ -16,7 +16,7 @@
         "components-lv1-grid--playground": {
           "id": "components-lv1-grid--playground",
           "name": "Playground",
-          "snippet": "import { Grid } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Grid columns={3} gap={4} className=\"w-96\">\n    {cells(6)}\n  </Grid>\n);",
+          "snippet": "import { Grid } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Grid columns={3} gap={4} className=\"w-96 max-w-[calc(100vw-6rem)]\">\n    {cells(6)}\n  </Grid>\n);",
           "template": [
             "import { Grid } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Grid",
             {
@@ -34,7 +34,7 @@
             {
               "kind": "attr",
               "arg": "className",
-              "text": " className=\"w-96\"",
+              "text": " className=\"w-96 max-w-[calc(100vw-6rem)]\"",
               "space": " "
             },
             {

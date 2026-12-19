@@ -1,0 +1,92 @@
+{
+  "components": {
+    "components-lv1-dropdownmenu": {
+      "id": "components-lv1-dropdownmenu",
+      "name": "DropdownMenuItem",
+      "path": "./src/components/lv1/DropdownMenu/DropdownMenu.stories.tsx",
+      "import": "import {\n  Button,\n  DropdownMenu,\n  DropdownMenuCheckboxItem,\n  DropdownMenuContent,\n  DropdownMenuGroup,\n  DropdownMenuItem,\n  DropdownMenuLabel,\n  DropdownMenuRadioGroup,\n  DropdownMenuRadioItem,\n  DropdownMenuSeparator,\n  DropdownMenuShortcut,\n  DropdownMenuSub,\n  DropdownMenuSubContent,\n  DropdownMenuSubTrigger,\n  DropdownMenuTrigger,\n} from '@yasmro/schatten';",
+      "stories": {
+        "components-lv1-dropdownmenu--playground": {
+          "id": "components-lv1-dropdownmenu--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <DropdownMenu>\n  <DropdownMenuTrigger>\n    <Button variant=\"secondary\">Options</Button>\n  </DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem variant=\"default\" disabled={false} icon={Edit}>\n      Edit\n    </DropdownMenuItem>\n    <DropdownMenuItem icon={Copy}>Duplicate</DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem icon={Trash} variant=\"destructive\">\n      Delete\n    </DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>;",
+          "template": [
+            "const Playground = () => <DropdownMenu>\n  <DropdownMenuTrigger>\n    <Button variant=\"secondary\">Options</Button>\n  </DropdownMenuTrigger>\n  <DropdownMenuContent>\n    <DropdownMenuItem",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "variant",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " icon={Edit}>\n      Edit\n    </DropdownMenuItem>\n    <DropdownMenuItem icon={Copy}>Duplicate</DropdownMenuItem>\n    <DropdownMenuSeparator />\n    <DropdownMenuItem icon={Trash} variant=\"destructive\">\n      Delete\n    </DropdownMenuItem>\n  </DropdownMenuContent>\n</DropdownMenu>;"
+          ]
+        },
+        "components-lv1-dropdownmenu--action-menu": {
+          "id": "components-lv1-dropdownmenu--action-menu",
+          "name": "Action Menu (VRT)",
+          "snippet": "const ActionMenu = () => (\n  <DropdownMenu defaultOpen>\n    <DropdownMenuTrigger>\n      <Button variant=\"secondary\">Actions</Button>\n    </DropdownMenuTrigger>\n    <DropdownMenuContent className=\"w-56\">\n      <DropdownMenuLabel>Actions</DropdownMenuLabel>\n      <DropdownMenuSeparator />\n      <DropdownMenuItem icon={Edit}>\n        Edit\n        <DropdownMenuShortcut>⌘E</DropdownMenuShortcut>\n      </DropdownMenuItem>\n      <DropdownMenuItem icon={Copy}>\n        Duplicate\n        <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>\n      </DropdownMenuItem>\n      {/* Disabled + shortcut: the shortcut must recede with the item. */}\n      <DropdownMenuItem icon={Settings} disabled>\n        Settings\n        <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>\n      </DropdownMenuItem>\n      <DropdownMenuSeparator />\n      <DropdownMenuItem icon={Trash} variant=\"destructive\">\n        Delete\n        <DropdownMenuShortcut>⌫</DropdownMenuShortcut>\n      </DropdownMenuItem>\n    </DropdownMenuContent>\n  </DropdownMenu>\n);",
+          "template": [
+            "const ActionMenu = () => (\n  <DropdownMenu defaultOpen>\n    <DropdownMenuTrigger>\n      <Button variant=\"secondary\">Actions</Button>\n    </DropdownMenuTrigger>\n    <DropdownMenuContent className=\"w-56\">\n      <DropdownMenuLabel>Actions</DropdownMenuLabel>\n      <DropdownMenuSeparator />\n      <DropdownMenuItem icon={Edit}>\n        Edit\n        <DropdownMenuShortcut>⌘E</DropdownMenuShortcut>\n      </DropdownMenuItem>\n      <DropdownMenuItem icon={Copy}>\n        Duplicate\n        <DropdownMenuShortcut>⌘D</DropdownMenuShortcut>\n      </DropdownMenuItem>\n      {/* Disabled + shortcut: the shortcut must recede with the item. */}\n      <DropdownMenuItem icon={Settings} disabled>\n        Settings\n        <DropdownMenuShortcut>⌘,</DropdownMenuShortcut>\n      </DropdownMenuItem>\n      <DropdownMenuSeparator />\n      <DropdownMenuItem icon={Trash} variant=\"destructive\">\n        Delete\n        <DropdownMenuShortcut>⌫</DropdownMenuShortcut>\n      </DropdownMenuItem>\n    </DropdownMenuContent>\n  </DropdownMenu>\n);"
+          ],
+          "description": "Action menu covering icons, shortcuts, separator, a group + label, a\ndisabled item, and a destructive item — pinned `defaultOpen` so VRT can\ncapture the portaled content in one frame."
+        },
+        "components-lv1-dropdownmenu--user-menu": {
+          "id": "components-lv1-dropdownmenu--user-menu",
+          "name": "User Menu (VRT)",
+          "snippet": "const UserMenu = () => (\n  <DropdownMenu defaultOpen>\n    <DropdownMenuTrigger>\n      <Button variant=\"tertiary\">My Account</Button>\n    </DropdownMenuTrigger>\n    <DropdownMenuContent className=\"w-56\">\n      <DropdownMenuLabel>alice@example.com</DropdownMenuLabel>\n      <DropdownMenuSeparator />\n      <DropdownMenuGroup>\n        <DropdownMenuItem icon={User}>Profile</DropdownMenuItem>\n        <DropdownMenuItem icon={Settings}>Settings</DropdownMenuItem>\n      </DropdownMenuGroup>\n      <DropdownMenuSeparator />\n      <DropdownMenuItem icon={LogOut} variant=\"destructive\">\n        Log out\n      </DropdownMenuItem>\n    </DropdownMenuContent>\n  </DropdownMenu>\n);",
+          "template": [
+            "const UserMenu = () => (\n  <DropdownMenu defaultOpen>\n    <DropdownMenuTrigger>\n      <Button variant=\"tertiary\">My Account</Button>\n    </DropdownMenuTrigger>\n    <DropdownMenuContent className=\"w-56\">\n      <DropdownMenuLabel>alice@example.com</DropdownMenuLabel>\n      <DropdownMenuSeparator />\n      <DropdownMenuGroup>\n        <DropdownMenuItem icon={User}>Profile</DropdownMenuItem>\n        <DropdownMenuItem icon={Settings}>Settings</DropdownMenuItem>\n      </DropdownMenuGroup>\n      <DropdownMenuSeparator />\n      <DropdownMenuItem icon={LogOut} variant=\"destructive\">\n        Log out\n      </DropdownMenuItem>\n    </DropdownMenuContent>\n  </DropdownMenu>\n);"
+          ],
+          "description": "User menu — group + label + separator, plain and destructive items."
+        },
+        "components-lv1-dropdownmenu--checkbox-and-radio": {
+          "id": "components-lv1-dropdownmenu--checkbox-and-radio",
+          "name": "Checkbox & Radio (VRT)",
+          "snippet": "const CheckboxAndRadio = () => (\n  <DropdownMenu defaultOpen>\n    <DropdownMenuTrigger>\n      <Button variant=\"secondary\">View</Button>\n    </DropdownMenuTrigger>\n    <DropdownMenuContent className=\"w-56\">\n      <DropdownMenuLabel>Appearance</DropdownMenuLabel>\n      <DropdownMenuSeparator />\n      <DropdownMenuCheckboxItem checked>Status Bar</DropdownMenuCheckboxItem>\n      <DropdownMenuCheckboxItem checked={false}>Activity Bar</DropdownMenuCheckboxItem>\n      <DropdownMenuSeparator />\n      <DropdownMenuLabel>Panel Position</DropdownMenuLabel>\n      <DropdownMenuRadioGroup value=\"bottom\">\n        <DropdownMenuRadioItem value=\"top\">Top</DropdownMenuRadioItem>\n        <DropdownMenuRadioItem value=\"bottom\">Bottom</DropdownMenuRadioItem>\n        <DropdownMenuRadioItem value=\"right\">Right</DropdownMenuRadioItem>\n      </DropdownMenuRadioGroup>\n    </DropdownMenuContent>\n  </DropdownMenu>\n);",
+          "template": [
+            "const CheckboxAndRadio = () => (\n  <DropdownMenu defaultOpen>\n    <DropdownMenuTrigger>\n      <Button variant=\"secondary\">View</Button>\n    </DropdownMenuTrigger>\n    <DropdownMenuContent className=\"w-56\">\n      <DropdownMenuLabel>Appearance</DropdownMenuLabel>\n      <DropdownMenuSeparator />\n      <DropdownMenuCheckboxItem checked>Status Bar</DropdownMenuCheckboxItem>\n      <DropdownMenuCheckboxItem checked={false}>Activity Bar</DropdownMenuCheckboxItem>\n      <DropdownMenuSeparator />\n      <DropdownMenuLabel>Panel Position</DropdownMenuLabel>\n      <DropdownMenuRadioGroup value=\"bottom\">\n        <DropdownMenuRadioItem value=\"top\">Top</DropdownMenuRadioItem>\n        <DropdownMenuRadioItem value=\"bottom\">Bottom</DropdownMenuRadioItem>\n        <DropdownMenuRadioItem value=\"right\">Right</DropdownMenuRadioItem>\n      </DropdownMenuRadioGroup>\n    </DropdownMenuContent>\n  </DropdownMenu>\n);"
+          ],
+          "description": "Checkbox and radio items in one menu — covers both indicator slots."
+        },
+        "components-lv1-dropdownmenu--submenu": {
+          "id": "components-lv1-dropdownmenu--submenu",
+          "name": "Submenu (VRT)",
+          "snippet": "const Submenu = () => (\n  <DropdownMenu defaultOpen>\n    <DropdownMenuTrigger>\n      <Button variant=\"secondary\">More</Button>\n    </DropdownMenuTrigger>\n    <DropdownMenuContent className=\"w-56\">\n      <DropdownMenuItem icon={UserPlus}>Invite</DropdownMenuItem>\n      <DropdownMenuSub>\n        <DropdownMenuSubTrigger icon={Share}>Share</DropdownMenuSubTrigger>\n        <DropdownMenuSubContent className=\"w-48\">\n          <DropdownMenuItem>Email</DropdownMenuItem>\n          <DropdownMenuItem>Copy link</DropdownMenuItem>\n        </DropdownMenuSubContent>\n      </DropdownMenuSub>\n      {/* Disabled sub-trigger: its chevron must recede with the item. */}\n      <DropdownMenuSub>\n        <DropdownMenuSubTrigger icon={Share} disabled>\n          Export\n        </DropdownMenuSubTrigger>\n        <DropdownMenuSubContent className=\"w-48\">\n          <DropdownMenuItem>CSV</DropdownMenuItem>\n        </DropdownMenuSubContent>\n      </DropdownMenuSub>\n    </DropdownMenuContent>\n  </DropdownMenu>\n);",
+          "template": [
+            "const Submenu = () => (\n  <DropdownMenu defaultOpen>\n    <DropdownMenuTrigger>\n      <Button variant=\"secondary\">More</Button>\n    </DropdownMenuTrigger>\n    <DropdownMenuContent className=\"w-56\">\n      <DropdownMenuItem icon={UserPlus}>Invite</DropdownMenuItem>\n      <DropdownMenuSub>\n        <DropdownMenuSubTrigger icon={Share}>Share</DropdownMenuSubTrigger>\n        <DropdownMenuSubContent className=\"w-48\">\n          <DropdownMenuItem>Email</DropdownMenuItem>\n          <DropdownMenuItem>Copy link</DropdownMenuItem>\n        </DropdownMenuSubContent>\n      </DropdownMenuSub>\n      {/* Disabled sub-trigger: its chevron must recede with the item. */}\n      <DropdownMenuSub>\n        <DropdownMenuSubTrigger icon={Share} disabled>\n          Export\n        </DropdownMenuSubTrigger>\n        <DropdownMenuSubContent className=\"w-48\">\n          <DropdownMenuItem>CSV</DropdownMenuItem>\n        </DropdownMenuSubContent>\n      </DropdownMenuSub>\n    </DropdownMenuContent>\n  </DropdownMenu>\n);"
+          ],
+          "description": "Submenu — the parent menu is pinned open; the VRT spec hovers the\nsub-trigger to open the nested panel (Radix `Sub` opens on hover/focus,\nwhich `defaultOpen` does not reliably reproduce in a static frame)."
+        },
+        "components-lv1-dropdownmenu--controlled": {
+          "id": "components-lv1-dropdownmenu--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n  const [open, setOpen] = useState(false)\n  return (\n    <DropdownMenu open={open} onOpenChange={setOpen}>\n      <DropdownMenuTrigger>\n        <Button variant=\"secondary\">{open ? 'Close' : 'Open'} menu</Button>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent>\n        <DropdownMenuItem>Action</DropdownMenuItem>\n        <DropdownMenuItem>Another action</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n};",
+          "template": [
+            "const Controlled = () => {\n  const [open, setOpen] = useState(false)\n  return (\n    <DropdownMenu open={open} onOpenChange={setOpen}>\n      <DropdownMenuTrigger>\n        <Button variant=\"secondary\">{open ? 'Close' : 'Open'} menu</Button>\n      </DropdownMenuTrigger>\n      <DropdownMenuContent>\n        <DropdownMenuItem>Action</DropdownMenuItem>\n        <DropdownMenuItem>Another action</DropdownMenuItem>\n      </DropdownMenuContent>\n    </DropdownMenu>\n  )\n};"
+          ],
+          "description": "Controlled open state via `open` / `onOpenChange`."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

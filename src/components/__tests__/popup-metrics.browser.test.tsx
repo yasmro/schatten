@@ -1,5 +1,6 @@
 import { cleanup, render } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
+import { userEvent } from 'vitest/browser'
 import {
   Combobox,
   ComboboxContent,
@@ -14,7 +15,9 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from '../lv1/DropdownMenu/DropdownMenu'
+import { Popover, PopoverContent, PopoverTrigger } from '../lv1/Popover/Popover'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../lv1/Select/Select'
+import { DatePicker, DateRangePicker } from '../lv2/DatePicker/DatePicker'
 
 // #805 — Select, Combobox and DropdownMenu open the same kind of panel, so a
 // selected item has the same height and the same check size in all three.
@@ -90,7 +93,44 @@ async function renderDropdown() {
   }
 }
 
+/** Gap from the bottom of `anchor` to the top of the open Popover panel. */
+function gapBelow(anchor: Element) {
+  const panel = document.querySelector('.st-popover__content')
+  if (!panel) throw new Error('panel not found')
+  return panel.getBoundingClientRect().top - anchor.getBoundingClientRect().bottom
+}
+
 describe('popup metrics', () => {
+  // #808 — the 4px gap is measured here for the Popover family. popup-metrics.test.ts
+  // reads the source text, which cannot see PickerShell passing its own sideOffset.
+  describe('gap to the trigger', () => {
+    it('is 4px in Popover', async () => {
+      await mount(
+        <Popover defaultOpen>
+          <PopoverTrigger>Open</PopoverTrigger>
+          <PopoverContent side="bottom">Body</PopoverContent>
+        </Popover>,
+      )
+      expect(gapBelow(document.querySelector('.st-popover__trigger, button') as Element)).toBe(4)
+    })
+
+    it('is 4px in DatePicker', async () => {
+      await mount(<DatePicker aria-label="Birthday" data-testid="picker" />)
+      await userEvent.click(document.querySelector('button[aria-label="Choose date"]') as Element)
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      expect(gapBelow(document.querySelector('[data-testid="picker"]') as Element)).toBe(4)
+    })
+
+    it('is 4px in DateRangePicker', async () => {
+      await mount(<DateRangePicker aria-label="Stay" data-testid="picker" />)
+      await userEvent.click(
+        document.querySelector('button[aria-label="Choose date range"]') as Element,
+      )
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
+      expect(gapBelow(document.querySelector('[data-testid="picker"]') as Element)).toBe(4)
+    })
+  })
+
   it('draws the check at 16px in Select', async () => {
     const { check } = await renderSelect()
     expect(check).toEqual({ width: 16, height: 16 })

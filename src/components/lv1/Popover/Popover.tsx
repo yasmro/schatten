@@ -135,9 +135,10 @@ export interface PopoverContentProps extends ComponentPropsWithoutRef<'div'> {
 
 const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
   ({ className, align = 'center', sideOffset = 4, container, ...props }, ref) => (
-    // The 4px gap (the same as Select, Combobox and DropdownMenu) comes from Radix `sideOffset` (which moves the popper
-    // wrapper), NOT a CSS `translate:` on the content — keeping the gap off the
-    // content itself matches the project-wide convention. Popover content holds
+    // The 4px gap (the same as Select, Combobox and DropdownMenu) comes from
+    // Radix `sideOffset` (which moves the popper wrapper), NOT a CSS
+    // `translate:` on the content — keeping the gap off the content itself
+    // matches the project-wide convention. Popover content holds
     // no nested `position: fixed` child, so the enter/exit animation MAY use
     // `transform` (slide + fade), unlike DropdownMenu. See Popover.css.
     <PopoverPrimitive.Portal container={container}>

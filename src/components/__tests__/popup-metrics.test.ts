@@ -31,8 +31,9 @@ const dropdown = read('DropdownMenu')
 
 describe('popup metrics', () => {
   describe('gap to the trigger', () => {
-    // Four mechanisms, one value: Select shifts the panel with a CSS `translate`
-    // (it has no `sideOffset`), the other three pass Radix `sideOffset`. #808
+    // Select shifts its panel with a CSS `translate`; the others pass Radix
+    // `sideOffset`. The Popover family (Popover, DatePicker, DateRangePicker) is
+    // measured in popup-metrics.browser.test.tsx, since PickerShell could override it. #808
     it('is 4px in Select (CSS translate on all four sides)', () => {
       const sides = ['bottom', 'top', 'left', 'right']
       const translates = sides.map((side) =>
@@ -42,17 +43,11 @@ describe('popup metrics', () => {
     })
 
     it('is 4px in DropdownMenu (sideOffset default)', () => {
-      expect(readTsx('DropdownMenu')).toMatch(
-        /\{ className, sideOffset = 4, container, \.\.\.props \}/,
-      )
+      expect(readTsx('DropdownMenu')).toMatch(/className, sideOffset = 4,/)
     })
 
     it('is 4px in Combobox (sideOffset on its popper)', () => {
       expect(readTsx('Combobox')).toMatch(/sideOffset=\{4\}/)
-    })
-
-    it('is 4px in Popover (sideOffset default, which DatePicker also takes)', () => {
-      expect(readTsx('Popover')).toMatch(/sideOffset = 4,/)
     })
   })
 

@@ -236,6 +236,23 @@ function hasKeyboardFocus(viewport: Element | null | undefined): boolean {
   return active.matches(':focus-visible') || !fromPointer
 }
 
+/**
+ * The mounted copies of each toast, by toast id (#780, #781). Each Toaster
+ * renders its own copy of every toast and runs its own timer; the timers read
+ * the pause from the viewports of these copies, so the roots they sit in do not
+ * matter and a viewport that shows no copy of the toast is never read.
+ */
+const copies = new Map<string | number, Set<HTMLElement>>()
+
+/**
+ * How many copies of toast `id` are registered. For tests only; not exported
+ * from the package entry points.
+ * @internal
+ */
+export function registeredCopyCount(id: string | number): number {
+  return copies.get(id)?.size ?? 0
+}
+
 /** How often a running auto-dismiss timer samples the pause conditions. */
 const TIMER_TICK_MS = 100
 
@@ -248,10 +265,14 @@ const TIMER_TICK_MS = 100
  * events, because a focused element that is removed (another toast's close
  * button) fires no `focusout` in every browser. As with Sonner's hover pause,
  * hovering or focusing one toast pauses every toast in the same viewport, and
- * in every other Toaster in the same root (#746). That includes a Toaster at
- * another `position` (Sonner renders one viewport per position) and Sonner's own
- * `<Toaster>` placed by the app. A Toaster in a different shadow root is not seen:
- * with Toasters split across roots, the duplicate-timer problem remains.
+ * the copies of that toast in every other Toaster (#746). That includes a Toaster
+ * at another `position`, Sonner's own `<Toaster>` placed by the app, and a
+ * Toaster in another shadow root (#780). The copies are found by toast id (#781),
+ * so the pause reaches only the viewports that show this toast. Schatten's
+ * `toast()` and `<Toaster>` take no Sonner `toasterId`, so every Schatten
+ * Toaster shows every Schatten toast. The pause narrows only when the app also
+ * mounts its own Sonner `<Toaster id>` and shows other toasts there: hovering or
+ * focusing those does not hold a Schatten toast.
  *
  * `revision` changes on every `toast()` / `update()`, which restarts the timer.
  * A change to `duration` alone (the Toaster's `duration` prop, while the toast is
@@ -281,6 +302,19 @@ function useAutoDismiss(
   // finite value starts or stops the timer; a change between finite values does
   // not restart it.
   const finite = Number.isFinite(duration)
+  // Registered whatever the duration: a copy with no timer still holds focus
+  // or the pointer for the copies that have one.
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const set = copies.get(id) ?? new Set<HTMLElement>()
+    set.add(el)
+    copies.set(id, set)
+    return () => {
+      set.delete(el)
+      if (set.size === 0 && copies.get(id) === set) copies.delete(id)
+    }
+  }, [ref, id])
   // biome-ignore lint/correctness/useExhaustiveDependencies: `revision` is not read; it restarts the timer on update()
   useEffect(() => {
     if (!finite) return
@@ -306,16 +340,16 @@ function useAutoDismiss(
       const elapsed = Math.min(now - last, TIMER_TICK_MS * 2)
       last = now
       const node = ref.current
-      // Every Toaster in the same root, not only this toast's own: with two
-      // Toasters mounted, each renders every toast and runs its own timer, so
-      // the copy whose viewport has no focus would dismiss the toast for both.
-      // A detached node's root is an Element, which has no `activeElement`.
-      const found = node?.getRootNode()
-      const root = found instanceof Document || found instanceof ShadowRoot ? found : undefined
-      const viewports = Array.from(root?.querySelectorAll('[data-sonner-toaster]') ?? [])
+      // Every copy of this toast, in any root: with two Toasters mounted, each
+      // renders the toast and runs its own timer, so the copy whose viewport has
+      // no focus would dismiss the toast for both. Looked up by toast id in a
+      // registry, not by a DOM query, so a Toaster inside a shadow root counts.
+      const viewports = Array.from(copies.get(id) ?? [], (copy) =>
+        copy.closest('[data-sonner-toaster]'),
+      )
       const paused =
         document.hidden ||
-        viewports.some((viewport) => viewport.matches(':hover') || hasKeyboardFocus(viewport)) ||
+        viewports.some((viewport) => viewport?.matches(':hover') || hasKeyboardFocus(viewport)) ||
         node?.closest('[data-sonner-toast]')?.getAttribute('data-swiping') === 'true'
       if (!paused) counted += elapsed
       const remaining = duration - counted

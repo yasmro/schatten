@@ -10356,6 +10356,31 @@
         "title": "dismisses the toast after keyboard focus leaves"
       },
       {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "keeps the toast while keyboard focus is only in the shadow root Toaster"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "dismisses the toast once focus leaves the shadow root Toaster"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "does not pause for focus in a Sonner Toaster that shows other toasts"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "drops the copies from the registry when the Toasters unmount"
+      },
+      {
+        "file": "src/components/lv1/Toast/Toast.browser.test.tsx",
+        "group": "",
+        "title": "drops the copy from the registry when the toast is dismissed"
+      },
+      {
         "file": "src/components/lv1/Toast/Toast.test.tsx",
         "group": "",
         "title": "returns a handle with an id"

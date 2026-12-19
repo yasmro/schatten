@@ -1,8 +1,8 @@
 import { cleanup, render, within } from '@testing-library/react'
-import { toast as sonnerToast } from 'sonner'
+import { Toaster as SonnerToaster, toast as sonnerToast } from 'sonner'
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
-import { dismissAll, toast } from './Toast'
+import { dismissAll, registeredCopyCount, toast } from './Toast'
 import { Toaster } from './Toaster'
 
 // The auto-dismiss timer pauses for keyboard focus and hover, not for a mouse
@@ -268,3 +268,106 @@ describe('Toast auto-dismiss pause with two Toasters', () => {
     await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
   })
 })
+
+// A Toaster inside a shadow root and one in the document render copies of the
+// same toast. The pause is read from every copy's viewport, across roots (#780).
+describe('Toast auto-dismiss pause across roots', () => {
+  async function renderMixed(title: string) {
+    // An earlier test's pointer can still rest over a corner Toaster.
+    await userEvent.hover(document.documentElement)
+    const host = document.body.appendChild(document.createElement('div'))
+    const container = host.attachShadow({ mode: 'open' }).appendChild(document.createElement('div'))
+    const shadow = render(<Toaster position="top-right" />, { container })
+    const light = render(<Toaster position="bottom-left" />)
+    toast({ title, duration: DURATION })
+    await vi.waitFor(() => expect(within(container).getByText(title)).toBeTruthy())
+    await toastByTitle(title)
+    return {
+      container,
+      cleanupRoots: () => {
+        shadow.unmount()
+        light.unmount()
+        host.remove()
+      },
+    }
+  }
+
+  it('keeps the toast while keyboard focus is only in the shadow root Toaster', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    const { cleanupRoots } = await renderMixed('mixed-focus')
+    try {
+      await userEvent.tab()
+      await wait(DURATION * 3)
+      expect(dismissSpy).not.toHaveBeenCalled()
+    } finally {
+      cleanupRoots()
+    }
+  })
+
+  it('dismisses the toast once focus leaves the shadow root Toaster', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    const { cleanupRoots } = await renderMixed('mixed-blur')
+    try {
+      await userEvent.tab()
+      await wait(DURATION * 2)
+      expect(dismissSpy).not.toHaveBeenCalled()
+      const inner = document.activeElement?.shadowRoot?.activeElement
+      expect(inner).toBeTruthy()
+      ;(inner as HTMLElement).blur()
+      await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
+    } finally {
+      cleanupRoots()
+    }
+  })
+})
+
+// Only the viewports that show a copy of the toast are read (#781).
+describe('Toast auto-dismiss pause scope', () => {
+  it('does not pause for focus in a Sonner Toaster that shows other toasts', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    // Rendered first, so the first Tab lands on its toast.
+    render(
+      <>
+        <SonnerToaster id="app-own" position="top-right" />
+        <Toaster position="bottom-left" />
+      </>,
+    )
+    sonnerToast('app-toast', { toasterId: 'app-own', duration: Number.POSITIVE_INFINITY })
+    await toastByTitleOrText('app-toast')
+    const handle = toast({ title: 'scope-own', duration: DURATION })
+    await toastByTitle('scope-own')
+    await userEvent.hover(document.documentElement)
+    await userEvent.tab()
+    expect(document.activeElement?.textContent).toContain('app-toast')
+    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalledWith(handle.id), { timeout: 2000 })
+  })
+
+  it('drops the copies from the registry when the Toasters unmount', async () => {
+    const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
+    const first = render(<Toaster position="top-right" />)
+    const second = render(<Toaster position="bottom-left" />)
+    const handle = toast({ title: 'scope-unmount', duration: DURATION })
+    await toastByTitle('scope-unmount')
+    await vi.waitFor(() => expect(registeredCopyCount(handle.id)).toBe(2))
+    await userEvent.hover(document.documentElement)
+    await userEvent.tab()
+    await wait(DURATION * 2)
+    expect(dismissSpy).not.toHaveBeenCalled()
+    first.unmount()
+    second.unmount()
+    expect(registeredCopyCount(handle.id)).toBe(0)
+  })
+
+  it('drops the copy from the registry when the toast is dismissed', async () => {
+    render(<Toaster />)
+    const handle = toast({ title: 'scope-dismiss', duration: Number.POSITIVE_INFINITY })
+    await toastByTitle('scope-dismiss')
+    await vi.waitFor(() => expect(registeredCopyCount(handle.id)).toBe(1))
+    handle.dismiss()
+    await vi.waitFor(() => expect(registeredCopyCount(handle.id)).toBe(0), { timeout: 3000 })
+  })
+})
+
+async function toastByTitleOrText(text: string) {
+  await vi.waitFor(() => expect(document.body.textContent).toContain(text))
+}

@@ -63,6 +63,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../com
 import { DatePicker } from '../components/lv2/DatePicker'
 import { EmptyState } from '../components/lv2/EmptyState'
 import { PageHeader } from '../components/lv2/PageHeader'
+import { SITE_URL } from './docs-ui'
 import { WELCOME_DEEP_LINKS, type WelcomeDeepLink } from './Welcome.links'
 
 const meta: Meta = {
@@ -229,6 +230,19 @@ export const Overview: Story = {
           Built with React, Radix UI, and class-variance-authority — Tailwind-free on the consumer
           side.
         </p>
+        <p className="text-sm text-foreground-muted leading-relaxed mt-4">
+          This Storybook is the live catalog: every component, token, and theme, rendered. To learn
+          how to use them, read{' '}
+          <a
+            href={SITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-info-emphasis underline"
+          >
+            the Schatten site
+          </a>
+          .
+        </p>
       </div>
 
       {/* 2. What & Why — the evaluator's "what is this / why does it exist" */}
@@ -240,7 +254,7 @@ export const Overview: Story = {
             href="https://ui.shadcn.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-info underline"
+            className="text-info-emphasis underline"
           >
             shadcn/ui
           </a>{' '}

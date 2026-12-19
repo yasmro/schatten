@@ -226,6 +226,19 @@ export const Overview: Story = {
           Built with React, Radix UI, and class-variance-authority — Tailwind-free on the consumer
           side.
         </p>
+        <p className="text-sm text-foreground-muted leading-relaxed mt-4">
+          This Storybook is the live catalog: every component, token, and theme, rendered. To learn
+          how to use them, read{' '}
+          <a
+            href="https://yasmro.github.io/schatten-site/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-info underline"
+          >
+            the Schatten site
+          </a>
+          .
+        </p>
       </div>
 
       {/* 2. What & Why — the evaluator's "what is this / why does it exist" */}

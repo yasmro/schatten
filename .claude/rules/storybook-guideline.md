@@ -149,6 +149,21 @@ The rule for these pages:
 - Show code samples with an inline `<pre><code>{`…`}</code></pre>` block, not a
   `description.story` markdown fence.
 
+### Storybook and the site — who reads what
+
+Storybook stays public (decided 2026-12-19, #565). schatten-site's `check:links`
+already reads the deployed Storybook's `index.json`, so the site depends on it.
+
+- **Storybook** is the live catalog. Its readers are evaluators (what is in it, how it
+  looks, in both Modes and every Special) and implementers (props, tokens, the `.st-*`
+  class contract).
+- **The site** is the entry point for a consumer who wants to learn how to use Schatten.
+- **`Welcome` points to the site once**, in the hero, with a plain link (the site root,
+  not a deep link, so `Welcome.links.ts` and `Welcome.drift.test.ts` do not cover it).
+  Do not restate the site's explanations on `Welcome`.
+- **The IA below and the reserved `Getting Started` group are unchanged** by this split.
+  Onboarding prose still goes to the README and the site, not to `Getting Started`.
+
 ### Usage prose lives on the site
 
 [schatten-site](https://yasmro.github.io/schatten-site/) explains to consumers how to

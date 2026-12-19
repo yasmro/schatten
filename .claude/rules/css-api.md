@@ -659,6 +659,7 @@ fails otherwise, so a new lv1 cannot land without a row.
 | Accordion | D | Static shell only. Open / close needs the Radix JS. |
 | Avatar | D | Fallback (initials) only. The image → fallback swap needs JS. |
 | Badge | A | Complete. |
+| Box | A | Complete. On `ul` / `ol`, add `role="list"` yourself. |
 | Breadcrumb | A | Complete. |
 | Button | A | Complete. |
 | Callout | A | Complete. |
@@ -670,6 +671,8 @@ fails otherwise, so a new lv1 cannot land without a row.
 | DropdownMenu | D | Static panel only. Portal, positioning and keyboard need JS. |
 | Field | A | Layout and label markup. `data-error` / `aria-describedby` propagation is wired by the consumer. |
 | FieldSet | A | Layout and legend markup. `data-error` / `data-disabled` propagation is wired by the consumer. |
+| Flex | A | Complete. On `ul` / `ol`, add `role="list"` yourself. |
+| Grid | A | Complete. On `ul` / `ol`, add `role="list"` yourself. |
 | Icon | A | Complete. |
 | Input | B | Native `<input>`. Set `aria-invalid` for the error look. |
 | Popover | D | Static panel only. Portal, positioning and open / close need JS. |

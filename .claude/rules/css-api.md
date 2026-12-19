@@ -630,6 +630,82 @@ When you add a new component or modifier, walk this list before
 sign-off. If any state on the new component is only distinguishable
 by colour, fix it before the PR lands.
 
+## Vanilla HTML scope — what the class API does without React
+
+The class API alone is a complete interface only for some lv1. The rest ship the
+same `.st-*` rules, but the behaviour (open / close, focus trap, positioning,
+live region) comes from Radix, Sonner or Floating UI in the React layer. This
+section is the consumer-facing statement of which is which. lv2 is React-only
+([lv2-composition-guideline.md §5.0](lv2-composition-guideline.md#50-lv2-is-react-only))
+and is outside this table.
+
+| Class | Meaning | Parity story |
+|---|---|---|
+| **A** | Fully static. Write the class chain and it looks and works as the React render does. | yes |
+| **B** | A native form element. The browser owns the state; the consumer wires `aria-*` and `<label for>` themselves. | yes |
+| **C** | Static shell only. The look is available; positioning and the hover / focus trigger need the consumer's own JS. | no |
+| **D** | JS required. The class API gives a static visual shell; it does not open, close, select or dismiss anything. | no |
+
+The class definitions come from
+[vrt-spec-guideline.md §Parity stories](vrt-spec-guideline.md#parity-stories--when-to-write-one-when-to-skip).
+The source for "which lv1 is C or D" is `PARITY_EXEMPT` in
+[`scripts/audit-coverage.mjs`](../../scripts/audit-coverage.mjs); every other lv1
+is A or B. The table below must list every lv1 exactly once, and its C / D rows
+must equal `PARITY_EXEMPT`. [`VanillaScope.drift.test.ts`](../../src/docs/VanillaScope.drift.test.ts)
+fails otherwise, so a new lv1 cannot land without a row.
+
+| Component | Class | In vanilla HTML |
+|---|---|---|
+| Accordion | D | Static shell only. Open / close needs the Radix JS. |
+| Avatar | D | Fallback (initials) only. The image → fallback swap needs JS. |
+| Badge | A | Complete. |
+| Breadcrumb | A | Complete. |
+| Button | A | Complete. |
+| Callout | A | Complete. |
+| Card | A | Complete. |
+| Checkbox | B | Native `<input type="checkbox">`; the consumer wires `aria-*` and the checked-state hooks. |
+| Combobox | D | Static shell only. Search, listbox and keyboard need JS. |
+| DateCalendar | D | Static grid only. Navigation and selection need JS. |
+| Dialog | D | Static overlay and content. Portal, focus trap and open / close need JS. |
+| DropdownMenu | D | Static panel only. Portal, positioning and keyboard need JS. |
+| Field | A | Layout and label markup. `data-error` / `aria-describedby` propagation is wired by the consumer. |
+| FieldSet | A | Layout and legend markup. `data-error` / `data-disabled` propagation is wired by the consumer. |
+| Icon | A | Complete. |
+| Input | B | Native `<input>`. Set `aria-invalid` for the error look. |
+| Popover | D | Static panel only. Portal, positioning and open / close need JS. |
+| Radio | B | Native `<input type="radio">`; the consumer wires the group and `aria-*`. |
+| Select | D | Closed trigger only. Listbox, keyboard and open / close need JS. |
+| Separator | A | Complete. |
+| Sidebar | A | Complete. Set `aria-current="page"` on the current link. |
+| Skeleton | A | Complete. |
+| Spinner | A | Complete. Animates with CSS only. |
+| Switch | B | Native `<button role="switch">`; the consumer flips `aria-checked` and `data-state`. |
+| Table | A | Complete. |
+| Tabs | D | Static tabs and panel. Panel switching needs JS. |
+| Text | A | Complete. |
+| Textarea | B | Native `<textarea>`. Set `aria-invalid` for the error look. |
+| Toast | D | One static toast. Sonner's portal, live region, swipe and animation need JS. |
+| Tooltip | C | Static content only. The hover / focus trigger and positioning need the consumer's own JS. |
+
+### What a consumer does with a C or D component
+
+1. **Use the React build.** It is the supported path, and the one the interaction tests cover.
+2. **Bring your own JS.** Flip `[data-state]` yourself and position the panel with a library such as Floating UI. The class API is the contract for the look; Schatten does not test or support the behaviour.
+3. **Use the native element.** `<dialog>` for Dialog, `<select>` for Select, `title` for a plain tooltip — styled with the lv1 classes that exist for the native parts.
+
+### Stance
+
+Schatten ships the class API and the React layer. It does not ship a
+framework-agnostic behaviour layer that reproduces Radix in vanilla JS, and does
+not plan to; a separate package is the place for one if demand appears. Adding
+one later is additive.
+
+The runs that check this table against real consumers (Vanilla HTML, Astro, Vue,
+and the jsdelivr CDN) are recorded in
+[docs/verification/framework-agnostic.md](../../docs/verification/framework-agnostic.md).
+The vanilla sample for classes A and B is
+[`examples/vanilla-html/`](../../examples/vanilla-html/).
+
 ## Manifest and changeset gate
 
 Every public `.st-*` class, every `[data-*]` / `[aria-*]` styling

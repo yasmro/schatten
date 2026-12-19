@@ -215,6 +215,11 @@ requires a discussion per `component-api-conventions.md`.
      e.g. adding `Popover` yields
      `new Set(['Dialog', 'Popover', 'Select', 'Toast', 'Tooltip'])`). This is
      the only edit to that file — the audit logic is unchanged.
+   - **Both cases** — add a row for `<Name>` to the "Vanilla HTML scope" table in
+     [`css-api.md`](../../rules/css-api.md#vanilla-html-scope--what-the-class-api-does-without-react)
+     (alphabetical; class A / B for parity, C / D for `PARITY_EXEMPT`).
+     `src/docs/VanillaScope.drift.test.ts` fails when a row is missing or its
+     class disagrees with `PARITY_EXEMPT`.
 8. **Register the CSS API fixture sample (mandatory — CI-enforced, easy to
    miss).** [`CSSApiDist.vrt.spec.ts`](../../../src/docs/CSSApiDist.vrt.spec.ts)
    auto-discovers every `src/components/lv1/<Name>/` dir that has both

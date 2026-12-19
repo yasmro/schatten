@@ -18,15 +18,23 @@ open index.html         # macOS  (or: xdg-open / just double-click)
 - **Theme toggles** — the toolbar toggles Mode (`.dark` class on `<html>`) and
   Special (`data-theme="season--*"` on `<html>`). Both are one attribute write;
   the browser re-resolves every `var()` at the next paint.
-- **区分 A/B** — Text, Icon, Button, Badge, Callout, Spinner,
-  Input, Textarea, Checkbox, Switch, Radio, Separator, Field, FieldSet, Card,
-  Skeleton, Table. Fully functional from the class API + HTML/ARIA attributes.
-  Input / Textarea interact browser-natively; Checkbox / Switch / Radio
-  toggle via the few lines of state-flipping JS in the page script
+- **区分 A/B** — Text, Icon, Button, Badge, Callout, Spinner, Breadcrumb,
+  Sidebar, Input, Textarea, Checkbox, Switch, Radio, Separator, Field, FieldSet,
+  Card, Skeleton, Table. Fully functional from the class API + HTML/ARIA
+  attributes. Input / Textarea interact browser-natively; Checkbox / Switch /
+  Radio toggle via the few lines of state-flipping JS in the page script
   (`aria-checked` / `data-state` — the wiring the React layer does for you).
-- **区分 C/D** — Avatar, Tooltip, Select, Toast, Popover, Tabs,
-  Dialog, DropdownMenu. Shown as **static class rendering only**; their
-  interactive behaviour needs the React layer (see the on-page note).
+- **区分 C/D** — Accordion, Avatar, Combobox, DateCalendar, Dialog,
+  DropdownMenu, Popover, Select, Tabs, Toast, Tooltip. Shown as **static class
+  rendering only**; their interactive behaviour needs the React layer (see the
+  on-page note). There is deliberately no vanilla sample that fakes a C/D
+  behaviour: it would imply support Schatten does not ship.
+
+The page has one sample per lv1 (30), kept complete by `pnpm check:harness`.
+Which lv1 is A, B, C or D is the table in
+[css-api.md](../../.claude/rules/css-api.md#vanilla-html-scope--what-the-class-api-does-without-react).
+Separate `form.html` / `tooltip-static.html` pages are not needed: the form
+controls (B) and the static Tooltip shell (C) are sections of `index.html`.
 
 ## CDN vs local dist
 

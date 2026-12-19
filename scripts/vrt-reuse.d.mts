@@ -4,6 +4,7 @@ export function isRunOfPullRequest(name: string, prNumber: number): boolean
 
 export interface VrtRun {
   id: number
+  run_number: number
   name: string
   status: string
 }
@@ -19,4 +20,5 @@ export function decideVrtReuse(input: {
   jobsByRunId: Record<number, VrtJob[]>
   prNumber: number
   currentRunId: number
+  currentRunNumber: number
 }): { action: 'reuse' | 'run' | 'wait'; reason: string }

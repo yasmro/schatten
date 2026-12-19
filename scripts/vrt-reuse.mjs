@@ -22,15 +22,20 @@ export function isRunOfPullRequest(name, prNumber) {
 
 /**
  * @param {{
- *   runs: Array<{ id: number, name: string, status: string }>,
+ *   runs: Array<{ id: number, run_number: number, name: string, status: string }>,
  *   jobsByRunId: Record<number, Array<{ name: string, conclusion: string | null, completed_at: string | null }>>,
  *   prNumber: number,
  *   currentRunId: number,
+ *   currentRunNumber: number,
  * }} input `runs` are the runs on the PR's head commit.
  * @returns {{ action: 'reuse' | 'run' | 'wait', reason: string }}
  */
-export function decideVrtReuse({ runs, jobsByRunId, prNumber, currentRunId }) {
-  const candidates = runs.filter((r) => r.id !== currentRunId && isRunOfPullRequest(r.name, prNumber))
+export function decideVrtReuse({ runs, jobsByRunId, prNumber, currentRunId, currentRunNumber }) {
+  // Only runs that started before this one. Two edits in a row would otherwise
+  // wait for each other until the deadline.
+  const candidates = runs.filter(
+    (r) => r.id !== currentRunId && r.run_number < currentRunNumber && isRunOfPullRequest(r.name, prNumber),
+  )
   if (candidates.length === 0) return { action: 'run', reason: 'No earlier run of this PR on this commit.' }
 
   const unfinished = candidates.find((r) => r.status !== 'completed')

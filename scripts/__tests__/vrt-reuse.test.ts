@@ -9,7 +9,8 @@ import { decideVrtReuse, isRunOfPullRequest } from '../vrt-reuse.mjs'
 const PR = 736
 
 function run(id: number, over: Partial<{ name: string; status: string }> = {}) {
-  return { id, name: `fix: x (#${PR})`, status: 'completed', ...over }
+  // The run number follows the id in these cases; the current run is 9.
+  return { id, run_number: id, name: `fix: x (#${PR})`, status: 'completed', ...over }
 }
 
 function vrt(conclusion: string | null, completedAt: string | null) {
@@ -29,6 +30,10 @@ describe('isRunOfPullRequest', () => {
     expect(isRunOfPullRequest('fix: x (#1736)', PR)).toBe(false)
   })
 
+  it('does not match a title that names another PR before the number', () => {
+    expect(isRunOfPullRequest(`x (#${PR}) y (#737)`, PR)).toBe(false)
+  })
+
   it('does not match a run with no PR number', () => {
     expect(isRunOfPullRequest('VRT', PR)).toBe(false)
   })
@@ -41,6 +46,7 @@ describe('decideVrtReuse', () => {
       jobsByRunId: {},
       prNumber: PR,
       currentRunId: 9,
+      currentRunNumber: 9,
     })
     expect(d.action).toBe('run')
   })
@@ -51,8 +57,69 @@ describe('decideVrtReuse', () => {
       jobsByRunId: { 1: [vrt('success', '2026-01-01T00:00:00Z')] },
       prNumber: PR,
       currentRunId: 9,
+      currentRunNumber: 9,
     })
     expect(d.action).toBe('reuse')
+  })
+
+  it('does not wait for a run that started after this one', () => {
+    // Two edits in a row: each would wait for the other for 12 minutes.
+    const d = decideVrtReuse({
+      runs: [run(1), run(10, { status: 'in_progress' })],
+      jobsByRunId: { 1: [vrt('success', '2026-01-01T00:00:00Z')] },
+      prNumber: PR,
+      currentRunId: 9,
+      currentRunNumber: 9,
+    })
+    expect(d.action).toBe('reuse')
+  })
+
+  it('does not look at the result of a run that started after this one', () => {
+    const d = decideVrtReuse({
+      runs: [run(10)],
+      jobsByRunId: { 10: [vrt('success', '2026-01-01T00:00:00Z')] },
+      prNumber: PR,
+      currentRunId: 9,
+      currentRunNumber: 9,
+    })
+    expect(d.action).toBe('run')
+  })
+
+  for (const conclusion of ['cancelled', 'skipped', 'timed_out', 'neutral', null]) {
+    it(`runs VRT when the latest vrt is ${conclusion}`, () => {
+      const d = decideVrtReuse({
+        runs: [run(1)],
+        jobsByRunId: { 1: [vrt(conclusion, '2026-01-01T00:00:00Z')] },
+        prNumber: PR,
+        currentRunId: 9,
+        currentRunNumber: 9,
+      })
+      expect(d.action).toBe('run')
+    })
+  }
+
+  it('ignores a vrt job that has not finished', () => {
+    const d = decideVrtReuse({
+      runs: [run(1)],
+      jobsByRunId: { 1: [vrt('success', null)] },
+      prNumber: PR,
+      currentRunId: 9,
+      currentRunNumber: 9,
+    })
+    expect(d.action).toBe('run')
+  })
+
+  it('ignores jobs that are not named vrt', () => {
+    const d = decideVrtReuse({
+      runs: [run(1)],
+      jobsByRunId: {
+        1: [{ name: 'vrt-shard (1)', conclusion: 'success', completed_at: '2026-01-01T00:00:00Z' }],
+      },
+      prNumber: PR,
+      currentRunId: 9,
+      currentRunNumber: 9,
+    })
+    expect(d.action).toBe('run')
   })
 
   it('ignores the current run', () => {
@@ -61,6 +128,7 @@ describe('decideVrtReuse', () => {
       jobsByRunId: { 9: [vrt('success', '2026-01-01T00:00:00Z')] },
       prNumber: PR,
       currentRunId: 9,
+      currentRunNumber: 9,
     })
     expect(d.action).toBe('run')
   })
@@ -71,6 +139,7 @@ describe('decideVrtReuse', () => {
       jobsByRunId: {},
       prNumber: PR,
       currentRunId: 9,
+      currentRunNumber: 9,
     })
     expect(d.action).toBe('wait')
   })
@@ -81,6 +150,7 @@ describe('decideVrtReuse', () => {
       jobsByRunId: { 1: [vrt('failure', '2026-01-01T00:00:00Z')] },
       prNumber: PR,
       currentRunId: 9,
+      currentRunNumber: 9,
     })
     expect(d.action).toBe('run')
   })
@@ -96,6 +166,7 @@ describe('decideVrtReuse', () => {
       },
       prNumber: PR,
       currentRunId: 9,
+      currentRunNumber: 9,
     })
     expect(d.action).toBe('run')
   })
@@ -109,6 +180,7 @@ describe('decideVrtReuse', () => {
       },
       prNumber: PR,
       currentRunId: 9,
+      currentRunNumber: 9,
     })
     expect(d.action).toBe('reuse')
   })
@@ -119,6 +191,7 @@ describe('decideVrtReuse', () => {
       jobsByRunId: { 1: [vrt('success', '2026-01-01T00:00:00Z')] },
       prNumber: PR,
       currentRunId: 9,
+      currentRunNumber: 9,
     })
     expect(d.action).toBe('run')
   })
@@ -129,6 +202,7 @@ describe('decideVrtReuse', () => {
       jobsByRunId: { 1: [] },
       prNumber: PR,
       currentRunId: 9,
+      currentRunNumber: 9,
     })
     expect(d.action).toBe('run')
   })

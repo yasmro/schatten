@@ -60,7 +60,12 @@ jobs:
     steps:
       # A re-run of all jobs (attempt 2+) always runs VRT, so it stays a way to
       # get a fresh result.
+      # The token is not needed after the checkout, and the next step runs
+      # code from the PR. Keep `pull_request`: `pull_request_target` would give
+      # that code a write token.
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
         if: github.event.action == 'edited' && !github.event.changes.base && github.run_attempt == 1
 
       - name: Reuse the previous result for this commit
@@ -92,7 +97,7 @@ jobs:
                   per_page: 100,
                 }))
               }
-              const decision = decideVrtReuse({ runs, jobsByRunId, prNumber: pr.number, currentRunId: context.runId })
+              const decision = decideVrtReuse({ runs, jobsByRunId, prNumber: pr.number, currentRunId: context.runId, currentRunNumber: context.runNumber })
               if (decision.action === 'wait') {
                 if (Date.now() > deadline) return core.info(`${decision.reason} Running VRT.`)
                 await new Promise(resolve => setTimeout(resolve, 15_000))

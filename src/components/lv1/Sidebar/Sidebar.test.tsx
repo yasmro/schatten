@@ -358,6 +358,70 @@ describe('Sidebar', () => {
     })
   })
 
+  describe('formatCount', () => {
+    const cap = (n: number) => (n > 99 ? '99+' : String(n))
+
+    it('shows the returned text, and the same text is in the link name', () => {
+      render(<SidebarLink href="/inbox" label="Inbox" notificationCount={240} formatCount={cap} />)
+      expect(screen.getByRole('link', { name: 'Inbox 99+' })).toBeInTheDocument()
+      expect(screen.getByRole('link').lastElementChild).toHaveTextContent('99+')
+    })
+
+    it('groups digits when the caller does', () => {
+      render(
+        <SidebarLink
+          href="/inbox"
+          label="Inbox"
+          notificationCount={1024}
+          formatCount={(n) => n.toLocaleString('en-US')}
+        />,
+      )
+      expect(screen.getByRole('link', { name: 'Inbox 1,024' })).toBeInTheDocument()
+    })
+
+    it('leaves a count under the cap as it is', () => {
+      render(<SidebarLink href="/inbox" label="Inbox" notificationCount={12} formatCount={cap} />)
+      expect(screen.getByRole('link', { name: 'Inbox 12' })).toBeInTheDocument()
+    })
+
+    it('puts countLabel after the formatted text in the name', () => {
+      render(
+        <SidebarLink
+          href="/inbox"
+          label="Inbox"
+          notificationCount={240}
+          formatCount={cap}
+          countLabel="unread, over 99"
+        />,
+      )
+      expect(screen.getByRole('link', { name: 'Inbox 99+ unread, over 99' })).toBeInTheDocument()
+    })
+
+    it('is not called for 0, which shows nothing', () => {
+      const formatCount = vi.fn(cap)
+      const { container } = render(
+        <SidebarLink href="/inbox" label="Inbox" notificationCount={0} formatCount={formatCount} />,
+      )
+      expect(formatCount).not.toHaveBeenCalled()
+      expect(container.querySelector('.st-sidebar__trailing')).toBeNull()
+    })
+
+    it('shows no count when it returns a blank string', () => {
+      const { container } = render(
+        <SidebarLink href="/inbox" label="Inbox" notificationCount={5} formatCount={() => ' '} />,
+      )
+      expect(screen.getByRole('link')).toHaveAccessibleName('Inbox')
+      expect(container.querySelector('.st-sidebar__trailing')).toBeNull()
+    })
+
+    it('cannot be combined with a dot', () => {
+      render(
+        // @ts-expect-error — a formatter belongs to a count, not a dot
+        <SidebarLink href="/a" label="A" hasDot dotLabel="New" formatCount={cap} />,
+      )
+    })
+  })
+
   describe('countLabel', () => {
     it('adds the meaning after the number in the link name', () => {
       render(<SidebarLink href="/inbox" label="Inbox" notificationCount={12} countLabel="unread" />)

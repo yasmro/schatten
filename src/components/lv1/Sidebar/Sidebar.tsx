@@ -178,6 +178,22 @@ type SidebarLinkIndicatorProps =
        */
       notificationCount?: number
       /**
+       * Turns the count into the text shown and read, e.g. `99+` or `1,024`.
+       * It is called with a `notificationCount` other than `0`, and what it
+       * returns is both the visible text and the part of the link's name, so
+       * the two cannot differ: "Inbox 99+". The name reads the capped text, not
+       * the real number, because a voice-control user says what they see
+       * (WCAG 2.5.3 Label in Name). Put the real number in `countLabel` when
+       * it matters: `countLabel="unread, over 99"`.
+       *
+       * Locale is the caller's: Sidebar embeds no wording and no locale, so it
+       * does not group digits on its own. A blank result shows no count.
+       * @default String(count)
+       * @example
+       * formatCount={(n) => (n > 99 ? '99+' : n.toLocaleString('en-US'))}
+       */
+      formatCount?: (count: number) => string
+      /**
        * What the count means, e.g. `"unread"`. It is read after the number, as
        * part of the link's name ("Inbox 12 unread"), and is not shown. Used only
        * with a `notificationCount` other than `0`. A blank value is ignored and
@@ -201,6 +217,7 @@ type SidebarLinkIndicatorProps =
     }
   | {
       notificationCount?: never
+      formatCount?: never
       countLabel?: never
       hasDot: boolean
       dotLabel: string
@@ -221,6 +238,7 @@ export type SidebarLinkProps = SidebarLinkBaseProps & SidebarLinkIndicatorProps
  * ```tsx
  * <SidebarLink href="/inbox" icon={Inbox} label="Inbox" notificationCount={12} />
  * <SidebarLink href="/inbox" label="Inbox" notificationCount={12} countLabel="unread" />
+ * <SidebarLink href="/inbox" label="Inbox" notificationCount={240} formatCount={(n) => (n > 99 ? '99+' : String(n))} />
  * <SidebarLink href="/news" icon={Bell} label="News" hasDot dotLabel="New articles" />
  * ```
  *
@@ -250,7 +268,20 @@ export type SidebarLinkProps = SidebarLinkBaseProps & SidebarLinkIndicatorProps
  * ```
  */
 export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
-  ({ label, icon, notificationCount, countLabel, hasDot, dotLabel, className, ...props }, ref) => {
+  (
+    {
+      label,
+      icon,
+      notificationCount,
+      formatCount,
+      countLabel,
+      hasDot,
+      dotLabel,
+      className,
+      ...props
+    },
+    ref,
+  ) => {
     // The type requires `dotLabel`, but cannot rule out '' (an empty
     // translation, for example).
     const isDotUnnamed = !!hasDot && !dotLabel?.trim()
@@ -307,13 +338,17 @@ export const SidebarLink = forwardRef<HTMLAnchorElement, SidebarLinkProps>(
         <span className="st-sidebar__dot" role="img" aria-label={dotLabel} />
       )
     } else if (notificationCount) {
-      indicator = countLabel?.trim() ? (
-        <>
-          {notificationCount} <span className="st-sidebar__count-label">{countLabel}</span>
-        </>
-      ) : (
-        notificationCount
-      )
+      const countText = formatCount ? formatCount(notificationCount) : String(notificationCount)
+      // A formatter that returns '' hides the count, like `0` does.
+      if (countText.trim()) {
+        indicator = countLabel?.trim() ? (
+          <>
+            {countText} <span className="st-sidebar__count-label">{countLabel}</span>
+          </>
+        ) : (
+          countText
+        )
+      }
     }
 
     return (

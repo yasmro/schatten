@@ -8357,6 +8357,41 @@
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "formatCount",
+        "title": "shows the returned text, and the same text is in the link name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "formatCount",
+        "title": "groups digits when the caller does"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "formatCount",
+        "title": "leaves a count under the cap as it is"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "formatCount",
+        "title": "puts countLabel after the formatted text in the name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "formatCount",
+        "title": "is not called for 0, which shows nothing"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "formatCount",
+        "title": "shows no count when it returns a blank string"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
+        "group": "formatCount",
+        "title": "cannot be combined with a dot"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.test.tsx",
         "group": "countLabel",
         "title": "adds the meaning after the number in the link name"
       },
@@ -8492,6 +8527,18 @@
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "story": "count-formats",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
         "story": "dots",
         "screenshot": [
           "light",
@@ -8531,6 +8578,10 @@
       {
         "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
         "title": "Sidebar / a trailing count is part of the link name"
+      },
+      {
+        "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",
+        "title": "Sidebar / a formatted count is the text of the link name"
       },
       {
         "file": "src/components/lv1/Sidebar/Sidebar.vrt.spec.ts",

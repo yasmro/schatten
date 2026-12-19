@@ -107,7 +107,7 @@ What counts toward **G3**:
 
 | # | Disqualifier | Reason |
 |---|---|---|
-| **D1** | A generic layout container (Stack / Box / Grid / an unnamed row) | [ADR-0010](../../docs/decisions/ADR-0010-no-layout-primitives.md) — Schatten ships no layout primitives. See §5 for where a *named* pattern differs. |
+| **D1** | A generic layout container (Stack / an unnamed row) | [ADR-0011](../../docs/decisions/ADR-0011-layout-primitives.md) — the generic layout containers are the lv1s `Box` / `Flex` / `Grid` (it superseded ADR-0010). An lv2 does not wrap one of them in a new name; it composes them into a *named* pattern. See §5 for where a *named* pattern differs. |
 | **D2** | The value could be delivered by **one additive prop on an existing lv1** | Two public surfaces for one concern. The correct change is a `minor` on the lv1. |
 | **D3** | It imports **no** lv1 | Not a composition. It is either an lv1 or a docs recipe. |
 
@@ -398,11 +398,14 @@ per-slot override is value; an lv2 is a frozen composition, so a per-slot
 override mostly undoes it. (Decision B in
 [#492](https://github.com/yasmro/schatten/issues/492).)
 
-### 5.3 Named pattern vs. layout primitive (the ADR-0010 line)
+### 5.3 Named pattern vs. layout primitive (the ADR-0011 line)
 
-ADR-0010 rejects **generic** layout primitives (`.st-stack`, `<Box>`). An lv2
-ships the internal layout of a **named semantic pattern** — the same kind of
-thing lv1 already ships in `.st-field` / `.st-card__header` / `.st-callout`.
+The generic layout primitives are the lv1s `Box` / `Flex` / `Grid`
+([ADR-0011](../../docs/decisions/ADR-0011-layout-primitives.md), which
+superseded ADR-0010); there is no second, lv2 spelling of them (`.st-stack`).
+An lv2 ships the internal layout of a **named semantic pattern** — the same
+kind of thing lv1 already ships in `.st-field` / `.st-card__header` /
+`.st-callout` — and may compose `Box` / `Flex` / `Grid` to do it.
 
 > **The test:** does the class name say *what* it lays out? `.st-empty-state`
 > does (an empty state). `.st-stack` does not (anything). A class that does

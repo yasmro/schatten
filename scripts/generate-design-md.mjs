@@ -214,6 +214,12 @@ function componentNames(level) {
 
 
 /**
+ * The steps `spacingClasses()` returns in `src/variants/layout.ts`. A test
+ * compares this list with that file, so the two cannot drift.
+ */
+export const SPACING_STEPS = [0, 1, 2, 3, 4, 6, 8, 12, 16]
+
+/**
  * Every `cva('<base>', { variants: { <axis>: { <value>: … } } })` in one
  * variants file, as `{ exportName, base, axes: [{ axis, values, default }] }`.
  * Read from the AST, so the table below cannot disagree with the class
@@ -230,7 +236,11 @@ function componentNames(level) {
  */
 export function extractCvaAxes(source) {
   const sf = ts.createSourceFile('variants.ts', source, ts.ScriptTarget.Latest, true)
-  const keyName = (n) => (n && (ts.isIdentifier(n) || ts.isStringLiteral(n)) ? n.text : undefined)
+  const keyName = (n) =>
+    n && (ts.isIdentifier(n) || ts.isStringLiteral(n) || ts.isNumericLiteral(n)) ? n.text : undefined
+  // `spacingClasses('st-x--gap')` (src/variants/layout.ts) stands for one value per spacing step.
+  const isSpacingCall = (n) =>
+    ts.isCallExpression(n) && ts.isIdentifier(n.expression) && n.expression.text === 'spacingClasses'
   const prop = (obj, name) =>
     obj.properties.find((p) => ts.isPropertyAssignment(p) && keyName(p.name) === name)?.initializer
   const unreadable = (exportName, why) => {
@@ -256,13 +266,18 @@ export function extractCvaAxes(source) {
       const axes = []
       for (const p of variants?.properties ?? []) {
         const axis = ts.isPropertyAssignment(p) ? keyName(p.name) : undefined
-        if (!axis || !ts.isObjectLiteralExpression(p.initializer))
-          unreadable(exportName, 'an axis of `variants` is a spread, a computed key, or not an object literal')
-        const values = p.initializer.properties.map((v) => {
-          const name = ts.isPropertyAssignment(v) ? keyName(v.name) : undefined
-          if (!name) unreadable(exportName, `a value of axis \`${axis}\` is a spread or a computed key`)
-          return name
-        })
+        if (!axis || !(ts.isObjectLiteralExpression(p.initializer) || isSpacingCall(p.initializer)))
+          unreadable(
+            exportName,
+            'an axis of `variants` is a spread, a computed key, or not an object literal or `spacingClasses()`',
+          )
+        const values = ts.isObjectLiteralExpression(p.initializer)
+          ? p.initializer.properties.map((v) => {
+              const name = ts.isPropertyAssignment(v) ? keyName(v.name) : undefined
+              if (!name) unreadable(exportName, `a value of axis \`${axis}\` is a spread or a computed key`)
+              return name
+            })
+          : SPACING_STEPS.map(String)
         const d = defaults ? prop(defaults, axis) : undefined
         axes.push({ axis, values, default: d && ts.isStringLiteralLike(d) ? d.text : d?.getText(sf) })
       }
@@ -291,6 +306,7 @@ export function extractCvaAxes(source) {
 export const VARIANT_OWNERS = {
   avatarVariants: { level: 'lv1', component: 'Avatar', parts: ['Avatar'] },
   badgeVariants: { level: 'lv1', component: 'Badge', parts: ['Badge'] },
+  boxVariants: { level: 'lv1', component: 'Box', parts: ['Box'] },
   buttonVariants: { level: 'lv1', component: 'Button', parts: ['Button'] },
   calloutVariants: { level: 'lv1', component: 'Callout', parts: ['Callout'] },
   cardVariants: { level: 'lv1', component: 'Card', parts: ['Card'] },
@@ -307,6 +323,8 @@ export const VARIANT_OWNERS = {
   },
   emptyStateVariants: { level: 'lv2', component: 'EmptyState', parts: ['EmptyState'] },
   fieldsetChildrenVariants: { level: 'lv1', component: 'FieldSet', parts: ['FieldSet'] },
+  flexVariants: { level: 'lv1', component: 'Flex', parts: ['Flex'] },
+  gridVariants: { level: 'lv1', component: 'Grid', parts: ['Grid'] },
   iconVariants: { level: 'lv1', component: 'Icon', parts: ['Icon'] },
   inputWrapperVariants: { level: 'lv1', component: 'Input', parts: ['Input'] },
   pageHeaderVariants: { level: 'lv2', component: 'PageHeader', parts: ['PageHeader'] },

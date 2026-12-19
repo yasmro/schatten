@@ -33,7 +33,8 @@ number because the whole project leans on it — CONTRIBUTING.md treats
 | [ADR-0007](ADR-0007-lv1-lv2-layering.md) | lv1 / lv2 二層構造 | component-architecture |
 | [ADR-0008](ADR-0008-seasonal-theme.md) | 季節テーマ（Special 軸・8 パレット） | theme-architecture |
 | [ADR-0009](ADR-0009-no-polymorphic-as.md) | Polymorphic `as` 不採用（Text 例外） | component-architecture |
-| [ADR-0010](ADR-0010-no-layout-primitives.md) | Layout primitives 不採用 | css-api |
+| [ADR-0010](ADR-0010-no-layout-primitives.md) | Layout primitives 不採用（ADR-0011 で置き換え） | css-api |
+| [ADR-0011](ADR-0011-layout-primitives.md) | Layout primitives（Box / Flex / Grid）を lv1 として提供 | component-architecture / css-api |
 
 ## When to add an entry
 

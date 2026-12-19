@@ -82,8 +82,10 @@ combinations: `body-md` is `<Text variant="body" size="md">`, or
 
 Spacing follows a 4px base. The `spacing` keys map to `--spacing-<key>`
 (`spacing.4` is `var(--spacing-4)`, 1rem). Use these for gaps, padding, and
-margins instead of literal lengths. Schatten ships no grid or page layout:
-layout is the consuming app's job.
+margins instead of literal lengths. `Box`, `Flex` and `Grid` take padding,
+gap and columns from the same scale (steps 0, 1, 2, 3, 4, 6, 8, 12 and 16).
+Schatten ships no page layout or breakpoints: the page's overall structure is
+the consuming app's job.
 
 ## Elevation & Depth
 
@@ -396,7 +398,7 @@ in Schatten; use the replacement.
 | `<Button as="a" href>` | `<a className={buttonVariants({ variant })}>`, or `asChild`. |
 | `<Dialog><DialogTrigger/><DialogContent/></Dialog>` | `<Dialog isOpen onOpenChange title actionButton>`. |
 | `<Toast />` in JSX, `toast.success('…')` | `toast({ title, variant: 'success' })`. |
-| `<FormField>`, `<Stack>`, `<Box>`, `<Grid>` | `Field`; for layout, your own CSS with `--spacing-*`. |
+| `<FormField>`, `<Stack>` | `Field`; for a column of children, `<Flex direction="column" gap={4}>`. Schatten now ships `Box`, `Flex` and `Grid`, so do not reach for your own layout wrapper. |
 | `class="st-input st-input--error"`, `st-btn--loading` | `aria-invalid="true"`, `aria-busy="true"`. State is an attribute. |
 | `class="st-btn st-btn--primary"` with no size | Add the size: `st-btn st-btn--primary st-btn--md`. |
 | `class="st-callout--error-subtle"` | Side by side: `st-callout st-callout--error st-callout--subtle`. |

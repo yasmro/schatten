@@ -580,6 +580,176 @@
       }
     }
   },
+  "Box": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Box/Box.browser.test.tsx",
+        "group": "",
+        "title": "resolves padding 4 to 16px on every side"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.browser.test.tsx",
+        "group": "",
+        "title": "lets paddingX and paddingY win over padding on their own axis"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.browser.test.tsx",
+        "group": "",
+        "title": "resolves padding 0 to 0px"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.browser.test.tsx",
+        "group": "",
+        "title": "resolves every step of padding, paddingX and paddingY to its --spacing value"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.browser.test.tsx",
+        "group": "",
+        "title": "falls back to the same value when the --spacing tokens are absent (per-component route)"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "",
+        "title": "renders children in a div by default"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "",
+        "title": "forwards className alongside the block class"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "",
+        "title": "forwards data-* and other HTML attributes (testid pass-through)"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "",
+        "title": "forwards ref to the rendered element"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "as",
+        "title": "renders a <${tag}> for as=\"${tag}\""
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "as",
+        "title": "forwards ref to the chosen element"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "as",
+        "title": "exposes the element's own role and name, and adds none"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "as",
+        "title": "keeps the list role when the consumer passes role=\\\"list\\\""
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "class API",
+        "title": "emits only the block class when no prop is given"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "class API",
+        "title": "emits a distinct class per padding step"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "class API",
+        "title": "emits a class for padding 0, which is an explicit value and not unset"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "class API",
+        "title": "emits the X and Y axes side by side"
+      },
+      {
+        "file": "src/components/lv1/Box/Box.test.tsx",
+        "group": "class API",
+        "title": "resolves a numeric 0 step through boxVariants()"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Box/Box.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/Box/Box.vrt.spec.ts",
+        "story": "padding",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Box/Box.vrt.spec.ts",
+        "story": "padding-xy",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": null,
+        "roleTest": null,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "na"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
   "Breadcrumb": {
     "level": "lv1",
     "unit": [
@@ -6403,6 +6573,419 @@
           {
             "story": "layout-only-field-set",
             "skip": "documented"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "na"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
+  "Flex": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Flex/Flex.browser.test.tsx",
+        "group": "",
+        "title": "resolves gap 4 to 16px and lays out as flex"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.browser.test.tsx",
+        "group": "",
+        "title": "resolves direction, wrap, align and justify"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.browser.test.tsx",
+        "group": "",
+        "title": "lays out as inline-flex for inline"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.browser.test.tsx",
+        "group": "",
+        "title": "keeps the list-style from the preflight on as=\\\"ul\\\""
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.browser.test.tsx",
+        "group": "",
+        "title": "resolves every step of gap to its --spacing value"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.browser.test.tsx",
+        "group": "",
+        "title": "falls back to the same gap when the --spacing tokens are absent (per-component route)"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "",
+        "title": "renders children in a div by default"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "",
+        "title": "forwards className alongside the block class"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "",
+        "title": "forwards data-* and other HTML attributes (testid pass-through)"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "",
+        "title": "forwards ref to the rendered element"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "as",
+        "title": "renders a <${tag}> for as=\"${tag}\""
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "as",
+        "title": "forwards ref to the chosen element"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "as",
+        "title": "exposes the element's own role and name, and adds none"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "as",
+        "title": "passes role=\\\"list\\\" through to the ul without overriding it"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "class API",
+        "title": "emits the row direction by default and nothing else"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "class API",
+        "title": "emits the column direction"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "class API",
+        "title": "emits one class per axis, side by side"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "class API",
+        "title": "emits a class for gap 0, which is an explicit value and not unset"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "class API",
+        "title": "emits wrap and inline only when true"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "class API",
+        "title": "emits no gap, align or justify class when they are not given"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "class API",
+        "title": "emits a class for every align and justify value"
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.test.tsx",
+        "group": "class API",
+        "title": "resolves a numeric 0 step through flexVariants()"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Flex/Flex.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.vrt.spec.ts",
+        "story": "directions",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.vrt.spec.ts",
+        "story": "gaps",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.vrt.spec.ts",
+        "story": "alignment",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Flex/Flex.vrt.spec.ts",
+        "story": "as-list",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": null,
+        "roleTest": null,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "na"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
+  "Grid": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Grid/Grid.browser.test.tsx",
+        "group": "",
+        "title": "resolves columns 3 and gap 4 to three equal columns 16px apart"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.browser.test.tsx",
+        "group": "",
+        "title": "fits as many autoFit columns as the container allows"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.browser.test.tsx",
+        "group": "",
+        "title": "does not overflow a container narrower than the minimum column width"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.browser.test.tsx",
+        "group": "",
+        "title": "resolves every step of gap to its --spacing value"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.browser.test.tsx",
+        "group": "",
+        "title": "falls back to the same gap when the --spacing tokens are absent (per-component route)"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "",
+        "title": "renders children in a div by default"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "",
+        "title": "forwards className alongside the block class"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "",
+        "title": "forwards data-* and other HTML attributes (testid pass-through)"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "",
+        "title": "forwards ref to the rendered element"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "as",
+        "title": "renders a <${tag}> for as=\"${tag}\""
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "as",
+        "title": "forwards ref to the chosen element"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "as",
+        "title": "exposes the element's own role and name, and adds none"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "as",
+        "title": "keeps the list role when the consumer passes role=\\\"list\\\""
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "class API",
+        "title": "emits only the block class when no prop is given"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "class API",
+        "title": "emits a class per column count"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "class API",
+        "title": "emits gap and align classes side by side"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "class API",
+        "title": "emits a class per autoFit width"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "class API",
+        "title": "emits autoFit only when columns is given too"
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.test.tsx",
+        "group": "class API",
+        "title": "resolves a numeric 0 step through gridVariants()"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Grid/Grid.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.vrt.spec.ts",
+        "story": "columns",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.vrt.spec.ts",
+        "story": "auto-fit",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.vrt.spec.ts",
+        "story": "gaps",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Grid/Grid.vrt.spec.ts",
+        "story": "alignment",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": null,
+        "roleTest": null,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
           }
         ],
         "status": "prepared"

@@ -1,0 +1,121 @@
+/*
+ * Box — `.st-box` class API (#823, ADR-0011).
+ *
+ * Block `.st-box`; padding modifiers `--p-<step>` (all sides), `--px-<step>`
+ * (left / right), `--py-<step>` (top / bottom). Source order matters: `--p-*`
+ * comes first so `--px-*` / `--py-*` win on the same element (equal specificity).
+ * Spacing values read the public `--spacing-<step>` tokens, and repeat the value
+ * as the fallback so the per-component subpath (`css/box`), which ships no
+ * tokens, still resolves. One axis per modifier, emitted side by side; a prop
+ * that is not given emits no class. Raw CSS inside `@layer components` only —
+ * the `utilities` layer stays empty for the consumer.
+ *
+ * See: .claude/rules/css-api.md, docs/decisions/ADR-0011-layout-primitives.md.
+ */
+@layer components {
+  .st-box {
+    box-sizing: border-box;
+  }
+
+  .st-box--p-0 {
+    padding: 0;
+  }
+  .st-box--p-1 {
+    padding: var(--spacing-1, 0.25rem);
+  }
+  .st-box--p-2 {
+    padding: var(--spacing-2, 0.5rem);
+  }
+  .st-box--p-3 {
+    padding: var(--spacing-3, 0.75rem);
+  }
+  .st-box--p-4 {
+    padding: var(--spacing-4, 1rem);
+  }
+  .st-box--p-6 {
+    padding: var(--spacing-6, 1.5rem);
+  }
+  .st-box--p-8 {
+    padding: var(--spacing-8, 2rem);
+  }
+  .st-box--p-12 {
+    padding: var(--spacing-12, 3rem);
+  }
+  .st-box--p-16 {
+    padding: var(--spacing-16, 4rem);
+  }
+
+  .st-box--px-0 {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .st-box--px-1 {
+    padding-left: var(--spacing-1, 0.25rem);
+    padding-right: var(--spacing-1, 0.25rem);
+  }
+  .st-box--px-2 {
+    padding-left: var(--spacing-2, 0.5rem);
+    padding-right: var(--spacing-2, 0.5rem);
+  }
+  .st-box--px-3 {
+    padding-left: var(--spacing-3, 0.75rem);
+    padding-right: var(--spacing-3, 0.75rem);
+  }
+  .st-box--px-4 {
+    padding-left: var(--spacing-4, 1rem);
+    padding-right: var(--spacing-4, 1rem);
+  }
+  .st-box--px-6 {
+    padding-left: var(--spacing-6, 1.5rem);
+    padding-right: var(--spacing-6, 1.5rem);
+  }
+  .st-box--px-8 {
+    padding-left: var(--spacing-8, 2rem);
+    padding-right: var(--spacing-8, 2rem);
+  }
+  .st-box--px-12 {
+    padding-left: var(--spacing-12, 3rem);
+    padding-right: var(--spacing-12, 3rem);
+  }
+  .st-box--px-16 {
+    padding-left: var(--spacing-16, 4rem);
+    padding-right: var(--spacing-16, 4rem);
+  }
+
+  .st-box--py-0 {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  .st-box--py-1 {
+    padding-top: var(--spacing-1, 0.25rem);
+    padding-bottom: var(--spacing-1, 0.25rem);
+  }
+  .st-box--py-2 {
+    padding-top: var(--spacing-2, 0.5rem);
+    padding-bottom: var(--spacing-2, 0.5rem);
+  }
+  .st-box--py-3 {
+    padding-top: var(--spacing-3, 0.75rem);
+    padding-bottom: var(--spacing-3, 0.75rem);
+  }
+  .st-box--py-4 {
+    padding-top: var(--spacing-4, 1rem);
+    padding-bottom: var(--spacing-4, 1rem);
+  }
+  .st-box--py-6 {
+    padding-top: var(--spacing-6, 1.5rem);
+    padding-bottom: var(--spacing-6, 1.5rem);
+  }
+  .st-box--py-8 {
+    padding-top: var(--spacing-8, 2rem);
+    padding-bottom: var(--spacing-8, 2rem);
+  }
+  .st-box--py-12 {
+    padding-top: var(--spacing-12, 3rem);
+    padding-bottom: var(--spacing-12, 3rem);
+  }
+  .st-box--py-16 {
+    padding-top: var(--spacing-16, 4rem);
+    padding-bottom: var(--spacing-16, 4rem);
+  }
+}

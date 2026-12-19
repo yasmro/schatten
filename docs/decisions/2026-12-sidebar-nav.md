@@ -4,7 +4,7 @@
 - **Related**: [#729](https://github.com/yasmro/schatten/issues/729) (本判断),
   [component-architecture.md](../../.claude/rules/component-architecture.md) §1–§3,
   [css-api.md](../../.claude/rules/css-api.md),
-  [ADR-0010](ADR-0010-no-layout-primitives.md),
+  [ADR-0010](ADR-0010-no-layout-primitives.md)（2026-12-20 に [ADR-0011](ADR-0011-layout-primitives.md) が置き換えた）,
   [#744](https://github.com/yasmro/schatten/issues/744) (決定 12),
   [#764](https://github.com/yasmro/schatten/issues/764) (決定 13・14)
 

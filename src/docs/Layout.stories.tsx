@@ -4,8 +4,10 @@ import { CodeBlock, Lead, PageTitle, SectionTitle, SiteLink, SubsectionTitle } f
 
 /*
  * Patterns/Layout — live samples of rows, columns and grids laid out with plain
- * CSS and the `--spacing-*` tokens. Schatten ships no Stack / HStack / VStack
- * primitives (#102); why, and how to lay out a page, is on the site
+ * CSS and the `--spacing-*` tokens. Schatten ships `Box` / `Flex` / `Grid` for
+ * the common cases (#823, ADR-0011; see Components / lv1) and no Stack / HStack /
+ * VStack (#102). These recipes cover what their props do not (any column
+ * count, any `grid-template-areas`). How to lay out a page is on the site
  * (`guides/layout/`).
  *
  * The samples do not use Tailwind: the published package has no Tailwind
@@ -71,8 +73,9 @@ export const FlexRecipes: Story = {
     <Page>
       <PageTitle>Layout</PageTitle>
       <Lead>
-        Schatten ships no layout components. These samples arrange boxes with plain CSS and the{' '}
-        <code>--spacing-*</code> tokens.
+        Schatten ships <code>Box</code>, <code>Flex</code> and <code>Grid</code> for padding, rows,
+        columns and equal-column grids. These samples arrange boxes with plain CSS and the{' '}
+        <code>--spacing-*</code> tokens, for the arrangements those props do not cover.
       </Lead>
       <SiteLink path="guides/layout/">Layout</SiteLink>
 

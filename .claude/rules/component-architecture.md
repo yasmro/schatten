@@ -17,7 +17,7 @@ Anything not covered here defaults to **shadcn/ui + Radix conventions**.
 |---|---|---|
 | Folder | [`src/components/lv1/`](../../src/components/lv1) | [`src/components/lv2/`](../../src/components/lv2) |
 | Purpose | Single-responsibility primitive. Low-level, focused. | A composition of multiple lv1s shaped as a single component. |
-| Examples (today) | Button, Input, Field, FieldSet, Select, Dialog, Tooltip, … | EmptyState, DatePicker, DateRangePicker |
+| Examples (today) | Button, Input, Field, FieldSet, Select, Dialog, Tooltip, Box / Flex / Grid, … | EmptyState, DatePicker, DateRangePicker |
 | Rule doc | this file | [lv2-composition-guideline.md](lv2-composition-guideline.md) |
 
 ### Where the line is — does it introduce a primitive of its own?
@@ -47,6 +47,7 @@ lv1). Decide in two steps:
 | Component | Composes lv1s? | Primitive it introduces | Layer |
 |---|---|---|---|
 | `Skeleton` | no | its styled `<div>` | lv1 (step 1) |
+| `Box` / `Flex` / `Grid` (#823) | no | the styled element they render (`<div>` by default) | lv1 (step 1) |
 | `Toast` | yes (`Icon` / `Spinner` / `Button`) | Sonner's toaster + the imperative store | lv1 |
 | `Dialog` | yes (`Button`) | Radix Dialog | lv1 |
 | `Field` | yes (`Tooltip`) | `<label>` / error `<p>` + `FieldContext` | lv1 |
@@ -500,6 +501,11 @@ is Tailwind-free. Consequences:
   definition in `src/variants/` can emit. Storybook masks a violation (it loads Tailwind), which is how
   Dialog's footer order shipped broken until
   [#575](https://github.com/yasmro/schatten/issues/575).
+- **Layout is a visual rule like any other.** `display: flex` / `grid`, gaps and
+  paddings go in the component's `.css`, read from the `--spacing-*` tokens. The
+  generic layout primitives are the lv1s `Box` / `Flex` / `Grid`
+  ([ADR-0011](../../docs/decisions/ADR-0011-layout-primitives.md)); Tailwind
+  utilities are not how a component lays itself out.
 - **One `.css` per component.** A second stylesheet for the same component
   needs a reason the single file cannot carry (none exists today).
 

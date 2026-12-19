@@ -23,7 +23,8 @@
  * not a background or a shadow, so it survives forced colours.
  *
  * No width, height or position: placing the sidebar is the consumer's layout
- * (ADR-0010).
+ * (ADR-0010 said Schatten ships no layout primitives; ADR-0011 superseded it
+ * with Box / Flex / Grid, which a consumer may use to place it).
  *
  * See: .claude/rules/css-api.md, docs/decisions/2026-12-sidebar-nav.md, #729.
  */

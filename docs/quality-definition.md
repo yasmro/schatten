@@ -36,15 +36,15 @@ Schatten の品質とは次の2つがそろっていることを言う。
 
 コンポーネント1つずつについて、次の5つを保証する。
 
-「CI 失敗時の挙動」の列は、確かめるテストやチェックが失敗したときに PR がどうなるかを表す。develop には GitHub の ruleset（`protect-default`）で7つの必須チェック（`lint`・`typecheck`・`test`・`size`・`a11y`・`audit`・`manifest`）が指定されていて、このどれかが失敗した PR はマージできない。それ以外のジョブ（`vrt`・`changeset`）は、失敗しても PR をマージできる。`manifest` は main 向けの PR ではスキップされる。Dependabot の PR では、`lightningcss` のバージョンを変えるものだけが確かめを行い、ほかは確かめを省いて成功で終わる（`scripts/manifest-gate.mjs`）。スキップは成功として扱われる。
+「CI 失敗時の挙動」の列は、確かめるテストやチェックが失敗したときに PR がどうなるかを表す。develop には GitHub の ruleset（`protect-default`）で8つの必須チェック（`lint`・`typecheck`・`test`・`size`・`a11y`・`audit`・`manifest`・`vrt`）が指定されていて、このどれかが失敗した PR はマージできない。それ以外のジョブ（`changeset`）は、失敗しても PR をマージできる。`manifest` は main 向けの PR ではスキップされる。Dependabot の PR では、`lightningcss` のバージョンを変えるものだけが確かめを行い、ほかは確かめを省いて成功で終わる（`scripts/manifest-gate.mjs`）。スキップは成功として扱われる。
 
 | # | 観点 | 保証すること | 確かめる仕組み | CI 失敗時の挙動 | 決めている文書 |
 |---|---|---|---|---|---|
 | 1 | 振る舞い | props のとおりに DOM と ARIA の属性が出力され、イベントが発火する | 単体テスト（Vitest、jsdom）。種類ごとの必須ケースがある。CSS で決まる見た目と、本物の入力でしか起きない動きは、本物のブラウザで動く単体テスト（`*.browser.test.tsx`）で確かめる | マージできない（`test`）。ただし、必須ケースの一部（`ref`・`data-testid`・`role`）が欠けていても警告だけで、ジョブは成功する（#474） | [testing-guideline](../.claude/rules/testing-guideline.md) |
 | 2 | アクセシビリティ | role・名前・キーボード・状態の `aria-*` | 単体テストの `getByRole(role, { name })`。VRT の story × テーマごとの axe（WCAG 2.1 A/AA） | マージできない（`test`・`a11y`） | [component-architecture §8](../.claude/rules/component-architecture.md#8-accessibility-contract) |
-| 3 | 見た目 | story ごとに、light と dark の両方で、見た目が変わっていない | VRT のスクリーンショット。対象外の story には理由のコメントがあるか（`audit:coverage` の `vrt.roster`） | スクリーンショットが違うときは `vrt` のジョブが失敗するが、マージはできる。理由のない対象外の story があるとマージできない（`audit`） | [vrt-spec-guideline](../.claude/rules/vrt-spec-guideline.md) |
-| 4 | 本物のブラウザでの操作 | 開く・閉じる・選ぶ・消すが、本物のポインタで動く | Playwright の操作テスト。区分 C/D の lv1 と、操作のある lv2 に必要 | テストがないとマージできない（`audit`）。テストが失敗したときは `vrt` のジョブが失敗するが、マージはできる | [vrt-spec-guideline §区分 C/D](../.claude/rules/vrt-spec-guideline.md#区分-cd-js-必須--a-playwright-interaction-test-is-required) |
-| 5 | CSS だけで使ったときの一致 | React で描いたものと、`.st-*` を書いた HTML の見た目が同じ | parity の VRT（区分 A/B の lv1）。配布物の CSS で描く VRT（`CSSApiDist`） | parity の story がないとマージできない（`audit`）。見た目が違うときは `vrt` のジョブが失敗するが、マージはできる | [css-api](../.claude/rules/css-api.md)、[vrt-spec-guideline §Parity](../.claude/rules/vrt-spec-guideline.md#parity-stories--when-to-write-one-when-to-skip) |
+| 3 | 見た目 | story ごとに、light と dark の両方で、見た目が変わっていない | VRT のスクリーンショット。対象外の story には理由のコメントがあるか（`audit:coverage` の `vrt.roster`） | スクリーンショットが違うときは `vrt` のジョブが失敗してマージできない。理由のない対象外の story があるとマージできない（`audit`） | [vrt-spec-guideline](../.claude/rules/vrt-spec-guideline.md) |
+| 4 | 本物のブラウザでの操作 | 開く・閉じる・選ぶ・消すが、本物のポインタで動く | Playwright の操作テスト。区分 C/D の lv1 と、操作のある lv2 に必要 | テストがないとマージできない（`audit`）。テストが失敗したときは `vrt` のジョブが失敗してマージできない | [vrt-spec-guideline §区分 C/D](../.claude/rules/vrt-spec-guideline.md#区分-cd-js-必須--a-playwright-interaction-test-is-required) |
+| 5 | CSS だけで使ったときの一致 | React で描いたものと、`.st-*` を書いた HTML の見た目が同じ | parity の VRT（区分 A/B の lv1）。配布物の CSS で描く VRT（`CSSApiDist`） | parity の story がないとマージできない（`audit`）。見た目が違うときは `vrt` のジョブが失敗してマージできない | [css-api](../.claude/rules/css-api.md)、[vrt-spec-guideline §Parity](../.claude/rules/vrt-spec-guideline.md#parity-stories--when-to-write-one-when-to-skip) |
 
 観点 4 と 5 はコンポーネントの区分で要るかどうかが決まる。区分 A/B は素の HTML でも動くので 5 が要り、区分 C/D は JavaScript がないと動かないので 4 が要る。lv2 は React 専用なので 5 は要らず、操作のあるもの（`LV2_INTERACTIVE`）だけ 4 が要る。
 
@@ -81,7 +81,7 @@ Schatten の品質とは次の2つがそろっていることを言う。
 |---|---|---|---|
 | 編集時 | Claude Code のフック（`.claude/settings.json`） | lv1 / lv2 の付属ファイルと、export の漏れ | 警告だけ。作業は止まらない |
 | コミット時 | lefthook の pre-commit | ステージしたファイルの Biome と、型チェック | コミットできない。`--no-verify` で外せる |
-| PR 時 | CI（`ci.yml`・`vrt.yml`） | §1・§2 の表の「確かめる仕組み」のすべて | 必須チェックの7つはマージできない。`vrt`・`changeset` はマージできる |
+| PR 時 | CI（`ci.yml`・`vrt.yml`） | §1・§2 の表の「確かめる仕組み」のすべて | 必須チェックの8つはマージできない。`changeset` はマージできる |
 | リリース時 | prepare-release のスキル | 品質チェックの一式と、見た目に関わる依存の版上げ | 人が手で動かす。結果を見てリリースするかを決める |
 
 フックとコマンドの中身は [CLAUDE.md](../CLAUDE.md#claude-code-hooks) に、コマンドごとの一覧は [CONTRIBUTING.md](../CONTRIBUTING.md#quality-gates) にある。push 時に動く仕組みはない。
@@ -109,12 +109,11 @@ Schatten の品質とは次の2つがそろっていることを言う。
 |---|---|---|
 | 1 | 必須ケースのうち、種類ごとのもの（フォーム部品の制御・非制御など）は、テストがあるかを機械で調べていない | テストの名前を並べて人が見る（#641） |
 | 3 | VRT は 1% までの差を許すので、小さな要素の変化を見逃す | story の作り方で補う（[vrt-spec-guideline §Sub-threshold drift](../.claude/rules/vrt-spec-guideline.md#sub-threshold-drift--a-stale-baseline-trap)）。根本の対応は #237 |
-| 3・4・5 | `vrt` のジョブは必須チェックではないので、スクリーンショットや操作テストが失敗しても PR をマージできる | #633 で必須チェックに入れると決めた。VRT を Docker の中のブラウザで撮るように移した後に入れる |
 | 6 | `changeset` のジョブは必須チェックではないので、changeset のない PR をマージできる | 必須チェックにしない。changeset が要らない PR もあるので、要るかどうかはレビューで判断する |
 | 6 | `lightningcss` を上げる Dependabot の PR で manifest が変わると、`manifest` のジョブが失敗する。Dependabot は changeset と manifest の更新を足せないので、自動では直らない | 人が PR のブランチに `pnpm update:manifest` の結果と `CSS API:` の changeset を足し、公開面の変更として差分を読む（#667）。PR が `lightningcss` を変えるかどうかは `scripts/manifest-gate.mjs` が判定する |
 | 7 | Special のテーマが、許された CSS 変数だけを上書きしているかを確かめていない。`scripts/check-theme-allowlist.mjs` は中身のない仮置きで、CI からも呼ばれていない | レビューで確かめている（[theme-architecture §Allowlist](../.claude/rules/theme-architecture.md#allowlist-mechanism-design--not-yet-enforced)）。実装は #664 |
 | — | スキルのうち `add-vrt-spec`・`refinement-issue`・`refinement-version` のテスト（`SKILL.test.ts`）は、ルールの文書との食い違いのうち、雛形の中身・ルールの一覧・ブランチ名など機械で比べられる所だけを確かめる。手順の文章が正しいかは確かめない | レビューで確かめる。スキルのリンクは `pnpm check:doc-links` が確かめる（#666） |
-| — | リリースの後に `main → develop` の back-merge を忘れても、PR のチェックは失敗しない。`back-merge-check.yml` は確かめるだけで、失敗しても実行結果を赤にしない（観察の段階） | 発火の頻度を見て、必須チェックにするか、back-merge の PR を自動で作るかを決める（#395） |
+| — | リリースの後に `main → develop` の back-merge を忘れても、PR のチェックは失敗しない。`back-merge-check.yml` は、PR で動くときだけ実行結果を赤にしない（観察の段階）。毎日の実行と main への push では、漏れがあると赤になり、GitHub の通知が届く | 発火の頻度を見て、develop 宛の PR で必須チェックにするか、back-merge の PR を自動で作るかを決める（#395）。squash や rebase で back-merge すると、main が develop の祖先にならず誤検知が続くので、merge commit で行う |
 | — | AI がスキルとルールに従って作ったコンポーネントが、どれだけ品質を満たすかを測る仕組みがない。今の仕組みは、作られたものを個別に確かめるだけである | 使い捨てのクローンで実際に解かせて測る（#665） |
 | 6 | `peerDependencies` は React 18 と 19 を受け入れると宣言しているが、CI は React 19 でしか動かしていない | なし |
 | — | ルールの文書に書いた外部ライブラリの動きを、確かめる仕組みがない。#346 から #638 まで、Storybook の a11y パネルが使えないことに気づけなかった | 版上げのときに読み直す手順を、prepare-release のスキルに足した（#639） |

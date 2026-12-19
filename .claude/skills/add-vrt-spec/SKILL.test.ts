@@ -60,15 +60,19 @@ describe('add-vrt-spec SKILL.md ↔ vrt-spec-guideline.md integrity', () => {
     })
 
     it('does not list a rule id other than the rule\'s two documented exceptions', () => {
-      expect(skill).not.toMatch(/disableRules\(\[(?!'color-contrast'|'aria-hidden-focus')/)
+      const ids = [...skill.matchAll(/disableRules\(\[([^\]]*)\]/g)].flatMap((m) =>
+        [...(m[1] ?? '').matchAll(/'([^']+)'/g)].map((id) => id[1]),
+      )
+      for (const id of ids) expect(['color-contrast', 'aria-hidden-focus']).toContain(id)
     })
   })
 
   describe('wait logic and story url', () => {
     it('carries the three waits the rule requires', () => {
       expect(rule).toContain("waitForLoadState('networkidle')")
+      // Template A has a screenshot test and an a11y test, each waiting on its own.
+      expect(templateA.match(/waitForLoadState\('networkidle'\)/g)).toHaveLength(2)
       for (const wait of [
-        "waitForLoadState('networkidle')",
         "root.waitFor({ state: 'visible', timeout: 10_000 })",
         "document.querySelector('#storybook-root')",
       ]) {
@@ -104,7 +108,8 @@ describe('add-vrt-spec SKILL.md ↔ vrt-spec-guideline.md integrity', () => {
     })
 
     it('waits for the portal to mount before capture and before axe', () => {
-      expect(templateC.match(/waitForSelector/g)?.length).toBeGreaterThanOrEqual(2)
+      // One wait for the screenshot test and one for the a11y test of each of C-1 and C-2.
+      expect(templateC.match(/waitForSelector/g)?.length).toBeGreaterThanOrEqual(3)
     })
   })
 

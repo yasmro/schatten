@@ -29,8 +29,13 @@ describe('refinement-issue SKILL.md ↔ .claude/rules/ and the repo', () => {
 
   it('lists the lv1 companion set, css included', () => {
     // CLAUDE.md: check-lv1-companions requires test, VRT spec and .css next to the .tsx.
+    // Read the bullet that lists the files, not the whole section: `.css` is also
+    // mentioned in the sentence after it, which would satisfy a looser check.
+    const bullet = context.match(/^- A new `lv1` component needs([^\n]*(?:\n {2}[^\n]*)*)/m)?.[1]
+    expect(bullet, 'the "A new `lv1` component needs" bullet is missing').toBeDefined()
+    const listed = (bullet ?? '').split('(')[0] ?? ''
     for (const file of ['.tsx', '.css', '.stories.tsx', '.test.tsx', '.vrt.spec.ts', 'index.ts']) {
-      expect(context, `lv1 file set is missing ${file}`).toContain(file)
+      expect(listed, `lv1 file set is missing ${file}`).toContain(`\`${file}\``)
     }
   })
 
@@ -46,8 +51,7 @@ describe('refinement-issue SKILL.md ↔ .claude/rules/ and the repo', () => {
   })
 
   it('hands off to a skill that exists', () => {
-    for (const name of skill.match(/`refinement-version`/g) ? ['refinement-version'] : []) {
-      expect(existsSync(join(skillsDir, name, 'SKILL.md'))).toBe(true)
-    }
+    expect(skill).toContain('`refinement-version`')
+    expect(existsSync(join(skillsDir, 'refinement-version', 'SKILL.md'))).toBe(true)
   })
 })

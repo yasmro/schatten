@@ -6952,6 +6952,51 @@
     "level": "lv2",
     "unit": [
       {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a title with no break opportunity",
+        "title": "stays inside a 375px page"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a title with no break opportunity",
+        "title": "stays inside a 320px page"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a title with no break opportunity",
+        "title": "stays inside a 375px page at size lg"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a title with no break opportunity",
+        "title": "stays inside a 375px page with actions"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a description with no break opportunity",
+        "title": "stays inside a 375px page"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "a description with no break opportunity",
+        "title": "stays inside a 320px page"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "text that already wraps",
+        "title": "keeps a short title on one line"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "text that already wraps",
+        "title": "does not break a Japanese sentence into single characters"
+      },
+      {
+        "file": "src/components/lv2/PageHeader/PageHeader.browser.test.tsx",
+        "group": "in a parent whose width follows its content",
+        "title": "does not squeeze a normal title into a column of letters"
+      },
+      {
         "file": "src/components/lv2/PageHeader/PageHeader.test.tsx",
         "group": "",
         "title": "renders with only a title"

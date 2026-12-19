@@ -219,58 +219,134 @@ function componentNames(level) {
  * Read from the AST, so the table below cannot disagree with the class
  * strings consumers get from `buttonVariants()` and friends.
  *
+ * It throws on a `cva()` it cannot read statically (a non-literal base, a
+ * spread or computed key in `variants`), and when the number of
+ * `export const … = cva(` declarations differs from the number it returned:
+ * a definition the generator skipped would otherwise vanish from DESIGN.md
+ * without any check failing.
+ *
  * @param {string} source
  * @returns {{ exportName: string, base: string, axes: { axis: string, values: string[], default: string | undefined }[] }[]}
  */
 export function extractCvaAxes(source) {
   const sf = ts.createSourceFile('variants.ts', source, ts.ScriptTarget.Latest, true)
-  const keyName = (n) => (ts.isIdentifier(n) || ts.isStringLiteral(n) ? n.text : undefined)
+  const keyName = (n) => (n && (ts.isIdentifier(n) || ts.isStringLiteral(n)) ? n.text : undefined)
   const prop = (obj, name) =>
     obj.properties.find((p) => ts.isPropertyAssignment(p) && keyName(p.name) === name)?.initializer
+  const unreadable = (exportName, why) => {
+    throw new Error(`extractCvaAxes: cannot read ${exportName}: ${why}`)
+  }
   const out = []
   sf.forEachChild((stmt) => {
     if (!ts.isVariableStatement(stmt)) return
     for (const decl of stmt.declarationList.declarations) {
       const call = decl.initializer
       if (!call || !ts.isCallExpression(call) || call.expression.getText(sf) !== 'cva') continue
+      const exportName = decl.name.getText(sf)
       const [baseArg, config] = call.arguments
-      if (!baseArg || !ts.isStringLiteralLike(baseArg)) continue
-      const variants = config && ts.isObjectLiteralExpression(config) ? prop(config, 'variants') : undefined
-      const defaults = config && ts.isObjectLiteralExpression(config) ? prop(config, 'defaultVariants') : undefined
+      if (!baseArg || !ts.isStringLiteralLike(baseArg)) unreadable(exportName, 'the base class is not a string literal')
+      if (config && !ts.isObjectLiteralExpression(config)) unreadable(exportName, 'the config is not an object literal')
+      const variants = config ? prop(config, 'variants') : undefined
+      const defaults = config ? prop(config, 'defaultVariants') : undefined
+      if (config?.properties.some((p) => !ts.isPropertyAssignment(p)))
+        unreadable(exportName, 'the config has a spread or shorthand property')
+      if (variants && !ts.isObjectLiteralExpression(variants)) unreadable(exportName, '`variants` is not an object literal')
+      if (defaults && !ts.isObjectLiteralExpression(defaults))
+        unreadable(exportName, '`defaultVariants` is not an object literal')
       const axes = []
-      if (variants && ts.isObjectLiteralExpression(variants)) {
-        for (const p of variants.properties) {
-          if (!ts.isPropertyAssignment(p) || !ts.isObjectLiteralExpression(p.initializer)) continue
-          const axis = keyName(p.name)
-          const values = p.initializer.properties.map((v) => keyName(v.name)).filter(Boolean)
-          const d = defaults && ts.isObjectLiteralExpression(defaults) ? prop(defaults, axis) : undefined
-          axes.push({ axis, values, default: d && ts.isStringLiteralLike(d) ? d.text : d?.getText(sf) })
-        }
+      for (const p of variants?.properties ?? []) {
+        const axis = ts.isPropertyAssignment(p) ? keyName(p.name) : undefined
+        if (!axis || !ts.isObjectLiteralExpression(p.initializer))
+          unreadable(exportName, 'an axis of `variants` is a spread, a computed key, or not an object literal')
+        const values = p.initializer.properties.map((v) => {
+          const name = ts.isPropertyAssignment(v) ? keyName(v.name) : undefined
+          if (!name) unreadable(exportName, `a value of axis \`${axis}\` is a spread or a computed key`)
+          return name
+        })
+        const d = defaults ? prop(defaults, axis) : undefined
+        axes.push({ axis, values, default: d && ts.isStringLiteralLike(d) ? d.text : d?.getText(sf) })
       }
-      out.push({ exportName: decl.name.getText(sf), base: baseArg.text, axes })
+      out.push({ exportName, base: baseArg.text, axes })
     }
   })
+  const declared = (source.match(/^\s*export const \w+\s*=\s*cva\(/gm) ?? []).length
+  if (declared !== out.length)
+    throw new Error(`extractCvaAxes: found ${declared} \`export const … = cva(\` but read ${out.length}`)
   return out
 }
 
-// `fieldset` is the one file whose component name has a capital in the middle.
-const PASCAL_OVERRIDES = { fieldset: 'FieldSet' }
-const pascal = (kebab) =>
-  PASCAL_OVERRIDES[kebab] ?? kebab.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())
+/**
+ * Which component receives each `cva()` axis as a prop. The variants files
+ * are named after a class block, not after the React part that takes the
+ * prop (`size` of `selectTriggerVariants` is a prop of `SelectTrigger`, not
+ * of `Select`), so the table needs this map. `null` marks a class that
+ * follows a parent's prop and is not a prop itself.
+ *
+ * `scripts/__tests__/generate-design-md.test.ts` checks every entry against
+ * `src/components/`: the part is exported there and calls that `cva()`. A
+ * `cva()` with axes and no entry here fails the generator.
+ *
+ * @type {Record<string, { level: 'lv1' | 'lv2', component: string, parts: string[], label: string } | null>}
+ */
+export const VARIANT_OWNERS = {
+  avatarVariants: { level: 'lv1', component: 'Avatar', parts: ['Avatar'], label: 'Avatar' },
+  badgeVariants: { level: 'lv1', component: 'Badge', parts: ['Badge'], label: 'Badge' },
+  buttonVariants: { level: 'lv1', component: 'Button', parts: ['Button'], label: 'Button' },
+  calloutVariants: { level: 'lv1', component: 'Callout', parts: ['Callout'], label: 'Callout' },
+  cardVariants: { level: 'lv1', component: 'Card', parts: ['Card'], label: 'Card' },
+  checkboxVariants: { level: 'lv1', component: 'Checkbox', parts: ['Checkbox'], label: 'Checkbox' },
+  comboboxTriggerVariants: {
+    level: 'lv1',
+    component: 'Combobox',
+    parts: ['ComboboxTrigger'],
+    label: 'ComboboxTrigger',
+  },
+  dropdownMenuItemVariants: {
+    level: 'lv1',
+    component: 'DropdownMenu',
+    parts: ['DropdownMenuItem', 'DropdownMenuSubTrigger'],
+    label: 'DropdownMenuItem, DropdownMenuSubTrigger',
+  },
+  emptyStateVariants: { level: 'lv2', component: 'EmptyState', parts: ['EmptyState'], label: 'EmptyState' },
+  fieldsetChildrenVariants: { level: 'lv1', component: 'FieldSet', parts: ['FieldSet'], label: 'FieldSet' },
+  iconVariants: { level: 'lv1', component: 'Icon', parts: ['Icon'], label: 'Icon' },
+  inputWrapperVariants: { level: 'lv1', component: 'Input', parts: ['Input'], label: 'Input' },
+  pageHeaderVariants: { level: 'lv2', component: 'PageHeader', parts: ['PageHeader'], label: 'PageHeader' },
+  radioVariants: { level: 'lv1', component: 'Radio', parts: ['Radio'], label: 'Radio' },
+  selectTriggerVariants: {
+    level: 'lv1',
+    component: 'Select',
+    parts: ['SelectTrigger'],
+    label: 'SelectTrigger',
+  },
+  spinnerVariants: { level: 'lv1', component: 'Spinner', parts: ['Spinner'], label: 'Spinner' },
+  switchVariants: { level: 'lv1', component: 'Switch', parts: ['Switch'], label: 'Switch' },
+  // The thumb takes the `size` of its Switch; there is no prop of its own.
+  switchThumbVariants: null,
+  tableVariants: { level: 'lv1', component: 'Table', parts: ['Table'], label: 'Table' },
+  textVariants: { level: 'lv1', component: 'Text', parts: ['Text'], label: 'Text' },
+  textareaVariants: { level: 'lv1', component: 'Textarea', parts: ['Textarea'], label: 'Textarea' },
+  toastVariants: { level: 'lv1', component: 'Toast', parts: ['toast'], label: 'toast()' },
+}
 
-/** Table of every CVA axis under src/variants/, one row per (class block, prop). */
+/** Table of every CVA axis under src/variants/, one row per (component, prop). */
 function variantTable() {
   const dir = resolve(ROOT, 'src/variants')
   const rows = []
   for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts') && f !== 'index.ts').sort()) {
-    for (const { base, axes } of extractCvaAxes(readFileSync(resolve(dir, file), 'utf8'))) {
+    for (const { exportName, base, axes } of extractCvaAxes(readFileSync(resolve(dir, file), 'utf8'))) {
+      if (axes.length === 0) continue
+      if (!(exportName in VARIANT_OWNERS))
+        throw new Error(`${exportName} (src/variants/${file}) has axes but no entry in VARIANT_OWNERS`)
+      const owner = VARIANT_OWNERS[exportName]
+      if (!owner) continue
       for (const a of axes) {
         const values = a.values.map((v) => (v === a.default ? `\`${v}\` (default)` : `\`${v}\``)).join(', ')
-        rows.push(`| \`${pascal(file.replace(/\.ts$/, ''))}\` | \`.${base.split(' ')[0]}\` | \`${a.axis}\` | ${values} |`)
+        rows.push(`| \`${owner.label}\` | \`.${base.split(' ')[0]}\` | \`${a.axis}\` | ${values} |`)
       }
     }
   }
-  return ['| Component | Class block | Prop | Values |', '| --- | --- | --- | --- |', ...rows].join('\n')
+  return ['| Takes the prop | Class block | Prop | Values |', '| --- | --- | --- | --- |', ...rows].join('\n')
 }
 
 function componentList() {

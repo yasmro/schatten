@@ -1,5 +1,14 @@
 # Schatten
 
+> **What is checked.** The token values in the front matter, the component
+> list, the variant table, and the `tsx` code blocks in "Recipes" and
+> "Theming at runtime" are checked by CI: the first three are generated, and
+> the code blocks must compile against the package's types. Everything else
+> in the prose is written by hand and is not checked by a machine: how a
+> component behaves (what closes a dialog, where focus starts, how an error
+> reaches a field), what `useTheme()` returns, and the "Names that do not
+> exist" table. When prose and a type disagree, the type is right.
+
 ## Overview
 
 Schatten ("shadow" in German) is a design system that ships React components
@@ -127,6 +136,9 @@ missing from it is not public; do not rely on it.
 
 Every prop below is a closed set. A value that is not listed does not exist,
 and the types reject it. The table lists the props that become class modifiers.
+The first column is the part that takes the prop, which is not always the
+component you import: write `<SelectTrigger size="sm">`, not
+`<Select size="sm">`. The thumb of a `Switch` follows the `Switch`'s `size`.
 
 <!-- generated:variants -->
 
@@ -137,7 +149,10 @@ Three more components take these props without a class modifier of their own:
 component (`Accordion`, `Breadcrumb`, `Popover`, `Separator`, `Sidebar`,
 `Tabs`, `Tooltip`, the calendars) has no `variant` or `size`.
 
-Two patterns decide what `variant` means:
+Two patterns decide what `variant` means. `Card` (`filled | plain`),
+`Spinner` (`default | inverted`), and `Text` (`body | label | heading`) fit
+neither: each has one `variant` axis of its own, so do not give them
+`appearance` or a tone.
 
 - **Actions** (`Button`, the `DropdownMenu` item, the `ConfirmDialog` confirm
   button) use `variant` alone, and each value names a role. `primary` is the
@@ -150,7 +165,8 @@ Two patterns decide what `variant` means:
 
 Form controls (`Input`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `Radio`,
 `Switch`) have no `variant`. They show an error with `isError`, which sets
-`aria-invalid`. Other shared props: `size` is always `sm | md | lg`;
+`aria-invalid`. Other shared props: `size` is `sm | md | lg` on every
+component except `Text`;
 `disabled`, `readOnly`, and `required` are the HTML names; `isLoading` and
 `isError` carry the `is` prefix.
 
@@ -166,6 +182,8 @@ them. Put one control inside it; the control reads `id`, `isError`,
 `disabled`, and `aria-describedby` from the field, so do not pass them again.
 
 ```tsx
+import { Field, Input } from '@yasmro/schatten/components/lv1'
+
 <Field label="Email" description="Used when you sign in." error={error} required>
   <Input type="email" />
 </Field>
@@ -179,8 +197,10 @@ them. Put one control inside it; the control reads `id`, `isError`,
 - A `Field` with a `description` but no `label` leaves the control unnamed:
   pass `aria-label` to the control.
 - Wrap one control per `Field`. Wrap related fields in `FieldSet`
-  (`legend`, `error`, `disabled`, `direction`); `disabled` and `isError` on the
-  set reach every field inside.
+  (`legend`, `error`, `disabled`, `direction`). `disabled` on the set disables
+  every field inside. `isError` on the set marks a field invalid only when
+  that field sets neither its own `isError` nor `error`: a field's own value,
+  even `isError={false}`, wins over the set's.
 
 ### A confirmation dialog
 
@@ -188,6 +208,8 @@ For "are you sure?" use `ConfirmDialog`: it owns the pending state of an async
 `onConfirm`, shows `errorMessage` on failure, and starts focus on Cancel.
 
 ```tsx
+import { ConfirmDialog } from '@yasmro/schatten/components/lv2'
+
 <ConfirmDialog
   isOpen={open}
   onOpenChange={setOpen}
@@ -203,7 +225,27 @@ For "are you sure?" use `ConfirmDialog`: it owns the pending state of an async
 For any other dialog use `Dialog`. It is driven by props, not by parts: there
 is no `DialogTrigger` or `DialogContent`. You control `isOpen` and
 `onOpenChange`, and the footer comes from `actionButton`, `cancelButton`, and
-`subActionButton`, each `{ label, onClick, icon?, isLoading? }`.
+`subActionButton`. The three differ:
+
+| Prop | Required | Type |
+| --- | --- | --- |
+| `actionButton` | yes | `{ label, variant?: 'primary' \| 'destructive', onClick?, icon?, isLoading? }` |
+| `cancelButton` | no | `{ label, onClick?, icon? }`; no `isLoading`, no `variant` |
+| `subActionButton` | no | `{ label, onClick?, icon?, isLoading? }`; no `variant` |
+
+```tsx
+import { Dialog, Input } from '@yasmro/schatten/components/lv1'
+
+<Dialog
+  isOpen={open}
+  onOpenChange={setOpen}
+  title="Rename"
+  actionButton={{ label: 'Save', onClick: save }}
+  cancelButton={{ label: 'Cancel' }}
+>
+  <Input aria-label="Name" />
+</Dialog>
+```
 
 - The cancel button closes the dialog by itself. The action button does not:
   close it from `onClick` or after your request finishes.
@@ -218,7 +260,12 @@ Mount `<Toaster />` once near the root, then call `toast()` from anywhere,
 including outside React.
 
 ```tsx
+import { toast, Toaster } from '@yasmro/schatten/components/lv1'
+
+<Toaster />
 toast({ title: 'Saved', variant: 'success' })
+const working = toast.loading({ title: 'Working…' })
+working.dismiss()
 toast.promise(save(), {
   loading: 'Saving…',
   success: 'Saved',
@@ -226,8 +273,8 @@ toast.promise(save(), {
 })
 ```
 
-`toast` takes a string title or `{ title, description, variant, appearance,
-duration, action, closeLabel }`. It returns a handle with `update()` and
+`toast` takes `{ title, description, variant, appearance, duration, action,
+closeLabel }`. Only the messages of `toast.promise()` may be plain strings. It returns a handle with `update()` and
 `dismiss()`. `toast.loading()` shows a spinner that does not auto-dismiss.
 There is no JSX form and no `data-testid` on a toast: query it by role and
 name in tests. Use `Callout` for a message that stays in the page.
@@ -236,7 +283,8 @@ name in tests. Use `Callout` for a message that stays in the page.
 
 Do not add `as` to `Button`. Apply the class function to your own element:
 `<a href="/docs" className={buttonVariants({ variant: 'primary' })}>`, or
-`textVariants()` for text. `Button asChild` also works when you want its props
+`textVariants()` for text, both from `@yasmro/schatten/variants`.
+`Button asChild` also works when you want its props
 and ref forwarded onto the child; it renders only `children`, so icons and
 `isLoading` are not shown. Only `Button` has `asChild`.
 
@@ -246,9 +294,30 @@ and ref forwarded onto the child; it renders only `children`, so icons and
 and persists them. Mount it once near the root.
 
 ```tsx
-<ThemeProvider defaultMode="system" defaultSpecial="auto-seasonal">
-  <App />
-</ThemeProvider>
+import { ThemeInitScript, ThemeProvider, useTheme } from '@yasmro/schatten/providers'
+
+function Root() {
+  return (
+    <html>
+      <head>
+        {/* Before any stylesheet. */}
+        <ThemeInitScript />
+      </head>
+      <body>
+        {/* Once, near the root. */}
+        <ThemeProvider defaultMode="system" defaultSpecial="auto-seasonal">
+          <App />
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}
+
+// Anywhere inside the provider:
+function ModeToggle() {
+  const { mode, setMode } = useTheme()
+  return <button onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}>Toggle</button>
+}
 ```
 
 - `defaultMode` is `'light' | 'dark' | 'system'` (default `'system'`).
@@ -316,6 +385,6 @@ in Schatten; use the replacement.
 | `class="st-btn st-btn--primary"` with no size | Add the size: `st-btn st-btn--primary st-btn--md`. |
 | `class="st-callout--error-subtle"` | Side by side: `st-callout st-callout--error st-callout--subtle`. |
 | `bg-red-500`, `text-gray-700`, `var(--red-600)` | Semantic tokens: `--color-error`, `--color-foreground-muted`. |
-| `--color-primary-600`, `--color-brand` | These do not exist. See the colour list above. |
+| `--color-primary-600`, `--color-brand` | These do not exist. See the colours in the front matter. |
 | Setting `.dark` or `data-theme` by hand next to a mounted `ThemeProvider` | `useTheme().setMode()` / `setSpecial()`. |
 | Writing your own `localStorage` entry for the theme | The provider's `schatten-theme` key and shape. |

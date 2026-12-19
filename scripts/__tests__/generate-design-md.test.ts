@@ -1,5 +1,6 @@
-import { readFileSync } from 'node:fs'
+import { readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 import {
   collectVars,
@@ -7,6 +8,7 @@ import {
   generateDesignMd,
   resolveValue,
   toYaml,
+  VARIANT_OWNERS,
 } from '../generate-design-md.mjs'
 
 // Unit tests for the helpers behind DESIGN.md. The CI `check:design-md` gate
@@ -108,65 +110,180 @@ describe('extractCvaAxes', () => {
   })
 })
 
-// The prose in docs/design-md/body.md states contracts the code owns. If one
-// side moves, these fail before an AI reads a stale rule.
-describe('DESIGN.md claims that the code owns', () => {
-  const output = generateDesignMd()
-  const src = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf8')
+describe('extractCvaAxes refuses what it cannot read', () => {
+  it('throws on a base class that is not a string literal', () => {
+    expect(() =>
+      extractCvaAxes("export const cardVariants = cva(['st-card'], { variants: {} })"),
+    ).toThrow('cardVariants')
+  })
 
-  it('lists every Button variant and size from buttonVariants()', () => {
-    const [button] = extractCvaAxes(src('src/variants/button.ts'))
-    for (const { axis, values } of button.axes) {
-      const row = output
-        .split('\n')
-        .find((l) => l.startsWith('| `Button` |') && l.includes(`\`${axis}\``))
-      expect(row, `Button ${axis} row`).toBeDefined()
-      for (const v of values) expect(row).toContain(`\`${v}\``)
+  it('throws on a spread inside variants', () => {
+    const src =
+      'export const aVariants = cva("st-a", { variants: { ...shared, size: { sm: "x" } } })'
+    expect(() => extractCvaAxes(src)).toThrow('aVariants')
+  })
+
+  it('throws on a spread inside an axis', () => {
+    const src =
+      'export const aVariants = cva("st-a", { variants: { size: { ...sizes, sm: "x" } } })'
+    expect(() => extractCvaAxes(src)).toThrow('spread')
+  })
+
+  it('throws when the declaration count and the read count differ', () => {
+    const src = "/*\nexport const ghost = cva('st-ghost')\n*/\nexport const aVariants = cva('st-a')"
+    expect(() => extractCvaAxes(src)).toThrow('found 2')
+  })
+})
+
+const root = process.cwd()
+const read = (path: string) => readFileSync(resolve(root, path), 'utf8')
+const variantFiles = readdirSync(resolve(root, 'src/variants')).filter(
+  (f) => f.endsWith('.ts') && f !== 'index.ts',
+)
+/** Every `export const x = cva(` found by a regex, independent of extractCvaAxes. */
+const declaredCva = variantFiles.flatMap((file) =>
+  [...read(`src/variants/${file}`).matchAll(/^export const (\w+)\s*=\s*cva\(/gm)].map((m) => ({
+    file,
+    exportName: m[1],
+  })),
+)
+
+describe('the variant table and the components', () => {
+  const output = generateDesignMd()
+
+  it('reads every cva() in src/variants/ that the regex finds', () => {
+    const read1 = variantFiles.flatMap((f) =>
+      extractCvaAxes(read(`src/variants/${f}`)).map((b) => b.exportName),
+    )
+    expect(read1.sort()).toEqual(declaredCva.map((d) => d.exportName).sort())
+  })
+
+  it('has an owner entry for every cva() with axes, and none for a missing one', () => {
+    const withAxes = variantFiles.flatMap((f) =>
+      extractCvaAxes(read(`src/variants/${f}`))
+        .filter((b) => b.axes.length > 0)
+        .map((b) => b.exportName),
+    )
+    expect(Object.keys(VARIANT_OWNERS).sort()).toEqual(withAxes.sort())
+  })
+
+  it('has a table row for every axis of every owned cva()', () => {
+    for (const file of variantFiles) {
+      for (const { exportName, axes } of extractCvaAxes(read(`src/variants/${file}`))) {
+        const owner = VARIANT_OWNERS[exportName]
+        if (!owner) continue
+        for (const { axis } of axes) {
+          expect(output, `${owner.label} ${axis}`).toContain(`| \`${owner.label}\` | `)
+          expect(
+            output
+              .split('\n')
+              .some((l) => l.startsWith(`| \`${owner.label}\` |`) && l.includes(`| \`${axis}\` |`)),
+            `${owner.label} ${axis}`,
+          ).toBe(true)
+        }
+      }
     }
   })
 
-  it('has a table row for every CVA file with axes', () => {
-    for (const file of ['avatar', 'badge', 'callout', 'card', 'text', 'toast', 'fieldset']) {
-      const hasAxes = extractCvaAxes(src(`src/variants/${file}.ts`)).some((b) => b.axes.length > 0)
-      const name = file === 'fieldset' ? 'FieldSet' : file[0].toUpperCase() + file.slice(1)
-      expect(output.includes(`| \`${name}\` |`), name).toBe(hasAxes)
+  it('names, for each owner, parts that the component exports and that call that cva()', () => {
+    for (const [exportName, owner] of Object.entries(VARIANT_OWNERS)) {
+      if (!owner) continue
+      const dir = resolve(root, 'src/components', owner.level, owner.component)
+      const files = readdirSync(dir).filter((f) => /^[A-Za-z]+\.tsx$/.test(f))
+      const source = files.map((f) => readFileSync(resolve(dir, f), 'utf8')).join('\n')
+      expect(source, `${owner.component} calls ${exportName}()`).toContain(`${exportName}(`)
+      for (const part of owner.parts) {
+        const exported = new RegExp(
+          `export (?:const|function) ${part}\\b|export \\{[^}]*\\b${part}\\b[^}]*\\}`,
+        ).test(source)
+        expect(exported, `${owner.component} exports ${part}`).toBe(true)
+      }
     }
+  })
+
+  it('does not teach a variant the code does not have', () => {
+    const [button] = extractCvaAxes(read('src/variants/button.ts'))
+    const variants = button.axes.find((a) => a.axis === 'variant')?.values ?? []
+    expect(variants).not.toContain('success')
+    expect(variants).not.toContain('outline')
   })
 
   it('names the localStorage key that ThemeProvider and the FOUC snippet use', () => {
     expect(output).toContain("localStorage['schatten-theme']")
-    expect(src('src/providers/ThemeProvider/ThemeProvider.tsx')).toContain(
+    expect(read('src/providers/ThemeProvider/ThemeProvider.tsx')).toContain(
       "DEFAULT_STORAGE_KEY = 'schatten-theme'",
     )
-    expect(src('src/theme-init.ts')).toContain("buildThemeInitScript('schatten-theme')")
+    expect(read('src/theme-init.ts')).toContain("buildThemeInitScript('schatten-theme')")
+  })
+})
+
+// The recipes are the part of DESIGN.md an AI copies. Each `tsx` block is
+// compiled against the package's own source, with the `@yasmro/schatten/*`
+// entry points mapped to src/, so a renamed prop or a removed export fails here.
+describe('the code blocks in body.md compile', () => {
+  const body = read('docs/design-md/body.md')
+  const blocks = [...body.matchAll(/```tsx\n([\s\S]*?)```/g)].map((m) => m[1])
+
+  const prelude = [
+    'declare const error: string',
+    'declare const open: boolean',
+    'declare function setOpen(v: boolean): void',
+    'declare function deleteProject(): Promise<void>',
+    'declare function save(): Promise<void>',
+    "declare function App(): import('react').JSX.Element",
+  ].join('\n')
+
+  it('has recipe blocks to check', () => {
+    expect(blocks.length).toBeGreaterThanOrEqual(5)
   })
 
-  it('names only APIs that exist', () => {
-    const lv1 = src('src/components/lv1/index.ts')
-    const lv2 = src('src/components/lv2/index.ts')
-    for (const name of [
-      'Field',
-      'FieldSet',
-      'Input',
-      'Dialog',
-      'Toaster',
-      'toast',
-      'buttonVariants',
-    ]) {
-      expect(lv1 + src('src/variants/index.ts'), name).toContain(name)
+  it('type-checks every tsx block', { timeout: 120_000 }, () => {
+    const dir = resolve(root, '.tmp-design-md-blocks')
+    const files = blocks.map((b, i) => ({
+      name: resolve(dir, `block-${i}.tsx`),
+      text: `${prelude}\n${b}\nexport {}\n`,
+    }))
+    const options: ts.CompilerOptions = {
+      target: ts.ScriptTarget.ES2022,
+      lib: ['lib.es2022.d.ts', 'lib.dom.d.ts', 'lib.dom.iterable.d.ts'],
+      module: ts.ModuleKind.ESNext,
+      moduleResolution: ts.ModuleResolutionKind.Bundler,
+      jsx: ts.JsxEmit.ReactJSX,
+      strict: true,
+      noEmit: true,
+      skipLibCheck: true,
+      esModuleInterop: true,
+      types: [],
+      baseUrl: root,
+      paths: {
+        '@yasmro/schatten/components/lv1': ['src/components/lv1/index.ts'],
+        '@yasmro/schatten/components/lv2': ['src/components/lv2/index.ts'],
+        '@yasmro/schatten/providers': ['src/providers/index.ts'],
+        '@yasmro/schatten/variants': ['src/variants/index.ts'],
+      },
     }
-    expect(lv2).toContain('ConfirmDialog')
-    expect(src('src/providers/index.ts') + src('src/providers/ThemeProvider/index.ts')).toContain(
-      'ThemeInitScript',
+    const host = ts.createCompilerHost(options)
+    const realRead = host.readFile.bind(host)
+    const realExists = host.fileExists.bind(host)
+    const virtual = new Map(files.map((f) => [f.name, f.text]))
+    host.readFile = (f) => virtual.get(f) ?? realRead(f)
+    host.fileExists = (f) => virtual.has(f) || realExists(f)
+    const sourceFile = host.getSourceFile.bind(host)
+    host.getSourceFile = (f, lang, onError, shouldCreate) =>
+      virtual.has(f)
+        ? ts.createSourceFile(f, virtual.get(f) as string, lang)
+        : sourceFile(f, lang, onError, shouldCreate)
+    const program = ts.createProgram(
+      files.map((f) => f.name),
+      options,
+      host,
     )
-    expect(src('src/components/lv1/Dialog/Dialog.tsx')).not.toContain('DialogTrigger')
-    expect(src('src/components/lv1/Toast/Toast.tsx')).toContain('loading:')
-  })
-
-  it('does not teach a variant the code does not have', () => {
-    const [button] = extractCvaAxes(src('src/variants/button.ts'))
-    const variants = button.axes.find((a) => a.axis === 'variant')?.values ?? []
-    expect(variants).not.toContain('success')
-    expect(variants).not.toContain('outline')
+    const errors = files.flatMap((f, i) =>
+      ts.getPreEmitDiagnostics(program, program.getSourceFile(f.name)).map((d) => {
+        const msg = ts.flattenDiagnosticMessageText(d.messageText, '\n')
+        return `block ${i}: TS${d.code} ${msg}`
+      }),
+    )
+    expect(errors).toEqual([])
   })
 })

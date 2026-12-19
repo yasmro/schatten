@@ -18,3 +18,8 @@ export function extractCvaAxes(source: string): {
   base: string
   axes: { axis: string; values: string[]; default: string | undefined }[]
 }[]
+
+export const VARIANT_OWNERS: Record<
+  string,
+  { level: 'lv1' | 'lv2'; component: string; parts: string[]; label: string } | null
+>

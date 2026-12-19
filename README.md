@@ -1206,6 +1206,22 @@ component accepts — is **not** in the manifest. That surface lives in the
 package's TypeScript declarations (`.d.ts` + TSDoc); introspect it through
 the type definitions, not this file.
 
+### Guide for AI coding tools
+
+The package ships `DESIGN.md`, a description of Schatten for AI coding agents
+in [Google's DESIGN.md format](https://github.com/google-labs-code/design.md):
+the design tokens, every component's `variant` and `size` values, recipes for
+forms, dialogs, toasts, and theming, and a list of names that do not exist.
+It is generated from the token CSS and the `cva()` definitions, and CI fails
+when it is out of date.
+
+```sh
+cat node_modules/@yasmro/schatten/DESIGN.md
+```
+
+Point your agent at that file (for example from `AGENTS.md` or `CLAUDE.md`).
+The same file is served at `https://yasmro.github.io/schatten-site/DESIGN.md`.
+
 ### Runnable examples
 
 End-to-end runnable demos that target a 100/100/100/100 Lighthouse

@@ -1,5 +1,14 @@
 # Schatten
 
+> **What is checked.** The token values in the front matter, the component
+> list, the variant table, and the `tsx` code blocks in "Recipes" and
+> "Theming at runtime" are checked by CI: the first three are generated, and
+> the code blocks must compile against the package's types. Everything else
+> in the prose is written by hand and is not checked by a machine: how a
+> component behaves (what closes a dialog, where focus starts, how an error
+> reaches a field), what `useTheme()` returns, and the "Names that do not
+> exist" table. When prose and a type disagree, the type is right.
+
 ## Overview
 
 Schatten ("shadow" in German) is a design system that ships React components
@@ -123,11 +132,233 @@ The machine-readable list of every public class, attribute hook, and CSS
 variable is the package's `schatten.manifest.json` export. A class or variable
 missing from it is not public; do not rely on it.
 
-Button variants are `primary` (one main action per area), `secondary`,
-`tertiary`, `link`, and `destructive`; `inverted` is for dark or solid
-backgrounds. Status components (`Badge`, `Callout`, `Toast`) take a tone
-(`neutral`, `info`, `success`, `warning`, `error`) and an appearance (`solid`,
-`subtle`, and, for `Badge`, `outline`).
+### Variants and sizes
+
+Every prop below is a closed set. A value that is not listed does not exist,
+and the types reject it. The table lists the props that become class modifiers.
+The first column is the part that takes the prop, which is not always the
+component you import: write `<SelectTrigger size="sm">`, not
+`<Select size="sm">`. The thumb of a `Switch` follows the `Switch`'s `size`.
+`striped`, `bordered`, and `hoverable` on `Table` are booleans; the table shows
+only the `true` side, and `false` is the same as leaving them out.
+
+<!-- generated:variants -->
+
+Four more components take these props without a class modifier of their own:
+`DatePicker` and `DateRangePicker` take `size` (`sm | md | lg`);
+`ConfirmDialog` takes `variant` (`primary | destructive`); `Dialog` takes
+`variant` (`primary | destructive`) inside `actionButton` only. Every other
+component (`Accordion`, `Breadcrumb`, `Popover`, `Separator`, `Sidebar`,
+`Tabs`, `Tooltip`, the calendars) has no `variant` or `size`.
+
+Two patterns decide what `variant` means. `Card` (`filled | plain`),
+`Spinner` (`default | inverted`), and `Text` (`body | label | heading`) fit
+neither: each has one `variant` axis of its own, so do not give them
+`appearance` or a tone.
+
+- **Actions** (`Button`, the `DropdownMenu` item, the `ConfirmDialog` confirm
+  button) use `variant` alone, and each value names a role. `primary` is the
+  one main action per area; `destructive` is for delete and remove;
+  `inverted` is for dark or solid backgrounds. There is no `appearance` prop.
+- **Status surfaces** (`Badge`, `Callout`, `Toast`) use `variant` for the tone
+  (`neutral`, `success`, `error`, `warning`, `info`) and `appearance` for the
+  weight (`solid`, `subtle`; `Badge` also has `outline`). Tone and weight are
+  independent: an error can be solid or subtle.
+
+Form controls (`Input`, `Textarea`, `Select`, `Combobox`, `Checkbox`, `Radio`,
+`Switch`) have no `variant`. They show an error with `isError`, which sets
+`aria-invalid`. Other shared props: `size` is `sm | md | lg` on every
+component except `Text`;
+`disabled`, `readOnly`, and `required` are the HTML names; `isLoading` and
+`isError` carry the `is` prefix.
+
+## Recipes
+
+Each recipe is the supported way to build the case. Do not rebuild it from
+lower-level parts.
+
+### A form field
+
+`Field` owns the label, description, error message, and the wiring between
+them. Put one control inside it; the control reads `id`, `isError`,
+`disabled`, and `aria-describedby` from the field, so do not pass them again.
+
+```tsx
+import { Field, Input } from '@yasmro/schatten/components/lv1'
+
+<Field label="Email" description="Used when you sign in." error={error} required>
+  <Input type="email" />
+</Field>
+```
+
+- `error` shows the message and marks the control invalid. Pass `isError` to
+  mark it invalid with no message.
+- `required` announces "required" and shows `*`; it does not turn on browser
+  validation. Set `required` on the control as well when you want that.
+- Use either `requiredLabel` or `optionalLabel` across a form, never both.
+- A `Field` with a `description` but no `label` leaves the control unnamed:
+  pass `aria-label` to the control.
+- Wrap one control per `Field`. Wrap related fields in `FieldSet`
+  (`legend`, `error`, `disabled`, `direction`). `disabled` on the set disables
+  every field inside. `isError` on the set marks a field invalid only when
+  that field sets neither its own `isError` nor `error`: a field's own value,
+  even `isError={false}`, wins over the set's.
+
+### A confirmation dialog
+
+For "are you sure?" use `ConfirmDialog`: it owns the pending state of an async
+`onConfirm`, shows `errorMessage` on failure, and starts focus on Cancel.
+
+```tsx
+import { ConfirmDialog } from '@yasmro/schatten/components/lv2'
+
+<ConfirmDialog
+  isOpen={open}
+  onOpenChange={setOpen}
+  title="Delete this project?"
+  description="This cannot be undone."
+  confirmLabel="Delete"
+  cancelLabel="Cancel"
+  variant="destructive"
+  onConfirm={deleteProject}
+/>
+```
+
+For any other dialog use `Dialog`. It is driven by props, not by parts: there
+is no `DialogTrigger` or `DialogContent`. You control `isOpen` and
+`onOpenChange`, and the footer comes from `actionButton`, `cancelButton`, and
+`subActionButton`. The three differ:
+
+| Prop | Required | Type |
+| --- | --- | --- |
+| `actionButton` | yes | `{ label, variant?: 'primary' \| 'destructive', onClick?, icon?, isLoading? }` |
+| `cancelButton` | no | `{ label, onClick?, icon? }`; no `isLoading`, no `variant` |
+| `subActionButton` | no | `{ label, onClick?, icon?, isLoading? }`; no `variant` |
+
+```tsx
+import { Dialog, Input } from '@yasmro/schatten/components/lv1'
+
+<Dialog
+  isOpen={open}
+  onOpenChange={setOpen}
+  title="Rename"
+  actionButton={{ label: 'Save', onClick: save }}
+  cancelButton={{ label: 'Cancel' }}
+>
+  <Input aria-label="Name" />
+</Dialog>
+```
+
+- The cancel button closes the dialog by itself. The action button does not:
+  close it from `onClick` or after your request finishes.
+- While any footer button has `isLoading`, Escape, overlay click, and ✕ do
+  nothing. Reset `isLoading` in the failure path, or the dialog stays locked.
+- Put form inputs in `children`. They take focus before the footer; set
+  `initialFocus="cancel"` for an action that cannot be undone.
+
+### A notification
+
+Mount `<Toaster />` once near the root, then call `toast()` from anywhere,
+including outside React.
+
+```tsx
+import { toast, Toaster } from '@yasmro/schatten/components/lv1'
+
+<Toaster />
+toast({ title: 'Saved', variant: 'success' })
+const working = toast.loading({ title: 'Working…' })
+working.dismiss()
+toast.promise(save(), {
+  loading: 'Saving…',
+  success: 'Saved',
+  error: (e) => ({ title: 'Could not save', description: String(e) }),
+})
+```
+
+`toast` takes `{ title, description, variant, appearance, duration, action,
+closeLabel }`. Only the messages of `toast.promise()` may be plain strings.
+`toast()` returns a handle with `update()` and `dismiss()`; `toast.promise()`
+returns one with `dismiss()` and `unwrap()`. `toast.loading()` shows a spinner
+that does not auto-dismiss.
+There is no JSX form and no `data-testid` on a toast: query it by role and
+name in tests. Use `Callout` for a message that stays in the page.
+
+### Links that look like buttons or text
+
+Do not add `as` to `Button`. Apply the class function to your own element:
+
+```tsx
+import { buttonVariants, textVariants } from '@yasmro/schatten/variants'
+
+function Links() {
+  return (
+    <>
+      <a href="/docs" className={buttonVariants({ variant: 'primary' })}>Docs</a>
+      <p className={textVariants({ variant: 'body', size: 'md' })}>Text</p>
+    </>
+  )
+}
+```
+
+`Button asChild` also works when you want its props and ref forwarded onto the
+child; it renders only `children`, so icons and `isLoading` are not shown.
+Only `Button` has `asChild`.
+
+## Theming at runtime
+
+`ThemeProvider` from `@yasmro/schatten/providers` manages the two theme axes
+and persists them. Mount it once near the root.
+
+```tsx
+import { ThemeInitScript, ThemeProvider, useTheme } from '@yasmro/schatten/providers'
+
+function Root() {
+  return (
+    <html>
+      <head>
+        {/* Before any stylesheet. */}
+        <ThemeInitScript />
+      </head>
+      <body>
+        {/* Once, near the root. */}
+        <ThemeProvider defaultMode="system" defaultSpecial="auto-seasonal">
+          <App />
+        </ThemeProvider>
+      </body>
+    </html>
+  )
+}
+
+// Anywhere inside the provider:
+function ModeToggle() {
+  const { mode, setMode } = useTheme()
+  return <button onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}>Toggle</button>
+}
+```
+
+- `defaultMode` is `'light' | 'dark' | 'system'` (default `'system'`).
+  `defaultSpecial` is `null` (default), `'auto-seasonal'`, or a seasonal theme
+  id. `storageKey` defaults to `'schatten-theme'`; `null` turns persistence
+  off. `useTheme()` returns `{ mode, modeSetting, setMode, special,
+  setSpecial, isHydrated }`.
+- The provider writes `.dark` and `data-theme` on `<html>`. Do not set them by
+  hand when a provider is mounted.
+- **Persistence contract.** `localStorage['schatten-theme']` holds JSON
+  `{ "mode": "light" | "dark" | "system", "special": <theme id> | null }`.
+  This key and shape are public: other code may read them, and nothing may
+  rename or extend them.
+- **Avoiding a flash of the wrong theme.** The provider runs after hydration,
+  so the first paint can use the wrong mode. Put `<ThemeInitScript />` in
+  `<head>`, before any stylesheet. It is a tiny inline script that reads the
+  same storage key and sets `.dark` and `data-theme` before first paint.
+  Without React, inline `THEME_INIT_SCRIPT` from `@yasmro/schatten/theme-init`
+  in a `<script>`. A custom `storageKey` needs `buildThemeInitScript(key)` or
+  `<ThemeInitScript storageKey>`, or the two disagree silently.
+- Under a strict Content-Security-Policy, pass `nonce` to `ThemeInitScript`, or
+  allow the snippet's SHA-256 hash in `script-src`. The snippet's bytes do not
+  change within a major version.
+- A seasonal theme can also scope one subtree: `<div data-theme="season--…">`.
+  The provider only manages `<html>`.
 
 ## Do's and Don'ts
 
@@ -146,3 +377,30 @@ backgrounds. Status components (`Badge`, `Callout`, `Toast`) take a tone
   ramp.
 - Do keep text at `foreground` or `foreground-muted` for anything smaller than
   large text.
+
+### Names that do not exist
+
+An AI trained on other libraries tends to write these. None of them is valid
+in Schatten; use the replacement.
+
+| Don't write | Write instead |
+| --- | --- |
+| `<Button variant="success">`, `"warning"`, `"info"`, `"error"` | Buttons are actions. Use a listed role; show status with `Badge`, `Callout`, or `Toast`. |
+| `<Button appearance="outline">`, any `appearance` on `Button` | `variant="secondary"` (outlined) or `"tertiary"` (no border). |
+| `<Badge variant="primary">`, `<Callout variant="accent">` | `variant="neutral"` with `appearance="solid"`. Status components have no brand tone. |
+| `treatment="solid"` | `appearance="solid"`. `treatment` was renamed. |
+| `variant="default"` on `Badge`, `Callout`, `Toast` | `variant="neutral"`. |
+| `size="xs"`, `"xl"`, `"small"`, `"large"` on a component | `sm`, `md`, or `lg`. Only `Text` has a larger scale. |
+| `<Input error>`, `<Input invalid>`, `<Select hasError>` | `isError`. |
+| `<Button loading>`, `<Button isDisabled>` | `isLoading`, `disabled`. |
+| `<Button as="a" href>` | `<a className={buttonVariants({ variant })}>`, or `asChild`. |
+| `<Dialog><DialogTrigger/><DialogContent/></Dialog>` | `<Dialog isOpen onOpenChange title actionButton>`. |
+| `<Toast />` in JSX, `toast.success('…')` | `toast({ title, variant: 'success' })`. |
+| `<FormField>`, `<Stack>`, `<Box>`, `<Grid>` | `Field`; for layout, your own CSS with `--spacing-*`. |
+| `class="st-input st-input--error"`, `st-btn--loading` | `aria-invalid="true"`, `aria-busy="true"`. State is an attribute. |
+| `class="st-btn st-btn--primary"` with no size | Add the size: `st-btn st-btn--primary st-btn--md`. |
+| `class="st-callout--error-subtle"` | Side by side: `st-callout st-callout--error st-callout--subtle`. |
+| `bg-red-500`, `text-gray-700`, `var(--red-600)` | Semantic tokens: `--color-error`, `--color-foreground-muted`. |
+| `--color-primary-600`, `--color-brand` | These do not exist. See the colours in the front matter. |
+| Setting `.dark` or `data-theme` by hand next to a mounted `ThemeProvider` | `useTheme().setMode()` / `setSpecial()`. |
+| Writing your own `localStorage` entry for the theme | The provider's `schatten-theme` key and shape. |

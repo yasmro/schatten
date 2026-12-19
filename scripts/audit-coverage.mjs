@@ -163,7 +163,7 @@ const TESTID_ASSERT_RE =
 // MAINTENANCE: hand-maintained in alphabetical order, mirroring PARITY_EXEMPT.
 // When a new lv1 or lv2 lands that exposes a role + accessible name on its own
 // root, add it here; otherwise leave it out (the column stays `na`,
-// advisory-safe). The map is keyed by name and shared by both layers — an lv2
+// and no gap is reported). The map is keyed by name and shared by both layers — an lv2
 // such as EmptyState (a heading named by its title) belongs here too.
 // Pinned by scripts/__tests__/audit-coverage.test.ts.
 export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
@@ -773,14 +773,6 @@ const CELL_GLYPH = {
   na: 'n/a',
 }
 
-/**
- * Glyph for one cell.
- * @param {string} _key
- * @param {CellState} state
- */
-function glyphFor(_key, state) {
-  return CELL_GLYPH[state]
-}
 
 // lv2 rows drop the lv1-only columns: the CSS API fixture and the parity
 // series never apply (lv2 is React-only — lv2-composition-guideline §5.0).
@@ -806,7 +798,7 @@ function rowCells(row, requiredKeys, parityKeys) {
   return [
     ...requiredKeys.map((k) => CELL_GLYPH[row.files[k]]),
     ...parityKeys.map((k) => CELL_GLYPH[row.files[k]]),
-    ...TEST_EXISTENCE_KEYS.map((k) => glyphFor(k, row.files[k])),
+    ...TEST_EXISTENCE_KEYS.map((k) => CELL_GLYPH[row.files[k]]),
   ]
 }
 
@@ -917,6 +909,11 @@ export function renderTable(rows, opts = {}) {
     lines.push(
       '- For a 区分 C/D component missing its interaction test, add a non-screenshot Playwright test driving the primary operation (see vrt-spec-guideline §区分 C/D; Toast / Popover / Select are the patterns to copy). No baseline needed.',
     )
+    if (broken_rows.some((r) => TEST_EXISTENCE_KEYS.some((k) => r.files[k] === 'missing'))) {
+      lines.push(
+        '- For a test-existence gap (`ref.test` / `testid.test` / `role.test`), add the matching assertion to `{Name}.test.tsx`. If the test already exists and the check is a false positive, widen the predicate in `scripts/audit-coverage.mjs` (and add a test for it).',
+      )
+    }
     lines.push('- For barrel-export drift, add the matching `export { ... } from \'./{Name}\'` line to `src/components/lv1/index.ts`.')
     if (broken_rows.some((r) => r.layer === 'lv2')) {
       lines.push(
@@ -966,12 +963,12 @@ export function renderJson(rows, opts = {}) {
   // $schemaVersion 2 (#-audit-test-existence): adds the test-existence
   // columns (`files.refTest` / `.testidTest` / `.roleTest`), the per-row
   // `advisories` array, and `totals.advisoryGaps`. Purely additive over v1.
-  // $schemaVersion 4 (#474): the test-existence gaps are blocking, so the
-  // `advisories` array and `totals.advisoryGaps` are removed — the gaps are in
-  // `missing` now.
   // $schemaVersion 3 (#125): adds the `lv2` array and `totals.lv2*`;
   // `totals.advisoryGaps` now counts lv1 + lv2. `components` /
   // `allRequiredPresent` / `missingAny` stay lv1-only.
+  // $schemaVersion 4 (#474): the test-existence gaps are blocking, so the
+  // `advisories` array and `totals.advisoryGaps` are removed — the gaps are in
+  // `missing` now.
   /** @param {AuditRow} r */
   const entry = (r) => ({
     name: r.name,

@@ -680,6 +680,7 @@ describe('renderTable / renderJson', () => {
       '| Radio | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ |',
     )
     expect(out).toContain('### Missing files (action required)')
+    expect(out).toContain('For a test-existence gap')
     expect(out).toContain("no `getByRole('radio', { name })`")
     expect(out).not.toContain('advisory')
     expect(out).not.toContain('⚠')
@@ -702,6 +703,7 @@ describe('renderTable / renderJson', () => {
     const out = renderTable([row], { generatedAt: fixedAt })
     expect(out).toContain('### Missing files (action required)')
     expect(out).toContain('NewLv1.test.tsx')
+    expect(out).not.toContain('For a test-existence gap')
     expect(out).toContain('src/components/lv1/index.ts re-export')
     expect(out).toContain('### Recommended actions')
   })

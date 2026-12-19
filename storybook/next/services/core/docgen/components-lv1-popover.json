@@ -87,7 +87,7 @@
             },
             "description": "Distance from the trigger, in pixels.",
             "defaultValue": {
-              "value": "8"
+              "value": "4"
             },
             "parent": {
               "name": "PopoverContentProps",
@@ -236,7 +236,7 @@
               "summary": "number"
             },
             "defaultValue": {
-              "summary": "8"
+              "summary": "4"
             }
           }
         },

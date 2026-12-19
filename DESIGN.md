@@ -363,7 +363,7 @@ hover and state changes use `feedback`. Each key maps to `--motion-<key>`. With
 Build UI from Schatten's components before writing new CSS.
 
 - **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Box`, `Breadcrumb`, `Button`, `Callout`, `Card`, `Checkbox`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Flex`, `Grid`, `Icon`, `Input`, `Popover`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Text`, `Textarea`, `Toast`, `Tooltip`
-- **Composites (lv2)** — React only: `ConfirmDialog`, `DatePicker`, `EmptyState`, `PageHeader`
+- **Composites (lv2)** — React only: `AvatarGroup`, `ConfirmDialog`, `DatePicker`, `EmptyState`, `PageHeader`
 
 **React**: `import '@yasmro/schatten/schatten.css'` once, then
 `import { Button, EmptyState } from '@yasmro/schatten'`. Primitives and
@@ -392,6 +392,7 @@ only the `true` side, and `false` is the same as leaving them out.
 
 | Takes the prop | Class block | Prop | Values |
 | --- | --- | --- | --- |
+| `AvatarGroup` | `.st-avatar-group` | `size` | `sm`, `md` (default), `lg` |
 | `Avatar` | `.st-avatar` | `size` | `sm`, `md` (default), `lg` |
 | `Badge` | `.st-badge` | `variant` | `neutral` (default), `success`, `error`, `warning`, `info` |
 | `Badge` | `.st-badge` | `appearance` | `solid`, `subtle` (default), `outline` |

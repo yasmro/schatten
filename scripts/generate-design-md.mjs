@@ -305,6 +305,7 @@ export function extractCvaAxes(source) {
  */
 export const VARIANT_OWNERS = {
   avatarVariants: { level: 'lv1', component: 'Avatar', parts: ['Avatar'] },
+  avatarGroupVariants: { level: 'lv2', component: 'AvatarGroup', parts: ['AvatarGroup'] },
   badgeVariants: { level: 'lv1', component: 'Badge', parts: ['Badge'] },
   boxVariants: { level: 'lv1', component: 'Box', parts: ['Box'] },
   buttonVariants: { level: 'lv1', component: 'Button', parts: ['Button'] },

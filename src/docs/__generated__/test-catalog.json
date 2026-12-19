@@ -360,6 +360,234 @@
       }
     }
   },
+  "AvatarGroup": {
+    "level": "lv2",
+    "unit": [
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.browser.test.tsx",
+        "group": "overlap",
+        "title": "pulls the second avatar in by a quarter of its size at sm"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.browser.test.tsx",
+        "group": "overlap",
+        "title": "pulls the second avatar in by a quarter of its size at md"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.browser.test.tsx",
+        "group": "overlap",
+        "title": "pulls the second avatar in by a quarter of its size at lg"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.browser.test.tsx",
+        "group": "overlap",
+        "title": "does not pull the first avatar"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.browser.test.tsx",
+        "group": "stacking",
+        "title": "puts the later avatar on top where two overlap"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.browser.test.tsx",
+        "group": "ring between avatars",
+        "title": "is the background colour in light mode"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.browser.test.tsx",
+        "group": "ring between avatars",
+        "title": "is the background colour in dark mode"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.browser.test.tsx",
+        "group": "direction",
+        "title": "overlaps toward the other side in rtl"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "",
+        "title": "names each member by `name`"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "",
+        "title": "renders nothing for an empty list"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "",
+        "title": "forwards ref to the root element"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "",
+        "title": "forwards className and data-testid to the root"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "accessible name of the group",
+        "title": "is the group role named by aria-label"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "accessible name of the group",
+        "title": "is the group role named by aria-labelledby"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "accessible name of the group",
+        "title": "warns outside production when no name is given"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "accessible name of the group",
+        "title": "does not warn when a name is given"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "max",
+        "title": "folds the rest into a \\\"+N\\\" chip named by overflowLabel"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "max",
+        "title": "shows no chip when the list fits"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "max",
+        "title": "shows no chip without max"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "max",
+        "title": "shows \\\"+1\\\" when exactly one member is over"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "max",
+        "title": "ignores max=%s with a warning and shows everyone"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "chip text",
+        "title": "shows 99+ from 100 members up"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "chip text",
+        "title": "shows +99 for 99 folded members"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "chip text",
+        "title": "lets overflowLabel and formatCount be replaced"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "size",
+        "title": "gives the root and every avatar the %s size"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "keys",
+        "title": "renders without a React warning when id is omitted or given"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "",
+        "title": "does not trigger the Avatar alt warning for members with an image"
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.test.tsx",
+        "group": "",
+        "title": "puts no focusable element in the group"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.vrt.spec.ts",
+        "story": "sizes",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.vrt.spec.ts",
+        "story": "overflow",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.vrt.spec.ts",
+        "story": "rtl",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv2/AvatarGroup/AvatarGroup.vrt.spec.ts",
+        "title": "AvatarGroup / forced-colors draws the cut as an outline"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "group",
+        "roleTest": true,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": false,
+        "present": false,
+        "status": "na"
+      }
+    }
+  },
   "Badge": {
     "level": "lv1",
     "unit": [

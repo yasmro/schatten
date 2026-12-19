@@ -1,0 +1,57 @@
+/*
+ * AvatarGroup — `.st-avatar-group` class API (lv2, React only).
+ *
+ * Overlapping `Avatar`s in a row. Block + size modifiers only; no `__*`
+ * sub-element is published (lv2-composition-guideline §5.2). The children are
+ * always `Avatar`s rendered by the component, so they are reached with the
+ * child combinator and the lv1 class `.st-avatar`.
+ *
+ * - Overlap: each avatar after the first is pulled inline-start by a quarter of
+ *   its diameter (`--schatten-avatar-group-overlap`, a private variable set per
+ *   size). `margin-inline-start` flips with `dir="rtl"`.
+ * - Stacking: DOM order. A later avatar sits on top of the earlier one. No
+ *   `z-index` and no inline style.
+ * - Cut between avatars: a `box-shadow` ring in `--color-background`. `Avatar`
+ *   clips its content with `overflow: hidden`, but a shadow is drawn outside the
+ *   box, so it is not clipped.
+ * - forced-colors: a `box-shadow` is not painted, so an `outline` in `Canvas`
+ *   draws the cut instead.
+ *
+ * Nothing moves, so there is no transition, no animation and no hover or focus
+ * state, and no reduced-motion rule.
+ *
+ * Public CSS variables: none.
+ *
+ * See: .claude/rules/lv2-composition-guideline.md, #431.
+ */
+@layer components {
+  .st-avatar-group {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* overlap = 1/4 of the avatar diameter (2rem / 2.5rem / 3rem) */
+  .st-avatar-group--sm {
+    --schatten-avatar-group-overlap: 0.5rem;
+  }
+  .st-avatar-group--md {
+    --schatten-avatar-group-overlap: 0.625rem;
+  }
+  .st-avatar-group--lg {
+    --schatten-avatar-group-overlap: 0.75rem;
+  }
+
+  .st-avatar-group > .st-avatar {
+    box-shadow: 0 0 0 2px var(--color-background);
+  }
+
+  .st-avatar-group > .st-avatar + .st-avatar {
+    margin-inline-start: calc(var(--schatten-avatar-group-overlap) * -1);
+  }
+
+  @media (forced-colors: active) {
+    .st-avatar-group > .st-avatar {
+      outline: 2px solid Canvas;
+    }
+  }
+}

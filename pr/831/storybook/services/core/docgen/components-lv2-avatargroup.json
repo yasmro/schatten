@@ -4,7 +4,7 @@
       "id": "components-lv2-avatargroup",
       "path": "./src/components/lv2/AvatarGroup/AvatarGroup.stories.tsx",
       "name": "AvatarGroup",
-      "description": "A row of overlapping `Avatar`s with a \"+N\" chip for the members beyond `max`.\n\nGive the group a name with `aria-label` or `aria-labelledby` (\"Project\nmembers\"): the root is `role=\"group\"`. Each avatar is an image named by the\nmember's `name`; the chip is named by `overflowLabel`. The names of the\nfolded members are not read out, only their count. Nothing in it takes focus,\nso a screen that needs a link or a Tooltip per member should not use it.\n\nlv2 — React only. Without React, compose the `.st-avatar` classes directly.",
+      "description": "A row of overlapping `Avatar`s with a \"+N\" chip for the members beyond `max`.\n\nGive the group a name with `aria-label` or `aria-labelledby` (\"Project\nmembers\"): the root is `role=\"group\"`. Each avatar is an image named by the\nmember's `name`; the chip is named by `overflowLabel`. The names of the\nfolded members are not read out, only their count. Nothing in it takes focus,\nso a screen that needs a link or a Tooltip per member should not use it.\n\nThe 2px ring between avatars is a `box-shadow` outside the box, so it also shows\naround the first avatar: inside a parent with `overflow: hidden`, leave a margin.\n\nlv2 — React only. Without React, compose the `.st-avatar` classes directly.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "AvatarGroup",
@@ -39,7 +39,7 @@
             "type": {
               "name": "number"
             },
-            "description": "The most avatars to show. The \"+N\" chip is not counted. Omit it to show everyone.\nA value that is not a whole number of 1 or more warns outside production and is ignored.",
+            "description": "The most avatars to show. The \"+N\" chip is not counted. Omit it to show everyone.\nThe row does not wrap, so on a narrow screen pass `max`: 12 `lg` avatars are 444px wide.\nA value that is not a whole number of 1 or more warns outside production and is ignored.",
             "defaultValue": null,
             "parent": {
               "name": "AvatarGroupProps",
@@ -138,7 +138,7 @@
         },
         "max": {
           "name": "max",
-          "description": "The most avatars to show. The \"+N\" chip is not counted. Omit it to show everyone.\nA value that is not a whole number of 1 or more warns outside production and is ignored.",
+          "description": "The most avatars to show. The \"+N\" chip is not counted. Omit it to show everyone.\nThe row does not wrap, so on a narrow screen pass `max`: 12 `lg` avatars are 444px wide.\nA value that is not a whole number of 1 or more warns outside production and is ignored.",
           "type": {
             "required": false,
             "name": "number"

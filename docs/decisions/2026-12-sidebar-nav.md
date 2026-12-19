@@ -36,14 +36,15 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
    `<ul aria-labelledby>` で一覧の名前にする。見出し要素（`<h2>` など）は描かない。
 6. **幅・高さ・位置を持たない。** 置く場所と大きさは、利用者のレイアウトが決める。
 7. **リンクの中身は `SidebarLink` の props で書く。** `label`（必須の文字列）、`icon`
-   （Lucide のコンポーネント）、右側の `notificationCount`（任意で `countLabel`）か `hasDot` + `dotLabel`。
+   （Lucide のコンポーネント）、右側の `notificationCount`（任意で `countLabel` と `formatCount`）か `hasDot` + `dotLabel`。
    `children` は受け付けず、React での書き方を1つにする。
 8. **`hasDot` を渡すときは、`dotLabel` を型で必須にする。** ドットは `role="img"` と
    `aria-label` で描くので、リンクの名前に意味が入る（例: 「Messages Unread messages」）。
    `dotLabel` が空文字のときは、名前のない `role="img"` を出さずにドットを `aria-hidden` にし、
    開発時に `console.warn` を出す。
 9. **`notificationCount` と `hasDot` は同時に指定できない。** 型で禁止する。
-10. **件数の意味は `countLabel` で足す。** 数字はそのまま読ませ、意味を後ろに足す。
+10. **件数の意味は `countLabel` で足す。** 数字は、既定ではそのまま、`formatCount` を渡したときは
+    整形した文字列（`99+` など）を読ませ、意味を後ろに足す。
     `notificationCount={12} countLabel="未読"` のリンク名は「Inbox 12 未読」になる。
     意味は `.st-sidebar__count-label`（視覚的に隠すテキスト）に入れ、画面には出さない。
     `countLabel` は `hasDot` と同時に指定できない。空文字や空白だけのときは無視し、開発時に
@@ -115,6 +116,7 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
   `countLabel` に書く（「Inbox 99+ unread, over 99」）。
 - **空白や文字列以外の返り値。** 空白だけなら件数を出さず、`countLabel` も出ない。`0` と同じ扱いである。
   文字列以外（`undefined` など）も同じ扱いで、開発時だけ `console.warn` を出す。
+  関数が投げた例外は握りつぶさず、そのまま投げる（描画が止まる）。
 
 ### 一覧の名前の付け方
 

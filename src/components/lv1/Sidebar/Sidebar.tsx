@@ -190,6 +190,8 @@ type SidebarLinkIndicatorProps =
        * does not group digits on its own. A blank result shows no count, and then
        * `countLabel` is not shown either. A result that is not a string is treated
        * as blank, and warns outside production.
+       * An exception thrown by the function is not caught: it propagates and
+       * stops rendering, so keep the function total.
        * @default String(count)
        * @example
        * formatCount={(n) => (n > 99 ? '99+' : n.toLocaleString('en-US'))}

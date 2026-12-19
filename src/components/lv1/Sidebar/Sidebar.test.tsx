@@ -443,6 +443,7 @@ describe('Sidebar', () => {
           countLabel="unread"
         />,
       )
+      expect(screen.getByRole('link')).toHaveAccessibleName('Inbox')
       expect(container.querySelector('.st-sidebar__count-label')).toBeNull()
     })
 

@@ -32,6 +32,12 @@
     "rolldown": false
   },
   {
+    "name": "reset.css (per-component route)",
+    "path": "dist/reset.css",
+    "limit": "2 KB",
+    "rolldown": false
+  },
+  {
     "name": "css/* (per-component aggregate)",
     "path": "dist/css/*.css",
     "limit": "20 KB",
@@ -45,6 +51,12 @@
   },
   { "name": "css/avatar", "path": "dist/css/avatar.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/badge", "path": "dist/css/badge.css", "limit": "1.5 KB", "rolldown": false },
+  {
+    "name": "css/breadcrumb",
+    "path": "dist/css/breadcrumb.css",
+    "limit": "1.5 KB",
+    "rolldown": false
+  },
   { "name": "css/button", "path": "dist/css/button.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/callout", "path": "dist/css/callout.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/card", "path": "dist/css/card.css", "limit": "1.5 KB", "rolldown": false },
@@ -75,6 +87,12 @@
     "limit": "1.5 KB",
     "rolldown": false
   },
+  {
+    "name": "css/pageheader",
+    "path": "dist/css/pageheader.css",
+    "limit": "1.5 KB",
+    "rolldown": false
+  },
   { "name": "css/field", "path": "dist/css/field.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/fieldset", "path": "dist/css/fieldset.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/icon", "path": "dist/css/icon.css", "limit": "1.5 KB", "rolldown": false },
@@ -88,6 +106,7 @@
     "limit": "1.5 KB",
     "rolldown": false
   },
+  { "name": "css/sidebar", "path": "dist/css/sidebar.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/skeleton", "path": "dist/css/skeleton.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/spinner", "path": "dist/css/spinner.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/switch", "path": "dist/css/switch.css", "limit": "1.5 KB", "rolldown": false },

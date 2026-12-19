@@ -190,8 +190,7 @@ commit するのが原則。手順:
    Docker が要る。生成前に **既存 spec を 1 本 `pnpm test:vrt --grep <既存>`
    で committed baseline に対して pass させ、local↔CI のレンダリング一致を実証**
    してから、対象 spec のみ `pnpm test:vrt:update <path>` で
-   生成 → **生成 PNG を目視確認** → commit。`lsof -ti:6006` で他 worktree の
-   Storybook 混入を防ぐ。
+   生成 → **生成 PNG を目視確認** → commit。
 3. **既存 baseline の意図的更新**は `vrt-spec-guideline` の "Re-baselining"
    手順(まず `test:vrt` で fail させ `*-diff.png` を確認 → scope 限定 update)。
 

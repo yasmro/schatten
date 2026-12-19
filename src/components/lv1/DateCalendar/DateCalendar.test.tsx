@@ -663,6 +663,24 @@ describe('DateCalendar', () => {
       expect(screen.getByRole('group', { name: /Check-in/ })).not.toHaveAttribute('aria-required')
       expect(grid()).not.toHaveAttribute('aria-required')
     })
+
+    it('puts the * in the name of the group when the Field is required', () => {
+      render(
+        <Field label="Check-in" required>
+          <DateCalendar today={TODAY} />
+        </Field>,
+      )
+      expect(screen.getByRole('group', { name: 'Check-in*' })).toBeInTheDocument()
+    })
+
+    it('keeps a requiredLabel badge out of the name of the group', () => {
+      render(
+        <Field label="Check-in" required requiredLabel="必須">
+          <DateCalendar today={TODAY} />
+        </Field>,
+      )
+      expect(screen.getByRole('group', { name: 'Check-in' })).toBeInTheDocument()
+    })
   })
 
   describe('labels', () => {
@@ -928,6 +946,36 @@ describe('DateRangeCalendar', () => {
       renderRange({ value: { from: start }, isDateDisabled, allowDisabledInRange: true })
       expect(cell('2026-10-23')).not.toHaveAttribute('aria-disabled')
       expect(cell('2026-10-22')).toHaveAttribute('aria-disabled', 'true')
+    })
+  })
+
+  describe('inside <Field>', () => {
+    it('does not put aria-required on a role that forbids it', () => {
+      render(
+        <Field label="Stay" required>
+          <DateRangeCalendar today={TODAY} />
+        </Field>,
+      )
+      expect(screen.getByRole('group', { name: /Stay/ })).not.toHaveAttribute('aria-required')
+      expect(screen.getByRole('grid')).not.toHaveAttribute('aria-required')
+    })
+
+    it('puts the * in the name of the group when the Field is required', () => {
+      render(
+        <Field label="Stay" required>
+          <DateRangeCalendar today={TODAY} />
+        </Field>,
+      )
+      expect(screen.getByRole('group', { name: 'Stay*' })).toBeInTheDocument()
+    })
+
+    it('keeps a requiredLabel badge out of the name of the group', () => {
+      render(
+        <Field label="Stay" required requiredLabel="必須">
+          <DateRangeCalendar today={TODAY} />
+        </Field>,
+      )
+      expect(screen.getByRole('group', { name: 'Stay' })).toBeInTheDocument()
     })
   })
 

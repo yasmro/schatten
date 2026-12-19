@@ -1,18 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { ArrowRight } from 'lucide-react'
-import { Fragment } from 'react'
 import { Button } from '../components/lv1/Button/Button'
 import { Text } from '../components/lv1/Text/Text'
 import { buttonVariants } from '../variants/button'
 import { textVariants } from '../variants/text'
-import { CodeBlock, DocsTable, Lead, Note, PageTitle, SectionTitle } from './docs-ui'
+import { Lead, Note, PageTitle, SectionTitle, SiteLink } from './docs-ui'
 
 /*
- * Patterns: asChild / *Variants() / as の使い分け。narrative（escape-hatch
- * table / decision tree / anti-patterns）は先頭の `Overview` story に inline
- * JSX として描画する。`layout: 'fullscreen'` かつ autodocs 非保持のため
- * `parameters.docs.description.*` は Canvas に出ず dormant になる ── 規約は
- * storybook-guideline.md「Hand-built docs pages — render prose inline」。
+ * Patterns: asChild / *Variants() / as の見本。使い分けの説明は site の
+ * `guides/composition/` にあり、`Overview` からリンクする。
  */
 const meta: Meta = {
   title: 'Patterns/Composition with asChild',
@@ -33,134 +29,30 @@ const Block = ({ title, children }: { title: string; children: React.ReactNode }
   </div>
 )
 
-/**
- * Landing page for the three escape hatches. The narrative (comparison table /
- * decision tree / anti-patterns) is rendered inline here so it is visible in
- * Canvas — see storybook-guideline.md "Hand-built docs pages — render prose
- * inline".
- */
+/** Entry page: the site link and the contributor contract. */
 export const Overview: Story = {
   name: 'Overview',
   render: () => (
     <div className="mx-auto max-w-3xl px-8 py-12">
       <PageTitle>Composition with asChild</PageTitle>
       <Lead>
-        Schatten offers three escape hatches for "render this styling on a different element". They
-        are not interchangeable — reach for the narrowest one that fits. (The contributor-facing
-        contract lives in <code className="text-xs">component-api-conventions.md</code> and{' '}
-        <code className="text-xs">component-architecture.md</code>.)
+        Three ways to render a component&apos;s styling on a different element:{' '}
+        <code className="text-xs">asChild</code> on Button, the{' '}
+        <code className="text-xs">*Variants()</code> functions exported from{' '}
+        <code className="text-xs">@yasmro/schatten/variants</code>, and{' '}
+        <code className="text-xs">as</code> on Text. The other stories in this section render each
+        one.
       </Lead>
+      <SiteLink path="guides/composition/">Rendering as another element</SiteLink>
 
-      <DocsTable
-        caption="Escape-hatch comparison: asChild / *Variants() / as"
-        headers={['Escape hatch', 'What you get', 'Where it works', 'Available on']}
-        rows={[
-          {
-            key: 'aschild',
-            cells: [
-              <Fragment key="hatch">
-                <code className="text-xs">asChild</code> (Radix{' '}
-                <code className="text-xs">Slot</code>)
-              </Fragment>,
-              <Fragment key="get">
-                The component's resolved <code className="text-xs">className</code>{' '}
-                <strong>plus its forwarded props / ref</strong> merged onto a single child — the
-                child <em>becomes</em> the component
-              </Fragment>,
-              'React only',
-              <strong key="on">
-                <code className="text-xs">Button</code> only
-              </strong>,
-            ],
-          },
-          {
-            key: 'variants',
-            cells: [
-              <Fragment key="hatch">
-                <code className="text-xs">*Variants()</code> (
-                <code className="text-xs">buttonVariants()</code> /{' '}
-                <code className="text-xs">textVariants()</code>)
-              </Fragment>,
-              <Fragment key="get">
-                <strong>Only the class string</strong> — your element keeps its full native typing
-              </Fragment>,
-              <Fragment key="where">
-                Any context: React, SSR HTML, email, framework{' '}
-                <code className="text-xs">&lt;Link&gt;</code>
-              </Fragment>,
-              <Fragment key="on">
-                <code className="text-xs">Button</code>, <code className="text-xs">Text</code>
-              </Fragment>,
-            ],
-          },
-          {
-            key: 'as',
-            cells: [
-              <Fragment key="hatch">
-                <code className="text-xs">as</code> (closed tag enum)
-              </Fragment>,
-              <Fragment key="get">
-                Swaps the rendered semantic tag (<code className="text-xs">p</code> /{' '}
-                <code className="text-xs">span</code> / <code className="text-xs">h1</code>–
-                <code className="text-xs">h6</code>)
-              </Fragment>,
-              'React only',
-              <strong key="on">
-                <code className="text-xs">Text</code> only
-              </strong>,
-            ],
-          },
-        ]}
-      />
-
+      <SectionTitle>Contributor contract</SectionTitle>
       <Note>
-        This table is the consumer-facing companion to the contributor contract in{' '}
-        <code className="text-xs">component-api-conventions.md §"asChild vs *Variants()"</code> —
-        keep that doc as the source of truth if the two ever drift.
+        Which component may expose which of the three is decided in{' '}
+        <code className="text-xs">
+          .claude/rules/component-api-conventions.md §"asChild vs *Variants()"
+        </code>{' '}
+        and <code className="text-xs">.claude/rules/component-architecture.md</code>.
       </Note>
-
-      <SectionTitle>Decision tree</SectionTitle>
-      <ol className="list-decimal flex flex-col gap-2 pl-6 text-sm text-foreground-muted">
-        <li>
-          <strong>Just need a different semantic tag on Text?</strong> (e.g. render a paragraph as
-          an <code className="text-xs">&lt;h2&gt;</code>) → use <code className="text-xs">as</code>.
-        </li>
-        <li>
-          <strong>Only want the class string on your own element?</strong> (framework{' '}
-          <code className="text-xs">&lt;Link&gt;</code>, server-rendered HTML, email) → use{' '}
-          <code className="text-xs">*Variants()</code>. Your element keeps its own typing.
-        </li>
-        <li>
-          <strong>Want your element to behave as the Button</strong> — forward Button's events / ref
-          / class onto it (the shadcn idiom)? → use <code className="text-xs">asChild</code>.
-        </li>
-      </ol>
-
-      <SectionTitle>asChild does not project inner content</SectionTitle>
-      <Note>
-        In <code className="text-xs">asChild</code> mode Button renders{' '}
-        <strong>
-          only <code className="text-xs">children</code>
-        </strong>{' '}
-        — its <code className="text-xs">icon</code> and <code className="text-xs">isLoading</code>{' '}
-        are <em>not</em> rendered. <code className="text-xs">asChild</code> makes your element a
-        button-styled, button-behaving element; it does not stamp Button's icon / spinner internals
-        onto your child. Author any icon inside your own child.
-      </Note>
-
-      <SectionTitle>Anti-patterns</SectionTitle>
-      <CodeBlock>{`// ✗ Text no longer exposes asChild (removed in v0.11.0).
-<Text asChild><a href="/x">Link</a></Text>
-// ✓ Use textVariants() on your element instead:
-<a href="/x" className={textVariants({ variant: 'body' })}>Link</a>
-
-// ✗ Form inputs and Select trigger never take asChild (hard exclusion).
-<SelectTrigger asChild>…</SelectTrigger>
-
-// ✗ asChild does not add an icon — icon is dropped here:
-<Button asChild icon={ArrowRight}><a href="/x">Go</a></Button>
-// ✓ Author the icon inside your child:
-<Button asChild><a href="/x">Go <ArrowRight aria-hidden /></a></Button>`}</CodeBlock>
     </div>
   ),
 }

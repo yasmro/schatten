@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { dirname, join, resolve } from 'node:path'
 import { expect, test } from '@playwright/test'
 // Import from the string-only `.html.ts` module to keep this spec free
 // of the React component graph — Playwright's Babel pipeline mis-parses
@@ -31,13 +31,17 @@ import { dialogFooterHtml, fixtureChromeCss, vanillaHtml } from './__fixtures__/
 
 const DIST_SCHATTEN_CSS = resolve('dist/schatten.css')
 const DIST_CSS_DIR = resolve('dist/css')
-const DIST_TOKENS = [
-  resolve('dist/core/tokens/primitives.css'),
-  resolve('dist/core/tokens/semantic.css'),
-  resolve('dist/core/tokens/typography.css'),
-  resolve('dist/core/tokens/spacing.css'),
-  resolve('dist/core/tokens/z-index.css'),
-]
+const DIST_RESET_CSS = resolve('dist/reset.css')
+/*
+ * The two token entries a per-component consumer imports — the same files
+ * `package.json` exports as `./core/tokens` and `./themes/default`. They are
+ * read through `readCssWithImports`: a `setContent` page has no URL, so a
+ * relative `@import` left in a `<style>` loads nothing. Listing the token
+ * files by hand instead drifted from the entries (#674): `animation.css` was
+ * missing, and `themes/default/index.css` was inlined as two dead `@import`s,
+ * so the page never saw the default theme's font stacks.
+ */
+const DIST_TOKENS = resolve('dist/core/tokens/index.css')
 const DIST_DEFAULT_THEME = resolve('dist/themes/default/index.css')
 
 /*
@@ -124,6 +128,16 @@ function readCss(absPath: string): string {
 }
 
 /**
+ * Read a CSS entry with its relative `@import`s inlined in place, the way a
+ * browser loading the file from its URL would resolve them.
+ */
+function readCssWithImports(absPath: string): string {
+  return readCss(absPath).replace(/@import\s+["'](\.[^"']+)["']\s*;/g, (_, relative: string) =>
+    readCssWithImports(resolve(dirname(absPath), relative)),
+  )
+}
+
+/**
  * Wrap a markup body in a standalone HTML document. Theme is applied
  * via `<html class="dark">` so the dist's `.dark`-scoped selectors
  * fire without any JS — matches the production cascade (see
@@ -149,6 +163,18 @@ function buildHtml(theme: 'light' | 'dark', cssBlocks: string[], body: string): 
   </body>
 </html>`
 }
+
+/*
+ * One worker runs this file's tests in order, despite `fullyParallel` (#731).
+ * The file opens with two full-page captures of the whole stylesheet
+ * (1280x4462 each). In parallel they start together with the first
+ * per-component tests, in the same browser container, and on a 4-core runner a
+ * 1280x720 capture of one of those then sometimes did not finish within the 5s
+ * `toHaveScreenshot` timeout. A longer timeout would leave the overlap in place.
+ *
+ * `default` rather than `serial`: a failing slug must not skip the others.
+ */
+test.describe.configure({ mode: 'default' })
 
 const themes = ['light', 'dark'] as const
 
@@ -254,22 +280,38 @@ function isolateSection(slug: string): string {
   return match[0]
 }
 
+// Per-component files that style an lv1 they sit on, and so need that lv1's
+// file next to them. Field's badges are `.st-badge`s: a consumer of
+// `css/field` alone also imports `css/badge` (see Field.css, README).
+const REQUIRES_CSS: Readonly<Record<string, readonly string[]>> = { field: ['badge'] }
+
 for (const { slug } of PER_COMPONENT) {
   for (const theme of themes) {
     test(`CSS API dist / css/${slug}.css / ${theme}`, async ({ page }) => {
-      const componentCss = readCss(resolve(DIST_CSS_DIR, `${slug}.css`))
+      const componentCss = [slug, ...(REQUIRES_CSS[slug] ?? [])]
+        .map((name) => readCss(resolve(DIST_CSS_DIR, `${name}.css`)))
+        .join('\n')
       // Tokens + default theme have to be layered in because the
       // per-component file ships only the `.st-*` rules. This is the
       // realistic consumer setup — they `@import` tokens once and
       // each subpath separately.
-      const tokenCss = DIST_TOKENS.map((p) => readCss(p)).join('\n')
-      const defaultTheme = readCss(DIST_DEFAULT_THEME)
+      const tokenCss = readCssWithImports(DIST_TOKENS)
+      const defaultTheme = readCssWithImports(DIST_DEFAULT_THEME)
       const section = isolateSection(slug)
 
-      const html = buildHtml(theme, [tokenCss, defaultTheme, componentCss], section)
+      // `@yasmro/schatten/reset.css` is part of that setup (#710): without
+      // it the page has the browser's own input border and a black `body`.
+      const resetCss = readCss(DIST_RESET_CSS)
+
+      const html = buildHtml(theme, [resetCss, tokenCss, defaultTheme, componentCss], section)
       await page.setContent(html, { waitUntil: 'load' })
       await pauseAnimations(page)
-      await expect(page).toHaveScreenshot(`dist-css-${slug}-${theme}.png`)
+      // Shot of the section, not the 1280x720 page: `maxDiffPixelRatio` is a
+      // share of the image, so on the whole page another component's render
+      // stayed under it (accordion's baseline swapped for badge's passed, #757).
+      await expect(page.locator('section[data-component]')).toHaveScreenshot(
+        `dist-css-${slug}-${theme}.png`,
+      )
     })
   }
 }
@@ -322,3 +364,45 @@ for (const viewport of footerViewports) {
     await expect(page).toHaveScreenshot(`dist-dialog-footer-${viewport.name}.png`)
   })
 }
+
+// ─────────────────────────────────────────────────────────────────────
+// reset.css — `@yasmro/schatten/reset.css` (#710)
+//
+// The per-component files carry no preflight. `.st-input` leaves the
+// browser's own input border alone, and `body` takes its surface and ink
+// from the reset, so a consumer of `css/<slug>` needs `reset.css` to get the
+// `schatten.css` rendering. Read in a real browser, with the reset left out
+// as the control, so the assertion fails if the file stops doing its job.
+// ─────────────────────────────────────────────────────────────────────
+
+test('CSS API dist / reset.css removes the native input border and paints the body in dark mode', async ({
+  page,
+}) => {
+  const tokens = [readCssWithImports(DIST_TOKENS), readCssWithImports(DIST_DEFAULT_THEME)]
+  const inputCss = readCss(resolve(DIST_CSS_DIR, 'input.css'))
+  const section = isolateSection('input')
+
+  const probe = async (withReset: boolean) => {
+    const blocks = withReset
+      ? [readCss(DIST_RESET_CSS), ...tokens, inputCss]
+      : [...tokens, inputCss]
+    await page.setContent(buildHtml('dark', blocks, section), { waitUntil: 'load' })
+    return page.evaluate(() => {
+      const input = document.querySelector('.st-input')
+      if (!input) throw new Error('.st-input is not rendered')
+      return {
+        borderStyle: getComputedStyle(input).borderTopStyle,
+        borderWidth: getComputedStyle(input).borderTopWidth,
+        bodyBackground: getComputedStyle(document.body).backgroundColor,
+      }
+    })
+  }
+
+  const without = await probe(false)
+  expect(without.borderStyle).toBe('inset')
+  expect(without.bodyBackground).toBe('rgba(0, 0, 0, 0)')
+
+  const withReset = await probe(true)
+  expect(withReset.borderWidth).toBe('0px')
+  expect(withReset.bodyBackground).not.toBe('rgba(0, 0, 0, 0)')
+})

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { Button } from '../Button/Button'
@@ -223,5 +223,94 @@ describe('DropdownMenu', () => {
       </DropdownMenu>,
     )
     expect(ref.current).toBeInstanceOf(HTMLButtonElement)
+  })
+})
+
+function KeyboardMenu(props: { onSelect?: () => void }) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger>
+        <Button>Options</Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent>
+        <DropdownMenuItem onSelect={props.onSelect}>Edit</DropdownMenuItem>
+        <DropdownMenuItem disabled>Move</DropdownMenuItem>
+        <DropdownMenuItem>Delete</DropdownMenuItem>
+        <DropdownMenuSub>
+          <DropdownMenuSubTrigger>More</DropdownMenuSubTrigger>
+          <DropdownMenuSubContent>
+            <DropdownMenuItem>Archive</DropdownMenuItem>
+          </DropdownMenuSubContent>
+        </DropdownMenuSub>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+}
+
+describe('DropdownMenu keyboard interaction', () => {
+  async function openWith(key: string, onSelect?: () => void) {
+    const user = userEvent.setup()
+    render(<KeyboardMenu onSelect={onSelect} />)
+    await user.tab()
+    await user.keyboard(key)
+    await waitFor(() => expect(screen.getByRole('menuitem', { name: 'Edit' })).toHaveFocus())
+    return user
+  }
+
+  const focused = (name: string) =>
+    waitFor(() => expect(screen.getByRole('menuitem', { name })).toHaveFocus())
+
+  it('opens on Enter and focuses the first item', async () => {
+    await openWith('{Enter}')
+  })
+
+  it('opens on Space and focuses the first item', async () => {
+    await openWith(' ')
+  })
+
+  it('opens on ArrowDown and focuses the first item', async () => {
+    await openWith('{ArrowDown}')
+  })
+
+  it('moves between items with ArrowDown / ArrowUp, skipping a disabled one', async () => {
+    const user = await openWith('{Enter}')
+    await user.keyboard('{ArrowDown}')
+    await focused('Delete')
+    await user.keyboard('{ArrowUp}')
+    await focused('Edit')
+  })
+
+  it('moves to the last and first item with End / Home', async () => {
+    const user = await openWith('{Enter}')
+    await user.keyboard('{End}')
+    await focused('More')
+    await user.keyboard('{Home}')
+    await focused('Edit')
+  })
+
+  it('selects the focused item with Enter and closes', async () => {
+    const onSelect = vi.fn()
+    const user = await openWith('{Enter}', onSelect)
+    await user.keyboard('{Enter}')
+    expect(onSelect).toHaveBeenCalledTimes(1)
+    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
+  })
+
+  it('closes on Escape and returns focus to the trigger', async () => {
+    const user = await openWith('{Enter}')
+    await user.keyboard('{Escape}')
+    await waitFor(() => expect(screen.queryByRole('menu')).not.toBeInTheDocument())
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Options' })).toHaveFocus())
+  })
+
+  it('opens a submenu with ArrowRight and closes it with ArrowLeft', async () => {
+    const user = await openWith('{Enter}')
+    await user.keyboard('{End}')
+    await focused('More')
+    await user.keyboard('{ArrowRight}')
+    await focused('Archive')
+    await user.keyboard('{ArrowLeft}')
+    await focused('More')
+    expect(screen.queryByRole('menuitem', { name: 'Archive' })).not.toBeInTheDocument()
   })
 })

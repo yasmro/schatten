@@ -31,6 +31,11 @@ import {
   AccordionTrigger,
   Avatar,
   Badge,
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
   Button,
   Callout,
   Card,
@@ -48,6 +53,10 @@ import {
   Radio,
   RadioGroup,
   Separator,
+  Sidebar,
+  SidebarGroup,
+  SidebarItem,
+  SidebarLink,
   Skeleton,
   Spinner,
   Switch,
@@ -66,24 +75,17 @@ import {
   Textarea,
 } from '../../components/lv1'
 
-// Side-effect imports for the 区 C/D components (Tooltip / Select /
-// Dialog / Toast). The React `<ReactSamples />` column intentionally
-// omits these (they portal-mount, so there's no comparable React
-// render to put alongside the vanilla static markup) — which means
-// the bundler's named-import tree-shake doesn't walk their `.tsx`
-// files either, so their `import './Component.css'` side-effects
-// never fire. The vanilla column DOES render their `.st-*` static
-// shape, and without the CSS the SVGs (notably `.st-toast__icon`)
-// fall back to the 300×150 default and fill their container.
-//
-// Locally with `pnpm dev` (Vite dev) every story gets aggregated
-// into one entry so the four CSS files load incidentally; in the
-// Storybook **build** output (deployed preview, `pnpm build:storybook`)
-// per-story code-splitting drops them. The explicit imports below
-// pin the contract on both paths. Mirrors the precedent in
-// `src/docs/CSSApi.stories.tsx`. See PR #313 preview regression.
+// Side-effect imports for the 区 C/D components that only appear on the
+// vanilla side. The React `<ReactSamples />` column omits them (they
+// portal-mount), so nothing imports their `.tsx`, and a `storybook build`
+// drops their `import './Component.css'` with it (`sideEffects` in
+// package.json). Without the CSS their icons render at the SVG default size.
+// `pnpm dev` hides a missing line, because it loads the whole lv1 barrel;
+// cssApiSamples.imports.test.ts checks the list instead.
 import '../../components/lv1/Combobox/Combobox.css'
 import '../../components/lv1/Dialog/Dialog.css'
+import '../../components/lv1/DropdownMenu/DropdownMenu.css'
+import '../../components/lv1/Popover/Popover.css'
 import '../../components/lv1/Select/Select.css'
 import '../../components/lv1/Toast/Toast.css'
 import '../../components/lv1/Tooltip/Tooltip.css'
@@ -209,6 +211,12 @@ export function ReactSamples() {
         <Field label="Name" required isError error="Name is required">
           <Input />
         </Field>
+        <Field label="Phone" optionalLabel="Optional">
+          <Input type="tel" />
+        </Field>
+        <Field label="Email" required requiredLabel="Required">
+          <Input type="email" />
+        </Field>
       </section>
 
       <section className="cssapi-fixture__sample" data-component="fieldset">
@@ -305,6 +313,23 @@ export function ReactSamples() {
         </Tabs>
       </section>
 
+      <section className="cssapi-fixture__sample" data-component="breadcrumb">
+        <span className="cssapi-fixture__sample-label">Breadcrumb — &lt;Breadcrumb&gt;</span>
+        <Breadcrumb>
+          <BreadcrumbList>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#home">Home</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbLink href="#projects">Projects</BreadcrumbLink>
+            </BreadcrumbItem>
+            <BreadcrumbItem>
+              <BreadcrumbPage>Settings</BreadcrumbPage>
+            </BreadcrumbItem>
+          </BreadcrumbList>
+        </Breadcrumb>
+      </section>
+
       {/* Accordion is 区 D (JS-driven) but renders inline, like Tabs, so it
           pairs against the vanilla static markup. */}
       <section className="cssapi-fixture__sample" data-component="accordion">
@@ -391,6 +416,23 @@ export function ReactSamples() {
             </TableBody>
           </Table>
         </div>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="sidebar">
+        <span className="cssapi-fixture__sample-label">Sidebar — .st-sidebar</span>
+        <Sidebar aria-label="Account" style={{ width: '14rem' }}>
+          <SidebarGroup label="Settings">
+            <SidebarItem>
+              <SidebarLink href="#profile" aria-current="page" label="Profile" />
+            </SidebarItem>
+            <SidebarItem>
+              <SidebarLink href="#billing" label="Billing" notificationCount={12} />
+            </SidebarItem>
+            <SidebarItem>
+              <SidebarLink href="#inbox" label="Inbox" hasDot dotLabel="Unread messages" />
+            </SidebarItem>
+          </SidebarGroup>
+        </Sidebar>
       </section>
     </>
   )

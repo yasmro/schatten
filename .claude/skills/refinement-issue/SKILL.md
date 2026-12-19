@@ -91,15 +91,20 @@ read.
 
 ## Schatten-specific context
 
-- The `.claude/rules/` contract docs — `component-api-conventions`,
-  `component-architecture`, `state-token-guideline`, `theme-architecture`,
-  `api-stability`, `field-context-guideline`, `testing-guideline`,
-  `vrt-spec-guideline`, `component-testid-guideline`, `lint-rules-guideline`.
-  Match the design to whichever apply.
-- A new `lv1` component needs `.tsx` + `.stories.tsx` + `.test.tsx` +
+- The `.claude/rules/` contract docs — `api-stability`,
+  `component-api-conventions`, `component-architecture`,
+  `component-testid-guideline`, `css-api`, `field-context-guideline`,
+  `lint-rules-guideline`, `lv2-composition-guideline`,
+  `state-token-guideline`, `storybook-guideline`, `testing-guideline`,
+  `theme-architecture`, `vrt-spec-guideline`. Match the design to whichever
+  apply. `SKILL.test.ts` fails when a rule file is missing from this list.
+- A new `lv1` component needs `.tsx` + `.css` + `.stories.tsx` + `.test.tsx` +
   `.vrt.spec.ts` + `index.ts`, plus a re-export in
-  `src/components/lv1/index.ts`.
-- Changesets: `minor` for additive, `patch` for fixes; pre-1.0 allows
-  breaking changes. baseBranch is `develop`.
+  `src/components/lv1/index.ts` (the `.css` carries the public `.st-*` class
+  API). A new `lv2` needs the smaller set in `lv2-composition-guideline` §6.1.
+- Changesets: `minor` for additive, `patch` for fixes, `major` for a breaking
+  change — the API stability contract has been in force since v1.0.0, so a
+  breaking change also needs `@deprecated` for one minor first
+  (`api-stability`). baseBranch is `develop`.
 - If the issue depends on or feeds other issues, note it — and if the user is
   really asking about the whole milestone, suggest `refinement-version`.

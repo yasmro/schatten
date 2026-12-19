@@ -159,6 +159,16 @@ describe('Accordion', () => {
       render(<SingleAccordion headingLevel={2} />)
       expect(screen.getByRole('heading', { level: 2, name: 'Section 1' })).toBeInTheDocument()
     })
+
+    it('keeps the heading when headingLevel is outside 1 to 6', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<SingleAccordion headingLevel={8 as never} />)
+      expect(screen.getByRole('heading', { level: 6, name: 'Section 1' })).toBeInTheDocument()
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('AccordionTrigger: `headingLevel` 8'),
+      )
+      warn.mockRestore()
+    })
   })
 
   describe('type="single"', () => {

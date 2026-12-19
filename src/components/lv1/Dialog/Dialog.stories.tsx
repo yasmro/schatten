@@ -101,6 +101,16 @@ const meta: Meta<typeof Dialog> = {
       table: { type: { summary: 'DialogCancelButton' } },
       control: false,
     },
+    initialFocus: {
+      description:
+        'Which footer button receives focus on open. `cancel` makes a stray Enter cancel instead of confirm; falls back to `action` without a `cancelButton`.',
+      control: 'select',
+      options: ['action', 'cancel'],
+      table: {
+        type: { summary: '"action" | "cancel"' },
+        defaultValue: { summary: 'action' },
+      },
+    },
     subActionButton: {
       description:
         'Sub-action button (tertiary variant) — placed at the far left on desktop. Like `actionButton`, accepts `isLoading` for async sub-action handlers.',

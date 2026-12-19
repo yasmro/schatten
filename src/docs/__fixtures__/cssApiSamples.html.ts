@@ -333,6 +333,26 @@ export const vanillaHtml = `
     </div>
     <p id="fixture-field-name-error" class="st-field__error">Name is required</p>
   </div>
+  <div class="st-field">
+    <div class="st-field__label-row">
+      <label for="fixture-field-phone" class="st-field__label">Phone</label>
+      <div class="st-badge st-badge--neutral st-badge--subtle st-badge--sm st-field__optional-badge"
+           aria-hidden="true">Optional</div>
+    </div>
+    <div class="st-input-wrapper st-input-wrapper--md">
+      <input id="fixture-field-phone" class="st-input" type="tel" />
+    </div>
+  </div>
+  <div class="st-field">
+    <div class="st-field__label-row">
+      <label for="fixture-field-email" class="st-field__label">Email</label>
+      <div class="st-badge st-badge--error st-badge--subtle st-badge--sm st-field__required-badge"
+           aria-hidden="true">Required</div>
+    </div>
+    <div class="st-input-wrapper st-input-wrapper--md">
+      <input id="fixture-field-email" class="st-input" type="email" aria-required="true" />
+    </div>
+  </div>
 </section>
 
 <section class="cssapi-fixture__sample" data-component="fieldset">
@@ -526,6 +546,17 @@ export const vanillaHtml = `
     </div>
     <div class="st-tabs__content" role="tabpanel">Manage your account details and email.</div>
   </div>
+</section>
+
+<section class="cssapi-fixture__sample" data-component="breadcrumb">
+  <span class="cssapi-fixture__sample-label">Breadcrumb — .st-breadcrumb__*</span>
+  <nav class="st-breadcrumb" aria-label="Breadcrumb">
+    <ol class="st-breadcrumb__list">
+      <li class="st-breadcrumb__item"><a class="st-breadcrumb__link" href="#home">Home</a></li>
+      <li class="st-breadcrumb__item"><a class="st-breadcrumb__link" href="#projects">Projects</a></li>
+      <li class="st-breadcrumb__item"><span class="st-breadcrumb__page" aria-current="page">Settings</span></li>
+    </ol>
+  </nav>
 </section>
 
 <section class="cssapi-fixture__sample" data-component="accordion">
@@ -727,6 +758,20 @@ export const vanillaHtml = `
       </tbody>
     </table>
   </div>
+</section>
+
+<section class="cssapi-fixture__sample" data-component="sidebar">
+  <span class="cssapi-fixture__sample-label">Sidebar — .st-sidebar</span>
+  <nav class="st-sidebar" aria-label="Account" style="width: 14rem;">
+    <div class="st-sidebar__group">
+      <div class="st-sidebar__group-label" id="fixture-sidebar-settings">Settings</div>
+      <ul class="st-sidebar__list" aria-labelledby="fixture-sidebar-settings">
+        <li class="st-sidebar__item"><a class="st-sidebar__link" href="#profile" aria-current="page">Profile</a></li>
+        <li class="st-sidebar__item"><a class="st-sidebar__link" href="#billing">Billing <span class="st-sidebar__trailing">12 <span class="st-sidebar__count-label">unpaid</span></span></a></li>
+        <li class="st-sidebar__item"><a class="st-sidebar__link" href="#inbox">Inbox <span class="st-sidebar__trailing"><span class="st-sidebar__dot" role="img" aria-label="Unread messages"></span></span></a></li>
+      </ul>
+    </div>
+  </nav>
 </section>
 `
 

@@ -83,6 +83,17 @@ export interface DialogProps {
    */
   cancelButton?: DialogCancelButton
   /**
+   * Which footer button receives focus when the dialog opens.
+   * - `action` — Radix's default: the first tabbable element in the content.
+   *   That is the action button, unless `children` holds a focusable element,
+   *   which comes first.
+   * - `cancel` — the cancel button, so a stray Enter or Space cancels instead
+   *   of confirming. Use it when the action cannot be undone. Without a
+   *   `cancelButton` it falls back to `action`.
+   * @default 'action'
+   */
+  initialFocus?: 'action' | 'cancel'
+  /**
    * Optional tertiary alternative — typically "Save as draft" or a
    * non-primary commit path. Placed at the far left on desktop, below
    * a separator on mobile. Like `actionButton`, set `isLoading: true`
@@ -254,6 +265,7 @@ export const Dialog = ({
   isCloseButtonVisible = true,
   actionButton,
   cancelButton,
+  initialFocus = 'action',
   subActionButton,
   children,
 }: DialogProps) => {
@@ -268,6 +280,33 @@ export const Dialog = ({
       )
     }
   }, [isOpen, actionButton.onClick])
+
+  // There is no `DialogPrimitive.Trigger` (the dialog is controlled), so
+  // Radix has nothing to return focus to on close and focus would drop to
+  // `<body>`. Remember what was focused before Radix moves focus inside.
+  const openerRef = useRef<HTMLElement | null>(null)
+  const rememberOpener = useCallback(() => {
+    openerRef.current = document.activeElement as HTMLElement | null
+  }, [])
+  const contentRef = useRef<HTMLDivElement>(null)
+  const handleOpenAutoFocus = useCallback(
+    (event: Event) => {
+      rememberOpener()
+      if (initialFocus !== 'cancel') return
+      const cancel = contentRef.current?.querySelector<HTMLElement>('.st-dialog__cancel')
+      if (!cancel) return
+      event.preventDefault()
+      cancel.focus()
+    },
+    [initialFocus, rememberOpener],
+  )
+  const returnFocusToOpener = useCallback((event: Event) => {
+    const opener = openerRef.current
+    openerRef.current = null
+    if (!opener?.isConnected) return
+    event.preventDefault()
+    opener.focus()
+  }, [])
 
   // Any footer button being in a loading state freezes dismissal (ESC,
   // overlay, close ✕) and disables the *other* footer buttons.
@@ -285,6 +324,9 @@ export const Dialog = ({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="st-dialog__overlay" />
         <DialogPrimitive.Content
+          ref={contentRef}
+          onOpenAutoFocus={handleOpenAutoFocus}
+          onCloseAutoFocus={returnFocusToOpener}
           onEscapeKeyDown={blockWhileLoading}
           onPointerDownOutside={blockWhileLoading}
           onInteractOutside={blockWhileLoading}

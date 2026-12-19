@@ -216,12 +216,13 @@ pnpm test:vrt     # vrt-docker.mjs → playwright test --grep-invert a11y → sc
 
 The two scripts are mutually exclusive by `--grep` / `--grep-invert a11y`,
 so a local `pnpm test:vrt` never drags in the a11y suite (and vice versa).
-CI splits them into two jobs: the `vrt` job (vrt.yml, `ubuntu-24.04-arm`)
-runs `pnpm test:vrt` with the browser in the Playwright Docker image, and the
-`a11y` job (ci.yml, ubuntu) runs `pnpm test:a11y` with a natively installed
-Chromium. axe's contrast / role checks derive from CSS, not from font /
-sub-pixel rendering, so the a11y job needs neither Docker nor the pinned
-image.
+CI runs them separately, each split with Playwright's `--shard` (#725): the
+`vrt-shard` jobs (vrt.yml, `ubuntu-24.04-arm`) run `pnpm test:vrt` with the
+browser in the Playwright Docker image, and the `a11y-shard` jobs (ci.yml,
+ubuntu) run `pnpm test:a11y` with a natively installed Chromium. The required
+checks `vrt` and `a11y` are jobs that only report their shards' result. axe's
+contrast / role checks derive from CSS, not from font / sub-pixel rendering,
+so the a11y shards need neither Docker nor the pinned image.
 
 > **Phase 2 (blocking, #346).** The Phase 1 backlog is cleared — the
 > systemic color-contrast violations on state tokens (#344, fixed by the
@@ -432,6 +433,19 @@ do not bypass. The skip comment must use the story **id** (`'promise-demo'`
 for `export const PromiseDemo`), not the display name — a comment naming
 `'promise'` did not count, which is how #640 found one.
 
+**The other direction (#372).** `pnpm check:vrt-roster` — in the CI `lint`
+job — fails a roster id that is not a story id. A roster is every quoted id
+(or the `id` of an object entry) in a `[…] as const` array of a
+`*.vrt.spec.ts`; comment lines and theme arrays are ignored. Storybook
+redirects an unknown `?id=<prefix>--<x>` to a story whose id starts with
+`<x>`, so `'error'` once loaded `error-state` and broke the day a second
+`error-*` story appeared. The ids come from the component's `*.stories.tsx`
+with the same derivation as the `vrt.roster` column, so no Storybook build is
+needed. It also reads the ids an interaction spec loads (`open(page, '<id>')`
+and `…--<id>` URL literals), so `*.interaction.vrt.spec.ts` is covered; specs
+under `src/docs/` are not. The failure message names the story a prefix would reach. The
+report carries `file:line`.
+
 ## Parity stories — when to write one, when to skip
 
 The `#154` sweeps that publish the `.st-*` class API also typically ship a
@@ -597,67 +611,38 @@ pnpm test:vrt:native --grep "Button"
 when the run ends, so two worktrees can run it at the same time. The first run
 pulls the image and `npx -y playwright@<version>`, so it needs network access.
 
-> **Before trusting a local VRT pass, confirm no *other* worktree is
-> serving Storybook on port 6006.** `playwright.config.ts` sets
-> `reuseExistingServer: !CI`, and that reuse is **not** scoped to the
-> current worktree — if a sibling git worktree already has `pnpm dev`
-> running on 6006, Playwright screenshots *that* worktree's branch, so
-> your local run can pass (or fail) against code you are not editing.
-> This silently masked a real baseline drift in PR #325. Guard with
-> `lsof -ti:6006` (kill the stale server, or run with the port free) so
-> the fresh `webServer` boots against the worktree under test. CI is
-> immune (`reuseExistingServer` is false there) — which is exactly why a
-> green local run can still fail CI.
+### Storybook is a static build on a free port
 
-### Re-check the port before every re-baseline — a cross-worktree trap
+Since [#85](https://github.com/yasmro/schatten/issues/85) the specs do not run
+against `pnpm dev`. The `webServer` in `playwright.config.ts` runs
+[`scripts/vrt-storybook-server.mjs`](../../scripts/vrt-storybook-server.mjs),
+which runs `storybook build` into `.vrt-storybook/<port>-<pid>/` (a few seconds)
+and serves the result. Each run has its own directory, and the next run removes
+the ones whose process is gone. Three consequences:
 
-**Check the port before *every* re-baseline, not once per session.** The
-guard above reads as a setup step, and that is not enough: a sibling
-worktree can claim 6006 **mid-session**, between an early check and a
-later `--update-snapshots`. That is what happened in #531 — the port was
-verified free at the start, a parallel session's Storybook (#530's
-worktree) came up ~7 hours later, and the next re-baseline silently wrote
-*that* branch's render into this branch's PNGs. The tell is a re-baseline
-whose output does not match what you just changed (here: a 268×148 file
-for a story that renders 300×212). Two habits catch it:
+- **Every run picks a free port and never reuses a running server.** A
+  `pnpm dev` on 6006, in this worktree or another, has no effect on the run, so
+  there is no port to check before trusting a pass or re-baselining. (Under the
+  dev server, reuse of a sibling worktree's 6006 masked a drift in #325 and
+  wrote another branch's render into the PNGs in #531.)
+- **A story gets only the CSS its import graph contains.** A component's
+  `import './X.css'` is dropped with the component when nothing imports it, while
+  `pnpm dev` loads the whole lv1 barrel. A story that renders `.st-*` markup
+  without the React component must import that `.css` itself. An element that
+  looks unstyled only under `pnpm test:vrt` (an icon at the SVG default size)
+  points here; re-baselining it would be wrong.
+- **A story edit needs a new run**, not a reload. There is no HMR.
 
-- **Never filter the guard's output away.** In #531 the `lsof` warning did
-  fire; it was piped through a `grep` that only kept Playwright's own
-  lines. Run the check as its own visible command.
-- **Verify the artifact, not just the exit code.** `--update-snapshots`
-  exits 0 whatever it captured. Confirm the written PNG afterwards —
-  `file …/foo.png` for the dimensions, and open it — before committing.
+Playwright waits for the line the server prints once it holds the port, not for
+a response on the port, so a run whose port was taken during the build fails
+(#734). Each local run also writes its results to its own
+`test-results/run-<time>-<pid>/`, because Playwright empties the output
+directory at the start of a run. The five runs that finished last are kept.
+`--last-failed` still works: its `.last-run.json` stays at
+`test-results/.last-run.json`, shared by the runs of the worktree.
 
-**When you cannot have the port, take a different one.** Killing a
-sibling session's server mid-run breaks *their* work. Instead, run
-against a Storybook bound to your own worktree on a private port with a
-throwaway config (delete it before committing):
-
-```ts
-// playwright.isolated.config.ts — temporary, do not commit
-import base from './playwright.config'
-const PORT = 6017
-export default {
-  ...base,
-  use: { ...base.use, baseURL: `http://localhost:${PORT}` },
-  webServer: {
-    command: `pnpm exec storybook dev -p ${PORT} --no-open --quiet`,
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: false,
-    timeout: 180_000,
-  },
-}
-```
-
-```bash
-node scripts/vrt-docker.mjs --config playwright.isolated.config.ts src/components/lv1/Switch/
-```
-
-`vrt-docker.mjs` passes `--config` through, and the container's browser
-reaches any host port, so the private port needs no other change.
-
-`reuseExistingServer: false` is the load-bearing line — it makes the
-contamination structurally impossible rather than merely unlikely.
+`--update-snapshots` exits 0 whatever it captured, so open the written PNG
+before committing it.
 
 ## Re-baselining (updating snapshots)
 
@@ -691,7 +676,7 @@ line of defense.
 
 1. **Run plain `pnpm test:vrt` first** and let the affected tests fail.
 2. **Open the diff artifacts** Playwright writes under
-   `test-results/<test>/` — each failure has `*-actual.png`,
+   `test-results/run-<time>-<pid>/<test>/` (`test-results/<test>/` on CI) — each failure has `*-actual.png`,
    `*-expected.png`, and `*-diff.png`.
 3. **Confirm the `-diff.png` highlights *only* the pixels you intended to
    change.** If anything else lit up, that is a regression — fix it (or

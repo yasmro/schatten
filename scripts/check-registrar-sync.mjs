@@ -47,6 +47,8 @@ const SCAN_FILES = [
     .map((entry) => entry.css),
   'src/styles/reset.css',
   'src/styles/preflight.css',
+  // #703 — `.st-backdrop` is not a component but ships in dist/schatten.css.
+  'src/styles/backdrop.css',
 ]
 
 // Prefixes that are never registrar material:

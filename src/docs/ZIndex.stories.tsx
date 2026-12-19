@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Lead, Note, PageTitle, SectionTitle, SiteLink } from './docs-ui'
 
 const meta: Meta = {
   title: 'Tokens/Z-Index',
@@ -10,22 +11,6 @@ const meta: Meta = {
 export default meta
 type Story = StoryObj
 
-const PageTitle = ({ children }: { children: React.ReactNode }) => (
-  <h1 className="text-4xl font-bold text-foreground mb-4">{children}</h1>
-)
-
-const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-2xl font-bold text-foreground mt-8 mb-2">{children}</h2>
-)
-
-const Lead = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-base text-foreground-muted leading-relaxed mb-8">{children}</p>
-)
-
-const Note = ({ children }: { children: React.ReactNode }) => (
-  <p className="text-sm text-foreground-muted mb-4">{children}</p>
-)
-
 const Z_LAYERS = [
   { token: '--z-base', value: 0, layer: 'Default flow', reserved: true },
   { token: '--z-dropdown', value: 10, layer: 'Consumer-reserved', reserved: true },
@@ -33,7 +18,12 @@ const Z_LAYERS = [
   { token: '--z-fixed', value: 30, layer: 'Consumer-reserved (fixed chrome)', reserved: true },
   { token: '--z-modal-backdrop', value: 40, layer: 'Dialog overlay', reserved: false },
   { token: '--z-modal', value: 50, layer: 'Dialog content', reserved: false },
-  { token: '--z-popover', value: 60, layer: 'Select / popover content', reserved: false },
+  {
+    token: '--z-popover',
+    value: 60,
+    layer: 'Popover, Select, Combobox, DropdownMenu',
+    reserved: false,
+  },
   { token: '--z-tooltip', value: 70, layer: 'Tooltip', reserved: false },
   { token: '--z-toast', value: 80, layer: 'Toast (front-most)', reserved: false },
 ] as const
@@ -93,17 +83,14 @@ export const StackingOrder: Story = {
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Z-Index</PageTitle>
       <Lead>
-        Schatten reserves the <code>0–100</code> z-index band for its portal / overlay layers.
-        Components reference the <code>--z-*</code> semantic tokens (also exposed as Tailwind{' '}
-        <code>z-*</code> utilities and <code>tokens.zIndex.*</code>) so a Tooltip opened inside a
-        Dialog always paints in front of the modal, never behind it.
+        The order overlapping layers paint in, defined in <code>src/core/tokens/z-index.css</code>.
       </Lead>
+      <SiteLink path="foundations/z-index/">Z-index</SiteLink>
 
       <SectionTitle>The scale</SectionTitle>
       <Note>
-        Values increase strictly with stacking order. The four lowest slots carry no internal
-        consumer and are reserved for your own page chrome — keep application stacking values{' '}
-        <strong>outside the 0–100 band</strong> to avoid colliding with Schatten overlays.
+        No component uses the four slots marked <em>reserved</em>; they are for the page chrome of
+        the consuming app.
       </Note>
       <div className="border border-border rounded-xl overflow-hidden">
         {Z_LAYERS.map((l) => (

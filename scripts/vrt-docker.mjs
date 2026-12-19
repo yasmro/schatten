@@ -12,7 +12,7 @@
 // 2. Run `playwright test` on the host with PW_TEST_CONNECT_WS_ENDPOINT set, so
 //    every worker opens its browser in the container.
 // 3. PW_TEST_CONNECT_EXPOSE_NETWORK='<loopback>' lets that browser reach the
-//    host's localhost, where the `pnpm dev` webServer serves Storybook.
+//    host's localhost, where the Playwright webServer serves Storybook.
 // 4. Remove the container when the run ends, passed or failed.
 //
 // The image tag follows the installed @playwright/test, so the browser and the
@@ -25,6 +25,7 @@
 // forwards it and Playwright then ignores the options after it.
 
 import { spawn, spawnSync } from 'node:child_process'
+import { request } from 'node:http'
 import { createRequire } from 'node:module'
 import { createServer } from 'node:net'
 import { isCliEntry } from './is-cli-entry.mjs'
@@ -119,17 +120,79 @@ function findFreePort() {
   })
 }
 
+const PROBE_TIMEOUT_MS = 5_000
+
+/**
+ * Whether anything answers HTTP on the port. Always settles: a response is
+ * true; a refused or dropped connection, or no answer within `timeoutMs`, is
+ * false.
+ *
+ * Not `fetch`: the first fetch of a process waits for undici's WASM parser to
+ * compile after the socket connected, and misses a close that arrives
+ * meanwhile. Docker's port proxy closes exactly then, so the fetch never
+ * settled, the event loop emptied, and Node exited before any test ran (#730).
+ * The timer is a plain `setTimeout` because `AbortSignal.timeout` is unref'd
+ * and does not keep the process alive.
+ *
+ * @param {number} port
+ * @param {number} [timeoutMs]
+ * @returns {Promise<boolean>}
+ */
+export function probeServer(port, timeoutMs = PROBE_TIMEOUT_MS) {
+  return new Promise((resolveProbe) => {
+    const probe = request({ host: '127.0.0.1', port, agent: false })
+    const settle = (answered) => {
+      clearTimeout(timer)
+      probe.destroy()
+      resolveProbe(answered)
+    }
+    const timer = setTimeout(() => settle(false), timeoutMs)
+    probe.once('response', () => settle(true))
+    probe.on('error', () => settle(false))
+    probe.once('close', () => settle(false))
+    probe.end()
+  })
+}
+
+/**
+ * How many tests Playwright said it would run, from its `Running N tests`
+ * line. Returns undefined when the line is absent.
+ *
+ * @param {string} output
+ * @returns {number | undefined}
+ */
+export function parseRunningCount(output) {
+  const match = /Running (\d+) tests?\b/.exec(output)
+  return match ? Number(match[1]) : undefined
+}
+
+/**
+ * The exit code for a run. A zero exit is trusted only when Playwright
+ * reported at least one test; a run that started none counts as a failure
+ * (#708). `--list` prints no `Running` line on purpose and is exempt.
+ *
+ * @param {{ code: number | null, signal: string | null, output: string, argv: string[] }} run
+ * @returns {{ code: number, reason?: string }}
+ */
+export function resolveExitCode({ code, signal, output, argv }) {
+  if (code === null || code === undefined) return { code: signal ? 1 : 0 }
+  if (code !== 0 || argv.includes('--list')) return { code }
+  const count = parseRunningCount(output)
+  if (count === undefined || count === 0) {
+    return {
+      code: 1,
+      reason: `vrt-docker: Playwright exited 0 but ran no tests (${count === 0 ? '`Running 0 tests`' : 'no `Running N tests` line'}). Treating the run as failed.`,
+    }
+  }
+  return { code }
+}
+
 // `run-server` answers plain HTTP once it listens. Before that, Docker's port
-// proxy accepts the connection and drops it, so fetch rejects.
+// proxy accepts the connection and drops it.
 async function waitForServer(port, name, timeoutMs = 180_000) {
   const deadline = Date.now() + timeoutMs
   while (Date.now() < deadline) {
-    try {
-      await fetch(`http://127.0.0.1:${port}/`)
-      return
-    } catch {
-      // Not listening yet.
-    }
+    if (await probeServer(port)) return
     const running = spawnSync('docker', ['inspect', '-f', '{{.State.Running}}', name], {
       encoding: 'utf8',
     })
@@ -146,6 +209,15 @@ function printContainerLog(name) {
 }
 
 async function main(argv) {
+  // If the event loop empties before the run ends, Node would exit 0 with no
+  // test run. Turn that into a failure (#708).
+  let finished = false
+  process.on('beforeExit', () => {
+    if (finished) return
+    console.error('vrt-docker: exited before the test run finished. Treating it as failed.')
+    process.exit(1)
+  })
+
   if (!dockerIsRunning()) {
     console.error(NO_DOCKER_MESSAGE)
     process.exit(1)
@@ -188,12 +260,23 @@ async function main(argv) {
 
   console.error(`vrt-docker: browser from ${image} on port ${port}`)
   const child = spawn('pnpm', playwrightTestArgs(argv), {
-    stdio: 'inherit',
+    // stdout is piped so the `Running N tests` line can be checked; it is
+    // forwarded unchanged.
+    stdio: ['inherit', 'pipe', 'inherit'],
     env: { ...process.env, ...connectEnv(port) },
   })
-  child.on('exit', (code, signal) => {
+  let output = ''
+  child.stdout.on('data', (chunk) => {
+    process.stdout.write(chunk)
+    // The line is printed at the start; keeping the head is enough.
+    if (output.length < 65_536) output += chunk.toString()
+  })
+  child.on('close', (code, signal) => {
     removeContainer()
-    process.exit(code ?? (signal ? 1 : 0))
+    const result = resolveExitCode({ code, signal, output, argv })
+    if (result.reason) console.error(result.reason)
+    finished = true
+    process.exit(result.code)
   })
 }
 

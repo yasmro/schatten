@@ -55,9 +55,10 @@
 
 /* Default theme (no [data-theme] active). Imported as colors.css directly —
  * NOT via `themes/default/index.css` — because its sibling `fonts.css`
- * registers the brand font stacks through a Tailwind `@theme` block, which
- * is Storybook-only syntax post-#317. The dist gets the same two variables
- * (`--font-sans` / `--font-serif` brand stacks) from `public-tokens.css`. */
+ * declares the three brand font stacks that `public-tokens.css` already
+ * declares here, and `build-css.test.ts` pins each to exactly one
+ * declaration in the dist. `fonts.css` serves the per-component route
+ * (`core/tokens` + `themes/default` + `css/<slug>`), which has no registrar. */
 @import "../themes/default/colors.css";
 
 /* Seasonal palettes (data-theme attribute) */
@@ -104,6 +105,8 @@
 /* #44 — Tabs (`.st-tabs__*` class API). Inline (non-portal) compound; authors
  * only its own block rules, so layer placement is not order-sensitive. */
 @import "../components/lv1/Tabs/Tabs.css";
+/* #728 — Breadcrumb (`.st-breadcrumb__*` class API, CSS-drawn separator). */
+@import "../components/lv1/Breadcrumb/Breadcrumb.css";
 /* #47 — Accordion (keyframes + `.st-accordion__*` class API). Inline
  * (non-portal) compound like Tabs; authors only its own block rules, so layer
  * placement is not order-sensitive. */
@@ -136,14 +139,24 @@
  * listbox; authors only its own block rules, so layer placement is not
  * order-sensitive. */
 @import "../components/lv1/Combobox/Combobox.css";
+/* #729 — Sidebar (`.st-sidebar*` class API). Compound of native elements; authors
+ * only its own block rules, so layer placement is not order-sensitive. */
+@import "../components/lv1/Sidebar/Sidebar.css";
 /* #125 — EmptyState (`.st-empty-state*` class API, lv2). Its size modifiers
  * override `.st-icon--lg`, and inside `@layer components` source order breaks
  * specificity ties, so an lv2 stylesheet comes after every lv1 it composes
  * (lv2-composition-guideline §5.4). */
 @import "../components/lv2/EmptyState/EmptyState.css";
+/* #126 — PageHeader (`.st-page-header*` class API, lv2). Composes Text and the
+ * consumer's Breadcrumb / Button, so it follows every lv1 (§5.4). */
+@import "../components/lv2/PageHeader/PageHeader.css";
 /* #568 — DatePicker / DateRangePicker (`.st-date-picker` / `.st-date-range-picker`,
  * lv2). Flattens `.st-input-wrapper`, so it must follow Input. */
 @import "../components/lv2/DatePicker/DatePicker.css";
+
+/* #703 — `.st-backdrop` decorative background. Not a component: no `css/backdrop`
+ * subpath; it ships in this bundle only (docs/decisions/2026-12-st-backdrop.md). */
+@import "./backdrop.css";
 
 /*
  * Font configuration — load-to-activate, symmetric for sans and serif.

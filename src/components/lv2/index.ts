@@ -1,3 +1,4 @@
+export { ConfirmDialog, type ConfirmDialogProps } from './ConfirmDialog'
 export {
   DatePicker,
   type DatePickerLabels,
@@ -7,3 +8,4 @@ export {
   type DateRangePickerProps,
 } from './DatePicker'
 export { EmptyState, type EmptyStateProps } from './EmptyState'
+export { PageHeader, type PageHeaderProps } from './PageHeader'

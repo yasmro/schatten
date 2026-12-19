@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Fragment, useEffect } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import { Button } from '../Button'
-import { dismissAll, toast } from './Toast'
+import { dismissAll, type ToastHandle, toast } from './Toast'
 import { Toaster } from './Toaster'
 
 /**
@@ -87,6 +87,14 @@ const meta: Meta<typeof Toaster> = {
         defaultValue: { summary: '5000' },
       },
     },
+    showTimer: {
+      description: 'Show the remaining time until auto-dismiss as a bar on each toast.',
+      control: 'boolean',
+      table: {
+        type: { summary: 'boolean' },
+        defaultValue: { summary: 'true' },
+      },
+    },
   },
 }
 
@@ -104,14 +112,16 @@ const sampleByVariant: Record<(typeof VARIANTS)[number], { title: string; descri
   info: { title: 'Update available', description: 'A new version is ready to install.' },
 }
 
-const Playground = (args: { position?: Parameters<typeof Toaster>[0]['position'] }) => (
+const Playground = (
+  args: Pick<Parameters<typeof Toaster>[0], 'position' | 'duration' | 'showTimer'>,
+) => (
   <div className="min-h-screen p-8 flex flex-col gap-6 items-start">
     <div>
       <h2 className="text-base font-semibold mb-1">Toast Playground</h2>
       <p className="text-sm text-foreground-muted">
         Use the matrix below to fire any variant × appearance combination, and the second row to try
-        toasts with an action. Switch the position via Controls. The <code>{'<Toaster />'}</code> is
-        mounted at the bottom of this story.
+        toasts with an action. Switch the position and duration via Controls. The{' '}
+        <code>{'<Toaster />'}</code> is mounted at the bottom of this story.
       </p>
     </div>
 
@@ -214,7 +224,7 @@ const Playground = (args: { position?: Parameters<typeof Toaster>[0]['position']
       </div>
     </div>
 
-    <Toaster position={args.position} />
+    <Toaster position={args.position} duration={args.duration} showTimer={args.showTimer} />
   </div>
 )
 
@@ -237,7 +247,9 @@ export const PlaygroundStory: Story = {
       },
     },
   },
-  render: (args) => <Playground position={args.position} />,
+  render: (args) => (
+    <Playground position={args.position} duration={args.duration} showTimer={args.showTimer} />
+  ),
 }
 
 const AutoFireDemo = ({
@@ -512,4 +524,103 @@ export const PromiseDemo: Story = {
       <Toaster position="bottom-center" expand visibleToasts={10} />
     </div>
   ),
+}
+
+const RemainingTimeDemo = ({ showTimer }: Pick<Parameters<typeof Toaster>[0], 'showTimer'>) => {
+  const handle = useRef<ToastHandle | null>(null)
+  const fire = (input: Parameters<typeof toast>[0]) => {
+    dismissAll()
+    handle.current = toast(input)
+  }
+  return (
+    <div className="min-h-screen p-8 flex flex-col gap-6 items-start">
+      <div className="max-w-xl">
+        <h2 className="text-base font-semibold mb-1">Remaining time until auto-dismiss</h2>
+        <p className="text-sm text-foreground-muted">
+          The bar on the bottom edge runs out as the toast approaches auto-dismiss. It stops while
+          you hover the toast, focus it (Tab), drag it, or switch to another browser tab. With
+          “reduce motion” turned on in the OS, it shrinks in four steps. Toggle{' '}
+          <code>showTimer</code> in Controls to hide it.
+        </p>
+      </div>
+      {APPEARANCES.map((appearance) => (
+        <div key={appearance}>
+          <h3 className="text-sm font-semibold mb-2">{appearance}, 8 seconds</h3>
+          <div className="flex flex-wrap gap-2">
+            {VARIANTS.map((variant) => (
+              <Button
+                key={variant}
+                variant="secondary"
+                size="sm"
+                onClick={() =>
+                  fire({ ...sampleByVariant[variant], variant, appearance, duration: 8000 })
+                }
+              >
+                {variant}
+              </Button>
+            ))}
+          </div>
+        </div>
+      ))}
+      <div>
+        <h3 className="text-sm font-semibold mb-2">Other cases</h3>
+        <div className="flex flex-wrap gap-2">
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => fire({ title: 'Saved', variant: 'success', duration: 3000 })}
+          >
+            Short (3 seconds)
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => handle.current?.update({ title: 'Timer restarted', duration: 8000 })}
+          >
+            update() the last toast
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() =>
+              fire({
+                title: 'Stays until closed',
+                description: 'duration is Infinity, so there is no bar.',
+                duration: Number.POSITIVE_INFINITY,
+              })
+            }
+          >
+            No auto-dismiss
+          </Button>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() =>
+              toast.promise(new globalThis.Promise((resolve) => setTimeout(resolve, 2500)), {
+                loading: 'Saving…',
+                success: { title: 'Saved', variant: 'success', duration: 6000 },
+                error: 'Save failed',
+              })
+            }
+          >
+            Loading, then success
+          </Button>
+        </div>
+      </div>
+      <Toaster position="bottom-center" showTimer={showTimer} />
+    </div>
+  )
+}
+
+/**
+ * A toast that auto-dismisses shows its remaining time as a bar on its bottom
+ * edge. Fire one and try to pause it: hover, keyboard focus, a drag, or a tab
+ * switch. Turn the bar off with `<Toaster showTimer={false}>`.
+ */
+export const RemainingTime: Story = {
+  name: 'Remaining Time',
+  args: {
+    showTimer: true,
+  },
+  render: (args) => <RemainingTimeDemo showTimer={args.showTimer} />,
 }

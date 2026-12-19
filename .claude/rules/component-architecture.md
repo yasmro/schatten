@@ -83,9 +83,9 @@ Used by: `Select`, `Tooltip`, `Popover`, `DropdownMenu`, `Tabs`, `Accordion`,
 `Radio` (`RadioGroup` + `Radio`) — each over a multi-part Radix primitive —
 `Combobox`, whose part names mirror `Select` over a Radix Popover and a
 self-built listbox, and
-`Card` / `Table`, which mirror a multi-part **native** structure
-(`<table>` / `<thead>` / `<tr>` / `<td>`; a card's header / content / footer
-regions) instead of a Radix one. `Dialog` is **not** compound — see the
+`Breadcrumb` / `Card` / `Table` / `Sidebar`, which mirror a multi-part **native** structure
+(`<nav>` / `<ol>` / `<li>`; `<table>` / `<thead>` / `<tr>` / `<td>`; a card's
+header / content / footer regions) instead of a Radix one. `Dialog` is **not** compound — see the
 carved exception below.
 
 **When to ship as compound:** when wrapping a Radix primitive that already
@@ -651,6 +651,26 @@ fallback — that policy only holds if the contract below holds.
      in [Button.css](../../src/components/lv1/Button/Button.css)). Do
      not remove it. If a layout conflicts, replace it with an
      equivalent visible indicator, do not delete it.
+   - **Forced colors keeps the ring.** A ring drawn with `box-shadow` is not
+     painted under `forced-colors: active`, so the same `:focus-visible` rule
+     declares `outline: 2px solid transparent` (never `outline: none` / `0`).
+     The browser repaints that outline in a system color; in normal mode it is
+     invisible. An `[aria-invalid]` variant only recolours the shadow and
+     inherits the outline. A ring drawn inset (Sidebar, Combobox search) also
+     takes `outline-offset: -2px`. A highlight that is only a background (menu /
+     listbox items) gets a `@media (forced-colors: active)` rule with
+     `Highlight` / `HighlightText` and `forced-color-adjust: none`. Pinned by
+     [`forced-colors-focus.test.ts`](../../src/components/__tests__/forced-colors-focus.test.ts)
+     (#748).
+   - **Two cautions when writing that rule.** (1) `forced-color-adjust: none` is
+     inherited, so every descendant that keeps its own muted `color` (a
+     shortcut, a chevron) needs `color: inherit` in the same media query, or it
+     stays grey on `Highlight`. (2) A rule that redraws or suppresses a ring on a
+     wrapper (the DatePicker frame, which sets `box-shadow: none` on the inner
+     Input wrapper) must also cancel that wrapper's outline with
+     `outline-width: 0`: the transparent outline of the inner rule is painted in
+     forced colors and would double the ring. Use `outline-width: 0`, not
+     `outline: none`, which the guard test rejects.
 
    For Radix-based components the keyboard wiring is implemented by
    Radix. The contract here is to **not break** it — don't override

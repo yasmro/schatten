@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
+import { Lead, PageTitle, SectionTitle, SiteLink, SubsectionTitle } from './docs-ui'
+import { SEASONAL_DISPLAY } from './foundations/seasonal-display'
 
 const meta: Meta = {
   title: 'Tokens/Color',
@@ -45,13 +47,19 @@ const ScaleRow = ({
   </div>
 )
 
-const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-2xl font-bold text-foreground mt-8 mb-2">{children}</h2>
-)
-
-const SubsectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-base font-semibold text-foreground mt-6 mb-3">{children}</h3>
-)
+const THEME_SHADES = [
+  { level: '50', className: 'bg-theme-50' },
+  { level: '100', className: 'bg-theme-100' },
+  { level: '200', className: 'bg-theme-200' },
+  { level: '300', className: 'bg-theme-300' },
+  { level: '400', className: 'bg-theme-400' },
+  { level: '500', className: 'bg-theme-500' },
+  { level: '600', className: 'bg-theme-600' },
+  { level: '700', className: 'bg-theme-700' },
+  { level: '800', className: 'bg-theme-800' },
+  { level: '900', className: 'bg-theme-900' },
+  { level: '950', className: 'bg-theme-950' },
+]
 
 export const Colors: Story = {
   name: 'Colors',
@@ -66,12 +74,12 @@ export const Colors: Story = {
   },
   render: () => (
     <div className="max-w-3xl mx-auto px-8 py-12">
-      <h1 className="text-4xl font-bold text-foreground mb-4">Colors</h1>
-      <p className="text-base text-foreground-muted leading-relaxed mb-8">
-        Schatten's color system is inspired by Japanese calligraphy — ink on paper. The consistent
-        use of color in our design system keeps cognitive loads low and makes for a unified and
-        accessible user experience. Colors adapt automatically between light and dark mode.
-      </p>
+      <PageTitle>Colors</PageTitle>
+      <Lead>
+        Every semantic token, the contrast audit of the state tokens, and the primitive scales.
+        Toggle the Storybook theme to check both Modes.
+      </Lead>
+      <SiteLink path="foundations/color/">Color</SiteLink>
 
       <SectionTitle>Semantic Colors</SectionTitle>
       <p className="text-sm text-foreground-muted mb-3">
@@ -98,7 +106,7 @@ export const Colors: Story = {
         <ColorRow name="foreground" description="Primary text color" className="bg-foreground" />
         <ColorRow
           name="foreground-muted"
-          description="Secondary / helper text — AA small-text safe (≥ 4.5:1)"
+          description="Secondary / helper text — ≥ 4.5:1 on background and surface; 3.98:1 on surface-hover in dark mode"
           className="bg-foreground-muted"
         />
         <ColorRow
@@ -148,15 +156,35 @@ export const Colors: Story = {
           description="Text on filled components"
           className="bg-solid-foreground border border-border"
         />
+        <ColorRow
+          name="solid-foreground-hover"
+          description="Text on filled components, on hover"
+          className="bg-solid-foreground-hover border border-border"
+        />
       </div>
 
       <SubsectionTitle>Destructive</SubsectionTitle>
       <div className="border border-border rounded-xl px-5">
         <ColorRow name="destructive" description="Destructive actions" className="bg-destructive" />
         <ColorRow
+          name="destructive-hover"
+          description="Hover state for destructive"
+          className="bg-destructive-hover"
+        />
+        <ColorRow
           name="destructive-foreground"
           description="Text on destructive"
           className="bg-destructive-foreground border border-border"
+        />
+        <ColorRow
+          name="destructive-subtle"
+          description="Subtle background for destructive"
+          className="bg-destructive-subtle border border-border"
+        />
+        <ColorRow
+          name="destructive-emphasis"
+          description="Readable colored text on subtle/light surfaces"
+          className="bg-destructive-emphasis"
         />
       </div>
 
@@ -195,6 +223,11 @@ export const Colors: Story = {
           className="bg-border-strong"
         />
         <ColorRow name="ring" description="Focus ring color" className="bg-ring" />
+        <ColorRow
+          name="ring-offset"
+          description="Gap between a control and its focus ring"
+          className="bg-ring-offset border border-border"
+        />
       </div>
 
       <SubsectionTitle>State Tokens</SubsectionTitle>
@@ -365,9 +398,9 @@ export const Colors: Story = {
 
       <SubsectionTitle>Filled Treatments (a11y audit)</SubsectionTitle>
       <p className="text-sm text-foreground-muted mb-3">
-        Each row shows a state's <code>bg-X</code> with <code>text-X-foreground</code> applied — the
-        canonical "filled" treatment used by Toast / Alert / Button. Toggle Storybook between light
-        and dark themes to verify text remains readable in both modes.
+        Each row shows a state's <code>bg-X</code> with <code>text-X-foreground</code> — the solid
+        treatment of Badge, Callout and Toast, and the destructive Button. Text on{' '}
+        <code>success</code> and <code>info</code> is below 4.5:1 in light mode (4.26 and 4.44).
       </p>
       <div className="flex flex-col gap-2">
         {(
@@ -391,18 +424,17 @@ export const Colors: Story = {
 
       <SubsectionTitle>Subtle Treatments (a11y audit)</SubsectionTitle>
       <p className="text-sm text-foreground-muted mb-3">
-        Each row shows a state's <code>bg-X-subtle</code> with <code>text-X</code> applied — the
-        "soft" treatment used by Input error background. Verify text remains readable in both
-        themes.
+        Each row shows a state's <code>bg-X-subtle</code> with <code>text-X-emphasis</code> — the
+        subtle treatment of Badge, Callout and Toast. Every pair clears 4.5:1 in both Modes.
       </p>
       <div className="flex flex-col gap-2">
         {(
           [
-            { name: 'destructive', bg: 'bg-destructive-subtle', fg: 'text-destructive' },
-            { name: 'error', bg: 'bg-error-subtle', fg: 'text-error' },
-            { name: 'success', bg: 'bg-success-subtle', fg: 'text-success' },
-            { name: 'warning', bg: 'bg-warning-subtle', fg: 'text-warning' },
-            { name: 'info', bg: 'bg-info-subtle', fg: 'text-info' },
+            { name: 'destructive', bg: 'bg-destructive-subtle', fg: 'text-destructive-emphasis' },
+            { name: 'error', bg: 'bg-error-subtle', fg: 'text-error-emphasis' },
+            { name: 'success', bg: 'bg-success-subtle', fg: 'text-success-emphasis' },
+            { name: 'warning', bg: 'bg-warning-subtle', fg: 'text-warning-emphasis' },
+            { name: 'info', bg: 'bg-info-subtle', fg: 'text-info-emphasis' },
           ] as const
         ).map((s) => (
           <div
@@ -425,47 +457,47 @@ export const Colors: Story = {
       <div className="border border-border rounded-xl px-5">
         <ColorRow
           name="--ink-black"
-          description="#1a1a1a — Darkest ink tone"
+          description="sumi-900 — darkest ink tone"
           style={{ backgroundColor: 'var(--ink-black)' }}
         />
         <ColorRow
           name="--ink-dark"
-          description="#2d2d2d — Secondary ink tone"
+          description="sumi-700 — second darkest ink tone"
           style={{ backgroundColor: 'var(--ink-dark)' }}
         />
         <ColorRow
           name="--ink-medium"
-          description="Medium ink tone — backs foreground-muted (secondary text)"
+          description="sumi-600 — backs foreground-muted (secondary text)"
           style={{ backgroundColor: 'var(--ink-medium)' }}
         />
         <ColorRow
           name="--ink-faint"
-          description="Faint ink (sumi-500) — backs foreground-subtle (tertiary text)"
+          description="sumi-500 — backs foreground-subtle (tertiary text)"
           style={{ backgroundColor: 'var(--ink-faint)' }}
         />
         <ColorRow
           name="--ink-light"
-          description="Light ink tone"
+          description="sumi-400 — light ink tone"
           style={{ backgroundColor: 'var(--ink-light)' }}
         />
         <ColorRow
           name="--ink-subtle"
-          description="Faintest ink — palette inventory (not a foreground tier; too light for AA text)"
+          description="sumi-300 — faintest ink; no text color uses it, because it is too light for AA"
           style={{ backgroundColor: 'var(--ink-subtle)' }}
         />
         <ColorRow
           name="--paper-white"
-          description="#fafafa — Lightest paper"
+          description="oklch(0.985 0 0) — Lightest paper"
           style={{ backgroundColor: 'var(--paper-white)', border: '1px solid var(--color-border)' }}
         />
         <ColorRow
           name="--paper-warm"
-          description="#f5f3f0 — Warm paper"
+          description="oklch(0.965 0.005 70) — Warm paper"
           style={{ backgroundColor: 'var(--paper-warm)', border: '1px solid var(--color-border)' }}
         />
         <ColorRow
           name="--paper-cream"
-          description="#f0ede8 — Cream paper"
+          description="oklch(0.947 0.007 70) — Cream paper"
           style={{ backgroundColor: 'var(--paper-cream)', border: '1px solid var(--color-border)' }}
         />
       </div>
@@ -480,21 +512,7 @@ export const Colors: Story = {
         family (<code>--color-solid*</code>) consumes rungs of this ramp, so an active Special
         recolors every solid surface (Button primary, Badge/Callout/Toast neutral × solid).
       </p>
-      <ScaleRow
-        shades={[
-          { level: '50', className: 'bg-theme-50' },
-          { level: '100', className: 'bg-theme-100' },
-          { level: '200', className: 'bg-theme-200' },
-          { level: '300', className: 'bg-theme-300' },
-          { level: '400', className: 'bg-theme-400' },
-          { level: '500', className: 'bg-theme-500' },
-          { level: '600', className: 'bg-theme-600' },
-          { level: '700', className: 'bg-theme-700' },
-          { level: '800', className: 'bg-theme-800' },
-          { level: '900', className: 'bg-theme-900' },
-          { level: '950', className: 'bg-theme-950' },
-        ]}
-      />
+      <ScaleRow shades={THEME_SHADES} />
 
       <SubsectionTitle>Gray</SubsectionTitle>
       <p className="text-sm text-foreground-muted mb-3">
@@ -697,68 +715,18 @@ export const Colors: Story = {
 
       <SectionTitle>Seasonal themes</SectionTitle>
       <p className="text-sm text-foreground-muted mb-4">
-        Eight seasonal color themes based on the Japanese 二十四節気 (24 solar terms). Each theme
-        overrides the theme color scale (<code>--color-theme-*</code>) via the{' '}
-        <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">data-theme</code> attribute on
-        the root element (values like{' '}
-        <code className="text-xs bg-gray-100 px-1.5 py-0.5 rounded">season--spring-early</code>).
+        The ramp each <code>data-theme</code> value puts in <code>--color-theme-*</code>, read from{' '}
+        <code>src/themes/seasonal/themes.css</code>.
       </p>
       <div className="flex flex-col gap-5">
-        {(
-          [
-            { label: 'Spring Early', jp: '立春', hue: 12 },
-            { label: 'Spring Late', jp: '春分', hue: 138 },
-            { label: 'Summer Early', jp: '立夏', hue: 162 },
-            { label: 'Summer Peak', jp: '夏至', hue: 45 },
-            { label: 'Autumn Early', jp: '立秋', hue: 230 },
-            { label: 'Autumn Late', jp: '秋分', hue: 70 },
-            { label: 'Winter Early', jp: '立冬', hue: 250 },
-            { label: 'Winter Deep', jp: '冬至', hue: 255 },
-          ] as const
-        ).map((season) => {
-          const shades = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
-          const lightnessMap: Record<number, number> = {
-            50: 0.98,
-            100: 0.96,
-            200: 0.91,
-            300: 0.83,
-            400: 0.74,
-            500: 0.64,
-            600: 0.56,
-            700: 0.46,
-            800: 0.36,
-            900: 0.27,
-            950: 0.15,
-          }
-          const chromaMap: Record<number, number> = {
-            50: 0.02,
-            100: 0.04,
-            200: 0.04,
-            300: 0.09,
-            400: 0.09,
-            500: 0.09,
-            600: 0.08,
-            700: 0.08,
-            800: 0.05,
-            900: 0.05,
-            950: 0.03,
-          }
-          return (
-            <div key={season.label}>
-              <p className="text-sm font-medium text-foreground mb-1">
-                {season.label} <span className="text-foreground-muted">({season.jp})</span>
-              </p>
-              <ScaleRow
-                shades={shades.map((s) => ({
-                  level: String(s),
-                  style: {
-                    backgroundColor: `oklch(${lightnessMap[s]} ${chromaMap[s]} ${season.hue})`,
-                  },
-                }))}
-              />
-            </div>
-          )
-        })}
+        {SEASONAL_DISPLAY.map((season) => (
+          <div key={season.id} data-theme={season.id}>
+            <p className="text-sm font-medium text-foreground mb-1">
+              {season.label} <span className="text-foreground-muted">({season.id})</span>
+            </p>
+            <ScaleRow shades={THEME_SHADES} />
+          </div>
+        ))}
       </div>
     </div>
   ),

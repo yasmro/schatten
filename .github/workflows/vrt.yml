@@ -1,14 +1,25 @@
 name: VRT
 
+# A run of a PR ends its name with the PR number. A title / body edit looks for
+# earlier runs of the same PR by it (#752): the commit alone is shared by every
+# PR opened from the same branch, whatever its base.
+run-name: ${{ github.event_name == 'pull_request' && format('{0} (#{1})', github.event.pull_request.title, github.event.pull_request.number) || 'VRT' }}
+
 on:
   pull_request:
     branches: [main, develop]
     # `edited` fires when a stacked PR's base is changed to develop / main.
     # Without it no event starts the job after the retarget, and the PR could
-    # merge with VRT never run (#342). It also fires on title / body edits;
-    # those re-run the whole job on purpose. A job-level `if` that skipped
-    # them would cancel the running job (concurrency below) and leave a
-    # skipped check, which a required check counts as passed.
+    # merge with VRT never run (#342).
+    #
+    # It also fires on title / body edits, which should not repeat VRT (#726).
+    # Such a run still has to report a job named `vrt`: GitHub takes a required
+    # check from the workflow's latest run, so a run without that job leaves
+    # the PR blocked, and a skipped one counts as passed. So an `edited` event
+    # without `changes.base` gets its own concurrency group (it must not cancel
+    # the running jobs), and `vrt-prepare` waits for the previous run on the
+    # same commit. The job passes on that run's `vrt` only if it succeeded;
+    # in every other case it runs VRT itself.
     types: [opened, synchronize, reopened, edited]
   # Captures every baseline with the browser in the Playwright Docker image
   # (scripts/vrt-docker.mjs) and uploads them as the `vrt-snapshots` artifact
@@ -27,19 +38,94 @@ on:
 # event is part of the key, so a manual snapshot run never cancels the PR run
 # on the same branch, or the other way round.
 concurrency:
-  group: vrt-${{ github.event_name }}-${{ github.ref }}
+  group: vrt-${{ github.event_name }}-${{ github.ref }}${{ github.event.action == 'edited' && !github.event.changes.base && format('-text-edit-{0}', github.run_id) || '' }}
   cancel-in-progress: true
 
 jobs:
-  vrt:
+  # VRT runs as three jobs (#725): `vrt-prepare` decides whether it has to run,
+  # `vrt-shard` runs a third of the tests each, and `vrt` reports the outcome
+  # under the name the required check looks for.
+  vrt-prepare:
     if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    # Covers the 12 minutes a title / body edit may wait for the previous run.
+    timeout-minutes: 15
+    # `actions: read` is for reading the previous run (#726); `contents: read`
+    # is for the checkout that provides scripts/vrt-reuse.mjs (#752).
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      passed: ${{ steps.reuse.outputs.passed }}
+    steps:
+      # A re-run of all jobs (attempt 2+) always runs VRT, so it stays a way to
+      # get a fresh result.
+      # The token is not needed after the checkout, and the next step runs
+      # code from the PR. Keep `pull_request`: `pull_request_target` would give
+      # that code a write token.
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+        if: github.event.action == 'edited' && !github.event.changes.base && github.run_attempt == 1
+
+      - name: Reuse the previous result for this commit
+        id: reuse
+        if: github.event.action == 'edited' && !github.event.changes.base && github.run_attempt == 1
+        uses: actions/github-script@v9
+        with:
+          script: |
+            // The decision is in scripts/vrt-reuse.mjs, which has unit tests (#752).
+            const { decideVrtReuse } = await import(`${process.env.GITHUB_WORKSPACE}/scripts/vrt-reuse.mjs`)
+            const { pull_request: pr } = context.payload
+            const deadline = Date.now() + 12 * 60_000
+            while (true) {
+              const { data } = await github.rest.actions.listWorkflowRuns({
+                ...context.repo,
+                workflow_id: 'vrt.yml',
+                event: 'pull_request',
+                head_sha: pr.head.sha,
+                per_page: 100,
+              })
+              const runs = data.workflow_runs.filter(r => r.head_branch === pr.head.ref)
+              const jobsByRunId = {}
+              for (const r of runs) {
+                // `latest` is the newest attempt of the run, so a Re-run counts.
+                jobsByRunId[r.id] = (await github.paginate(github.rest.actions.listJobsForWorkflowRun, {
+                  ...context.repo,
+                  run_id: r.id,
+                  filter: 'latest',
+                  per_page: 100,
+                }))
+              }
+              const decision = decideVrtReuse({ runs, jobsByRunId, prNumber: pr.number, currentRunId: context.runId, currentRunNumber: context.runNumber })
+              if (decision.action === 'wait') {
+                if (Date.now() > deadline) return core.info(`${decision.reason} Running VRT.`)
+                await new Promise(resolve => setTimeout(resolve, 15_000))
+                continue
+              }
+              core.info(`${decision.reason} ${decision.action === 'reuse' ? 'Reusing it.' : 'Running VRT.'}`)
+              if (decision.action === 'reuse') core.setOutput('passed', 'true')
+              return
+            }
+
+  vrt-shard:
+    needs: vrt-prepare
+    if: needs.vrt-prepare.outputs.passed != 'true'
+    strategy:
+      # A failure in one shard must not hide the diffs of the others.
+      fail-fast: false
+      matrix:
+        # Three shards: measured in #725. A fourth saved ~20s more.
+        shard: [1, 2, 3]
     # Same runner and image as the `snapshots` job below: the baselines were
     # captured with the browser in the Playwright Docker image on arm64 (#633).
     runs-on: ubuntu-24.04-arm
-    # Healthy runs finish in ~8 min. A render-time crash (e.g. an empty
+    # Healthy shards finish in ~2.5 min. A render-time crash (e.g. an empty
     # #storybook-root) makes every test burn its full timeout × retries and
     # can otherwise occupy the runner for 2h+ — fail fast instead.
     timeout-minutes: 20
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v7
 
@@ -55,8 +141,8 @@ jobs:
       # CSSApiDist.vrt.spec.ts reads `dist/schatten.css` and the
       # per-component `dist/css/*.css` subpaths directly via
       # `readFileSync`, so the dist must be built before VRT runs.
-      # All other specs target Storybook (the `pnpm dev` webServer
-      # in playwright.config.ts) and do not need this — but having it
+      # All other specs target Storybook (a static build made by the
+      # webServer in playwright.config.ts) and do not need this — but having it
       # here means the dist is always current and we never ship a
       # stale-dist false-positive. See #277.
       - run: pnpm build
@@ -64,20 +150,40 @@ jobs:
       # `test:vrt` runs the browser in the Playwright Docker image
       # (scripts/vrt-docker.mjs), so there is no `playwright install` step. It
       # excludes the `… / a11y` tests (`--grep-invert a11y` in the script);
-      # those run in the `a11y` job in ci.yml, without Docker.
-      - run: pnpm test:vrt
+      # those run in the `a11y` job in ci.yml, without Docker. A shard that
+      # runs no tests fails (#708).
+      - run: pnpm test:vrt --shard=${{ matrix.shard }}/${{ strategy.job-total }}
         id: vrt
 
       - uses: actions/upload-artifact@v7
         if: failure() && steps.vrt.outcome == 'failure'
-        id: artifact
         with:
-          name: vrt-diff
+          name: vrt-diff-${{ matrix.shard }}
           path: test-results/
           retention-days: 7
 
+  vrt:
+    needs: [vrt-prepare, vrt-shard]
+    # `always()`: if this job were skipped because a shard failed or the run was
+    # cancelled, the required check would count the skip as passed.
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # `pull-requests: write` is for the failure comment below (#683).
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v8
+        if: needs.vrt-shard.result == 'failure'
+        continue-on-error: true
+        with:
+          pattern: vrt-diff-*
+          merge-multiple: true
+          path: test-results
+
       - uses: actions/github-script@v9
-        if: failure() && steps.vrt.outcome == 'failure'
+        if: needs.vrt-shard.result == 'failure' && hashFiles('test-results/**') != ''
+        continue-on-error: true
         with:
           script: |
             const fs = require('fs');
@@ -141,7 +247,7 @@ jobs:
             }
 
       - uses: actions/github-script@v9
-        if: success()
+        if: needs.vrt-shard.result == 'success'
         with:
           script: |
             // Remove previous failure comment if VRT now passes
@@ -157,9 +263,19 @@ jobs:
               });
             }
 
+      - name: Report the result
+        env:
+          PREPARE: ${{ needs.vrt-prepare.result }}
+          REUSED: ${{ needs.vrt-prepare.outputs.passed }}
+          SHARDS: ${{ needs.vrt-shard.result }}
+        run: |
+          echo "vrt-prepare: $PREPARE, reused: ${REUSED:-false}, vrt-shard: $SHARDS"
+          [[ "$PREPARE" == success ]] || exit 1
+          [[ "$SHARDS" == success || ( "$REUSED" == true && "$SHARDS" == skipped ) ]]
+
   snapshots:
     if: github.event_name == 'workflow_dispatch'
-    # The runner #583 chose (and the `vrt` job's): arm64, the same architecture
+    # The runner #583 chose (and the `vrt-shard` jobs'): arm64, the same architecture
     # as the maintainer's Mac, so a local Docker capture and this one match byte
     # for byte apart from 1/255 jitter on a few PNGs.
     runs-on: ubuntu-24.04-arm
@@ -180,7 +296,7 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      # CSSApiDist.vrt.spec.ts reads dist/ directly (see the vrt job).
+      # CSSApiDist.vrt.spec.ts reads dist/ directly (see the vrt-shard job).
       - run: pnpm build
 
       # No `playwright install`: the browser runs in the Playwright image.

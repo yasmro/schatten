@@ -192,10 +192,10 @@ Each state shifts shades between modes:
 | Light | `*-600` | `*-700` | `paper-white` | `*-50` | `*-700` |
 | Dark | `*-500` | `*-400` | `paper-white-inverted` | `*-900` | `*-400` |
 
-The dark-mode `foreground = paper-white-inverted` (`#1a1a1a`) is intentional: in dark mode the
+The dark-mode `foreground = paper-white-inverted` (`oklch(0.218 0 0)`, ≈ `#1a1a1a`) is intentional: in dark mode the
 state `base` shifts brighter (e.g. `red-500`), and dark text on a bright saturated
 fill achieves higher WCAG contrast than white-on-bright. Verify visually in `Foundation/Color`
-→ "Solid Treatments (a11y audit)" before introducing new state-driven UI.
+→ "Filled Treatments (a11y audit)" before introducing new state-driven UI.
 
 `emphasis` shifts the **opposite** direction from `base` between modes — *darker*
 in light (`-700`, more contrast on the pale `-50` / white surface) and *lighter*
@@ -231,7 +231,7 @@ small-text 4.5:1 in their reading contexts; the
    resolution is pinned and silent drift is caught, and add the new state to the
    `state emphasis WCAG contrast` block.
 4. Add a subsection to `src/docs/Color.stories.tsx`.
-5. Add rows to the "Solid Treatments" and "Subtle Treatments" audit sections.
+5. Add rows to the "Filled Treatments" and "Subtle Treatments" audit sections.
 6. Add a changeset (typically `minor` — additive feature).
 
 ## Non-interactive state tokens (`disabled` / `readOnly`)

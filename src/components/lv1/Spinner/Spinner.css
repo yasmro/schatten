@@ -77,6 +77,12 @@
   }
 }
 
+@keyframes schatten-spinner-fade {
+  50% {
+    opacity: 0.35;
+  }
+}
+
 @keyframes schatten-spin {
   to {
     transform: rotate(360deg);
@@ -173,5 +179,23 @@
     transform-origin: center;
     animation: schatten-ripple-wave var(--st-spinner-duration, 2.8s) ease-out infinite
       var(--st-spinner-ripple-delay, 1.1s);
+  }
+
+  /* Reduced motion: nothing rotates or scales. A loading indicator that
+   * freezes completely reads as a stalled page, so both types keep a slow
+   * opacity-only pulse; the ripples rest as one faint ring. */
+  @media (prefers-reduced-motion: reduce) {
+    .st-spinner__rotor,
+    .st-spinner__dot {
+      animation: schatten-spinner-fade var(--st-spinner-duration, 2.8s) ease-in-out infinite;
+    }
+    .st-spinner__ripple-1,
+    .st-spinner__ripple-2 {
+      animation: none;
+      opacity: 0.35;
+    }
+    .st-spinner__ripple-2 {
+      opacity: 0;
+    }
   }
 }

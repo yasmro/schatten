@@ -14,11 +14,12 @@ import {
   SelectValue,
 } from '../components/lv1/Select/Select'
 import { Switch } from '../components/lv1/Switch/Switch'
-import { Note, SectionTitle } from './docs-ui'
+import { Note, SiteLink } from './docs-ui'
 
 /*
- * Canonical recipes for composing forms out of Field / FieldSet plus the lv1
- * form controls. Third page under the `Patterns/` group (after `Form States`
+ * Live samples of forms composed out of Field / FieldSet plus the lv1 form
+ * controls. How to compose one, including react-hook-form, is on the site
+ * (`guides/form-composition/`). Third page under the `Patterns/` group (after `Form States`
  * and `Composition with asChild`).
  *
  * Prose is rendered INLINE in each story (the `Patterns/Form States` pattern),
@@ -44,13 +45,10 @@ export const BasicField: Story = {
   name: '1. Field basics',
   render: () => (
     <div className="mx-auto mt-12 flex w-96 flex-col gap-4">
+      <SiteLink path="guides/form-composition/">Form composition</SiteLink>
       <Note>
-        A single Field wires the label, description, and required marker to the input. Note:{' '}
-        <code className="text-xs">required</code> renders the visual{' '}
-        <code className="text-xs">*</code> and sets <code className="text-xs">aria-required</code>{' '}
-        on the input (announce-only) — native validation is <strong>not</strong> enabled; add{' '}
-        <code className="text-xs">required</code> to the input element yourself when you want
-        form-submission blocking.
+        The label, the description and <code className="text-xs">aria-required</code> on the input
+        all come from the Field.
       </Note>
       <Field label="Email" description="Used when you sign in" required>
         <Input type="email" placeholder="you@example.com" />
@@ -64,13 +62,10 @@ export const FieldWithError: Story = {
   render: () => (
     <div className="mx-auto mt-12 flex w-96 flex-col gap-4">
       <Note>
-        Passing <code className="text-xs">error</code> auto-derives{' '}
-        <code className="text-xs">isError</code>, which wires{' '}
-        <code className="text-xs">aria-invalid="true"</code> +{' '}
-        <code className="text-xs">aria-describedby</code> on the input. Meaning comes from the error
-        text, not colour alone. The Field adds its state to the input's own: an input inside it can
-        still set <code className="text-xs">isError</code> itself, but its{' '}
-        <code className="text-xs">isError={'{false}'}</code> cannot clear the Field's error.
+        <code className="text-xs">error</code> on the Field sets{' '}
+        <code className="text-xs">aria-invalid="true"</code> and{' '}
+        <code className="text-xs">aria-describedby</code> on the input.{' '}
+        <code className="text-xs">isError={'{false}'}</code> on the input does not clear it.
       </Note>
       <Field label="Email" error="Enter a valid email address" required>
         <Input type="email" defaultValue="invalid-email" />
@@ -84,12 +79,8 @@ export const FieldSetGrouping: Story = {
   render: () => (
     <div className="mx-auto mt-12 w-96">
       <Note>
-        FieldSet renders a native <code className="text-xs">&lt;fieldset&gt;</code> +{' '}
-        <code className="text-xs">&lt;legend&gt;</code>, and{' '}
-        <code className="text-xs">disabled</code> propagates to every descendant control. A nested{' '}
-        <code className="text-xs">direction="row"</code> FieldSet lays two fields side by side,
-        tuned with <code className="text-xs">flexGrow</code> /{' '}
-        <code className="text-xs">flexShrink</code>.
+        A FieldSet with a nested <code className="text-xs">direction="row"</code> FieldSet that lays
+        two fields side by side.
       </Note>
       <FieldSet legend="Shipping address" description="Where we deliver">
         <Field label="Street" required>
@@ -124,11 +115,8 @@ export const CheckboxRadioSwitch: Story = {
   render: () => (
     <div className="mx-auto mt-12 w-96">
       <Note>
-        Checkbox / Switch / Radio carry their own <code className="text-xs">&lt;label&gt;</code>, so
-        several of them are <strong>not</strong> wrapped in Field — group them directly under a
-        FieldSet. A single Checkbox or Switch with no label of its own can sit in a Field, which
-        then names it. Radio is wrapped in a RadioGroup, and that group is wrapped by a single Field
-        for its group label.
+        Several Checkboxes or Switches sit directly under a FieldSet, because each has its own
+        label. A RadioGroup sits in one Field, which names the group.
       </Note>
       <div className="flex flex-col gap-8">
         {/* Checkbox owns its label — place under FieldSet, not Field */}
@@ -183,13 +171,8 @@ export const CompleteSignUpForm: Story = {
     return (
       <div className="mx-auto mt-12 w-96">
         <Note>
-          Errors live in one state object;{' '}
-          <code className="text-xs">disabled={'{submitting}'}</code> plus Button{' '}
-          <code className="text-xs">isLoading</code> (which sets{' '}
-          <code className="text-xs">aria-busy="true"</code>) keep the form consistent while the
-          simulated request runs. Each input sits inside a Field and still takes its own{' '}
-          <code className="text-xs">disabled</code>: a Field adds its state to the control's own and
-          never drops it.
+          Submit it empty to see the errors, then filled in to see the disabled and loading states
+          while a simulated request runs.
         </Note>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Field label="Email" required error={errors.email}>
@@ -209,52 +192,4 @@ export const CompleteSignUpForm: Story = {
       </div>
     )
   },
-}
-
-export const WithReactHookForm: Story = {
-  name: '6. react-hook-form integration',
-  render: () => (
-    <div className="mx-auto max-w-2xl px-8 py-12">
-      <SectionTitle>react-hook-form integration</SectionTitle>
-      <Note>
-        Recommended pattern for pairing with <code className="text-xs">react-hook-form</code>. The
-        snippet below works as-is — the three Schatten-side guarantees that make it work:
-      </Note>
-      <ul className="flex list-disc flex-col gap-2 pl-6 text-sm text-foreground-muted">
-        <li>
-          <code className="text-xs">Input</code> is <code className="text-xs">forwardRef</code>-ed,
-          so spreading <code className="text-xs">{'{...register(...)}'}</code> alone delivers the
-          ref / onChange.
-        </li>
-        <li>
-          <code className="text-xs">Select</code> / <code className="text-xs">RadioGroup</code> /{' '}
-          <code className="text-xs">Switch</code> are controlled, so wrap them in{' '}
-          <code className="text-xs">Controller</code>.
-        </li>
-        <li>
-          Pass <code className="text-xs">errors.&lt;name&gt;?.message</code> straight into the Field{' '}
-          <code className="text-xs">error</code> prop.
-        </li>
-      </ul>
-      <pre className="mt-4 overflow-x-auto rounded-md border border-border bg-surface-hover p-4 text-xs text-foreground">
-        <code>{`import { useForm } from 'react-hook-form'
-
-function SignUpForm() {
-  const { register, handleSubmit, formState: { errors } } = useForm()
-  return (
-    <form onSubmit={handleSubmit(onSubmit)}>
-      <Field label="Email" required error={errors.email?.message}>
-        <Input {...register('email', { required: 'Required' })} />
-      </Field>
-      <Button type="submit">Sign up</Button>
-    </form>
-  )
-}`}</code>
-      </pre>
-      <Note>
-        TanStack Form / Conform work the same way — wrap controlled components in their{' '}
-        <code className="text-xs">Controller</code> equivalent.
-      </Note>
-    </div>
-  ),
 }

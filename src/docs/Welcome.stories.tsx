@@ -8,6 +8,13 @@ import {
 } from '../components/lv1/Accordion'
 import { Avatar } from '../components/lv1/Avatar'
 import { Badge } from '../components/lv1/Badge'
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+} from '../components/lv1/Breadcrumb'
 import { Button } from '../components/lv1/Button'
 import { Callout } from '../components/lv1/Callout'
 import { Card, CardDescription, CardHeader, CardTitle } from '../components/lv1/Card'
@@ -34,6 +41,7 @@ import {
   SelectValue,
 } from '../components/lv1/Select'
 import { Separator } from '../components/lv1/Separator'
+import { Sidebar, SidebarGroup, SidebarItem, SidebarLink } from '../components/lv1/Sidebar'
 import { Skeleton } from '../components/lv1/Skeleton'
 import { Spinner } from '../components/lv1/Spinner'
 import { Switch } from '../components/lv1/Switch'
@@ -51,6 +59,7 @@ import { Textarea } from '../components/lv1/Textarea'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../components/lv1/Tooltip'
 import { DatePicker } from '../components/lv2/DatePicker'
 import { EmptyState } from '../components/lv2/EmptyState'
+import { PageHeader } from '../components/lv2/PageHeader'
 import { WELCOME_DEEP_LINKS, type WelcomeDeepLink } from './Welcome.links'
 
 const meta: Meta = {
@@ -435,6 +444,23 @@ export const Overview: Story = {
           </ComponentCard>
 
           <ComponentCard
+            name="Sidebar"
+            description="A grouped list of links for moving between pages."
+            storyPath="components-lv1-sidebar"
+          >
+            <Sidebar aria-label="Sidebar preview" className="w-40">
+              <SidebarGroup label="Settings">
+                <SidebarItem>
+                  <SidebarLink href="#profile" aria-current="page" label="Profile" />
+                </SidebarItem>
+                <SidebarItem>
+                  <SidebarLink href="#billing" label="Billing" />
+                </SidebarItem>
+              </SidebarGroup>
+            </Sidebar>
+          </ComponentCard>
+
+          <ComponentCard
             name="Separator"
             description="Divides content visually."
             storyPath="components-lv1-separator"
@@ -499,6 +525,23 @@ export const Overview: Story = {
                 Account settings.
               </TabsContent>
             </Tabs>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Breadcrumb"
+            description="Shows where the current page sits."
+            storyPath="components-lv1-breadcrumb"
+          >
+            <Breadcrumb>
+              <BreadcrumbList>
+                <BreadcrumbItem>
+                  <BreadcrumbLink href="#home">Home</BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbItem>
+                  <BreadcrumbPage>Settings</BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
           </ComponentCard>
 
           <ComponentCard
@@ -633,6 +676,21 @@ export const Overview: Story = {
           >
             <div className="w-44 scale-90">
               <EmptyState size="sm" icon={Inbox} title="No messages" />
+            </div>
+          </ComponentCard>
+
+          <ComponentCard
+            name="PageHeader"
+            description="Title, description and actions at the top of a page."
+            storyPath="components-lv2-pageheader"
+          >
+            <div className="w-48">
+              <PageHeader
+                size="sm"
+                headingLevel={2}
+                title="Members"
+                description="Manage your team."
+              />
             </div>
           </ComponentCard>
 

@@ -86,7 +86,7 @@ export const WELCOME_DEEP_LINKS: readonly WelcomeDeepLink[] = [
     section: 'patterns',
     title: 'Accessibility',
     description:
-      'Focus visibility, ARIA conventions, contrast, and keyboard support — the contract every primitive satisfies.',
+      'Live samples for focus, ARIA attributes, contrast, and keyboard support, and how CI checks them.',
   },
   {
     slug: 'patterns-composition-with-aschild',
@@ -104,7 +104,7 @@ export const WELCOME_DEEP_LINKS: readonly WelcomeDeepLink[] = [
     section: 'patterns',
     title: 'Data Table',
     description:
-      'Compose lv1 Table with a headless logic layer (TanStack Table) to add sorting, filtering, and pagination — Schatten ships the chrome, you bring the logic.',
+      'lv1 Table sorted by a headless logic layer (TanStack Table) — Schatten ships the chrome, you bring the logic.',
   },
   {
     slug: 'patterns-form-composition',
@@ -120,7 +120,7 @@ export const WELCOME_DEEP_LINKS: readonly WelcomeDeepLink[] = [
     viewMode: 'story',
     section: 'patterns',
     title: 'Form States',
-    description: 'disabled / readOnly / error across every form control, audited side by side.',
+    description: 'Form controls enabled, disabled and in error, audited side by side.',
   },
   {
     slug: 'patterns-layout',
@@ -128,7 +128,7 @@ export const WELCOME_DEEP_LINKS: readonly WelcomeDeepLink[] = [
     viewMode: 'story',
     section: 'patterns',
     title: 'Layout',
-    description: 'Flex and grid recipes for arranging primitives on the page.',
+    description: 'Flex and grid samples in plain CSS with the spacing tokens.',
   },
   {
     slug: 'patterns-testing',
@@ -136,7 +136,7 @@ export const WELCOME_DEEP_LINKS: readonly WelcomeDeepLink[] = [
     viewMode: 'story',
     section: 'patterns',
     title: 'Testing',
-    description: 'data-testid pass-through and role-first queries for consumer test suites.',
+    description: 'Where a data-testid lands on each kind of component.',
   },
 ]
 
@@ -160,9 +160,11 @@ export const WELCOME_COMPONENT_SLUGS = [
   'components-lv1-card',
   'components-lv1-icon',
   'components-lv1-separator',
+  'components-lv1-sidebar',
   'components-lv1-skeleton',
   'components-lv1-table',
   'components-lv1-tabs',
+  'components-lv1-breadcrumb',
   'components-lv1-accordion',
   'components-lv1-field',
   'components-lv1-fieldset',
@@ -175,22 +177,24 @@ export const WELCOME_COMPONENT_SLUGS = [
   'components-lv1-switch',
   'components-lv2-datepicker',
   'components-lv2-emptystate',
+  'components-lv2-pageheader',
 ] as const
 
 /**
- * lv1 components deliberately NOT given a `ComponentCard` on Welcome (#160):
+ * Components (lv1 and lv2) deliberately NOT given a `ComponentCard` on Welcome (#160):
  * their primary UI is portal-rendered and pointer-driven (dialog, menu,
  * popover), so a static live-preview card cannot show the real thing — an
  * open overlay would escape the card's preview box or require interaction
  * the card's click-trap blocks. DateCalendar has no portal, but a month grid
  * is wider than the card's preview box. They stay reachable through the sidebar's
- * `Components/lv1/*` catalog.
+ * `Components/lv1/*` / `Components/lv2/*` catalog.
  *
- * `Welcome.drift.test.ts` asserts every lv1 story module is either carded in
+ * `Welcome.drift.test.ts` asserts every lv1 / lv2 story module is either carded in
  * `WELCOME_COMPONENT_SLUGS` or listed here — a new component cannot ship without
  * deciding its Welcome presence.
  */
 export const WELCOME_CARD_EXEMPT = [
+  'components-lv2-confirmdialog',
   'components-lv1-dialog',
   'components-lv1-dropdownmenu',
   'components-lv1-datecalendar',

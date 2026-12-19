@@ -1,5 +1,79 @@
 # @yasmro/schatten
 
+## 1.5.0
+
+### Minor Changes
+
+- [#743](https://github.com/yasmro/schatten/pull/743) [`ddb690c`](https://github.com/yasmro/schatten/commit/ddb690c0eac3e566b5cb9f6f797c965d9409c9eb) Thanks [@yasmro](https://github.com/yasmro)! - Add Breadcrumb component (`Breadcrumb` / `BreadcrumbList` / `BreadcrumbItem` / `BreadcrumbLink` / `BreadcrumbPage`), plus `breadcrumbVariants` / `breadcrumbLinkVariants` in `@yasmro/schatten/variants`.
+  
+  CSS API: adds `.st-breadcrumb`, `.st-breadcrumb__list`, `.st-breadcrumb__item`, `.st-breadcrumb__link`, `.st-breadcrumb__page`, and the per-component subpath `@yasmro/schatten/css/breadcrumb` (1.5 KB budget).
+
+- [#739](https://github.com/yasmro/schatten/pull/739) [`dbaec8e`](https://github.com/yasmro/schatten/commit/dbaec8e8d9be0b4aa49f3eaaf139d2d8be4c8e0b) Thanks [@yasmro](https://github.com/yasmro)! - Add `Sidebar` component: a list of links for moving between pages, with labelled groups and a current-page style driven by `aria-current="page"` (`Sidebar` / `SidebarGroup` / `SidebarItem` / `SidebarLink`, `SidebarLink` takes `label`, `icon`, and a `notificationCount` or a `hasDot` with `dotLabel` for a count or a dot on the right, plus `sidebarLinkVariants()` for router links). `aria-label` / `aria-labelledby` on `SidebarGroup` name the group's `<ul>`, `aria-describedby` / `aria-description` / `aria-details` go to the same `<ul>`, and `SidebarGroup` does not accept `role`.
+  
+  CSS API: adds `.st-sidebar`, `.st-sidebar__group`, `.st-sidebar__group-label`, `.st-sidebar__list`, `.st-sidebar__item`, `.st-sidebar__link`, `.st-sidebar__trailing`, `.st-sidebar__dot`, and a `dist/css/sidebar.css` subpath with a 1.5 KB size budget.
+
+- [#768](https://github.com/yasmro/schatten/pull/768) [`b8fdedd`](https://github.com/yasmro/schatten/commit/b8fdedd355879639c7a0616102168ace06171580) Thanks [@yasmro](https://github.com/yasmro)! - Toast shows the time left until it auto-dismisses as a thin bar on its bottom edge. The bar stops while the timer is paused, is not rendered on toasts that do not auto-dismiss, and shrinks in four steps under `prefers-reduced-motion: reduce`. Turn it off with `<Toaster showTimer={false}>`.
+  
+  CSS API: adds `.st-toast__timer`.
+
+### Patch Changes
+
+- [#763](https://github.com/yasmro/schatten/pull/763) [`3a2dd90`](https://github.com/yasmro/schatten/commit/3a2dd90374e710894bef0a8774e68457eb6ee8f8) Thanks [@yasmro](https://github.com/yasmro)! - CSS API: `.st-sidebar__link` のフォーカスリングを、リンクの内側に描くようにした。これまでは、`overflow-y: auto` などでスクロールする枠に Sidebar を置くと、リングの上・左・右が切れていた。
+
+- [#769](https://github.com/yasmro/schatten/pull/769) [`1b6283f`](https://github.com/yasmro/schatten/commit/1b6283f1f910f76347a184e2432d38410acccab2) Thanks [@yasmro](https://github.com/yasmro)! - CSS API: `.st-tabs__trigger` の hover の背景色の高さを、フォーカスリングの外側の高さにそろえた。背景色は `.st-tabs__trigger::before` で描くようにした。`.st-tabs__trigger` の `background-color` に当たる hover の色を前提にした上書きをしている場合は、`::before` に当てる。
+
+- [#737](https://github.com/yasmro/schatten/pull/737) [`ba515e1`](https://github.com/yasmro/schatten/commit/ba515e1b5d3ddc05de50f1cf4da5ff246a5a9e25) Thanks [@yasmro](https://github.com/yasmro)! - Toast の自動で閉じるタイマーが、Toast にフォーカスがある間も止まるようになりました。これまではホバー中だけ止まり、キーボードで操作している途中に Toast が閉じることがありました。タイマーは Sonner ではなく Schatten が管理します。API の変更はありません。
+  
+  マウスで Toast 本体をクリックした場合も Toast にフォーカスが入るため、フォーカスがほかへ移るまで Toast は閉じません。また `duration: 0` の Toast は 5000ms で閉じ（これまでは `<Toaster duration>` の値か 4000ms）、`toast.loading()` に `duration: 0` を渡した場合は自動では閉じません。
+
+- [#749](https://github.com/yasmro/schatten/pull/749) [`1e779d0`](https://github.com/yasmro/schatten/commit/1e779d0345656b81709b9aed93a2b3751af019f8) Thanks [@yasmro](https://github.com/yasmro)! - Fix `<Toaster duration>` being ignored. A toast without its own `duration` now auto-dismisses after the `<Toaster>` value (5000 ms when that is not set). A per-toast `duration` still wins, and a loading toast still does not auto-dismiss.
+
+## 1.4.0
+
+### Minor Changes
+
+- [#718](https://github.com/yasmro/schatten/pull/718) [`86a479e`](https://github.com/yasmro/schatten/commit/86a479eb3653bb263cd549daf1fc9c3e4bfa32ae) Thanks [@yasmro](https://github.com/yasmro)! - CSS API: `Spinner` は `prefers-reduced-motion: reduce` のとき、回転と拡大縮小をやめ、不透明度だけのゆっくりした明滅に変わります（クラス名と CSS 変数は増減なし）。
+  
+  `toast()` の入力に `closeLabel` を足しました。閉じる（✕）ボタンの読み上げを、アプリの言語に合わせて差し替えられます（例: `toast({ title: '保存しました', closeLabel: '閉じる' })`）。省略時は今までどおり `Close` です。
+
+- [#700](https://github.com/yasmro/schatten/pull/700) [`05e1a5d`](https://github.com/yasmro/schatten/commit/05e1a5d337b6f4f007c56c84e02cdc5cc9080549) Thanks [@yasmro](https://github.com/yasmro)! - Field に `requiredLabel` と `optionalLabel` の props（どちらも `string`。空文字は未指定）を足した。
+  
+  `required` が true のとき、`requiredLabel`（例: `"必須"`）を指定すると、ラベル行の `*` の代わりに赤（`error`）の Badge を出す。`required` が false のとき、`optionalLabel`（例: `"任意"`）を指定すると、中立の Badge を出す。どちらの Badge も `aria-hidden` で、ラベル（`<label>`）の外に置くので、アクセシブルネームには入らない。指定しなければ今までどおり `*` だけを出し、`*` は今までどおりラベルの名前に入る。`DateCalendar` / `DateRangeCalendar` は `role="group"` で `aria-required` を付けられないため、`requiredLabel` のバッジを使うときは `aria-describedby` で必須の文言を渡す。
+  
+  CSS API: 新しいクラス `st-field__required-badge` と `st-field__optional-badge` を足した。この2つの見た目には Badge の CSS（`css/badge`）も要る。`css/field` だけを読む場合は、Badge の CSS を別に読むこと。
+
+- [#716](https://github.com/yasmro/schatten/pull/716) [`5bdd6f5`](https://github.com/yasmro/schatten/commit/5bdd6f511fb34bcec75037e426c76bd6eb6cd56b) Thanks [@yasmro](https://github.com/yasmro)! - `st-backdrop` に、濃い背景の `st-backdrop--deep` を足した。`class="st-backdrop st-backdrop--deep"` と書くと、同じ mesh に accent を 40% 混ぜて描く。色は既定と同じく、ライトとダーク、季節テーマ、`--st-backdrop-accent` に従う。
+  
+  `st-backdrop--deep` の上の文字のコントラストは保証しない。文字は Card などの不透明なパネルに載せる。既定のフォーカスリングは 3:1 を保つが、エラー中の Input のリングは届かないので、フォームもパネルに載せる。
+  
+  CSS API: 新しいクラス `st-backdrop--deep` を足した。CSS 変数の追加はない。
+
+- [#707](https://github.com/yasmro/schatten/pull/707) [`39c9963`](https://github.com/yasmro/schatten/commit/39c9963ed4b9f4d32d1c25fd2f710ea67c0e9caa) Thanks [@yasmro](https://github.com/yasmro)! - 粒状のノイズを重ねた mesh グラデーションの装飾背景 `st-backdrop` を足した。要素に `class="st-backdrop"` を付けると、テーマの色から導いた柔らかい mesh と細かい粒状が背面に敷かれる。CSS だけで作り、画像・JS・`filter`・`backdrop-filter` は使わない。使うのは大きな区画の背景と docs や LP の飾りで、Card や Popover の面には使わない。どの部品も既定では使わない。
+  
+  色は `--color-theme-*` の ramp とニュートラルから導くので、ライトとダークに自動で従う。季節テーマでは、背景がわずかに色づく。背景の上の文字（`--color-foreground` と `--color-foreground-muted`）は、最も明るい点と最も暗い点の両方で AA を保つ。
+  
+  `st-backdrop` は外側の要素に付ける。スクロールする要素（`overflow: auto` など）に付けると、粒状が内容と一緒に流れて消える。`forced-colors`・`prefers-contrast: more`・`prefers-reduced-transparency: reduce`・print では、グラデーションと粒状を外して単色の `--st-backdrop-base` にする。CSP が `img-src data:` を禁じる環境では、粒状だけが出ず、グラデーションは出る。
+  
+  CSS API: 新しいクラス `st-backdrop` と、新しい公開 CSS 変数 `--st-backdrop-base` / `--st-backdrop-accent` / `--st-backdrop-accent-2` / `--st-backdrop-grain` / `--st-backdrop-grain-size` を足した。`--st-backdrop-grain` は 0 で粒状を切り、上限は 0.1。`8%` のような数値でない値は、既定の 0.08 になる。`--st-backdrop-accent-2` を渡さないときは、`--st-backdrop-accent` に従う。`schatten.css` にだけ入り、`css/backdrop` の単独配布はない。
+
+- [#715](https://github.com/yasmro/schatten/pull/715) [`783fe20`](https://github.com/yasmro/schatten/commit/783fe20609fda435b0844762c1c00f3d789b6e9f) Thanks [@yasmro](https://github.com/yasmro)! - `st-backdrop` に、暗い色から明るい色へ進む4色の背景 `st-backdrop--vivid` を足した。`class="st-backdrop st-backdrop--vivid"` と書く。色は季節テーマ（`data-theme="season--*"`）に従い、8つの季節に、『枕草子』第一段の情景をもとにした配色がある。季節テーマがないときは、温かい灰になる。ライトとダークは同じ色になる。粒状は既定 0.18、上限 0.25。
+  
+  vivid の上の文字には、コントラストの保証がない。Card などの不透明な面の上に文字を置く。
+  
+  CSS API: 新しいクラス `st-backdrop--vivid` と、新しい公開 CSS 変数 `--st-backdrop-stop-1` 〜 `--st-backdrop-stop-4` を足した。4つの変数で、vivid の4色を置き換えられる。
+
+### Patch Changes
+
+- [#709](https://github.com/yasmro/schatten/pull/709) [`c431b43`](https://github.com/yasmro/schatten/commit/c431b431686fd1e742ae00fdc9a9314cef47c652) Thanks [@yasmro](https://github.com/yasmro)! - Fix the per-component route (`core/tokens` + `themes/default` + `css/<component>`) defining no font stacks. `themes/default/fonts.css` shipped a Tailwind `@theme` block, which browsers ignore, so `--font-sans` / `--font-serif` / `--font-mono` were never set on that route and components that read them (`Text`, `DateCalendar`, `Toast`) fell back to the inherited font. The file is now plain CSS in `@layer theme`, with the same brand stacks `schatten.css` declares; an unlayered `:root` override still wins. `schatten.css` is unchanged.
+
+- [#718](https://github.com/yasmro/schatten/pull/718) [`86a479e`](https://github.com/yasmro/schatten/commit/86a479eb3653bb263cd549daf1fc9c3e4bfa32ae) Thanks [@yasmro](https://github.com/yasmro)! - `Dialog` を閉じたとき、フォーカスが `<body>` に移る不具合を直しました。開く前にフォーカスしていた要素（多くは開くボタン）に戻ります。
+
+- [#717](https://github.com/yasmro/schatten/pull/717) [`85f7b4c`](https://github.com/yasmro/schatten/commit/85f7b4caf84df8732a2969863e907342a8fe2ad7) Thanks [@yasmro](https://github.com/yasmro)! - Ship the MIT `LICENSE` file in the npm package. `package.json` already declared the license as MIT, but the license text was missing.
+
+- [#722](https://github.com/yasmro/schatten/pull/722) [`ebcc8de`](https://github.com/yasmro/schatten/commit/ebcc8de18c951ddf1a19de20e5692201f8d0e1a9) Thanks [@yasmro](https://github.com/yasmro)! - 既定の背景色の色相を、和紙（`alabaster`）の 70 に揃えた。`paper-*` 6 色の定義を hex から OKLCH に変え、明度は保っている。ライトの `--color-background` は `#f5f3f0` から `#f6f3f0` に、ダークの `--color-background` は `#1e1e1c` から `#1f1e1c` に変わる（sRGB での値）。`--color-ring-offset` も同じ値に変わる。`--color-surface` と `--color-surface-hover` の sRGB での値は変わらない。
+  
+  CSS API: 変数の名前の追加・削除はない。
+
 ## 1.3.0
 
 ### Minor Changes

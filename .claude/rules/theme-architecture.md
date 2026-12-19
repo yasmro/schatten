@@ -107,9 +107,14 @@ specificity contest. Consequences:
   breathes color into the ramp, and with it into every solid surface
   (Button `primary`, Badge / Callout / Toast `neutral × solid`).
 - **Solid stays Mode-owned.** A Special must still never write
-  `--color-solid*` directly (they remain in `FORBIDDEN_SPECIAL_TOKENS`);
-  its influence flows only through `--color-theme-*`. The allowlist is
-  unchanged: `['--color-theme-*']`.
+  `--color-solid*` with a value of its own (they remain in
+  `FORBIDDEN_SPECIAL_TOKENS`); its influence flows only through
+  `--color-theme-*`. The allowlist is unchanged: `['--color-theme-*']`.
+  The one `--color-solid*` block in `themes.css` is not a Special's: it is a
+  copy of the rung picks in `semantic.css`, declared on `[data-theme]` so a
+  Special scoped to a subtree re-resolves solid there (see
+  [Scoping a Special to an element](#scoping-a-special-to-an-element)).
+  `solid-scope.test.ts` fails when the copy and `semantic.css` disagree.
 - **Specials must declare all 11 rungs (50–950).** Solid consumes rungs
   100 / 300 / 700 / 800 / 900; a partially-declared ramp would mix
   seasonal and default-alabaster values on solid surfaces.
@@ -195,7 +200,8 @@ CSS specificity decides the cascade — load order is only a tie-breaker
 within a single tier.
 
 - `:root[data-theme="<name>"]` combines a pseudo-class with an attribute
-  selector → specificity `(0,2,0)`.
+  selector → specificity `(0,2,0)`. `themes.css` lists it next to the bare
+  `[data-theme="<name>"]` (`(0,1,0)`, for subtrees), so `<html>` keeps `(0,2,0)`.
 - `:root` alone → `(0,1,0)`. `.dark` (or any single class) → `(0,1,0)`.
 - Therefore **the Special selector beats both `:root` and `.dark`** on
   specificity. Specials override Mode through the cascade itself, not
@@ -222,7 +228,7 @@ Effective precedence at runtime:
 Special  >  Mode (.dark beats :root by load order)  >  base semantic
 ```
 
-**Specials are Mode-agnostic by default.** A `:root[data-theme=...]` rule
+**Specials are Mode-agnostic by default.** A `[data-theme=...]` rule
 applies the same values in light *and* dark — the existing seasonal
 palettes are designed to be Mode-neutral hues that sit atop whatever
 surface/foreground Mode is currently active. If a Special needs *different*
@@ -237,14 +243,14 @@ The latter has specificity `(0,3,0)` and beats both `.dark` alone and the
 plain Special selector, giving a deterministic dark-mode-specific value
 without disturbing the light-mode case.
 
-## Allowlist mechanism (design — not yet enforced)
+## Allowlist mechanism
 
 A Special declares *which tokens it is allowed to override*. Tokens
 outside the allowlist are owned by Mode. The allowlist is a contract —
 it makes the partition between axes explicit and testable.
 
 ```ts
-// Design sketch — not implemented yet
+// SEASONAL_THEME_METADATA in src/themes/seasonal/index.ts
 export const springEarlySeasonTheme = {
   name: 'season--spring-early', // matches the data-theme value
   allowedTokens: ['--color-theme-*'],
@@ -253,24 +259,41 @@ export const springEarlySeasonTheme = {
 } as const
 ```
 
-What the allowlist will enable, once implemented:
+**Enforced by `pnpm check:theme-allowlist`** (#664;
+[`scripts/check-theme-allowlist.mjs`](../../scripts/check-theme-allowlist.mjs),
+run in CI's `lint` job, unit-tested by
+`scripts/__tests__/check-theme-allowlist.test.ts` with violating fixtures). It
+reads `SEASONAL_THEME_METADATA` and `FORBIDDEN_SPECIAL_TOKENS` from
+`src/themes/seasonal/index.ts`, parses `src/themes/seasonal/themes.css` and the
+`[data-theme="season--…"]` blocks of `src/styles/backdrop.css` (which may also
+write its private `--schatten-backdrop-season-*`; its other rules are skipped),
+and fails (exit 1, one line per token) when:
 
-- **Build-time lint**: scan each `themes/<special>/*.css` and fail if it
-  writes a token that's not in its `allowedTokens`. Prevents accidental
-  bleed from a seasonal palette into surfaces/foregrounds.
-- **Audit output**: surface the effective token-by-token attribution in
-  Storybook (Theming → Theme Audit), so designers can see "this colour
-  came from `season--spring-early`". The Theme Audit story exists today
-  (8 Specials × 2 Modes); the per-token attribution does not.
+- a `[data-theme="<id>"]` block writes a custom property that is not in that
+  Special's `allowedTokens`, or is in `FORBIDDEN_SPECIAL_TOKENS`;
+- a block names a Special that has no metadata entry;
+- any other rule in `themes.css` writes a custom property (a stray
+  `.foo { --color-… }` fails too).
 
-**Not enforced today — the allowlist is a hand-checked convention.** The
-v0.7.0 target passed without the lint landing:
-[`scripts/check-theme-allowlist.mjs`](../../scripts/check-theme-allowlist.mjs)
-is a stub that only prints a warning, and CI does not call it. Reviewers
-check the allowlist by hand, and
-[docs/quality-definition.md §5](../../docs/quality-definition.md#5-わかっている穴)
-lists it as a known gap. When authoring a new Special, write the tokens it
-touches at the top of the CSS file as a comment, and only touch those.
+Values are not checked, except solid's below: `--color-theme-500: var(--color-error)`
+passes, because the allowlist is a contract about names.
+
+**The one exception — the scoped solid family (#689, #803).** A rule whose
+selectors are all bare `[data-theme]` (no value: `[data-theme]`,
+`.dark[data-theme]`, `:root:not(.light) [data-theme]`, …) may declare exactly
+`--color-solid`, `--color-solid-hover`, `--color-solid-foreground` and
+`--color-solid-foreground-hover`, and each value must be `var(--color-theme-<n>)`.
+It is a copy of `semantic.css`'s rung picks, not a Special writing its own solid
+value. A named Special block that writes solid, a bare block that writes
+anything else, or a solid value that is not a ramp rung still fails.
+`solid-scope.test.ts` pins that the copy equals `semantic.css` and that both
+files declare solid in the same number of blocks (3 today), so a block added on
+one side only fails a test.
+
+Still future: **audit output** — surface the effective token-by-token
+attribution in Storybook (Theming → Theme Audit), so designers can see "this
+colour came from `season--spring-early`". The Theme Audit story exists today
+(8 Specials × 2 Modes); the per-token attribution does not.
 
 ## DOM application
 
@@ -339,7 +362,7 @@ Three layers work together:
 ```
 ┌─ <html data-theme="season--spring-early">  ◀── 1. attribute set
 │
-│   :root[data-theme="season--spring-early"]
+│   :root[data-theme="season--spring-early"], [data-theme=…]
 │   { --color-theme-500: oklch(0.64 0.10 12); }       ◀── 2. seasonal override
 │                                                          (Specificity (0,2,0)
 │                                                           beats :root default)
@@ -378,7 +401,58 @@ Three layers work together:
 
 - Anything baked into a primitive class name (`bg-red-500` directly written into JSX) — the primitive is frozen and ignores `data-theme`. This is exactly why the [state-token-guideline](state-token-guideline.md) bans primitive class names in components.
 - Anything resolved at build time (e.g. inline style strings computed from a JS theme object). The CSS variable approach is what makes runtime switching free; routing the value through JS would re-introduce hydration and re-render costs.
-- **Custom-property-to-custom-property chains, when `data-theme` sits below the declaring element.** A `var()` inside a custom property's value substitutes at the element where that property is *declared* (computed-value time), and the substituted result is what inherits. `--color-solid: var(--color-theme-700)` is declared on `:root`, so it freezes against `<html>`'s ramp — a `data-theme` attribute on a subtree wrapper cannot re-tint solid further down. This is a non-issue in production (`data-theme` belongs on `<html>`, and the shipped selectors are `:root[data-theme=…]` anyway), but any per-cell theme sandbox (e.g. the Theme Audit story) must re-declare the solid family inside the scoped wrapper to force re-substitution there.
+- **Custom-property-to-custom-property chains, when `data-theme` sits below the declaring element.** A `var()` inside a custom property's value substitutes at the element where that property is *declared* (computed-value time), and the substituted result is what inherits. `--color-solid: var(--color-theme-700)` is declared on `:root`, so it freezes against `<html>`'s ramp — a `data-theme` attribute on a subtree wrapper would not re-tint solid further down. `themes.css` therefore re-declares the solid family on `[data-theme]` itself; see [Scoping a Special to an element](#scoping-a-special-to-an-element). Any *new* token that is `var(--color-theme-*)` (or another ramp-derived token) declared on `:root` needs the same re-declaration; today solid is the only one.
+
+## Scoping a Special to an element
+
+`data-theme` works on any element, not only `<html>` (#689):
+
+```html
+<div data-theme="season--autumn-early">…</div>   <!-- this subtree only -->
+<div class="dark" data-theme="season--winter-deep">…</div>
+```
+
+- **Selector.** `themes.css` writes each palette as
+  `:root[data-theme="<id>"], [data-theme="<id>"]`. The bare form applies to
+  any element; `:root[…]` stays so `<html>` keeps specificity `(0,2,0)`.
+- **Solid.** `themes.css` ends with the solid family re-declared on
+  `[data-theme]`, so solid surfaces (Button `primary`, neutral solid Badge /
+  Callout / Toast) take the scoped ramp. The rung picks are copies of
+  `semantic.css`; Mode still owns which rung. Selectors, in source order:
+
+  | Mode | Selector | Specificity |
+  |---|---|---|
+  | light | `[data-theme]` | `(0,1,0)` |
+  | system dark | `:root:not(.light)[data-theme]`, `:root:not(.light) [data-theme]` inside `@media (prefers-color-scheme: dark)` | `(0,3,0)` |
+  | dark class | `.dark[data-theme]`, `.dark [data-theme]` | `(0,2,0)` |
+
+  The dark blocks have to out-rank the light one on `<html>` (same element),
+  and the system block has to out-rank `semantic.css`'s `:root:not(.light)`.
+- **Any value.** The solid re-declaration matches `[data-theme]` whatever
+  its value, so another system's `data-theme="corp"` also gets it, and
+  follows a `--color-theme-*` the consumer writes on that element. This is
+  intended and public ([api-stability.md](api-stability.md)).
+- **Why (0,3,0).** The system-dark block has to out-rank `semantic.css`'s
+  `:root:not(.light)` (0,2,0) on `<html>`, so it cannot be smaller; the
+  `:root:not(.light)` part also keeps it off a `.light` page.
+- **No transition on a subtree.** The 0.6s `--color-theme-*` transition is on
+  `:root` only, so a scoped Special switches at once.
+- **Overriding solid.** A consumer rule that overrides `--color-solid*` with a
+  specificity below these (e.g. `.dark { … }`) loses on an element that has
+  `data-theme`; raise the specificity or import Schatten into a cascade layer.
+- **Nesting.** The nearest `data-theme` wins: an element's own declarations
+  override what it inherits.
+- **Mode on a subtree.** A `.dark` on the scoped element, or on an ancestor,
+  selects the dark rungs. A `.light` island inside a dark page is not
+  supported (it never was for the Mode axis).
+- **ThemeProvider is unchanged.** It reads and writes `<html>`'s `data-theme`
+  only, and `useTheme().special` is that value. A Special on an element is
+  declarative markup and is not part of the provider state or the persisted
+  `{ mode, special }` JSON.
+- **Pinned by** `scoped-theme.browser.test.tsx` (computed colours in a real
+  browser: light, dark class, system dark, nesting, a primary Button, and
+  `<html>`) and `solid-scope.test.ts` (the copy matches `semantic.css`).
+  The Theme Audit and Seasonal Showcase stories use plain `data-theme` cells.
 
 ## Seasonal palettes — `data-theme` mapping
 
@@ -412,7 +486,7 @@ dark surface (or vice versa). The 16-pattern audit story is
 it renders every Special in both Modes side by side. A new Special must be
 added there and checked in both columns.
 
-## Adding a new Special theme (today's process — allowlist not yet enforced)
+## Adding a new Special theme
 
 1. **Pick a `data-theme` value** following the `<theme>` or
    `<theme>--<subtheme>` convention. Examples:
@@ -445,8 +519,9 @@ added there and checked in both columns.
 Today, Specials are internal-only (`yasmro` palettes). A public API for
 consumer-authored Specials is a future possibility, not a current
 commitment. If it ships, it needs two constraints that the allowlist
-mechanism is designed for (the lint itself is not implemented yet —
-[#664](https://github.com/yasmro/schatten/issues/664)):
+mechanism is designed for (the lint exists as `check:theme-allowlist`, #664,
+but only reads the seasonal metadata and stylesheet today — an external Special
+needs it extended to read the consumer's own metadata):
 
 - **Sandboxing**: a consumer Special must not be able to override
   Mode-owned tokens or `info-*`. The allowlist + lint enforces this
@@ -462,13 +537,13 @@ The public API and packaging story are out of scope for this rule.
 
 ## Remaining work toward the full Mode × Special model
 
-The plan was first scheduled for v0.7.0. One of its two changes has
-shipped; the other is still open. Both ride on the `data-theme` /
-`--color-theme-*` names that shipped in v0.6.x.
+The plan was first scheduled for v0.7.0. Both of its changes have now
+shipped; both ride on the `data-theme` / `--color-theme-*` names that
+shipped in v0.6.x.
 
 | # | Change | Status |
 |---|---|---|
-| 1 | Allowlist enforcement — build-time lint that fails when a Special writes a token outside its `allowedTokens` | Not implemented — [#664](https://github.com/yasmro/schatten/issues/664) |
+| 1 | Allowlist enforcement — build-time lint that fails when a Special writes a token outside its `allowedTokens` | Shipped — `pnpm check:theme-allowlist` ([#664](https://github.com/yasmro/schatten/issues/664)) |
 | 2 | 16-pattern Storybook audit story (8 Specials × 2 Modes) | Shipped — `Theming/Theme Audit` |
 
 ## Quick reference

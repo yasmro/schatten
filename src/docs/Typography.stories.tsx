@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Text } from '../components/lv1/Text/Text'
+import { Lead, Note, PageTitle, SectionTitle, SiteLink, SubsectionTitle } from './docs-ui'
 
 const meta: Meta = {
   title: 'Tokens/Typography',
@@ -11,19 +12,12 @@ const meta: Meta = {
 export default meta
 type Story = StoryObj
 
-const SectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h2 className="text-2xl font-bold text-foreground mt-8 mb-2">{children}</h2>
-)
-
-const SubsectionTitle = ({ children }: { children: React.ReactNode }) => (
-  <h3 className="text-base font-semibold text-foreground mt-6 mb-3">{children}</h3>
-)
-
 const TokenRow = ({
   label,
   token,
   value,
   demo,
+  notPublic = false,
 }: {
   label: string
   token: string
@@ -37,6 +31,8 @@ const TokenRow = ({
    * regression.
    */
   demo?: 'size' | 'weight'
+  /** The token is missing from `src/styles/public-tokens.css`. */
+  notPublic?: boolean
 }) => (
   <div className="flex items-baseline gap-4 py-2 border-b border-border last:border-b-0">
     <span
@@ -52,6 +48,7 @@ const TokenRow = ({
       {label}
     </span>
     <span className="shrink-0 text-xs text-foreground-muted font-mono">{token}</span>
+    {notPublic && <span className="text-xs text-foreground-muted">not public</span>}
     <span className="text-xs text-foreground-muted ml-auto">{value}</span>
   </div>
 )
@@ -91,13 +88,12 @@ export const Typography: Story = {
   name: 'Typography',
   render: () => (
     <div className="max-w-3xl mx-auto px-8 py-12">
-      <h1 className="text-4xl font-bold text-foreground mb-4">Typography</h1>
-      <p className="text-base text-foreground-muted leading-relaxed mb-8">
-        Schatten's typography system provides consistent text styling across the design system. Each
-        named role — Heading, Body, and Label — bundles font size, line height, and weight into a
-        single <code>.st-text</code> class (used here via the <code>&lt;Text&gt;</code>
-        component), so text styles are applied consistently without manual configuration.
-      </p>
+      <PageTitle>Typography</PageTitle>
+      <Lead>
+        The font families, the type scale rendered through <code>&lt;Text&gt;</code>, and the
+        primitive tokens behind it.
+      </Lead>
+      <SiteLink path="foundations/typography/">Typography</SiteLink>
 
       <SectionTitle>Font families</SectionTitle>
       <div className="border border-border rounded-xl px-5">
@@ -112,11 +108,8 @@ export const Typography: Story = {
             --font-sans: "Hanken Grotesk", "LINE Seed JP", ui-sans-serif, system-ui, sans-serif
           </p>
           <p className="text-xs text-foreground-muted mt-1">
-            Default typeface for UI and body text. Consumers must load Hanken Grotesk + LINE Seed JP
-            themselves (e.g. Google Fonts); otherwise it falls back to the system sans stack. Load
-            Hanken Grotesk <code>400–700</code> (variable — covers the medium/semibold roles
-            exactly); LINE Seed JP has no <code>500 / 600</code> weights, so JP glyphs in the
-            label/heading roles resolve to the nearest available weight (<code>400 / 700</code>).
+            Default for UI and body text. LINE Seed JP has no <code>500 / 600</code> weight, so its
+            glyphs in the label and heading roles resolve to <code>400 / 700</code>.
           </p>
         </div>
         <div className="py-4 border-b border-border">
@@ -130,10 +123,7 @@ export const Typography: Story = {
             --font-serif: "EB Garamond", "Noto Serif JP", ui-serif, Georgia, serif
           </p>
           <p className="text-xs text-foreground-muted mt-1">
-            Editorial serif (use via <code>&lt;Text family="serif"&gt;</code>). Consumers must load
-            EB Garamond + Noto Serif JP themselves (e.g. Google Fonts); otherwise it falls back to
-            the system serif stack. Load weights <code>400 / 500 / 600 / 700</code> — the heading
-            roles use semibold/bold, and a missing weight renders as synthetic (faux) bold.
+            Editorial serif, through <code>&lt;Text family="serif"&gt;</code>.
           </p>
         </div>
         <div className="py-4">
@@ -147,52 +137,15 @@ export const Typography: Story = {
             --font-mono: "Fira Code", "M PLUS 1 Code", ui-monospace, SFMono-Regular, monospace
           </p>
           <p className="text-xs text-foreground-muted mt-1">
-            Monospace for code and technical content. Consumers must load Fira Code + M PLUS 1 Code
-            themselves (e.g. Google Fonts); otherwise it falls back to the system mono stack. Load
-            weights <code>400 / 500 / 600 / 700</code>. Fira Code is 0.6em wide and CJK glyphs are
-            1em; after the cap-height compensation below they render at about 0.61em and 0.96em, so
-            a full-width glyph is about 1.57 half-widths, not 2. Fira Code joins pairs such as{' '}
-            <code>=&gt;</code> into one glyph; these docs turn that off with{' '}
-            <code>font-variant-ligatures: none</code>.
+            For code. Fira Code joins pairs such as <code>=&gt;</code> into one glyph; these docs
+            turn that off with <code>font-variant-ligatures: none</code>.
           </p>
         </div>
       </div>
 
-      <SubsectionTitle>JP/EN size compensation</SubsectionTitle>
-      <p className="text-sm text-foreground-muted leading-relaxed mb-3">
-        Latin faces (EB Garamond / Hanken Grotesk) sit at a lower cap-height than the CJK faces
-        (Noto Serif JP / LINE Seed JP), which fill their em box, so at the same px the Latin reads
-        smaller in mixed JP/EN runs. Schatten applies <code>font-size-adjust: cap-height</code> on
-        the <code>body</code> reset <strong>library-wide</strong> (all components, not just{' '}
-        <code>&lt;Text&gt;</code>) to lift the Latin glyphs to the CJK height.{' '}
-        <code>cap-height</code> is a font-agnostic target, so a single value covers every family —
-        and any font a consumer swaps in via <code>--font-sans</code>.
-      </p>
-      <p className="text-sm text-foreground-muted leading-relaxed mb-3">
-        Tune or disable it with the <code>--st-font-size-adjust</code> custom property (browsers
-        without two-value <code>font-size-adjust</code> support, e.g. Chrome &lt; 127, simply ignore
-        it — no compensation, never broken):
-      </p>
-      <pre className="text-xs text-foreground bg-surface border border-border rounded-lg p-4 overflow-x-auto mb-8 font-mono">
-        {`:root {
-  /* default — Latin matched to CJK height */
-  --st-font-size-adjust: cap-height 0.7;
-
-  /* tune for a different font pairing */
-  --st-font-size-adjust: cap-height 0.72;
-
-  /* opt out entirely (use raw font metrics) */
-  --st-font-size-adjust: none;
-}`}
-      </pre>
-
       <SectionTitle>Type scale</SectionTitle>
 
       <SubsectionTitle>Heading</SubsectionTitle>
-      <p className="text-sm text-foreground-muted mb-3">
-        Used for page titles, section headers, and card headings. Uses semibold/bold weight with
-        snug/tight line height.
-      </p>
       <div className="border border-border rounded-xl px-5">
         <TypographyRow
           name="heading-2xl"
@@ -237,10 +190,6 @@ export const Typography: Story = {
       </div>
 
       <SubsectionTitle>Body</SubsectionTitle>
-      <p className="text-sm text-foreground-muted mb-3">
-        For paragraphs, descriptions, and general content. Uses normal weight with relaxed line
-        height for readability.
-      </p>
       <div className="border border-border rounded-xl px-5">
         <TypographyRow
           name="body-lg"
@@ -277,10 +226,6 @@ export const Typography: Story = {
       </div>
 
       <SubsectionTitle>Label</SubsectionTitle>
-      <p className="text-sm text-foreground-muted mb-3">
-        For interactive elements — form labels, buttons, navigation, and badges. Uses medium weight
-        with tight line height.
-      </p>
       <div className="border border-border rounded-xl px-5">
         <TypographyRow
           name="label-lg"
@@ -317,6 +262,10 @@ export const Typography: Story = {
       </div>
 
       <SectionTitle>Primitives</SectionTitle>
+      <Note>
+        Tokens marked <em>not public</em> are declared in the CSS, but the published manifest does
+        not list them. Do not use them in application code.
+      </Note>
 
       <SubsectionTitle>Font sizes</SubsectionTitle>
       <div className="border border-border rounded-xl px-5">
@@ -332,15 +281,15 @@ export const Typography: Story = {
 
       <SubsectionTitle>Font weights</SubsectionTitle>
       <div className="border border-border rounded-xl px-5">
-        <TokenRow label="Normal" token="--font-normal" value="400" demo="weight" />
-        <TokenRow label="Medium" token="--font-medium" value="500" demo="weight" />
-        <TokenRow label="Semibold" token="--font-semibold" value="600" demo="weight" />
-        <TokenRow label="Bold" token="--font-bold" value="700" demo="weight" />
+        <TokenRow label="Normal" token="--font-normal" value="400" demo="weight" notPublic />
+        <TokenRow label="Medium" token="--font-medium" value="500" demo="weight" notPublic />
+        <TokenRow label="Semibold" token="--font-semibold" value="600" demo="weight" notPublic />
+        <TokenRow label="Bold" token="--font-bold" value="700" demo="weight" notPublic />
       </div>
 
       <SubsectionTitle>Line heights</SubsectionTitle>
       <div className="border border-border rounded-xl px-5">
-        <TokenRow label="None" token="--leading-none" value="1" />
+        <TokenRow label="None" token="--leading-none" value="1" notPublic />
         <TokenRow label="Tight" token="--leading-tight" value="1.25" />
         <TokenRow label="Snug" token="--leading-snug" value="1.375" />
         <TokenRow label="Normal" token="--leading-normal" value="1.5" />
@@ -350,11 +299,11 @@ export const Typography: Story = {
 
       <SubsectionTitle>Letter spacing</SubsectionTitle>
       <div className="border border-border rounded-xl px-5">
-        <TokenRow label="Tighter" token="--tracking-tighter" value="-0.05em" />
-        <TokenRow label="Tight" token="--tracking-tight" value="-0.025em" />
-        <TokenRow label="Normal" token="--tracking-normal" value="0" />
-        <TokenRow label="Wide" token="--tracking-wide" value="0.025em" />
-        <TokenRow label="Wider" token="--tracking-wider" value="0.05em" />
+        <TokenRow label="Tighter" token="--tracking-tighter" value="-0.05em" notPublic />
+        <TokenRow label="Tight" token="--tracking-tight" value="-0.025em" notPublic />
+        <TokenRow label="Normal" token="--tracking-normal" value="0" notPublic />
+        <TokenRow label="Wide" token="--tracking-wide" value="0.025em" notPublic />
+        <TokenRow label="Wider" token="--tracking-wider" value="0.05em" notPublic />
       </div>
     </div>
   ),

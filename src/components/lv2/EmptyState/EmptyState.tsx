@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react'
 import { forwardRef, type HTMLAttributes, type ReactNode } from 'react'
+import { resolveHeadingLevel } from '../../../lib/heading-level'
 import { cn } from '../../../lib/utils'
 import { type EmptyStateVariants, emptyStateVariants } from '../../../variants/empty-state'
 import { Icon } from '../../lv1/Icon'
@@ -84,7 +85,11 @@ export const EmptyState = forwardRef<HTMLDivElement, EmptyStateProps>(
     return (
       <div ref={ref} className={cn(emptyStateVariants({ size, align }), className)} {...props}>
         {icon ? <Icon icon={icon} size="lg" color="muted" /> : null}
-        <Text as={`h${headingLevel}`} variant="heading" size={TITLE_SIZE[resolvedSize]}>
+        <Text
+          as={`h${resolveHeadingLevel(headingLevel, 2, 'EmptyState')}`}
+          variant="heading"
+          size={TITLE_SIZE[resolvedSize]}
+        >
           {title}
         </Text>
         {description ? (

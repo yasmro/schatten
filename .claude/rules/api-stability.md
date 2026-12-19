@@ -35,9 +35,11 @@ CHANGELOG:
 | CSS class names | `.st-btn`, `.st-btn--primary`, `.st-input-wrapper`, `.st-callout__icon`, plus the `[aria-invalid="true"]` / `[aria-busy="true"]` / `[data-state]` / `[data-side]` state hooks they target. The naming convention (prefix `st-`, BEM, attribute-driven state) is fixed in [css-api.md](css-api.md); this document only sets the breaking-change policy that sits on top. |
 | CSS custom properties | `--color-primary-600`, `--color-error`, `--spacing-4`, `--font-sans` |
 | CVA output strings | The class string returned by `buttonVariants({ variant: 'primary' })` |
+| CSS entry points | `@yasmro/schatten/schatten.css`, `/reset.css` (preflight + `body` defaults for the per-component route, #710), `/css/<component>`, `/core/tokens`, `/themes/default`, `/themes/seasonal/themes.css`. Removing or renaming one is breaking; adding a rule to `reset.css` changes every page that imports it, so treat it like a change to the cascade (see [What counts as breaking for CSS](#what-counts-as-breaking-for-css)) |
 | Multi-entry exports | `@yasmro/schatten/components/lv1`, `/components/lv2`, `/date`, `/tokens`, `/variants`, `/themes/default`, `/themes/seasonal`, `/providers` |
 | Module format | ESM-only — every JS entry in `exports` carries an `import` condition only (no `require`, no `default`). Adding CJS support back would be additive (`minor`); going ESM-only again after that, or narrowing the supported-consumer set, is breaking. See [Module format — ESM-only](#module-format--esm-only-since-v100). |
 | Theme contract | Which CSS variables a custom theme must define to be valid |
+| `data-theme` on any element | `[data-theme="<id>"]` is a public selector for a Special, on `<html>` or on a subtree (#689). Renaming the attribute or an `<id>`, or making it apply to `<html>` only again, is breaking. The solid re-declaration on `[data-theme]` is part of it, and it applies to **any** `data-theme` value, including one a consumer sets for another system (`corp`, `dark`); that is decided, not an oversight. |
 | Provider runtime contract | The `localStorage` key (`'schatten-theme'`) and JSON shape (`{ mode, special }`) that `<ThemeProvider>` reads/writes. This is the contract the FOUC inline snippet ([#129](https://github.com/yasmro/schatten/issues/129)) and any consumer-side persistence code depends on. Renaming the key, adding/removing a field, or changing field semantics is a breaking change. |
 | FOUC snippet bytes | The exact byte sequence of `THEME_INIT_SCRIPT` (and the output of `buildThemeInitScript()`). Consumers paste its SHA-256 into a `script-src 'sha256-…'` CSP directive, so the bytes themselves are public surface. See [FOUC snippet byte stability](#fouc-snippet-byte-stability-theme_init_script) below. |
 
@@ -79,6 +81,14 @@ we will not consider their breakage when scoping a release.
 | **1.0+ minor** | Additive surface changes only (new components, new variants, new CSS variables, new exports). Existing surface must remain compatible. |
 | **1.0+ major** | Breaking changes permitted. Must ship a migration guide. |
 | **Deprecation** | Anything to be removed in a major must be marked deprecated — in TSDoc (`@deprecated`), in console warnings where feasible, and in the CHANGELOG — for at least one minor release before the removal ships in the next major. (Same rule as step 3 of [When you're about to ship a change](#when-youre-about-to-ship-a-change).) |
+
+### Changing the default of an existing prop
+
+A default value is part of what a prop does, so changing it is not free in a `patch`:
+
+- **A px adjustment** (a gap or a size, e.g. `sideOffset`) may be retuned in a `patch` to fix an inconsistency between components. The changeset names the old value and how to keep it, or says that a component takes no such prop (e.g. `DatePicker` takes no `sideOffset`), so the old look cannot be kept.
+- **A default the user picks a meaning with** (`variant`, `size`, `appearance`, …) is `minor` at least.
+- **A change that leaves some consumers no way to keep the old look** is worth weighing as `minor`, even for a px value.
 
 ### What counts as "breaking" for CSS
 
@@ -416,14 +426,14 @@ four layers, each with its own naming rule:
 | 1 | **Primitive** | `--vermillion-*` `--red-*` `--blue-*` `--gray-*` `--sumi-*` `--alabaster-*` `--paper-*` `--ink-*` | **No** — ships in dist `:root` but not in the registrar/manifest | Internal. Rename/retune freely (see [What is not public API](#what-is-not-public-api)). Consumers use the semantic layer instead. |
 | 2 | **Tailwind-convention** | `--spacing-*` `--text-*` `--leading-*` `--font-*` `--radius-none/sm..2xl/full` `--shadow-sm..xl` | Yes, **bare** | Keep the Tailwind-scale names. The value is a shared convention, so a consumer overriding / colliding is **intended** — it lets their Tailwind pick Schatten's scale up. |
 | 3 | **Semantic** | `--color-*` (surfaces / foregrounds / state / inverted / brand / `--color-theme-*`), the schatten-specific aliases `--radius-control` `--radius-surface` `--radius-pill` `--shadow-card/popover/modal/toast` `--z-*` `--motion-*` | Yes, **bare** | The meaning is Schatten's, so these **can** collide with another full design system (shadcn defines `--color-background` too). Not namespaced — the collision is **documented, not renamed away** (see below). Consumers with a conflicting token scope Schatten (below). |
-| 4 | **Schatten-namespaced** | `--st-duration-*` `--st-ease-*` `--st-spinner-*` | Yes, **`--st-` prefix** | For axes with no Tailwind-convention counterpart (raw enter/exit timing, spinner cadence) — or whose bare name Tailwind already uses with a different value (`--st-ease-*`: Tailwind v4 owns `--ease-out` / `--ease-in` with other curves, #630). `--st-` mirrors the `.st-` class prefix ([css-api.md](css-api.md)). New schatten-specific tokens that don't fit layers 2–3 go here. |
+| 4 | **Schatten-namespaced** | `--st-duration-*` `--st-ease-*` `--st-spinner-*` `--st-backdrop-*` | Yes, **`--st-` prefix** | For axes with no Tailwind-convention counterpart (raw enter/exit timing, spinner cadence, the decorative backdrop) — or whose bare name Tailwind already uses with a different value (`--st-ease-*`: Tailwind v4 owns `--ease-out` / `--ease-in` with other curves, #630). `--st-` mirrors the `.st-` class prefix ([css-api.md](css-api.md)). New schatten-specific tokens that don't fit layers 2–3 go here. |
 
 The table is **exhaustive over the public surface**: every variable in the
 manifest (`src/__generated__/schatten.manifest.json` `cssVariables`) maps to
 exactly one layer above — layer 2 = the Tailwind-convention scales, layer 3 =
 the `--color-*` semantics plus the schatten-specific `--radius-control` /
 `--radius-surface` / `--radius-pill` / `--shadow-{card,popover,modal,toast}` /
-`--z-*` / `--motion-*` aliases, layer 4 = the three `--st-*` families. Primitives
+`--z-*` / `--motion-*` aliases, layer 4 = the four `--st-*` families. Primitives
 (layer 1) are deliberately **absent** from the manifest. When you add a public
 token, it must fit one of these four layers; if it doesn't, that's a signal to
 discuss before shipping, not to invent a fifth naming shape.

@@ -13,31 +13,15 @@ import {
   SelectValue,
 } from '../../components/lv1/Select'
 import { Text } from '../../components/lv1/Text'
-import semanticCssRaw from '../../core/tokens/semantic.css?raw'
 import { getCurrentSeason, type SeasonalThemeId } from '../../themes/seasonal'
-import seasonalCssRaw from '../../themes/seasonal/themes.css?raw'
 import { CodeBlock, Lead, Note, PageTitle, SectionTitle } from '../docs-ui'
-// Per-cell theme scoping (seasonal palette rewrite + solid-family
-// re-declaration against the substitution freeze) is shared with the
-// Theme Audit story — see scoped-theme-css.ts for the mechanism.
-// The `?raw` sources are injected here because Vitest resolves `?raw` CSS
-// imports to an empty string (the drift test feeds readFileSync instead).
-import { buildScopedThemeCss, SEASONAL_DISPLAY } from './scoped-theme-css'
-
-const SHOWCASE_CSS = buildScopedThemeCss('.seasonal-showcase-cell', {
-  semanticCss: semanticCssRaw,
-  seasonalCss: seasonalCssRaw,
-})
+import { SEASONAL_DISPLAY } from './seasonal-display'
 
 const MODES = ['light', 'dark'] as const
 type Mode = (typeof MODES)[number]
 
 const SEASON_IDS = SEASONAL_DISPLAY.map((s) => s.id)
 const RAMP_RUNGS = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950] as const
-
-function ScopedStyles() {
-  return <style>{SHOWCASE_CSS}</style>
-}
 
 /**
  * A scoped theme context: `data-theme` + the re-declared solid family apply
@@ -128,14 +112,13 @@ type Story = StoryObj
 
 /**
  * One card per season: the 11-rung ramp plus every solid surface, in both
- * Modes. All eight seasons land in a single screen, so this story doubles
- * as the one-snapshot VRT pin for "every season re-tints solid".
+ * Modes. This story doubles as the VRT pin for "every season re-tints solid":
+ * the spec shoots each season × Mode cell separately (16 snapshots).
  */
 export const EightSeasons: Story = {
   name: 'Eight Seasons',
   render: () => (
     <div className="p-6">
-      <ScopedStyles />
       <div className="mx-auto max-w-6xl">
         <PageTitle>Seasonal Showcase</PageTitle>
         <Lead>
@@ -216,7 +199,6 @@ export const SideBySide: Story = {
     }
     return (
       <div className="p-6">
-        <ScopedStyles />
         <div className="mx-auto max-w-5xl">
           <PageTitle>Side by Side</PageTitle>
           <Lead>
@@ -404,7 +386,6 @@ export const DashboardMockup: Story = {
     const { season, mode } = args as { season: string; mode: Mode }
     return (
       <div className="p-6">
-        <ScopedStyles />
         <div className="mx-auto max-w-6xl">
           <PageTitle>Dashboard Mockup</PageTitle>
           <Lead>
@@ -470,7 +451,6 @@ export const AutoSeason: Story = {
     const display = SEASONAL_DISPLAY.find((s) => s.id === id)
     return (
       <div className="p-6">
-        <ScopedStyles />
         <div className="mx-auto max-w-3xl">
           <PageTitle>Auto Season</PageTitle>
           <Lead>

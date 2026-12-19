@@ -2,9 +2,9 @@
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import * as ts from 'typescript'
 import { describe, expect, it } from 'vitest'
 import pkg from '../package.json'
+import { collectModuleSpecifiers } from './__tests__/collect-module-specifiers'
 
 /*
  * Every package the shipped source imports must be a dependency or a peer.
@@ -47,33 +47,7 @@ function packageName(specifier: string): string {
 }
 
 function bareSpecifiers(source: string): string[] {
-  const file = ts.createSourceFile(
-    'source',
-    source,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TSX,
-  )
-  const specifiers: string[] = []
-  const visit = (node: ts.Node) => {
-    if (
-      (ts.isImportDeclaration(node) || ts.isExportDeclaration(node)) &&
-      node.moduleSpecifier &&
-      ts.isStringLiteral(node.moduleSpecifier)
-    ) {
-      specifiers.push(node.moduleSpecifier.text)
-    } else if (
-      ts.isCallExpression(node) &&
-      node.expression.kind === ts.SyntaxKind.ImportKeyword &&
-      node.arguments[0] &&
-      ts.isStringLiteral(node.arguments[0])
-    ) {
-      specifiers.push(node.arguments[0].text)
-    }
-    ts.forEachChild(node, visit)
-  }
-  visit(file)
-  return specifiers.filter((s) => !s.startsWith('.') && !s.startsWith('/'))
+  return collectModuleSpecifiers(source).filter((s) => !s.startsWith('.') && !s.startsWith('/'))
 }
 
 describe('runtime dependencies', () => {

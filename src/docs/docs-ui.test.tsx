@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { DocsTable } from './docs-ui'
+import { DocsTable, SiteLink } from './docs-ui'
 
 /*
  * DocsTable is a docs-only prose helper (no public API surface). The single
@@ -48,5 +48,15 @@ describe('DocsTable', () => {
       />,
     )
     expect(screen.getByRole('table', { name: 'State tokens' })).toBeInTheDocument()
+  })
+})
+
+describe('SiteLink', () => {
+  it('links to the page under the site base path', () => {
+    render(<SiteLink path="guides/layout/">Layout</SiteLink>)
+    expect(screen.getByRole('link', { name: 'Layout on the Schatten site' })).toHaveAttribute(
+      'href',
+      'https://yasmro.github.io/schatten-site/guides/layout/',
+    )
   })
 })

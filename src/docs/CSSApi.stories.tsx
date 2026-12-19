@@ -111,6 +111,7 @@ const ChromeStyles = () => (
     .cssapi-doc__attr-table th { font-weight: 500; }
     .cssapi-doc__attr-table--wide { max-width: none; min-width: 40rem; }
     .cssapi-doc__scroll { overflow-x: auto; margin-bottom: 1rem; }
+    .cssapi-doc__nowrap { white-space: nowrap; }
     .cssapi-doc__link { text-decoration: underline; text-underline-offset: 0.2em; }
     .cssapi-doc__attr-table td:last-child,
     .cssapi-doc__attr-table th:last-child {
@@ -2528,6 +2529,9 @@ export const VerifiedEnvironments: Story = {
           .
         </p>
 
+        <p className="st-text st-text--body st-text--sm st-text--muted cssapi-doc__intro-spacing">
+          On a narrow screen the table scrolls sideways.
+        </p>
         <section
           className="cssapi-doc__scroll"
           aria-label="Verified environments"
@@ -2549,7 +2553,7 @@ export const VerifiedEnvironments: Story = {
                   <td>{r.env}</td>
                   <td>{r.how}</td>
                   <td>{r.result}</td>
-                  <td>{r.when}</td>
+                  <td className="cssapi-doc__nowrap">{r.when}</td>
                 </tr>
               ))}
             </tbody>

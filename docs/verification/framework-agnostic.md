@@ -41,6 +41,12 @@ CDN 版は lightningcss 産 dist が npm に載った最初のリリース（v0.
 | Portal/interactive は class API 単体で動かない | ⚠️ | ⚠️ | ⚠️ | 下記「React 必須リスト」参照。静的シェルは描画されるが機能しない |
 | per-component subpath（`@yasmro/schatten/css/button`） | — | — | ✅ | Vue の `src/main.ts` に個別 import のパスを明記（全 CSS 不要の配信例） |
 
+> **注（Astro・Vue の列）**: Astro・Vue の列は、ビルドの通過と生成物（HTML・bundle CSS）の確認だけである。
+> ブラウザでの測定（computed style の assert、トグル、hover / focus、スクリーンショット）が
+> 確かめられるのは Vanilla の列だけである。測定コミット `bb206a834`（#466）のメッセージは
+> Astro・Vue について「pnpm build 通過」と書くのみで、Astro・Vue の列の ✅ のうち、
+> ブラウザでの確認の根拠は記録にない（確認していない）。✅ は元の記録のまま残している。
+
 ### スクリーンショット（Vanilla）
 
 - [`screenshots/vanilla-light.png`](screenshots/vanilla-light.png) — light、区分 A/B 17 個 + 区分 C/D 静的シェル（測定時点の数）

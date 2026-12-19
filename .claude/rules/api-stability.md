@@ -77,7 +77,7 @@ we will not consider their breakage when scoping a release.
 | Phase | Policy |
 |---|---|
 | **Pre-1.0** (historical) | Breaking changes were permitted in any release. The CHANGELOG still called them out so early adopters could migrate. |
-| **1.0+ patch** | Bug fixes only. No public API **surface** changes — no renames, removals, or additions. Token value tweaks (e.g. a slight hex shift on `--color-primary-600`) are permitted because they don't change the *contract*, only the *value at the named slot*; flag them in the CHANGELOG. |
+| **1.0+ patch** | Bug fixes only. No public API **surface** changes — no renames, removals, or additions. Default values of existing props (e.g. `sideOffset`) may be retuned to fix an inconsistency — it changes what renders, not what the API accepts — but the changeset must name the old value and how to keep it (`sideOffset={8}`). Token value tweaks (e.g. a slight hex shift on `--color-primary-600`) are permitted because they don't change the *contract*, only the *value at the named slot*; flag them in the CHANGELOG. |
 | **1.0+ minor** | Additive surface changes only (new components, new variants, new CSS variables, new exports). Existing surface must remain compatible. |
 | **1.0+ major** | Breaking changes permitted. Must ship a migration guide. |
 | **Deprecation** | Anything to be removed in a major must be marked deprecated — in TSDoc (`@deprecated`), in console warnings where feasible, and in the CHANGELOG — for at least one minor release before the removal ships in the next major. (Same rule as step 3 of [When you're about to ship a change](#when-youre-about-to-ship-a-change).) |

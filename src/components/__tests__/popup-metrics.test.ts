@@ -22,12 +22,45 @@ function declarations(css: string, selector: string): string {
 const value = (block: string, property: string) =>
   new RegExp(`(?:^|[;\\s])${property}\\s*:\\s*([^;]+);`).exec(block)?.[1]?.trim()
 
+const readTsx = (name: string) =>
+  readFileSync(resolve(__dirname, `../lv1/${name}/${name}.tsx`), 'utf8')
+
 const select = read('Select')
 const combobox = read('Combobox')
 const dropdown = read('DropdownMenu')
 
 describe('popup metrics', () => {
+  describe('gap to the trigger', () => {
+    // Four mechanisms, one value: Select shifts the panel with a CSS `translate`
+    // (it has no `sideOffset`), the other three pass Radix `sideOffset`. #808
+    it('is 4px in Select (CSS translate on all four sides)', () => {
+      const sides = ['bottom', 'top', 'left', 'right']
+      const translates = sides.map((side) =>
+        value(declarations(select, `.st-select__content[data-side="${side}"]`), 'translate'),
+      )
+      expect(translates).toEqual(['0 0.25rem', '0 -0.25rem', '-0.25rem 0', '0.25rem 0'])
+    })
+
+    it('is 4px in DropdownMenu (sideOffset default)', () => {
+      expect(readTsx('DropdownMenu')).toMatch(
+        /\{ className, sideOffset = 4, container, \.\.\.props \}/,
+      )
+    })
+
+    it('is 4px in Combobox (sideOffset on its popper)', () => {
+      expect(readTsx('Combobox')).toMatch(/sideOffset=\{4\}/)
+    })
+
+    it('is 4px in Popover (sideOffset default, which DatePicker also takes)', () => {
+      expect(readTsx('Popover')).toMatch(/sideOffset = 4,/)
+    })
+  })
+
   describe('item', () => {
+    // Why 41px: padding 0.625rem x 2 + a 21px line (14px x 1.5). This is Select's
+    // value from before #805, which Combobox and DropdownMenu were brought up to.
+    // It is not tied to the md trigger (40px); matching that would need 9.5px of
+    // padding, a fractional pixel. #809
     it('has the same vertical padding in all three', () => {
       const selectItem = declarations(select, '.st-select__item')
       const comboboxItem = declarations(combobox, '.st-combobox__item')

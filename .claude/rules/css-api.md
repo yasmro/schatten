@@ -707,9 +707,9 @@ The record of what was measured in Vanilla HTML, Astro, Vue and over the
 jsdelivr CDN is
 [docs/verification/framework-agnostic.md](../../docs/verification/framework-agnostic.md).
 It was measured at 25 lv1, so it does not cover every row above: Accordion,
-Breadcrumb, Combobox, DateCalendar and Sidebar came later, and the Astro and Vue
+Box, Breadcrumb, Combobox, DateCalendar, Flex, Grid and Sidebar came later, and the Astro and Vue
 runs checked the build output, not individual rows. The table is not a
-measurement of all 30 rows.
+measurement of every row.
 The vanilla sample for classes A and B is
 [`examples/vanilla-html/`](../../examples/vanilla-html/).
 

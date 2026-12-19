@@ -82,7 +82,7 @@ export const Playground: Story = {
 export const Columns: Story = {
   name: 'Columns',
   render: () => (
-    <div className="flex w-96 flex-col gap-4">
+    <div className="flex w-96 max-w-full flex-col gap-4">
       {([1, 2, 3, 4, 6, 12] as const).map((columns) => (
         <Grid key={columns} columns={columns} gap={1}>
           {cells(12)}
@@ -102,10 +102,10 @@ export const AutoFit: Story = {
     <div className="flex flex-col gap-4">
       {(['sm', 'md', 'lg', 'xl'] as const).map((size) => (
         <div key={size} className="flex flex-col gap-2">
-          <Grid autoFit={size} gap={2} className="w-[44rem]">
+          <Grid autoFit={size} gap={2} className="w-[44rem] max-w-full">
             {cells(5)}
           </Grid>
-          <Grid autoFit={size} gap={2} className="w-[22rem]">
+          <Grid autoFit={size} gap={2} className="w-[22rem] max-w-full">
             {cells(5)}
           </Grid>
         </div>
@@ -120,7 +120,7 @@ export const Gaps: Story = {
   render: () => (
     <div className="flex flex-col gap-3">
       {STEPS.map((step) => (
-        <Grid key={step} columns={4} gap={step} className="w-80">
+        <Grid key={step} columns={4} gap={step} className="w-80 max-w-full">
           {cells(4)}
         </Grid>
       ))}
@@ -134,7 +134,7 @@ export const Alignment: Story = {
   render: () => (
     <div className="flex flex-col gap-3">
       {(['start', 'center', 'end', 'stretch'] as const).map((align) => (
-        <Grid key={align} columns={3} align={align} gap={2} className="w-80">
+        <Grid key={align} columns={3} align={align} gap={2} className="w-80 max-w-full">
           <Cell>{align}</Cell>
           <Cell tall>tall</Cell>
           <Cell>c</Cell>

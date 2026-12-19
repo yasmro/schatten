@@ -6659,12 +6659,7 @@
       {
         "file": "src/components/lv1/Flex/Flex.test.tsx",
         "group": "as",
-        "title": "keeps the list role in the way the AsList story writes it (axe does not detect its loss)"
-      },
-      {
-        "file": "src/components/lv1/Flex/Flex.test.tsx",
-        "group": "as",
-        "title": "keeps the list role when the consumer passes role=\\\"list\\\""
+        "title": "passes role=\\\"list\\\" through to the ul without overriding it (axe does not detect its loss)"
       },
       {
         "file": "src/components/lv1/Flex/Flex.test.tsx",

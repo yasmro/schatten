@@ -31,7 +31,7 @@ export const Note = ({ children }: { children: ReactNode }) => (
   <p className="text-sm text-foreground-muted mb-3">{children}</p>
 )
 
-const SITE_URL = 'https://yasmro.github.io/schatten-site/'
+export const SITE_URL = 'https://yasmro.github.io/schatten-site/'
 
 /**
  * Link from a docs page to the page of the public site that explains how to use

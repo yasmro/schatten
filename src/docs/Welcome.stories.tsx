@@ -60,6 +60,7 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../com
 import { DatePicker } from '../components/lv2/DatePicker'
 import { EmptyState } from '../components/lv2/EmptyState'
 import { PageHeader } from '../components/lv2/PageHeader'
+import { SITE_URL } from './docs-ui'
 import { WELCOME_DEEP_LINKS, type WelcomeDeepLink } from './Welcome.links'
 
 const meta: Meta = {
@@ -230,10 +231,10 @@ export const Overview: Story = {
           This Storybook is the live catalog: every component, token, and theme, rendered. To learn
           how to use them, read{' '}
           <a
-            href="https://yasmro.github.io/schatten-site/"
+            href={SITE_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-info underline"
+            className="text-info-emphasis underline"
           >
             the Schatten site
           </a>
@@ -250,7 +251,7 @@ export const Overview: Story = {
             href="https://ui.shadcn.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-info underline"
+            className="text-info-emphasis underline"
           >
             shadcn/ui
           </a>{' '}

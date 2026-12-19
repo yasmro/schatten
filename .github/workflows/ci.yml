@@ -3,7 +3,13 @@ name: CI
 on:
   pull_request:
     branches: [main, develop]
-    types: [opened, synchronize, reopened, labeled, unlabeled]
+    # `edited` fires when a stacked PR's base is changed to develop / main.
+    # Without it no event starts the jobs after the retarget, and the required
+    # checks stay unreported until the next push (#741). A title / body edit
+    # fires it too and runs every job again: a run that skipped the jobs would
+    # report them as passed, and GitHub takes a required check from the
+    # workflow's latest run. `labeled` / `unlabeled` already work this way.
+    types: [opened, synchronize, reopened, labeled, unlabeled, edited]
   push:
     branches: [main, develop]
 

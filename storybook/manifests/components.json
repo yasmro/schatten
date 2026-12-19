@@ -315,6 +315,17 @@
         "$ref": "../services/core/story-docs/components-lv1-tooltip.json#/components/components-lv1-tooltip"
       }
     },
+    "components-lv2-confirmdialog": {
+      "id": "components-lv2-confirmdialog",
+      "name": "ConfirmDialog",
+      "description": "The confirmation pattern in one component. Open state is controlled, like\n`Dialog`; any button can open it.\n\n```tsx\n<ConfirmDialog\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  title=\"Delete project?\"\n  description=\"This cannot be undone.\"\n  confirmLabel=\"Delete project\"\n  variant=\"destructive\"\n  onConfirm={() => deleteProject(id)}\n/>\n```\n\nWhat it decides for you: focus starts on Cancel, a returned promise drives\nthe spinner and the close, and a rejection keeps the dialog open.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv2-confirmdialog.json#/components/components-lv2-confirmdialog"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv2-confirmdialog.json#/components/components-lv2-confirmdialog"
+      }
+    },
     "components-lv2-datepicker": {
       "id": "components-lv2-datepicker",
       "name": "DatePicker",
@@ -335,6 +346,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/components-lv2-emptystate.json#/components/components-lv2-emptystate"
+      }
+    },
+    "components-lv2-pageheader": {
+      "id": "components-lv2-pageheader",
+      "name": "PageHeader",
+      "description": "The top of a page: an optional breadcrumb, a title with its description, and\nthe page's actions in one frozen layout. It sets no background and no border;\nadd them with `className` when the page wants a divider.\n\nShips role-less and renders no `<header>`: that element is a `banner`\nlandmark only at the top level of the page, and the consumer knows where this\nsits. Wrap it in `<header>` or `<main>` yourself when it should be a landmark.\n\nlv2 — React only. Without React, compose the `.st-text` / `.st-btn` classes\ndirectly.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv2-pageheader.json#/components/components-lv2-pageheader"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv2-pageheader.json#/components/components-lv2-pageheader"
       }
     },
     "patterns-accessibility": {

@@ -146,6 +146,36 @@
               }
             ]
           },
+          "initialFocus": {
+            "name": "initialFocus",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"action\" | \"cancel\"",
+              "value": [
+                {
+                  "value": "\"action\""
+                },
+                {
+                  "value": "\"cancel\""
+                }
+              ]
+            },
+            "description": "Which footer button receives focus when the dialog opens.\n- `action` — Radix's default: the first tabbable element in the content.\n  That is the action button, unless `children` holds a focusable element,\n  which comes first.\n- `cancel` — the cancel button, so a stray Enter or Space cancels instead\n  of confirming. Use it when the action cannot be undone. Without a\n  `cancelButton` it falls back to `action`.",
+            "defaultValue": {
+              "value": "'action'"
+            },
+            "parent": {
+              "name": "DialogProps",
+              "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DialogProps",
+                "fileName": "src/components/lv1/Dialog/Dialog.tsx"
+              }
+            ]
+          },
           "subActionButton": {
             "name": "subActionButton",
             "required": false,
@@ -281,6 +311,27 @@
           "table": {
             "type": {
               "summary": "DialogCancelButton"
+            }
+          }
+        },
+        "initialFocus": {
+          "name": "initialFocus",
+          "description": "Which footer button receives focus when the dialog opens.\n- `action` — Radix's default: the first tabbable element in the content.\n  That is the action button, unless `children` holds a focusable element,\n  which comes first.\n- `cancel` — the cancel button, so a stray Enter or Space cancels instead\n  of confirming. Use it when the action cannot be undone. Without a\n  `cancelButton` it falls back to `action`.",
+          "type": {
+            "required": false,
+            "raw": "\"action\" | \"cancel\"",
+            "name": "enum",
+            "value": [
+              "action",
+              "cancel"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"action\" | \"cancel\""
+            },
+            "defaultValue": {
+              "summary": "'action'"
             }
           }
         },

@@ -306,7 +306,12 @@ for (const { slug } of PER_COMPONENT) {
       const html = buildHtml(theme, [resetCss, tokenCss, defaultTheme, componentCss], section)
       await page.setContent(html, { waitUntil: 'load' })
       await pauseAnimations(page)
-      await expect(page).toHaveScreenshot(`dist-css-${slug}-${theme}.png`)
+      // Shot of the section, not the 1280x720 page: `maxDiffPixelRatio` is a
+      // share of the image, so on the whole page another component's render
+      // stayed under it (accordion's baseline swapped for badge's passed, #757).
+      await expect(page.locator('section[data-component]')).toHaveScreenshot(
+        `dist-css-${slug}-${theme}.png`,
+      )
     })
   }
 }

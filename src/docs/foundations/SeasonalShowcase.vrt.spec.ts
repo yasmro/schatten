@@ -35,6 +35,40 @@ async function waitForStoryRoot(page: import('@playwright/test').Page) {
   return root
 }
 
+/*
+ * The ramp strip's rung N must paint `--color-theme-N`. A screenshot cannot say
+ * so: the per-pixel `threshold` (0.2) counts a 500 swatch painted as 600 as the
+ * same pixel, and one rung is under 1% of a cell (#761). So read the colors
+ * the browser computed. `expected` is the variable resolved on a probe inside
+ * the same cell, so the check holds for every season without a color table.
+ */
+const RUNGS = ['50', '100', '200', '300', '400', '500', '600', '700', '800', '900', '950']
+
+async function expectRampPaintsItsRungs(cell: import('@playwright/test').Locator) {
+  const rungs = await cell.evaluate((el) => {
+    const probe = document.createElement('span')
+    el.appendChild(probe)
+    const rungs = [...el.querySelectorAll<HTMLElement>('[title^="theme-"]')].map((swatch) => {
+      const rung = swatch.title.replace('theme-', '')
+      probe.style.backgroundColor = `var(--color-theme-${rung})`
+      return {
+        rung,
+        painted: getComputedStyle(swatch).backgroundColor,
+        expected: getComputedStyle(probe).backgroundColor,
+      }
+    })
+    probe.remove()
+    return rungs
+  })
+  expect(rungs.map((r) => r.rung)).toEqual(RUNGS)
+  for (const { rung, painted, expected } of rungs) {
+    expect.soft(painted, `rung ${rung}`).toBe(expected)
+  }
+  // Neighbouring rungs are different colors, so a swatch that shows its neighbour's
+  // color cannot hide behind a ramp that happens to repeat a value.
+  expect(new Set(rungs.map((r) => r.expected)).size, 'rungs of the ramp are distinct').toBe(11)
+}
+
 // One shot per season × Mode, clipped to the cell. `maxDiffPixelRatio` is a
 // share of the image, so in one fullPage shot a regression in a single season
 // stays under it (#756). The ratio is half the default because one rung of
@@ -48,6 +82,7 @@ for (const mode of ['light', 'dark'] as const) {
     const cells = root.locator(`.seasonal-showcase-cell${selector}`)
     await expect(cells).toHaveCount(8)
     for (const cell of await cells.all()) {
+      await expectRampPaintsItsRungs(cell)
       const theme = await cell.getAttribute('data-theme')
       const season = theme?.replace('season--', '')
       await expect.soft(cell).toHaveScreenshot(`eight-seasons-${season}-${mode}.png`, {

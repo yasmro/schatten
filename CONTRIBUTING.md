@@ -123,6 +123,7 @@ defined in [docs/quality-definition.md](docs/quality-definition.md).
 | `pnpm check:issue-templates` | The issue-form and PR templates under `.github/` have the keys GitHub requires. |
 | `pnpm check:test-catalog` | The test catalog behind the Storybook **Tests** tab matches the tests on disk. Run `pnpm update:test-catalog` after adding, renaming, or removing a test. |
 | `pnpm check:layer-order` | The `@layer` declaration in the dist matches [css-api.md](.claude/rules/css-api.md). |
+| `pnpm check:vrt-roster` | Every story id in a `*.vrt.spec.ts` roster is a real story id (#372). |
 | `pnpm check:doc-links` | Relative links & heading anchors in the prose docs resolve. |
 | `pnpm check:readme` | README's component list and support matrix match the lv1 / lv2 directories on disk. |
 | `pnpm check:design-md` | `DESIGN.md` matches what the token CSS and [`docs/design-md/body.md`](docs/design-md/body.md) generate. Run `pnpm update:design-md` after changing either. |

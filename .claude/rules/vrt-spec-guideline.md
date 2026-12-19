@@ -441,7 +441,9 @@ redirects an unknown `?id=<prefix>--<x>` to a story whose id starts with
 `<x>`, so `'error'` once loaded `error-state` and broke the day a second
 `error-*` story appeared. The ids come from the component's `*.stories.tsx`
 with the same derivation as the `vrt.roster` column, so no Storybook build is
-needed; the failure message names the story a prefix would reach. The
+needed. It also reads the ids an interaction spec loads (`open(page, '<id>')`
+and `…--<id>` URL literals), so `*.interaction.vrt.spec.ts` is covered; specs
+under `src/docs/` are not. The failure message names the story a prefix would reach. The
 report carries `file:line`.
 
 ## Parity stories — when to write one, when to skip

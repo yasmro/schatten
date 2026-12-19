@@ -7,6 +7,7 @@ export interface RosterProblem {
   message: string
 }
 
+export function loadedIds(source: string): { id: string; line: number }[]
 export function rosterIds(source: string): { id: string; line: number }[]
 export function rosterProblems(componentDir: string): RosterProblem[]
 export function allRosterProblems(root: string): RosterProblem[]

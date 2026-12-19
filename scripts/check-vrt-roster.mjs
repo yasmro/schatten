@@ -50,6 +50,32 @@ export function rosterIds(source) {
 }
 
 /**
+ * Story ids an interaction spec loads without listing them in an array:
+ * `open(page, '<id>')` calls and `\${STORY_ID_PREFIX}--<id>` or
+ * `<prefix>--<id>` URL literals. A `\${…}` part is a variable, not an id.
+ * @param {string} source
+ * @returns {{ id: string, line: number }[]}
+ */
+export function loadedIds(source) {
+  const code = source
+    .split('\n')
+    .map((line) => (line.trim().startsWith('//') ? '' : line))
+    .join('\n')
+  const found = []
+  const patterns = [
+    /\bopen\(\s*page\s*,\s*(['"`])([a-z0-9][a-z0-9-]*)\1/g,
+    /(?:STORY_ID_PREFIX\}|components-lv[12]-[a-z0-9]+)--([a-z0-9][a-z0-9-]*)(?=[&'"`])/g,
+  ]
+  for (const re of patterns) {
+    for (const match of code.matchAll(re)) {
+      const id = match[2] ?? match[1]
+      found.push({ id, line: code.slice(0, match.index).split('\n').length })
+    }
+  }
+  return found
+}
+
+/**
  * @typedef {{ file: string, line: number, id: string, message: string }} RosterProblem
  */
 
@@ -68,7 +94,8 @@ export function rosterProblems(componentDir) {
   const problems = []
   for (const name of names.filter((f) => f.endsWith('.vrt.spec.ts')).sort()) {
     const file = path.join(componentDir, name)
-    for (const { id, line } of rosterIds(readFileSync(file, 'utf8'))) {
+    const source = readFileSync(file, 'utf8')
+    for (const { id, line } of [...rosterIds(source), ...loadedIds(source)]) {
       if (storyIds.has(id)) continue
       const candidates = [...storyIds].filter((s) => s.startsWith(`${id}-`))
       const message =

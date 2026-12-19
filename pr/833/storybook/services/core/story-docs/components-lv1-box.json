@@ -1,0 +1,71 @@
+{
+  "components": {
+    "components-lv1-box": {
+      "id": "components-lv1-box",
+      "name": "Box",
+      "path": "./src/components/lv1/Box/Box.stories.tsx",
+      "stories": {
+        "components-lv1-box--parity": {
+          "id": "components-lv1-box--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Box } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid max-w-5xl grid-cols-2 gap-12\">\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">React</p>\n      <Box padding={4} className=\"border border-border text-xs text-foreground-muted\">\n        p4\n      </Box>\n      <Box\n        paddingX={8}\n        paddingY={2}\n        className=\"border border-border text-xs text-foreground-muted\"\n      >\n        x8 y2\n      </Box>\n      <Box\n        padding={6}\n        paddingX={1}\n        className=\"border border-border text-xs text-foreground-muted\"\n      >\n        p6 x1\n      </Box>\n      <Box padding={0} className=\"border border-border text-xs text-foreground-muted\">\n        p0\n      </Box>\n    </div>\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"st-box st-box--p-4 border border-border text-xs text-foreground-muted\">\n        p4\n      </div>\n      <div className=\"st-box st-box--px-8 st-box--py-2 border border-border text-xs text-foreground-muted\">\n        x8 y2\n      </div>\n      <div className=\"st-box st-box--p-6 st-box--px-1 border border-border text-xs text-foreground-muted\">\n        p6 x1\n      </div>\n      <div className=\"st-box st-box--p-0 border border-border text-xs text-foreground-muted\">\n        p0\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Box } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid max-w-5xl grid-cols-2 gap-12\">\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">React</p>\n      <Box padding={4} className=\"border border-border text-xs text-foreground-muted\">\n        p4\n      </Box>\n      <Box\n        paddingX={8}\n        paddingY={2}\n        className=\"border border-border text-xs text-foreground-muted\"\n      >\n        x8 y2\n      </Box>\n      <Box\n        padding={6}\n        paddingX={1}\n        className=\"border border-border text-xs text-foreground-muted\"\n      >\n        p6 x1\n      </Box>\n      <Box padding={0} className=\"border border-border text-xs text-foreground-muted\">\n        p0\n      </Box>\n    </div>\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"st-box st-box--p-4 border border-border text-xs text-foreground-muted\">\n        p4\n      </div>\n      <div className=\"st-box st-box--px-8 st-box--py-2 border border-border text-xs text-foreground-muted\">\n        x8 y2\n      </div>\n      <div className=\"st-box st-box--p-6 st-box--px-1 border border-border text-xs text-foreground-muted\">\n        p6 x1\n      </div>\n      <div className=\"st-box st-box--p-0 border border-border text-xs text-foreground-muted\">\n        p0\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-box--playground": {
+          "id": "components-lv1-box--playground",
+          "name": "Playground",
+          "snippet": "import { Box } from '@yasmro/schatten';\n\nconst Playground = () => <Box padding={4}>Box</Box>;",
+          "template": [
+            "import { Box } from '@yasmro/schatten';\n\nconst Playground = () => <Box",
+            {
+              "kind": "attr",
+              "arg": "padding",
+              "text": " padding={4}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "padding",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Box"
+            },
+            "</Box>;"
+          ],
+          "description": "Interactive single instance — always the first export (storybook-guideline.md)."
+        },
+        "components-lv1-box--padding": {
+          "id": "components-lv1-box--padding",
+          "name": "Padding",
+          "snippet": "import { Box } from '@yasmro/schatten';\n\nconst Padding = () => (\n  <div className=\"flex flex-wrap items-start gap-4\">\n    {STEPS.map((step) => (\n      <Frame key={step}>\n        <Box padding={step}>\n          <Inner>{step}</Inner>\n        </Box>\n      </Frame>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Box } from '@yasmro/schatten';\n\nconst Padding = () => (\n  <div className=\"flex flex-wrap items-start gap-4\">\n    {STEPS.map((step) => (\n      <Frame key={step}>\n        <Box padding={step}>\n          <Inner>{step}</Inner>\n        </Box>\n      </Frame>\n    ))}\n  </div>\n);"
+          ],
+          "description": "Every spacing step on all four sides. The dashed frame is the Box; the solid cell is its content. The pixel value of each step is pinned by the browser test, not by this screenshot."
+        },
+        "components-lv1-box--padding-xy": {
+          "id": "components-lv1-box--padding-xy",
+          "name": "Padding X / Y",
+          "snippet": "import { Box } from '@yasmro/schatten';\n\nconst PaddingXY = () => (\n  <div className=\"flex flex-wrap items-start gap-4\">\n    {STEPS.map((step) => (\n      <Frame key={step}>\n        <Box paddingX={step} paddingY={2}>\n          <Inner>x{step}</Inner>\n        </Box>\n      </Frame>\n    ))}\n    {STEPS.map((step) => (\n      <Frame key={step}>\n        <Box paddingX={2} paddingY={step}>\n          <Inner>y{step}</Inner>\n        </Box>\n      </Frame>\n    ))}\n    <Frame>\n      <Box padding={8} paddingX={1}>\n        <Inner>p8 + x1</Inner>\n      </Box>\n    </Frame>\n  </div>\n);",
+          "template": [
+            "import { Box } from '@yasmro/schatten';\n\nconst PaddingXY = () => (\n  <div className=\"flex flex-wrap items-start gap-4\">\n    {STEPS.map((step) => (\n      <Frame key={step}>\n        <Box paddingX={step} paddingY={2}>\n          <Inner>x{step}</Inner>\n        </Box>\n      </Frame>\n    ))}\n    {STEPS.map((step) => (\n      <Frame key={step}>\n        <Box paddingX={2} paddingY={step}>\n          <Inner>y{step}</Inner>\n        </Box>\n      </Frame>\n    ))}\n    <Frame>\n      <Box padding={8} paddingX={1}>\n        <Inner>p8 + x1</Inner>\n      </Box>\n    </Frame>\n  </div>\n);"
+          ],
+          "description": "`paddingX` and `paddingY` set one axis; they win over `padding` on their own axis."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

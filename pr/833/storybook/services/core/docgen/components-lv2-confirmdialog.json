@@ -1,0 +1,372 @@
+{
+  "components": {
+    "components-lv2-confirmdialog": {
+      "id": "components-lv2-confirmdialog",
+      "path": "./src/components/lv2/ConfirmDialog/ConfirmDialog.stories.tsx",
+      "name": "ConfirmDialog",
+      "description": "The confirmation pattern in one component. Open state is controlled, like\n`Dialog`; any button can open it.\n\n```tsx\n<ConfirmDialog\n  isOpen={isOpen}\n  onOpenChange={setIsOpen}\n  title=\"Delete project?\"\n  description=\"This cannot be undone.\"\n  confirmLabel=\"Delete project\"\n  variant=\"destructive\"\n  onConfirm={() => deleteProject(id)}\n/>\n```\n\nWhat it decides for you: focus starts on Cancel, a returned promise drives\nthe spinner and the close, and a rejection keeps the dialog open.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ConfirmDialog",
+        "exportName": "ConfirmDialog",
+        "filePath": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlled open state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmDialogProps",
+                "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": true,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Called when the dialog should open or close: cancel, close ✕, ESC, overlay\nclick, and `false` once `onConfirm` has finished. Dismissal is blocked while\n`onConfirm` is pending.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmDialogProps",
+                "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "Dialog heading. It is the accessible name of the dialog.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmDialogProps",
+                "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Supporting text below the title — say what happens and whether it can be undone.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmDialogProps",
+                "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+              }
+            ]
+          },
+          "confirmLabel": {
+            "name": "confirmLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text of the confirm button. Name the action (\"Delete project\"), not \"OK\",\nwhen the dialog is destructive.",
+            "defaultValue": {
+              "value": "'OK'"
+            },
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmDialogProps",
+                "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+              }
+            ]
+          },
+          "cancelLabel": {
+            "name": "cancelLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text of the cancel button.",
+            "defaultValue": {
+              "value": "'Cancel'"
+            },
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmDialogProps",
+                "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"destructive\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"destructive\""
+                }
+              ]
+            },
+            "description": "Role of the confirm button.\n- `primary` — an ordinary confirmation\n- `destructive` — the action deletes or removes something",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmDialogProps",
+                "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+              }
+            ]
+          },
+          "onConfirm": {
+            "name": "onConfirm",
+            "required": true,
+            "type": {
+              "name": "() => void | Promise<void>"
+            },
+            "description": "Runs when the user confirms. The dialog closes (`onOpenChange(false)`) when\nit returns, or when the promise it returns resolves. While the promise is\npending the confirm button shows a spinner and every other way to dismiss\nthe dialog is blocked. If it throws or rejects, the dialog stays open.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmDialogProps",
+                "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+              }
+            ]
+          },
+          "onError": {
+            "name": "onError",
+            "required": false,
+            "type": {
+              "name": "(error: unknown) => void"
+            },
+            "description": "Called with the error when `onConfirm` throws or rejects. The dialog stays\nopen so the user can retry or cancel. Without it the error goes to\n`console.error`. After a failure, focus goes back to Cancel. It must not throw: `onConfirm` runs inside a click handler,\nso an error thrown here is an unhandled rejection (the dialog still stays\nopen and the failure state is still set).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmDialogProps",
+                "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+              }
+            ]
+          },
+          "errorMessage": {
+            "name": "errorMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Message shown inside the dialog, below the description, when `onConfirm`\nthrows or rejects. It is announced as an alert, and it goes away when the\nuser retries, confirms successfully or closes the dialog. Without it the\ndialog shows nothing on failure, and the user sees only that the button\nis enabled again: say what happened here, because anything `onError` shows\noutside the dialog sits behind the modal and is hidden from assistive\ntechnology.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ConfirmDialogProps",
+              "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ConfirmDialogProps",
+                "fileName": "src/components/lv2/ConfirmDialog/ConfirmDialog.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Controlled open state.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the dialog should open or close: cancel, close ✕, ESC, overlay\nclick, and `false` once `onConfirm` has finished. Dismissal is blocked while\n`onConfirm` is pending.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Dialog heading. It is the accessible name of the dialog.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Supporting text below the title — say what happens and whether it can be undone.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "confirmLabel": {
+          "name": "confirmLabel",
+          "description": "Text of the confirm button. Name the action (\"Delete project\"), not \"OK\",\nwhen the dialog is destructive.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'OK'"
+            }
+          }
+        },
+        "cancelLabel": {
+          "name": "cancelLabel",
+          "description": "Text of the cancel button.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Cancel'"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Role of the confirm button.\n- `primary` — an ordinary confirmation\n- `destructive` — the action deletes or removes something",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"destructive\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "destructive"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"destructive\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "onConfirm": {
+          "name": "onConfirm",
+          "description": "Runs when the user confirms. The dialog closes (`onOpenChange(false)`) when\nit returns, or when the promise it returns resolves. While the promise is\npending the confirm button shows a spinner and every other way to dismiss\nthe dialog is blocked. If it throws or rejects, the dialog stays open.",
+          "type": {
+            "required": true,
+            "name": "function",
+            "value": "() => void | Promise<void>"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void | Promise<void>"
+            }
+          }
+        },
+        "onError": {
+          "name": "onError",
+          "description": "Called with the error when `onConfirm` throws or rejects. The dialog stays\nopen so the user can retry or cancel. Without it the error goes to\n`console.error`. After a failure, focus goes back to Cancel. It must not throw: `onConfirm` runs inside a click handler,\nso an error thrown here is an unhandled rejection (the dialog still stays\nopen and the failure state is still set).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(error: unknown) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(error: unknown) => void"
+            }
+          }
+        },
+        "errorMessage": {
+          "name": "errorMessage",
+          "description": "Message shown inside the dialog, below the description, when `onConfirm`\nthrows or rejects. It is announced as an alert, and it goes away when the\nuser retries, confirms successfully or closes the dialog. Without it the\ndialog shows nothing on failure, and the user sees only that the button\nis enabled again: say what happened here, because anything `onError` shows\noutside the dialog sits behind the modal and is hidden from assistive\ntechnology.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

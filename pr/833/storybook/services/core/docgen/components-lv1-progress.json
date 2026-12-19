@@ -1,0 +1,128 @@
+{
+  "components": {
+    "components-lv1-progress": {
+      "id": "components-lv1-progress",
+      "path": "./src/components/lv1/Progress/Progress.stories.tsx",
+      "name": "Progress",
+      "description": "A bar that shows how far a task has got, built on the native `<progress>`\nelement. The browser supplies the `progressbar` role and the value; Schatten\nadds the look.\n\n**Give it a name.** Unlike a `div role=\"progressbar\"`, a native `<progress>`\nwith no name is not reported by axe, so the check is ours: pass `aria-label`\nor `aria-labelledby`, or point a `<label htmlFor>` at its `id`. It warns in\ndevelopment when none of `aria-label`, `aria-labelledby` and `id` is given.\n\n- **Determinate** — `<Progress aria-label=\"Upload\" value={60} />`.\n- **Steps** — the default announcement is a percentage (\"60%\"). To read it as\n  steps, pass `aria-valuetext`:\n  `<Progress value={3} max={5} aria-valuetext=\"3 of 5 steps\" aria-label=\"Setup\" />`.\n- **Indeterminate** — leave `value` out (or `null`). The bar moves until\n  something finishes.\n\nProgress shows no text of its own. Put a `<label>` or `Text` beside it for a\nvisible \"60%\". It does not announce changes either: for a completion\nmessage, place a `role=\"status\"` region that stays mounted.\n\nUnder `prefers-reduced-motion: reduce` the indeterminate bar pulses in place\ninstead of sliding.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Progress",
+        "exportName": "Progress",
+        "filePath": "src/components/lv1/Progress/Progress.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number | null | undefined"
+            },
+            "description": "Current value, from 0 to `max`. When omitted or `null`, the bar is\nindeterminate: the amount is unknown and the bar shows ongoing work.\nA value outside 0–`max` is clamped; a non-finite value is treated as\nindeterminate (both warn in development).",
+            "defaultValue": null,
+            "parent": {
+              "name": "ProgressProps",
+              "fileName": "src/components/lv1/Progress/Progress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressProps",
+                "fileName": "src/components/lv1/Progress/Progress.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum value. Must be greater than 0; anything else falls back to the\ndefault and warns in development.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "ProgressProps",
+              "fileName": "src/components/lv1/Progress/Progress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressProps",
+                "fileName": "src/components/lv1/Progress/Progress.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Thickness of the bar.\n- `sm` — 4px\n- `md` — 8px\n- `lg` — 12px",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "ProgressProps",
+              "fileName": "src/components/lv1/Progress/Progress.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressProps",
+                "fileName": "src/components/lv1/Progress/Progress.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "Current value, from 0 to `max`. When omitted or `null`, the bar is\nindeterminate: the amount is unknown and the bar shows ongoing work.\nA value outside 0–`max` is clamped; a non-finite value is treated as\nindeterminate (both warn in development).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null | undefined"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Maximum value. Must be greater than 0; anything else falls back to the\ndefault and warns in development.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Thickness of the bar.\n- `sm` — 4px\n- `md` — 8px\n- `lg` — 12px",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,218 @@
+{
+  "components": {
+    "components-lv1-tabs": {
+      "id": "components-lv1-tabs",
+      "path": "./src/components/lv1/Tabs/Tabs.stories.tsx",
+      "name": "Tabs",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tabs",
+        "exportName": "Tabs",
+        "filePath": "src/components/lv1/Tabs/Tabs.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The active tab's value (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/lv1/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/lv1/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The initially active tab's value (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/lv1/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/lv1/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Fired when the active tab changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/lv1/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/lv1/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "Orientation of the tabs. Controls arrow-key direction (Left/Right for\nhorizontal, Up/Down for vertical) and the list layout. Radix mirrors the\nvalue onto a `data-orientation` attribute that the `.st-tabs__*` rules\nread.",
+            "defaultValue": {
+              "value": "'horizontal'"
+            },
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/lv1/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/lv1/Tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "activationMode": {
+            "name": "activationMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"automatic\" | \"manual\"",
+              "value": [
+                {
+                  "value": "\"automatic\""
+                },
+                {
+                  "value": "\"manual\""
+                }
+              ]
+            },
+            "description": "Whether a tab activates automatically on focus, or only after the user\nconfirms.\n- `automatic` — moving focus with the arrow keys also selects the tab\n- `manual` — focus moves without selecting; the user confirms with Enter/Space",
+            "defaultValue": {
+              "value": "'automatic'"
+            },
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/lv1/Tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/lv1/Tabs/Tabs.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The active tab's value (controlled).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The initially active tab's value (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Fired when the active tab changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "orientation": {
+          "name": "orientation",
+          "description": "Orientation of the tabs. Controls arrow-key direction (Left/Right for\nhorizontal, Up/Down for vertical) and the list layout. Radix mirrors the\nvalue onto a `data-orientation` attribute that the `.st-tabs__*` rules\nread.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "'horizontal'"
+            }
+          }
+        },
+        "activationMode": {
+          "name": "activationMode",
+          "description": "Whether a tab activates automatically on focus, or only after the user\nconfirms.\n- `automatic` — moving focus with the arrow keys also selects the tab\n- `manual` — focus moves without selecting; the user confirms with Enter/Space",
+          "type": {
+            "required": false,
+            "raw": "\"automatic\" | \"manual\"",
+            "name": "enum",
+            "value": [
+              "automatic",
+              "manual"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"automatic\" | \"manual\""
+            },
+            "defaultValue": {
+              "summary": "'automatic'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

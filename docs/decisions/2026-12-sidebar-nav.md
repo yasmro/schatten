@@ -36,14 +36,15 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
    `<ul aria-labelledby>` で一覧の名前にする。見出し要素（`<h2>` など）は描かない。
 6. **幅・高さ・位置を持たない。** 置く場所と大きさは、利用者のレイアウトが決める。
 7. **リンクの中身は `SidebarLink` の props で書く。** `label`（必須の文字列）、`icon`
-   （Lucide のコンポーネント）、右側の `notificationCount`（任意で `countLabel`）か `hasDot` + `dotLabel`。
+   （Lucide のコンポーネント）、右側の `notificationCount`（任意で `countLabel` と `formatCount`）か `hasDot` + `dotLabel`。
    `children` は受け付けず、React での書き方を1つにする。
 8. **`hasDot` を渡すときは、`dotLabel` を型で必須にする。** ドットは `role="img"` と
    `aria-label` で描くので、リンクの名前に意味が入る（例: 「Messages Unread messages」）。
    `dotLabel` が空文字のときは、名前のない `role="img"` を出さずにドットを `aria-hidden` にし、
    開発時に `console.warn` を出す。
 9. **`notificationCount` と `hasDot` は同時に指定できない。** 型で禁止する。
-10. **件数の意味は `countLabel` で足す。** 数字はそのまま読ませ、意味を後ろに足す。
+10. **件数の意味は `countLabel` で足す。** 数字は、既定ではそのまま、`formatCount` を渡したときは
+    整形した文字列（`99+` など）を読ませ、意味を後ろに足す。
     `notificationCount={12} countLabel="未読"` のリンク名は「Inbox 12 未読」になる。
     意味は `.st-sidebar__count-label`（視覚的に隠すテキスト）に入れ、画面には出さない。
     `countLabel` は `hasDot` と同時に指定できない。空文字や空白だけのときは無視し、開発時に
@@ -100,6 +101,22 @@ v1.5.0 で、ページの移動に使うリンクの一覧 `Sidebar` を足す�
   1つの文字列に入れ直すことになり、数字が二重になる。非表示のテキストには、公開クラス
   `.st-sidebar__count-label` を用意した（#755）。prop 名は、`dotLabel` と語尾をそろえて `countLabel` にした。
 - **ドットの色。** 文字色（`currentColor`）にする。意味は `dotLabel` が持ち、色では区別しない。
+
+### 件数の書式（#759）
+
+`99+` や `1,024` の形で件数を出したい、という要望が PR #739 のレビューで出た。`formatCount`
+（件数を受け取り、表示する文字列を返す関数）を足した。
+
+- **`max` と桁区切りを別々の props にしなかった理由。** `99+` の `+` の文言と、桁区切りの記号
+  （`1,024` か `1.024` か）は、文言と地域に当たる。Sidebar はどちらも持たない
+  （`countLabel` と `dotLabel` も、利用者が渡す）。2つの props にすると、Sidebar がその既定を決めることになる。
+  関数1つなら、上限と桁区切りを組み合わせた書き方も、利用者が自由に決められる。
+- **読み上げを、見えている文字と同じにした理由。** 実数に置き換えると、音声操作の利用者が
+  見えている「99+」を言ってもリンクを選べなくなる（WCAG 2.5.3）。実数を読ませたいときは
+  `countLabel` に書く（「Inbox 99+ unread, over 99」）。
+- **空白や文字列以外の返り値。** 空白だけなら件数を出さず、`countLabel` も出ない。`0` と同じ扱いである。
+  文字列以外（`undefined` など）も同じ扱いで、開発時だけ `console.warn` を出す。
+  関数が投げた例外は握りつぶさず、そのまま投げる（描画が止まる）。
 
 ### 一覧の名前の付け方
 

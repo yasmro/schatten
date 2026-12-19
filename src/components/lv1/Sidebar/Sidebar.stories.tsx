@@ -200,6 +200,38 @@ export const Counts: Story = {
 }
 
 /**
+ * `formatCount` turns the count into the text that is shown and read: a cap (`99+`) or grouped
+ * digits (`1,024`). The link's name reads the same text ("Inbox 99+"); put the real number in
+ * `countLabel` when it matters.
+ */
+export const CountFormats: Story = {
+  name: 'Count formats',
+  render: () => (
+    <Sidebar aria-label="Formatted mail" className="w-56">
+      <SidebarGroup label="Mail">
+        <SidebarItem>
+          <SidebarLink
+            href="#capped"
+            label="Inbox"
+            notificationCount={240}
+            formatCount={(n) => (n > 99 ? '99+' : String(n))}
+            countLabel="unread, over 99"
+          />
+        </SidebarItem>
+        <SidebarItem>
+          <SidebarLink
+            href="#grouped"
+            label="Archive"
+            notificationCount={1024}
+            formatCount={(n) => n.toLocaleString('en-US')}
+          />
+        </SidebarItem>
+      </SidebarGroup>
+    </Sidebar>
+  ),
+}
+
+/**
  * A dot has no text, so `hasDot` requires a `dotLabel` that says what it
  * means. The label is read as part of the link's name: "Messages Unread
  * messages".

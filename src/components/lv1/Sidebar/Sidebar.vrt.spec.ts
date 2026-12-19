@@ -11,6 +11,7 @@ const stories = [
   'with-icons',
   'router-links',
   'counts',
+  'count-formats',
   'dots',
   'long-labels',
   'current-with-trailing',
@@ -63,6 +64,14 @@ for (const story of stories) {
 test('Sidebar / a trailing count is part of the link name', async ({ page }) => {
   await page.goto(storyUrl('counts', 'light'))
   await expect(page.getByRole('link', { name: 'Inbox 12', exact: true })).toBeVisible()
+})
+
+test('Sidebar / a formatted count is the text of the link name', async ({ page }) => {
+  await page.goto(storyUrl('count-formats', 'light'))
+  await expect(
+    page.getByRole('link', { name: 'Inbox 99+ unread, over 99', exact: true }),
+  ).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Archive 1,024', exact: true })).toBeVisible()
 })
 
 test('Sidebar / a dot label is part of the link name', async ({ page }) => {

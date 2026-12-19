@@ -8099,12 +8099,37 @@
       {
         "file": "src/components/lv1/Progress/Progress.test.tsx",
         "group": "accessible name",
-        "title": "warns when no aria-label, aria-labelledby or id is given"
+        "title": "warns when no aria-label, aria-labelledby or <label> names it"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "accessible name",
+        "title": "warns when it has an id but no <label> points at it"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "accessible name",
+        "title": "does not warn when a <label htmlFor> points at it"
       },
       {
         "file": "src/components/lv1/Progress/Progress.test.tsx",
         "group": "accessible name",
         "title": "does not warn when %s is given"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "warnings are not repeated on re-render",
+        "title": "warns once for a nameless bar across re-renders"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "warnings are not repeated on re-render",
+        "title": "warns once for a clamped value across re-renders of the same value"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "warnings are not repeated on re-render",
+        "title": "warns again when the value changes to another invalid one"
       },
       {
         "file": "src/components/lv1/Progress/Progress.test.tsx",
@@ -8191,7 +8216,15 @@
       },
       {
         "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
-        "title": "Progress / forced colors keeps the track border and a visible bar"
+        "title": "Progress / forced colors keeps the track border"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / forced colors paints the bar with Highlight and the track with Canvas"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / forced colors paints the indeterminate band with Highlight"
       }
     ],
     "aspects": {

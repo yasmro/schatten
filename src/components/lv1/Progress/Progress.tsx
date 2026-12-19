@@ -1,4 +1,5 @@
-import { type ComponentPropsWithoutRef, forwardRef } from 'react'
+import { type ComponentPropsWithoutRef, forwardRef, useEffect, useRef } from 'react'
+import { mergeRefs } from '../../../lib/merge-refs'
 import { cn } from '../../../lib/utils'
 import { type ProgressVariants, progressVariants } from '../../../variants/progress'
 import './Progress.css'
@@ -38,10 +39,6 @@ export interface ProgressProps
 
 const DEFAULT_MAX = 100
 
-function warn(message: string) {
-  if (process.env.NODE_ENV !== 'production') console.warn(`Progress: ${message}`)
-}
-
 /**
  * A bar that shows how far a task has got, built on the native `<progress>`
  * element. The browser supplies the `progressbar` role and the value; Schatten
@@ -49,8 +46,10 @@ function warn(message: string) {
  *
  * **Give it a name.** Unlike a `div role="progressbar"`, a native `<progress>`
  * with no name is not reported by axe, so the check is ours: pass `aria-label`
- * or `aria-labelledby`, or point a `<label htmlFor>` at its `id`. It warns in
- * development when none of `aria-label`, `aria-labelledby` and `id` is given.
+ * or `aria-labelledby`, or point a `<label htmlFor>` at its `id`. It warns once,
+ * in development, when no `aria-label`, `aria-labelledby` or `<label>` names it.
+ * (The check runs after the first render, so a `<label>` added later still
+ * triggers it.)
  *
  * - **Determinate** — `<Progress aria-label="Upload" value={60} />`.
  * - **Steps** — the default announcement is a percentage ("60%"). To read it as
@@ -58,6 +57,9 @@ function warn(message: string) {
  *   `<Progress value={3} max={5} aria-valuetext="3 of 5 steps" aria-label="Setup" />`.
  * - **Indeterminate** — leave `value` out (or `null`). The bar moves until
  *   something finishes.
+ *
+ * The track is a faint tint, so at `value={0}` the bar's full length is hard to
+ * see. Put a label beside it where that matters.
  *
  * Progress shows no text of its own. Put a `<label>` or `Text` beside it for a
  * visible "60%". It does not announce changes either: for a completion
@@ -68,37 +70,58 @@ function warn(message: string) {
  */
 export const Progress = forwardRef<HTMLProgressElement, ProgressProps>(
   ({ className, size, value, max, ...props }, ref) => {
+    const warnings: string[] = []
+
     let resolvedMax = DEFAULT_MAX
     if (max !== undefined) {
       if (Number.isFinite(max) && max > 0) {
         resolvedMax = max
       } else {
-        warn(`\`max\` must be a number greater than 0 (got ${String(max)}); using ${DEFAULT_MAX}.`)
+        warnings.push(
+          `\`max\` must be a number greater than 0 (got ${String(max)}); using ${DEFAULT_MAX}.`,
+        )
       }
     }
 
     let resolvedValue: number | undefined
     if (value !== undefined && value !== null) {
       if (!Number.isFinite(value)) {
-        warn(`\`value\` must be a finite number (got ${String(value)}); showing indeterminate.`)
+        warnings.push(
+          `\`value\` must be a finite number (got ${String(value)}); showing indeterminate.`,
+        )
       } else if (value < 0 || value > resolvedMax) {
-        warn(`\`value\` ${value} is outside 0–${resolvedMax}; clamped.`)
+        warnings.push(`\`value\` ${value} is outside 0–${resolvedMax}; clamped.`)
         resolvedValue = Math.min(Math.max(value, 0), resolvedMax)
       } else {
         resolvedValue = value
       }
     }
 
-    // Native <progress> with no name is invisible to axe, so check it here.
-    if (!props['aria-label'] && !props['aria-labelledby'] && !props.id) {
-      warn(
-        'no accessible name. Pass `aria-label` or `aria-labelledby`, or give it an `id` and point a `<label htmlFor>` at it.',
-      )
-    }
+    // Development warnings run in an effect, so a re-render with the same
+    // input does not repeat them. The key is the message list.
+    const innerRef = useRef<HTMLProgressElement>(null)
+    const named = Boolean(props['aria-label'] || props['aria-labelledby'])
+    const warningKey = warnings.join('\n')
+    useEffect(() => {
+      if (process.env.NODE_ENV === 'production') return
+      for (const message of warningKey ? warningKey.split('\n') : []) {
+        console.warn(`Progress: ${message}`)
+      }
+    }, [warningKey])
+    useEffect(() => {
+      if (process.env.NODE_ENV === 'production' || named) return
+      // A native <progress> with no name is invisible to axe, so check it here.
+      // `labels` lists every <label> that points at it, by `for` or by nesting.
+      if (innerRef.current?.labels?.length === 0) {
+        console.warn(
+          'Progress: no accessible name. Pass `aria-label` or `aria-labelledby`, or give it an `id` and point a `<label htmlFor>` at it.',
+        )
+      }
+    }, [named])
 
     return (
       <progress
-        ref={ref}
+        ref={mergeRefs(ref, innerRef)}
         className={cn(progressVariants({ size }), className)}
         value={resolvedValue}
         max={resolvedMax}

@@ -14,6 +14,12 @@
  * a seasonal Special tints the bar through the theme ramp. No state colour
  * (success / error): the amount is carried by the length, never by colour.
  *
+ * The track is a quiet tint on purpose (about 1.2:1 against the page in light
+ * mode, 1.6:1 in dark; measured in #833). Only the bar carries the amount, and
+ * the bar is 3:1 or more against the track and 6:1 or more against the page
+ * (WCAG 1.4.11 is met through the bar). At value 0 the track alone is faint: a
+ * visible length or a label beside the bar says how far it goes.
+ *
  * The three vendor pseudo-elements draw the same thing:
  * - `::-webkit-progress-bar`   — the track (Chromium, WebKit)
  * - `::-webkit-progress-value` — the bar   (Chromium, WebKit)

@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { expect, type Locator, type Page, test } from '@playwright/test'
 
 const STORY_ID_PREFIX = 'components-lv1-progress'
 
@@ -12,7 +12,7 @@ function storyUrl(storyId: string, theme: string) {
   return `/iframe.html?id=${STORY_ID_PREFIX}--${storyId}&globals=theme:${theme}&viewMode=story`
 }
 
-async function ready(page: import('@playwright/test').Page) {
+async function ready(page: Page) {
   await page.waitForLoadState('networkidle')
   const root = page.locator('#storybook-root')
   await root.waitFor({ state: 'visible', timeout: 10_000 })
@@ -86,22 +86,15 @@ test('Progress / the indeterminate bar slides when motion is allowed', async ({ 
   expect(name).toBe('schatten-progress-slide')
 })
 
-test('Progress / forced colors keeps the track border and a visible bar', async ({ page }) => {
-  await page.emulateMedia({ forcedColors: 'active' })
-  await page.goto(storyUrl('values', 'light'))
-  const root = await ready(page)
-  const track = root.locator('progress[value="50"]')
-  const border = await track.evaluate((el) => getComputedStyle(el).borderTopColor)
-  expect(border).not.toBe('rgba(0, 0, 0, 0)')
-  // The bar is a pseudo-element, so check it by pixels: with a background-colour-only
-  // bar the half that should be filled would match the empty half.
-  const box = await track.boundingBox()
+/** The `r,g,b` of the pixel at `fx` (0–1) along the middle of `locator`'s box. */
+async function pixelAt(page: Page, locator: Locator, fx: number): Promise<string> {
+  const box = await locator.boundingBox()
   if (!box) throw new Error('no box')
   const shot = await page.screenshot({
     clip: { x: box.x, y: box.y, width: box.width, height: box.height },
   })
-  const [filled, empty] = await page.evaluate(
-    async ({ b64, w, h }) => {
+  return page.evaluate(
+    async ({ b64, fx, w, h }) => {
       const img = new Image()
       img.src = `data:image/png;base64,${b64}`
       await img.decode()
@@ -111,12 +104,60 @@ test('Progress / forced colors keeps the track border and a visible bar', async 
       const ctx = c.getContext('2d') as CanvasRenderingContext2D
       ctx.drawImage(img, 0, 0)
       const scale = img.width / w
-      const y = Math.floor((h / 2) * scale)
-      const px = (fx: number) =>
-        Array.from(ctx.getImageData(Math.floor(fx * img.width), y, 1, 1).data).join(',')
-      return [px(0.25), px(0.75)]
+      const d = ctx.getImageData(Math.floor(fx * img.width), Math.floor((h / 2) * scale), 1, 1).data
+      return `${d[0]},${d[1]},${d[2]}`
     },
-    { b64: shot.toString('base64'), w: box.width, h: box.height },
+    { b64: shot.toString('base64'), fx, w: box.width, h: box.height },
   )
-  expect(filled).not.toBe(empty)
+}
+
+/** The `r,g,b` the browser paints for a system colour, read off a probe element. */
+async function systemColor(page: Page, name: string): Promise<string> {
+  const probe = page.locator('#st-probe')
+  await page.evaluate((n) => {
+    const el = document.createElement('div')
+    el.id = 'st-probe'
+    el.style.cssText = `position:fixed;left:0;top:0;width:20px;height:20px;background-color:${n}`
+    document.body.append(el)
+  }, name)
+  const rgb = await pixelAt(page, probe, 0.5)
+  await probe.evaluate((el) => el.remove())
+  return rgb
+}
+
+test('Progress / forced colors keeps the track border', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.goto(storyUrl('values', 'light'))
+  const root = await ready(page)
+  const border = await root
+    .locator('progress[value="50"]')
+    .evaluate((el) => getComputedStyle(el).borderTopColor)
+  expect(border).not.toBe('rgba(0, 0, 0, 0)')
+})
+
+test('Progress / forced colors paints the bar with Highlight and the track with Canvas', async ({
+  page,
+}) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.goto(storyUrl('values', 'light'))
+  const root = await ready(page)
+  const track = root.locator('progress[value="50"]')
+  const highlight = await systemColor(page, 'Highlight')
+  const canvas = await systemColor(page, 'Canvas')
+  expect(highlight).not.toBe(canvas)
+  expect(await pixelAt(page, track, 0.25)).toBe(highlight)
+  expect(await pixelAt(page, track, 0.75)).toBe(canvas)
+})
+
+test('Progress / forced colors paints the indeterminate band with Highlight', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.goto(storyUrl('indeterminate', 'light'))
+  const root = await ready(page)
+  // Without the slide the band rests at the left 40% of the track.
+  await page.addStyleTag({ content: '.st-progress { animation: none !important; }' })
+  const track = root.locator('progress:indeterminate').nth(1)
+  const highlight = await systemColor(page, 'Highlight')
+  const canvas = await systemColor(page, 'Canvas')
+  expect(await pixelAt(page, track, 0.2)).toBe(highlight)
+  expect(await pixelAt(page, track, 0.8)).toBe(canvas)
 })

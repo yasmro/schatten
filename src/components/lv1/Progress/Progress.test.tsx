@@ -151,20 +151,60 @@ describe('Progress', () => {
       expect(screen.getByRole('progressbar', { name: 'Install' })).toBeInTheDocument()
     })
 
-    it('warns when no aria-label, aria-labelledby or id is given', () => {
+    it('warns when no aria-label, aria-labelledby or <label> names it', () => {
       const warn = spyWarn()
       render(<Progress value={1} />)
       expect(warn).toHaveBeenCalledWith(expect.stringContaining('accessible name'))
     })
 
+    it('warns when it has an id but no <label> points at it', () => {
+      const warn = spyWarn()
+      render(<Progress id="p" value={1} />)
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('accessible name'))
+    })
+
+    it('does not warn when a <label htmlFor> points at it', () => {
+      const warn = spyWarn()
+      render(
+        <>
+          <label htmlFor="p">Install</label>
+          <Progress id="p" value={1} />
+        </>,
+      )
+      expect(warn).not.toHaveBeenCalled()
+    })
+
     it.each([
       ['aria-label', { 'aria-label': 'Upload' }],
       ['aria-labelledby', { 'aria-labelledby': 'x' }],
-      ['id', { id: 'x' }],
     ])('does not warn when %s is given', (_name, props) => {
       const warn = spyWarn()
       render(<Progress value={1} {...props} />)
       expect(warn).not.toHaveBeenCalled()
+    })
+  })
+
+  describe('warnings are not repeated on re-render', () => {
+    it('warns once for a nameless bar across re-renders', () => {
+      const warn = spyWarn()
+      const { rerender } = render(<Progress value={1} />)
+      rerender(<Progress value={2} />)
+      rerender(<Progress value={3} />)
+      expect(warn).toHaveBeenCalledTimes(1)
+    })
+
+    it('warns once for a clamped value across re-renders of the same value', () => {
+      const warn = spyWarn()
+      const { rerender } = render(<Progress aria-label="Upload" value={150} />)
+      rerender(<Progress aria-label="Upload" value={150} />)
+      expect(warn).toHaveBeenCalledTimes(1)
+    })
+
+    it('warns again when the value changes to another invalid one', () => {
+      const warn = spyWarn()
+      const { rerender } = render(<Progress aria-label="Upload" value={150} />)
+      rerender(<Progress aria-label="Upload" value={-5} />)
+      expect(warn).toHaveBeenCalledTimes(2)
     })
   })
 

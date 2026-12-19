@@ -1,7 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { collectVars, generateDesignMd, resolveValue, toYaml } from '../generate-design-md.mjs'
+import {
+  collectVars,
+  extractCvaAxes,
+  generateDesignMd,
+  resolveValue,
+  toYaml,
+} from '../generate-design-md.mjs'
 
 // Unit tests for the helpers behind DESIGN.md. The CI `check:design-md` gate
 // diffs the whole generated file against the committed one; these pin the
@@ -66,5 +72,101 @@ describe('generateDesignMd', () => {
   it('leaves no unresolved var() in the tokens', () => {
     const frontMatter = output.split('\n---\n')[0]
     expect(frontMatter).not.toContain('var(')
+  })
+})
+
+describe('extractCvaAxes', () => {
+  const source = `
+    import { cva } from 'class-variance-authority'
+    export const demoVariants = cva('st-demo', {
+      variants: {
+        variant: { primary: 'st-demo--primary', 'ghost-2': 'st-demo--ghost' },
+        size: { sm: 'st-demo--sm', md: 'st-demo--md' },
+      },
+      defaultVariants: { variant: 'primary', size: 'md' },
+    })
+    export const plainVariants = cva('st-plain')
+  `
+
+  it('reads each axis with its values and default', () => {
+    expect(extractCvaAxes(source)[0]).toEqual({
+      exportName: 'demoVariants',
+      base: 'st-demo',
+      axes: [
+        { axis: 'variant', values: ['primary', 'ghost-2'], default: 'primary' },
+        { axis: 'size', values: ['sm', 'md'], default: 'md' },
+      ],
+    })
+  })
+
+  it('reports a cva() without axes as a block with no axes', () => {
+    expect(extractCvaAxes(source)[1]).toEqual({
+      exportName: 'plainVariants',
+      base: 'st-plain',
+      axes: [],
+    })
+  })
+})
+
+// The prose in docs/design-md/body.md states contracts the code owns. If one
+// side moves, these fail before an AI reads a stale rule.
+describe('DESIGN.md claims that the code owns', () => {
+  const output = generateDesignMd()
+  const src = (path: string) => readFileSync(resolve(process.cwd(), path), 'utf8')
+
+  it('lists every Button variant and size from buttonVariants()', () => {
+    const [button] = extractCvaAxes(src('src/variants/button.ts'))
+    for (const { axis, values } of button.axes) {
+      const row = output
+        .split('\n')
+        .find((l) => l.startsWith('| `Button` |') && l.includes(`\`${axis}\``))
+      expect(row, `Button ${axis} row`).toBeDefined()
+      for (const v of values) expect(row).toContain(`\`${v}\``)
+    }
+  })
+
+  it('has a table row for every CVA file with axes', () => {
+    for (const file of ['avatar', 'badge', 'callout', 'card', 'text', 'toast', 'fieldset']) {
+      const hasAxes = extractCvaAxes(src(`src/variants/${file}.ts`)).some((b) => b.axes.length > 0)
+      const name = file === 'fieldset' ? 'FieldSet' : file[0].toUpperCase() + file.slice(1)
+      expect(output.includes(`| \`${name}\` |`), name).toBe(hasAxes)
+    }
+  })
+
+  it('names the localStorage key that ThemeProvider and the FOUC snippet use', () => {
+    expect(output).toContain("localStorage['schatten-theme']")
+    expect(src('src/providers/ThemeProvider/ThemeProvider.tsx')).toContain(
+      "DEFAULT_STORAGE_KEY = 'schatten-theme'",
+    )
+    expect(src('src/theme-init.ts')).toContain("buildThemeInitScript('schatten-theme')")
+  })
+
+  it('names only APIs that exist', () => {
+    const lv1 = src('src/components/lv1/index.ts')
+    const lv2 = src('src/components/lv2/index.ts')
+    for (const name of [
+      'Field',
+      'FieldSet',
+      'Input',
+      'Dialog',
+      'Toaster',
+      'toast',
+      'buttonVariants',
+    ]) {
+      expect(lv1 + src('src/variants/index.ts'), name).toContain(name)
+    }
+    expect(lv2).toContain('ConfirmDialog')
+    expect(src('src/providers/index.ts') + src('src/providers/ThemeProvider/index.ts')).toContain(
+      'ThemeInitScript',
+    )
+    expect(src('src/components/lv1/Dialog/Dialog.tsx')).not.toContain('DialogTrigger')
+    expect(src('src/components/lv1/Toast/Toast.tsx')).toContain('loading:')
+  })
+
+  it('does not teach a variant the code does not have', () => {
+    const [button] = extractCvaAxes(src('src/variants/button.ts'))
+    const variants = button.axes.find((a) => a.axis === 'variant')?.values ?? []
+    expect(variants).not.toContain('success')
+    expect(variants).not.toContain('outline')
   })
 })

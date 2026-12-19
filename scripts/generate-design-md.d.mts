@@ -12,3 +12,9 @@ export function resolveValue(value: string, scope: Map<string, string>, depth?: 
 export function toYaml(value: object, indent?: number): string
 
 export function generateDesignMd(): string
+
+export function extractCvaAxes(source: string): {
+  exportName: string
+  base: string
+  axes: { axis: string; values: string[]; default: string | undefined }[]
+}[]

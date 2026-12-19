@@ -13,7 +13,9 @@
 //     fails CI until `pnpm update:design-md` is run.
 //   - Markdown body (hand-written): docs/design-md/body.md. The component
 //     list in it is generated from src/components/lv{1,2}/ at the
-//     `<!-- generated:components -->` marker.
+//     `<!-- generated:components -->` marker, and the variant / size table
+//     from the `cva()` definitions in src/variants/ at
+//     `<!-- generated:variants -->`.
 //
 // Only the default theme's Light and Dark modes are emitted. The seasonal
 // Specials swap the `--color-theme-*` ramp at runtime; the format has no
@@ -27,6 +29,7 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import postcss from 'postcss'
+import ts from 'typescript'
 import { isCliEntry } from './is-cli-entry.mjs'
 
 const ROOT = process.cwd()
@@ -199,6 +202,7 @@ export function toYaml(value, indent = 0) {
 /* ------------------------------------------------------------------ */
 
 const COMPONENTS_MARKER = '<!-- generated:components -->'
+const VARIANTS_MARKER = '<!-- generated:variants -->'
 
 /** Component directories under `src/components/<level>/`. */
 function componentNames(level) {
@@ -206,6 +210,67 @@ function componentNames(level) {
   return readdirSync(dir)
     .filter((name) => statSync(resolve(dir, name)).isDirectory() && !name.startsWith('_'))
     .sort()
+}
+
+
+/**
+ * Every `cva('<base>', { variants: { <axis>: { <value>: … } } })` in one
+ * variants file, as `{ exportName, base, axes: [{ axis, values, default }] }`.
+ * Read from the AST, so the table below cannot disagree with the class
+ * strings consumers get from `buttonVariants()` and friends.
+ *
+ * @param {string} source
+ * @returns {{ exportName: string, base: string, axes: { axis: string, values: string[], default: string | undefined }[] }[]}
+ */
+export function extractCvaAxes(source) {
+  const sf = ts.createSourceFile('variants.ts', source, ts.ScriptTarget.Latest, true)
+  const keyName = (n) => (ts.isIdentifier(n) || ts.isStringLiteral(n) ? n.text : undefined)
+  const prop = (obj, name) =>
+    obj.properties.find((p) => ts.isPropertyAssignment(p) && keyName(p.name) === name)?.initializer
+  const out = []
+  sf.forEachChild((stmt) => {
+    if (!ts.isVariableStatement(stmt)) return
+    for (const decl of stmt.declarationList.declarations) {
+      const call = decl.initializer
+      if (!call || !ts.isCallExpression(call) || call.expression.getText(sf) !== 'cva') continue
+      const [baseArg, config] = call.arguments
+      if (!baseArg || !ts.isStringLiteralLike(baseArg)) continue
+      const variants = config && ts.isObjectLiteralExpression(config) ? prop(config, 'variants') : undefined
+      const defaults = config && ts.isObjectLiteralExpression(config) ? prop(config, 'defaultVariants') : undefined
+      const axes = []
+      if (variants && ts.isObjectLiteralExpression(variants)) {
+        for (const p of variants.properties) {
+          if (!ts.isPropertyAssignment(p) || !ts.isObjectLiteralExpression(p.initializer)) continue
+          const axis = keyName(p.name)
+          const values = p.initializer.properties.map((v) => keyName(v.name)).filter(Boolean)
+          const d = defaults && ts.isObjectLiteralExpression(defaults) ? prop(defaults, axis) : undefined
+          axes.push({ axis, values, default: d && ts.isStringLiteralLike(d) ? d.text : d?.getText(sf) })
+        }
+      }
+      out.push({ exportName: decl.name.getText(sf), base: baseArg.text, axes })
+    }
+  })
+  return out
+}
+
+// `fieldset` is the one file whose component name has a capital in the middle.
+const PASCAL_OVERRIDES = { fieldset: 'FieldSet' }
+const pascal = (kebab) =>
+  PASCAL_OVERRIDES[kebab] ?? kebab.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())
+
+/** Table of every CVA axis under src/variants/, one row per (class block, prop). */
+function variantTable() {
+  const dir = resolve(ROOT, 'src/variants')
+  const rows = []
+  for (const file of readdirSync(dir).filter((f) => f.endsWith('.ts') && f !== 'index.ts').sort()) {
+    for (const { base, axes } of extractCvaAxes(readFileSync(resolve(dir, file), 'utf8'))) {
+      for (const a of axes) {
+        const values = a.values.map((v) => (v === a.default ? `\`${v}\` (default)` : `\`${v}\``)).join(', ')
+        rows.push(`| \`${pascal(file.replace(/\.ts$/, ''))}\` | \`.${base.split(' ')[0]}\` | \`${a.axis}\` | ${values} |`)
+      }
+    }
+  }
+  return ['| Component | Class block | Prop | Values |', '| --- | --- | --- | --- |', ...rows].join('\n')
 }
 
 function componentList() {
@@ -272,7 +337,10 @@ export function generateDesignMd() {
     '     Regenerate with `pnpm update:design-md`. -->',
   ].join('\n')
 
-  return `---\n${toYaml(tokens)}\n---\n\n${header}\n\n${body.replace(COMPONENTS_MARKER, componentList()).trimEnd()}\n`
+  if (!body.includes(VARIANTS_MARKER)) throw new Error(`docs/design-md/body.md lacks ${VARIANTS_MARKER}`)
+  const filled = body.replace(COMPONENTS_MARKER, componentList()).replace(VARIANTS_MARKER, variantTable())
+
+  return `---\n${toYaml(tokens)}\n---\n\n${header}\n\n${filled.trimEnd()}\n`
 }
 
 if (isCliEntry(import.meta.url)) {

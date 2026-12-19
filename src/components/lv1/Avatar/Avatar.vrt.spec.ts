@@ -67,3 +67,48 @@ test('Avatar / broken image falls back to initials', async ({ page }) => {
   await expect(page.locator('.st-avatar__fallback')).toBeVisible()
   await expect(page.locator('.st-avatar__image')).toHaveCount(0)
 })
+
+// Forced colours repaint backgrounds and drop box-shadow, so the status dot keeps
+// its shapes in system colours instead (Avatar.css). jsdom and the Vitest browser
+// suite cannot switch the media feature, so pin it here: under
+// `forced-colors: active` the four dots must still differ without colour.
+test('Avatar / status dot keeps its shapes under forced colors', async ({ page }) => {
+  await page.emulateMedia({ forcedColors: 'active' })
+  await page.goto(storyUrl('with-status', 'light'))
+  await page.waitForLoadState('networkidle')
+  await page.locator('.st-avatar__status').first().waitFor({ state: 'visible', timeout: 10_000 })
+
+  const read = (status: string) =>
+    page
+      .locator(`.st-avatar--md .st-avatar__status[data-status="${status}"]`)
+      .first()
+      .evaluate((el) => {
+        const probe = (color: string) => {
+          const p = document.createElement('span')
+          p.style.color = color
+          document.body.append(p)
+          const c = getComputedStyle(p).color
+          p.remove()
+          return c
+        }
+        const s = getComputedStyle(el)
+        return {
+          backgroundImage: s.backgroundImage,
+          backgroundColor: s.backgroundColor,
+          borderWidth: s.borderTopWidth,
+          canvas: probe('Canvas'),
+          canvasText: probe('CanvasText'),
+        }
+      })
+
+  const [online, away, busy, offline] = await Promise.all(
+    ['online', 'away', 'busy', 'offline'].map(read),
+  )
+  // Filled in the system text colour, not left to the forced palette.
+  expect(online.backgroundColor).toBe(online.canvasText)
+  expect(away.backgroundImage).toContain('conic-gradient')
+  expect(busy.backgroundImage).toContain('linear-gradient')
+  // Hollow: a Canvas centre inside a border.
+  expect(offline.backgroundColor).toBe(offline.canvas)
+  expect(offline.borderWidth).toBe('2px')
+})

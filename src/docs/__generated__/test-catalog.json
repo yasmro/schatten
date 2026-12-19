@@ -213,6 +213,31 @@
     "unit": [
       {
         "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "",
+        "title": "online is a plain filled dot with no image and no border"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "",
+        "title": "away has a notch cut out with a conic gradient"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "",
+        "title": "busy has a bar across it drawn with a linear gradient"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "",
+        "title": "offline is a hollow ring with a 2px border and no image"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "",
+        "title": "gives every status a different shape"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
         "group": "light",
         "title": "online takes --color-success"
       },
@@ -461,6 +486,10 @@
       {
         "file": "src/components/lv1/Avatar/Avatar.vrt.spec.ts",
         "title": "Avatar / broken image falls back to initials"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.vrt.spec.ts",
+        "title": "Avatar / status dot keeps its shapes under forced colors"
       }
     ],
     "aspects": {

@@ -75,6 +75,46 @@ afterEach(() => {
   document.documentElement.classList.remove('dark')
 })
 
+// Colour is not the only signal (css-api.md "Color alone is not enough"): each
+// status has its own shape. The dot is 8-12px, so a screenshot cannot pin it
+// (vrt-spec-guideline, #524), and this reads the computed style instead.
+function shapeOf(status: AvatarStatus) {
+  const { dot } = dotOf(status)
+  const style = getComputedStyle(dot)
+  return {
+    backgroundImage: style.backgroundImage,
+    borderWidth: style.borderTopWidth,
+    backgroundSize: style.backgroundSize,
+  }
+}
+
+describe('Avatar status dot shape', () => {
+  it('online is a plain filled dot with no image and no border', () => {
+    expect(shapeOf('online')).toMatchObject({ backgroundImage: 'none', borderWidth: '0px' })
+  })
+
+  it('away has a notch cut out with a conic gradient', () => {
+    expect(shapeOf('away').backgroundImage).toContain('conic-gradient')
+  })
+
+  it('busy has a bar across it drawn with a linear gradient', () => {
+    const { backgroundImage, backgroundSize } = shapeOf('busy')
+    expect(backgroundImage).toContain('linear-gradient')
+    expect(backgroundSize).not.toBe('auto')
+  })
+
+  it('offline is a hollow ring with a 2px border and no image', () => {
+    expect(shapeOf('offline')).toMatchObject({ backgroundImage: 'none', borderWidth: '2px' })
+  })
+
+  it('gives every status a different shape', () => {
+    const shapes = (['online', 'away', 'busy', 'offline'] as const).map((status) =>
+      JSON.stringify(shapeOf(status)),
+    )
+    expect(new Set(shapes).size).toBe(4)
+  })
+})
+
 describe('Avatar status dot', () => {
   describe('light', () => {
     it('online takes --color-success', () => checkColour('online'))

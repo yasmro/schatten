@@ -4,12 +4,12 @@ import { cn } from '../../../lib/utils'
 import { type AvatarVariants, avatarVariants } from '../../../variants/avatar'
 import './Avatar.css'
 
-// Public props are native <span> props (the element Radix Avatar.Root renders)
-// plus Schatten's own flat API — Radix types never appear in the public
-// signature (api-stability.md §Radix type boundary).
 /** Presence shown by the dot on an {@link Avatar}. */
 export type AvatarStatus = 'online' | 'away' | 'busy' | 'offline'
 
+// Public props are native <span> props (the element Radix Avatar.Root renders)
+// plus Schatten's own flat API — Radix types never appear in the public
+// signature (api-stability.md §Radix type boundary).
 interface AvatarBaseProps
   extends Omit<ComponentPropsWithoutRef<'span'>, 'children'>,
     AvatarVariants {

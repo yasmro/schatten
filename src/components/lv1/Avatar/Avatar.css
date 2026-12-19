@@ -132,7 +132,8 @@
   .st-avatar__status[data-status="online"] {
     --schatten-avatar-status-color: var(--color-success);
   }
-  /* a notch on the upper inline-end quarter, in the ring colour */
+  /* a notch on the upper right quarter, in the ring colour. The gradient does not
+   * flip in RTL, where the dot sits bottom left; the shape still differs. */
   .st-avatar__status[data-status="away"] {
     --schatten-avatar-status-color: var(--color-warning);
     background-image: conic-gradient(

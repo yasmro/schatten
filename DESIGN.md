@@ -385,6 +385,8 @@ and the types reject it. The table lists the props that become class modifiers.
 The first column is the part that takes the prop, which is not always the
 component you import: write `<SelectTrigger size="sm">`, not
 `<Select size="sm">`. The thumb of a `Switch` follows the `Switch`'s `size`.
+`striped`, `bordered`, and `hoverable` on `Table` are booleans; the table shows
+only the `true` side, and `false` is the same as leaving them out.
 
 | Takes the prop | Class block | Prop | Values |
 | --- | --- | --- | --- |

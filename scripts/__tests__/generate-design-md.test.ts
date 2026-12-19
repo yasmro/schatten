@@ -6,6 +6,7 @@ import {
   collectVars,
   extractCvaAxes,
   generateDesignMd,
+  ownerLabel,
   resolveValue,
   toYaml,
   VARIANT_OWNERS,
@@ -173,12 +174,15 @@ describe('the variant table and the components', () => {
         const owner = VARIANT_OWNERS[exportName]
         if (!owner) continue
         for (const { axis } of axes) {
-          expect(output, `${owner.label} ${axis}`).toContain(`| \`${owner.label}\` | `)
+          expect(output, `${ownerLabel(owner)} ${axis}`).toContain(`| \`${ownerLabel(owner)}\` | `)
           expect(
             output
               .split('\n')
-              .some((l) => l.startsWith(`| \`${owner.label}\` |`) && l.includes(`| \`${axis}\` |`)),
-            `${owner.label} ${axis}`,
+              .some(
+                (l) =>
+                  l.startsWith(`| \`${ownerLabel(owner)}\` |`) && l.includes(`| \`${axis}\` |`),
+              ),
+            `${ownerLabel(owner)} ${axis}`,
           ).toBe(true)
         }
       }
@@ -332,8 +336,7 @@ describe('the variant table names the part that takes each prop', () => {
     const lines = [...header]
     rows.forEach((row, i) => {
       for (const part of row.parts) {
-        const p = part === 'toast' ? 'toast()' : part
-        lines.push(`type P${i}_${part.replace(/\W/g, '')} = ${propsOf(p)}`)
+        lines.push(`type P${i}_${part.replace(/\W/g, '')} = ${propsOf(part)}`)
         const t = `P${i}_${part.replace(/\W/g, '')}`
         row.values.forEach((v, j) => {
           lines.push(

@@ -286,48 +286,53 @@ export function extractCvaAxes(source) {
  * `src/components/`: the part is exported there and calls that `cva()`. A
  * `cva()` with axes and no entry here fails the generator.
  *
- * @type {Record<string, { level: 'lv1' | 'lv2', component: string, parts: string[], label: string } | null>}
+ * @type {Record<string, { level: 'lv1' | 'lv2', component: string, parts: string[] } | null>}
  */
 export const VARIANT_OWNERS = {
-  avatarVariants: { level: 'lv1', component: 'Avatar', parts: ['Avatar'], label: 'Avatar' },
-  badgeVariants: { level: 'lv1', component: 'Badge', parts: ['Badge'], label: 'Badge' },
-  buttonVariants: { level: 'lv1', component: 'Button', parts: ['Button'], label: 'Button' },
-  calloutVariants: { level: 'lv1', component: 'Callout', parts: ['Callout'], label: 'Callout' },
-  cardVariants: { level: 'lv1', component: 'Card', parts: ['Card'], label: 'Card' },
-  checkboxVariants: { level: 'lv1', component: 'Checkbox', parts: ['Checkbox'], label: 'Checkbox' },
+  avatarVariants: { level: 'lv1', component: 'Avatar', parts: ['Avatar'] },
+  badgeVariants: { level: 'lv1', component: 'Badge', parts: ['Badge'] },
+  buttonVariants: { level: 'lv1', component: 'Button', parts: ['Button'] },
+  calloutVariants: { level: 'lv1', component: 'Callout', parts: ['Callout'] },
+  cardVariants: { level: 'lv1', component: 'Card', parts: ['Card'] },
+  checkboxVariants: { level: 'lv1', component: 'Checkbox', parts: ['Checkbox'] },
   comboboxTriggerVariants: {
     level: 'lv1',
     component: 'Combobox',
     parts: ['ComboboxTrigger'],
-    label: 'ComboboxTrigger',
   },
   dropdownMenuItemVariants: {
     level: 'lv1',
     component: 'DropdownMenu',
     parts: ['DropdownMenuItem'],
-    label: 'DropdownMenuItem',
   },
-  emptyStateVariants: { level: 'lv2', component: 'EmptyState', parts: ['EmptyState'], label: 'EmptyState' },
-  fieldsetChildrenVariants: { level: 'lv1', component: 'FieldSet', parts: ['FieldSet'], label: 'FieldSet' },
-  iconVariants: { level: 'lv1', component: 'Icon', parts: ['Icon'], label: 'Icon' },
-  inputWrapperVariants: { level: 'lv1', component: 'Input', parts: ['Input'], label: 'Input' },
-  pageHeaderVariants: { level: 'lv2', component: 'PageHeader', parts: ['PageHeader'], label: 'PageHeader' },
-  radioVariants: { level: 'lv1', component: 'Radio', parts: ['Radio'], label: 'Radio' },
+  emptyStateVariants: { level: 'lv2', component: 'EmptyState', parts: ['EmptyState'] },
+  fieldsetChildrenVariants: { level: 'lv1', component: 'FieldSet', parts: ['FieldSet'] },
+  iconVariants: { level: 'lv1', component: 'Icon', parts: ['Icon'] },
+  inputWrapperVariants: { level: 'lv1', component: 'Input', parts: ['Input'] },
+  pageHeaderVariants: { level: 'lv2', component: 'PageHeader', parts: ['PageHeader'] },
+  radioVariants: { level: 'lv1', component: 'Radio', parts: ['Radio'] },
   selectTriggerVariants: {
     level: 'lv1',
     component: 'Select',
     parts: ['SelectTrigger'],
-    label: 'SelectTrigger',
   },
-  spinnerVariants: { level: 'lv1', component: 'Spinner', parts: ['Spinner'], label: 'Spinner' },
-  switchVariants: { level: 'lv1', component: 'Switch', parts: ['Switch'], label: 'Switch' },
+  spinnerVariants: { level: 'lv1', component: 'Spinner', parts: ['Spinner'] },
+  switchVariants: { level: 'lv1', component: 'Switch', parts: ['Switch'] },
   // The thumb takes the `size` of its Switch; there is no prop of its own.
   switchThumbVariants: null,
-  tableVariants: { level: 'lv1', component: 'Table', parts: ['Table'], label: 'Table' },
-  textVariants: { level: 'lv1', component: 'Text', parts: ['Text'], label: 'Text' },
-  textareaVariants: { level: 'lv1', component: 'Textarea', parts: ['Textarea'], label: 'Textarea' },
-  toastVariants: { level: 'lv1', component: 'Toast', parts: ['toast'], label: 'toast()' },
+  tableVariants: { level: 'lv1', component: 'Table', parts: ['Table'] },
+  textVariants: { level: 'lv1', component: 'Text', parts: ['Text'] },
+  textareaVariants: { level: 'lv1', component: 'Textarea', parts: ['Textarea'] },
+  toastVariants: { level: 'lv1', component: 'Toast', parts: ['toast'] },
 }
+
+/**
+ * First column of the table: the parts, written as they are in JSX. `toast`
+ * is a function, so it is written `toast()`.
+ *
+ * @param {{ parts: string[] }} owner
+ */
+export const ownerLabel = (owner) => owner.parts.map((p) => (p === 'toast' ? 'toast()' : p)).join(', ')
 
 /** Table of every CVA axis under src/variants/, one row per (component, prop). */
 function variantTable() {
@@ -342,7 +347,7 @@ function variantTable() {
       if (!owner) continue
       for (const a of axes) {
         const values = a.values.map((v) => (v === a.default ? `\`${v}\` (default)` : `\`${v}\``)).join(', ')
-        rows.push(`| \`${owner.label}\` | \`.${base.split(' ')[0]}\` | \`${a.axis}\` | ${values} |`)
+        rows.push(`| \`${ownerLabel(owner)}\` | \`.${base.split(' ')[0]}\` | \`${a.axis}\` | ${values} |`)
       }
     }
   }

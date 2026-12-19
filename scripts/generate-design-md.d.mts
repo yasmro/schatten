@@ -21,5 +21,7 @@ export function extractCvaAxes(source: string): {
 
 export const VARIANT_OWNERS: Record<
   string,
-  { level: 'lv1' | 'lv2'; component: string; parts: string[]; label: string } | null
+  { level: 'lv1' | 'lv2'; component: string; parts: string[]} | null
 >
+
+export function ownerLabel(owner: { parts: string[] }): string

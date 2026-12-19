@@ -1,0 +1,293 @@
+{
+  "components": {
+    "components-lv1-switch": {
+      "id": "components-lv1-switch",
+      "path": "./src/components/lv1/Switch/Switch.stories.tsx",
+      "name": "Switch",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Switch",
+        "exportName": "Switch",
+        "filePath": "src/components/lv1/Switch/Switch.tsx",
+        "props": {
+          "checked": {
+            "name": "checked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlled checked state.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/lv1/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/lv1/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "defaultChecked": {
+            "name": "defaultChecked",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Initial checked state (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/lv1/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/lv1/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "onCheckedChange": {
+            "name": "onCheckedChange",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean) => void"
+            },
+            "description": "Fired when the checked state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/lv1/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/lv1/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the control required for native form validation (blocks submission\nvia the hidden input). Inside `<Field required>`, the field's `required`\nadds `aria-required` only (announce-only) — see field-context-guideline.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/lv1/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/lv1/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Value submitted with the form data when checked.",
+            "defaultValue": {
+              "value": "'on'"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/lv1/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/lv1/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the switch.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/lv1/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/lv1/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Displays the switch in an error state with error border and ring.\nWhen used inside a `<Field>`, the field's error state takes precedence.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/lv1/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/lv1/Switch/Switch.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label text displayed next to the switch. Automatically associates via `htmlFor`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/lv1/Switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/lv1/Switch/Switch.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "checked": {
+          "name": "checked",
+          "description": "Controlled checked state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultChecked": {
+          "name": "defaultChecked",
+          "description": "Initial checked state (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "onCheckedChange": {
+          "name": "onCheckedChange",
+          "description": "Fired when the checked state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean) => void"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Marks the control required for native form validation (blocks submission\nvia the hidden input). Inside `<Field required>`, the field's `required`\nadds `aria-required` only (announce-only) — see field-context-guideline.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Value submitted with the form data when checked.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'on'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the switch.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Displays the switch in an error state with error border and ring.\nWhen used inside a `<Field>`, the field's error state takes precedence.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label text displayed next to the switch. Automatically associates via `htmlFor`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

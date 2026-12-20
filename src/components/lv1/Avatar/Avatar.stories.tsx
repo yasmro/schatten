@@ -42,14 +42,14 @@ const meta: Meta<typeof Avatar> = {
     },
     status: {
       description:
-        'Presence dot on the bottom-inline-end corner. Requires `statusLabel`. Each value has its own shape, so colour is not the only signal.',
+        'Presence dot on the bottom-inline-end corner. Pass `statusLabel` with it. Each value has its own shape, so colour is not the only signal.',
       control: 'inline-radio',
       options: [undefined, 'online', 'away', 'busy', 'offline'],
       table: { type: { summary: '"online" | "away" | "busy" | "offline"' } },
     },
     statusLabel: {
       description:
-        'What the dot means, e.g. "Online". The only thing assistive technology gets from the dot. Required with `status`; pass it in your language.',
+        'What the dot means, e.g. "Online". The only thing assistive technology gets from the dot. Pass it with `status`, in your language. The type does not enforce it: a missing or blank label warns in development and hides the dot from assistive technology.',
       control: 'text',
       table: { type: { summary: 'string' } },
     },

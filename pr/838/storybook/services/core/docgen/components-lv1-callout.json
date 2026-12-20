@@ -1,0 +1,228 @@
+{
+  "components": {
+    "components-lv1-callout": {
+      "id": "components-lv1-callout",
+      "path": "./src/components/lv1/Callout/Callout.stories.tsx",
+      "name": "Callout",
+      "description": "Callout displays inline contextual information — beta notices, form\nwarnings, page-level announcements. It mirrors `Toast`'s variants and\ntwo appearances so the visual language is shared, but lives in normal\nlayout flow rather than overlaying the viewport.\n\n## Body content\nPass body content either as `children` (rich JSX) or as the\n`description` prop (plain text — matches Toast's API). If both are\nprovided, `description` wins.\n\n## Action\nThe `action` prop accepts any ReactNode, so you can drop in a Button,\na link, or a more complex affordance. Unlike Toast (where action is a\n`{label, onClick}` shape), Callouts often persist on screen and may\nneed richer UI.\n\n**On `appearance=\"solid\"`, prefer `<Button variant=\"inverted\">`** for\naction buttons so they remain legible on the saturated fill — see the\n\"Solid With Action\" story below.\n\n## Dismissibility\nPass `onClose` to render a close (X) button. Omit it for a static,\nnon-dismissible callout. State management for the closed-or-not flag\nlives with the consumer.\n\n## a11y\nNo `role` is set by default, and static informational callouts do not\nrequire one. To announce a callout that appears at runtime, pass\n`role=\"alert\"` (assertive), or render it inside a wrapper that stays mounted\nand carries `role=\"status\"` (polite) — a status region that mounts together\nwith its content is usually not read out.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Callout",
+        "exportName": "Callout",
+        "filePath": "src/components/lv1/Callout/Callout.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+            },
+            "description": "State variant. Drives the icon, color treatment, and accent.\nShares the state semantic tokens with `Toast` and `Badge`.",
+            "defaultValue": {
+              "value": "'neutral'"
+            },
+            "parent": {
+              "name": "CalloutProps",
+              "fileName": "src/components/lv1/Callout/Callout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalloutProps",
+                "fileName": "src/components/lv1/Callout/Callout.tsx"
+              }
+            ]
+          },
+          "appearance": {
+            "name": "appearance",
+            "required": false,
+            "type": {
+              "name": "\"solid\" | \"subtle\" | null | undefined"
+            },
+            "description": "Visual appearance — `subtle` for soft tinted background, `solid` for filled.\nValue names align 1:1 with the underlying token suffix.",
+            "defaultValue": {
+              "value": "'subtle'"
+            },
+            "parent": {
+              "name": "CalloutProps",
+              "fileName": "src/components/lv1/Callout/Callout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalloutProps",
+                "fileName": "src/components/lv1/Callout/Callout.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional heading rendered in bold above the body content.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalloutProps",
+              "fileName": "src/components/lv1/Callout/Callout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalloutProps",
+                "fileName": "src/components/lv1/Callout/Callout.tsx"
+              }
+            ]
+          },
+          "description": {
+            "name": "description",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Body content. Use this prop form when the body is plain text — it\nmatches `Toast`'s API shape, so callsites that already build\n`{ title, description }` objects (e.g. for shared notification\nfactories) can hand them straight to Callout. For rich JSX content\npass via `children` instead.\n\nIf both `description` and `children` are provided, `description`\nwins.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalloutProps",
+              "fileName": "src/components/lv1/Callout/Callout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalloutProps",
+                "fileName": "src/components/lv1/Callout/Callout.tsx"
+              }
+            ]
+          },
+          "action": {
+            "name": "action",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Free-form action area shown below the body content (e.g. a Button or\nlink). Use a ReactNode rather than a `{label, onClick}` object so\ncomplex action UIs are possible — Callouts often persist on screen and\nmay need richer affordances than Toast actions.\n\nTip: when `appearance=\"solid\"`, prefer `<Button variant=\"inverted\">`\nfor action buttons so they remain legible against the saturated\nbackground.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalloutProps",
+              "fileName": "src/components/lv1/Callout/Callout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalloutProps",
+                "fileName": "src/components/lv1/Callout/Callout.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "When provided, a close (X) button is rendered at the top-right and\ninvokes this callback on click. Omit to render a non-dismissible\ncallout.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalloutProps",
+              "fileName": "src/components/lv1/Callout/Callout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalloutProps",
+                "fileName": "src/components/lv1/Callout/Callout.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "State variant. Drives the icon, color treatment, and accent.\nShares the state semantic tokens with `Toast` and `Badge`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'neutral'"
+            }
+          }
+        },
+        "appearance": {
+          "name": "appearance",
+          "description": "Visual appearance — `subtle` for soft tinted background, `solid` for filled.\nValue names align 1:1 with the underlying token suffix.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"solid\" | \"subtle\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"solid\" | \"subtle\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'subtle'"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Optional heading rendered in bold above the body content.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "description": {
+          "name": "description",
+          "description": "Body content. Use this prop form when the body is plain text — it\nmatches `Toast`'s API shape, so callsites that already build\n`{ title, description }` objects (e.g. for shared notification\nfactories) can hand them straight to Callout. For rich JSX content\npass via `children` instead.\n\nIf both `description` and `children` are provided, `description`\nwins.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "action": {
+          "name": "action",
+          "description": "Free-form action area shown below the body content (e.g. a Button or\nlink). Use a ReactNode rather than a `{label, onClick}` object so\ncomplex action UIs are possible — Callouts often persist on screen and\nmay need richer affordances than Toast actions.\n\nTip: when `appearance=\"solid\"`, prefer `<Button variant=\"inverted\">`\nfor action buttons so they remain legible against the saturated\nbackground.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "When provided, a close (X) button is rendered at the top-right and\ninvokes this callback on click. Omit to render a non-dismissible\ncallout.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        }
+      }
+    }
+  }
+}

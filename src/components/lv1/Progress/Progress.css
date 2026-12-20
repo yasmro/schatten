@@ -19,8 +19,9 @@
  *
  * The track is a quiet tint on purpose (about 1.2:1 against the page in light
  * mode, 1.6:1 in dark; measured in #833). Only the bar carries the amount, and
- * the bar is 3:1 or more against the track and 6:1 or more against the page
- * (WCAG 1.4.11 is met through the bar). At value 0 the track alone is faint: a
+ * the bar is 3.2:1 or more against the track (tail and tip) and, against the
+ * page, 3.5:1 or more at the tail and 6:1 or more at the tip (WCAG 1.4.11 is
+ * met through the bar). At value 0 the track alone is faint: a
  * visible length or a label beside the bar says how far it goes.
  *
  * The three vendor pseudo-elements draw the same thing:
@@ -57,6 +58,15 @@
   }
 }
 
+@keyframes schatten-progress-slide-rtl {
+  from {
+    background-position: 167% 0;
+  }
+  to {
+    background-position: -67% 0;
+  }
+}
+
 @keyframes schatten-progress-pulse {
   50% {
     opacity: 0.45;
@@ -66,16 +76,16 @@
 @layer components {
   .st-progress {
     /* The bar's fill: a faint tail that turns solid at the tip. The tail is the
-     * solid colour mixed 70% into the track, held to 70% of the length, then it
-     * rises to `--color-solid` at the tip. 70% is the least mix that keeps the
-     * tail 3:1 or more against the track in light and dark, with the default
+     * solid colour mixed 74% into the track, held to 70% of the length, then it
+     * rises to `--color-solid` at the tip. 74% is the least mix that keeps the
+     * tail 3.2:1 or more against the track in light and dark, with the default
      * ramp and all eight seasonal Specials (WCAG 1.4.11; measured on rendered
-     * pixels in Progress.vrt.spec.ts: 3.05:1 at the worst). Both colours come
+     * pixels in Progress.vrt.spec.ts: 3.23:1 at the worst). Both colours come
      * from Mode-picked tokens, so a Special tints it and dark mode flips it.
      * Private variables: not part of the public surface. */
     --schatten-progress-tail: color-mix(
       in oklab,
-      var(--color-solid) 70%,
+      var(--color-solid) 74%,
       var(--color-surface-hover)
     );
     --schatten-progress-fill: linear-gradient(
@@ -125,10 +135,21 @@
     transition: inline-size var(--motion-feedback, 200ms);
   }
 
-  /* Right to left: the bar fills from the right, so the gradient runs the same way. */
-  .st-progress:dir(rtl) {
+  /* Right to left: the bar fills from the right, so the gradient runs the same way.
+   * Matched on the `dir` attribute, not `:dir(rtl)`: lightningcss downlevels `:dir()`
+   * to a list of `:lang()`s, which ignores `dir` in the built CSS (the Breadcrumb
+   * precedent). The second rule restores an LTR island inside an RTL page. */
+  :where([dir="rtl"]) .st-progress {
     --schatten-progress-fill: linear-gradient(
       to left,
+      var(--schatten-progress-tail) 0%,
+      var(--schatten-progress-tail) 70%,
+      var(--color-solid) 100%
+    );
+  }
+  :where([dir="rtl"]) :where([dir="ltr"]) .st-progress {
+    --schatten-progress-fill: linear-gradient(
+      to right,
       var(--schatten-progress-tail) 0%,
       var(--schatten-progress-tail) 70%,
       var(--color-solid) 100%
@@ -141,6 +162,13 @@
     background-size: 40% 100%;
     background-repeat: no-repeat;
     animation: schatten-progress-slide 1.6s ease-in-out infinite;
+  }
+  /* Right to left: the band travels from the right, the way the bar fills. */
+  :where([dir="rtl"]) .st-progress:indeterminate {
+    animation-name: schatten-progress-slide-rtl;
+  }
+  :where([dir="rtl"]) :where([dir="ltr"]) .st-progress:indeterminate {
+    animation-name: schatten-progress-slide;
   }
   /* The band is the element's background, so the WebKit track must not cover it. */
   .st-progress:indeterminate::-webkit-progress-bar {

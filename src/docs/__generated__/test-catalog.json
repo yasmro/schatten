@@ -8449,6 +8449,14 @@
       },
       {
         "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / the indeterminate bar slides right to left in a right-to-left page"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / the corners are square: all four corners are painted like the row they sit in"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
         "title": "Progress / forced colors keeps the track border"
       },
       {

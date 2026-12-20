@@ -86,15 +86,15 @@ test('Progress / the indeterminate bar slides when motion is allowed', async ({ 
   expect(name).toBe('schatten-progress-slide')
 })
 
-/** The `r,g,b` of the pixel at `fx` (0–1) along the middle of `locator`'s box. */
-async function pixelAt(page: Page, locator: Locator, fx: number): Promise<string> {
+/** The `r,g,b` of the pixel at `fx` (0–1) along `fy` (0–1, default the middle) of `locator`'s box. */
+async function pixelAt(page: Page, locator: Locator, fx: number, fy = 0.5): Promise<string> {
   const box = await locator.boundingBox()
   if (!box) throw new Error('no box')
   const shot = await page.screenshot({
     clip: { x: box.x, y: box.y, width: box.width, height: box.height },
   })
   return page.evaluate(
-    async ({ b64, fx, w, h }) => {
+    async ({ b64, fx, fy, w, h }) => {
       const img = new Image()
       img.src = `data:image/png;base64,${b64}`
       await img.decode()
@@ -104,12 +104,48 @@ async function pixelAt(page: Page, locator: Locator, fx: number): Promise<string
       const ctx = c.getContext('2d') as CanvasRenderingContext2D
       ctx.drawImage(img, 0, 0)
       const scale = img.width / w
-      const d = ctx.getImageData(Math.floor(fx * img.width), Math.floor((h / 2) * scale), 1, 1).data
+      const d = ctx.getImageData(
+        Math.floor(fx * img.width),
+        Math.min(img.height - 1, Math.floor(fy * h * scale)),
+        1,
+        1,
+      ).data
       return `${d[0]},${d[1]},${d[2]}`
     },
-    { b64: shot.toString('base64'), fx, w: box.width, h: box.height },
+    { b64: shot.toString('base64'), fx, fy, w: box.width, h: box.height },
   )
 }
+
+test('Progress / the indeterminate bar slides right to left in a right-to-left page', async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto(storyUrl('indeterminate', 'light'))
+  const root = await ready(page)
+  await page.evaluate(() => {
+    document.documentElement.dir = 'rtl'
+  })
+  const info = await root
+    .locator('progress:indeterminate')
+    .first()
+    .evaluate((el) => [el.matches(':dir(rtl)'), getComputedStyle(el).animationName])
+  expect(info).toEqual([true, 'schatten-progress-slide-rtl'])
+})
+
+test('Progress / the corners are square: all four corners are painted like the row they sit in', async ({
+  page,
+}) => {
+  await page.goto(storyUrl('values', 'light'))
+  const root = await ready(page)
+  const bar = root.locator('progress[value="50"]')
+  // The tail is flat colour, so a corner of the bar must equal the middle of the bar.
+  const tailMiddle = await pixelAt(page, bar, 0)
+  const trackMiddle = await pixelAt(page, bar, 0.999)
+  expect(await pixelAt(page, bar, 0, 0)).toBe(tailMiddle)
+  expect(await pixelAt(page, bar, 0, 0.999)).toBe(tailMiddle)
+  expect(await pixelAt(page, bar, 0.999, 0)).toBe(trackMiddle)
+  expect(await pixelAt(page, bar, 0.999, 0.999)).toBe(trackMiddle)
+})
 
 /** The `r,g,b` the browser paints for a system colour, read off a probe element. */
 async function systemColor(page: Page, name: string): Promise<string> {
@@ -178,6 +214,10 @@ const SEASONS: string[] = [
   'winter-deep',
 ]
 
+// WCAG asks for 3:1. The tail is kept at 3.2:1 or more so a small colour change
+// does not fail the test.
+const MIN_RATIO = 3.2
+
 function luminance([r, g, b]: number[]): number {
   const lin = (c: number) => {
     const v = c / 255
@@ -213,7 +253,7 @@ test('Progress / the bar is 3:1 against the track at the tail and the tip, in ev
         ['tip', tip],
       ] as const) {
         const ratio = contrast(color, empty)
-        if (ratio < 3) worst.push(`${theme} ${season} ${end}: ${ratio.toFixed(2)}`)
+        if (ratio < MIN_RATIO) worst.push(`${theme} ${season} ${end}: ${ratio.toFixed(3)}`)
       }
     }
   }

@@ -145,6 +145,14 @@ describe('Welcome component-card catalog completeness', () => {
   })
 })
 
+describe('Welcome site link', () => {
+  it('the hero link "the Schatten site" uses SITE_URL, not a hard-coded URL', () => {
+    const src = readFileSync(resolve(__dirname, 'Welcome.stories.tsx'), 'utf8')
+    expect(src).toMatch(/<a[^>]*href=\{SITE_URL\}[^>]*>\s*the Schatten site\s*<\/a>/)
+    expect(src).not.toContain('yasmro.github.io/schatten-site')
+  })
+})
+
 describe('Welcome Patterns coverage', () => {
   // Patterns pages intentionally NOT linked from Welcome (none today). An entry
   // here is the documented escape hatch for e.g. an internal-only recipe page.

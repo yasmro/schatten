@@ -31,6 +31,7 @@ import {
   AccordionTrigger,
   Avatar,
   Badge,
+  Box,
   Breadcrumb,
   BreadcrumbItem,
   BreadcrumbLink,
@@ -48,8 +49,11 @@ import {
   DateCalendar,
   Field,
   FieldSet,
+  Flex,
+  Grid,
   Icon,
   Input,
+  Progress,
   Radio,
   RadioGroup,
   Separator,
@@ -89,6 +93,17 @@ import '../../components/lv1/Popover/Popover.css'
 import '../../components/lv1/Select/Select.css'
 import '../../components/lv1/Toast/Toast.css'
 import '../../components/lv1/Tooltip/Tooltip.css'
+
+// Neutral cells for the Box / Flex / Grid samples: a bordered surface, so the
+// padding, gap and columns show up in the screenshot. Same declarations as the
+// vanilla-HTML column in cssApiSamples.html.ts.
+const layoutFrame = { color: 'var(--color-foreground-muted)', fontSize: '0.75rem' } as const
+const layoutCell = {
+  ...layoutFrame,
+  padding: '0.5rem 0.75rem',
+  border: '1px solid var(--color-border)',
+  backgroundColor: 'var(--color-surface)',
+} as const
 
 // Re-export the string payloads so the story has one import site.
 export { fixtureChromeCss, vanillaHtml } from './cssApiSamples.html'
@@ -377,6 +392,58 @@ export function ReactSamples() {
         </Card>
       </section>
 
+      <section className="cssapi-fixture__sample" data-component="box">
+        <span className="cssapi-fixture__sample-label">Box — .st-box</span>
+        <Box
+          padding={4}
+          paddingY={2}
+          style={{ ...layoutFrame, border: '1px solid var(--color-border)', width: '16rem' }}
+        >
+          Padded 16px, 8px top and bottom
+        </Box>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="flex">
+        <span className="cssapi-fixture__sample-label">Flex — .st-flex</span>
+        <Flex gap={4} align="center" justify="between" style={{ width: '24rem' }}>
+          <div style={layoutCell}>One</div>
+          <div style={{ ...layoutCell, paddingTop: '1.5rem', paddingBottom: '1.5rem' }}>Two</div>
+          <div style={layoutCell}>Three</div>
+        </Flex>
+        <Flex direction="column" gap={2} style={{ width: '8rem', marginTop: '1rem' }}>
+          <div style={layoutCell}>Stacked 1</div>
+          <div style={layoutCell}>Stacked 2</div>
+        </Flex>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="grid">
+        <span className="cssapi-fixture__sample-label">Grid — .st-grid</span>
+        <Grid columns={3} gap={2} style={{ width: '24rem' }}>
+          {['1', '2', '3', '4', '5', '6'].map((n) => (
+            <div key={n} style={layoutCell}>
+              {n}
+            </div>
+          ))}
+        </Grid>
+        <Grid autoFit="sm" gap={4} style={{ width: '30rem', marginTop: '1rem' }}>
+          {['Fit 1', 'Fit 2', 'Fit 3'].map((n) => (
+            <div key={n} style={layoutCell}>
+              {n}
+            </div>
+          ))}
+        </Grid>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="progress">
+        <span className="cssapi-fixture__sample-label">Progress — .st-progress</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '20rem' }}>
+          <Progress size="sm" value={25} aria-label="Small, 25%" />
+          <Progress size="md" value={60} aria-label="Medium, 60%" />
+          <Progress size="lg" value={100} aria-label="Large, 100%" />
+          <Progress size="md" aria-label="Indeterminate" />
+        </div>
+      </section>
+
       <section className="cssapi-fixture__sample" data-component="datecalendar">
         <span className="cssapi-fixture__sample-label">
           DateCalendar — .st-date-calendar (static markup; navigation and selection need JS)
@@ -390,6 +457,12 @@ export function ReactSamples() {
           <Avatar fallback="JD" size="sm" />
           <Avatar fallback="AB" size="md" />
           <Avatar fallback="CD" size="lg" />
+        </div>
+        <div className="cssapi-fixture__sample-row">
+          <Avatar fallback="JD" size="md" status="online" statusLabel="Online" />
+          <Avatar fallback="JD" size="md" status="away" statusLabel="Away" />
+          <Avatar fallback="JD" size="md" status="busy" statusLabel="Busy" />
+          <Avatar fallback="JD" size="md" status="offline" statusLabel="Offline" />
         </div>
       </section>
 

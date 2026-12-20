@@ -51,6 +51,7 @@
   },
   { "name": "css/avatar", "path": "dist/css/avatar.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/badge", "path": "dist/css/badge.css", "limit": "1.5 KB", "rolldown": false },
+  { "name": "css/box", "path": "dist/css/box.css", "limit": "1.5 KB", "rolldown": false },
   {
     "name": "css/breadcrumb",
     "path": "dist/css/breadcrumb.css",
@@ -87,6 +88,14 @@
     "limit": "1.5 KB",
     "rolldown": false
   },
+  { "name": "css/flex", "path": "dist/css/flex.css", "limit": "1.5 KB", "rolldown": false },
+  { "name": "css/grid", "path": "dist/css/grid.css", "limit": "1.5 KB", "rolldown": false },
+  {
+    "name": "css/avatargroup",
+    "path": "dist/css/avatargroup.css",
+    "limit": "1.5 KB",
+    "rolldown": false
+  },
   {
     "name": "css/pageheader",
     "path": "dist/css/pageheader.css",
@@ -98,6 +107,7 @@
   { "name": "css/icon", "path": "dist/css/icon.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/input", "path": "dist/css/input.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/popover", "path": "dist/css/popover.css", "limit": "1.5 KB", "rolldown": false },
+  { "name": "css/progress", "path": "dist/css/progress.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/radio", "path": "dist/css/radio.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/select", "path": "dist/css/select.css", "limit": "1.5 KB", "rolldown": false },
   {

@@ -60,6 +60,7 @@ size**, exactly the chain the React layer emits.
 | `Accordion` | ✅ | ⚠️ |
 | `Avatar` | ✅ | ⚠️ |
 | `Badge` | ✅ | ✅ |
+| `Box` | ✅ | ✅ |
 | `Breadcrumb` | ✅ | ✅ |
 | `Button` | ✅ | ✅ |
 | `Callout` | ✅ | ✅ |
@@ -71,9 +72,12 @@ size**, exactly the chain the React layer emits.
 | `DropdownMenu` | ✅ | ⚠️ |
 | `Field` | ✅ | ✅ |
 | `FieldSet` | ✅ | ✅ |
+| `Flex` | ✅ | ✅ |
+| `Grid` | ✅ | ✅ |
 | `Icon` | ✅ | ✅ |
 | `Input` | ✅ | ✅ |
 | `Popover` | ✅ | ⚠️ |
+| `Progress` | ✅ | ✅ |
 | `Radio` | ✅ | ✅ |
 | `Select` | ✅ | ⚠️ |
 | `Separator` | ✅ | ✅ |
@@ -93,6 +97,7 @@ rendering one without React is outside the contract; compose the lv1 classes ins
 
 | Component (lv2) | React | HTML + CSS only |
 | --- | :-: | :-: |
+| `AvatarGroup` | ✅ | ❌ |
 | `ConfirmDialog` | ✅ | ❌ |
 | `DatePicker` | ✅ | ❌ |
 | `EmptyState` | ✅ | ❌ |
@@ -908,13 +913,14 @@ import '@yasmro/schatten/css/button'
 
 Available components (one subpath per lv1, plus each lv2 that ships CSS of its own):
 <!-- generated:lv1-components:start -->
-`accordion` · `avatar` · `badge` · `breadcrumb` · `button` ·
-`callout` · `card` · `checkbox` · `combobox` · `datecalendar` ·
-`datepicker` · `dialog` · `dropdownmenu` · `emptystate` · `field` ·
-`fieldset` · `icon` · `input` · `pageheader` · `popover` · `radio` ·
-`select` · `separator` · `sidebar` · `skeleton` · `spinner` ·
-`switch` · `table` · `tabs` · `text` · `textarea` · `toast` ·
-`tooltip`.
+`accordion` · `avatar` · `avatargroup` · `badge` · `box` ·
+`breadcrumb` · `button` · `callout` · `card` · `checkbox` ·
+`combobox` · `datecalendar` · `datepicker` · `dialog` ·
+`dropdownmenu` · `emptystate` · `field` · `fieldset` · `flex` ·
+`grid` · `icon` · `input` · `pageheader` · `popover` · `progress` ·
+`radio` · `select` · `separator` · `sidebar` · `skeleton` ·
+`spinner` · `switch` · `table` · `tabs` · `text` · `textarea` ·
+`toast` · `tooltip`.
 <!-- generated:lv1-components:end -->
 
 Import `@yasmro/schatten/reset.css` once, before the component files. The
@@ -1202,6 +1208,22 @@ union (`'primary' | 'secondary' | …`), default values, which props a
 component accepts — is **not** in the manifest. That surface lives in the
 package's TypeScript declarations (`.d.ts` + TSDoc); introspect it through
 the type definitions, not this file.
+
+### Guide for AI coding tools
+
+The package ships `DESIGN.md`, a description of Schatten for AI coding agents
+in [Google's DESIGN.md format](https://github.com/google-labs-code/design.md):
+the design tokens, every component's `variant` and `size` values, recipes for
+forms, dialogs, toasts, and theming, and a list of names that do not exist.
+It is generated from the token CSS and the `cva()` definitions, and CI fails
+when it is out of date.
+
+```sh
+cat node_modules/@yasmro/schatten/DESIGN.md
+```
+
+Point your agent at that file (for example from `AGENTS.md` or `CLAUDE.md`).
+The same file is served at `https://yasmro.github.io/schatten-site/DESIGN.md`.
 
 ### Runnable examples
 

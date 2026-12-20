@@ -6,7 +6,7 @@
   [2026-11-motion-tokens.md](2026-11-motion-tokens.md) (開閉の blur を不採用にした判断),
   [2026-12-popover-no-shadow.md](2026-12-popover-no-shadow.md),
   [ADR-0003](ADR-0003-framework-agnostic.md) (CSS だけで配る二層構造),
-  [ADR-0010](ADR-0010-no-layout-primitives.md) (レイアウト部品を持たない),
+  [ADR-0010](ADR-0010-no-layout-primitives.md) (レイアウト部品を持たない。2026-12-20 に [ADR-0011](ADR-0011-layout-primitives.md) が置き換えた),
   [css-api.md](../../.claude/rules/css-api.md),
   [theme-architecture.md](../../.claude/rules/theme-architecture.md),
   [api-stability.md](../../.claude/rules/api-stability.md)
@@ -114,6 +114,8 @@
 motion の決定が blur を退けた理由は、開閉の途中で面がピンぼけ（奥行き）に見え、墨と和紙の語彙にないことだった。対象は、動く面の輪郭に掛ける `filter: blur()` である。この決定の「ぼかし」は、静止した色の境目がにじむ見た目で、`radial-gradient` の滑らかさで出し、`filter: blur()` は使わない（決定 5）。輪郭を持つ面を作らないので、矛盾しない。一方で、`backdrop-filter` は背面の内容を透かしてぼかすレンズの比喩で、描画の負荷と文字のコントラストの保証も別の議題になる。今回は入れない。
 
 ### 名前のある役割であること（ADR-0010 との関係）
+
+> 注記（2026-12-20）: ADR-0010 は ADR-0011 で置き換えられ、汎用のレイアウト部品は lv1 の `Box` / `Flex` / `Grid` になった。以下は決定当時の記述で、`st-backdrop` を名前のある役割として扱う結論は変わらない。
 
 ADR-0010 は、`.st-stack` や `<Box>` のような、何でも敷ける汎用のレイアウト部品を退けた。`st-backdrop` は、クラス名が「何を敷くか」（装飾の背景）を言える。css-api の基準（名前で何を敷くかを言えるか）を満たすので、レイアウト部品ではなく、名前のある役割として扱う。
 

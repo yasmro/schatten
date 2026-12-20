@@ -1,5 +1,38 @@
 # @yasmro/schatten
 
+## 1.7.0
+
+### Minor Changes
+
+- [#831](https://github.com/yasmro/schatten/pull/831) [`2eb8edb`](https://github.com/yasmro/schatten/commit/2eb8edb25c772386b95b44a1c4d1f1b374a95bd3) Thanks [@yasmro](https://github.com/yasmro)! - feat(AvatarGroup): 重ねて並べるアバター `AvatarGroup`（lv2）を追加した。`items` 配列（`name` / `src` / `fallback`）を `Avatar` として重ね、`max` を超えた分を「+N」のチップにまとめる。`size`（`sm` / `md` / `lg`）は全員とチップに付き、根は `role="group"` で、名前は `aria-label` か `aria-labelledby` で渡す。
+  
+  CSS API: `.st-avatar-group` と `.st-avatar-group--sm` / `--md` / `--lg` を追加した。サブパス `@yasmro/schatten/css/avatargroup`（予算 1.5 KB）も追加した。React 専用で、クラスだけで書く使い方は対象外である。
+
+- [#832](https://github.com/yasmro/schatten/pull/832) [`e9d13f4`](https://github.com/yasmro/schatten/commit/e9d13f48cbd8569186a101402e0b5438cb726230) Thanks [@yasmro](https://github.com/yasmro)! - feat(Avatar): 右下に重ねる状態の点を足した。`status`（`online` / `away` / `busy` / `offline`）と、点が何を表すかを支援技術に伝える `statusLabel` を一緒に渡す。`statusLabel` が欠けているか空だと、開発時に警告し、点を支援技術から隠すようにした。
+  
+  CSS API: 新しいクラス `.st-avatar__status` と、状態を表す属性 `data-status` を足した。点を持つ `.st-avatar` は `overflow: visible` になる。
+
+- [#828](https://github.com/yasmro/schatten/pull/828) [`2063d66`](https://github.com/yasmro/schatten/commit/2063d663c27b79f8ea5e9c8106c2c7aea4810e72) Thanks [@yasmro](https://github.com/yasmro)! - docs(DESIGN.md): AI コーディングツール向けの内容を追加した。`src/variants/` の `cva()` から生成した `variant`・`size` の一覧、Field・Dialog・ConfirmDialog・Toast の組み方、`ThemeProvider`・FOUC スニペット・`localStorage` の契約、存在しない名前（`Button variant="success"`・`treatment`・`default` など）と正しい書き方の表である。README には、`DESIGN.md` の場所を案内する節を追加した。
+  
+  CSS API: 公開する CSS と API は変わらない。
+
+- [#829](https://github.com/yasmro/schatten/pull/829) [`2f4bfa5`](https://github.com/yasmro/schatten/commit/2f4bfa53d2eec9dd4cad2b192cdbed237ecefbeb) Thanks [@yasmro](https://github.com/yasmro)! - feat(Box / Flex / Grid): レイアウト用の `Box`・`Flex`・`Grid`（lv1）を追加した。受け取る props は次のとおりで、間隔は `--spacing-*` の段（`0` / `1` / `2` / `3` / `4` / `6` / `8` / `12` / `16`）で指定する。`as` を `ul` / `ol` にするときは、preflight が `list-style` を外し Safari（VoiceOver）で一覧の意味が消えるため、`role="list"` を自分で渡す。
+  
+  - `Box`: `padding` / `paddingX` / `paddingY` / `as`
+  - `Flex`: `direction`（`row` / `column`）/ `wrap` / `inline` / `gap` / `align` / `justify` / `as`
+  - `Grid`: `columns`（`1` / `2` / `3` / `4` / `6` / `12`）/ `autoFit`（`sm` / `md` / `lg` / `xl`）/ `gap` / `align` / `as`
+  - `as`: `div` / `span` / `section` / `article` / `aside` / `nav` / `ul` / `ol`
+  
+  CSS API: `.st-box`・`.st-flex`・`.st-grid` と、それぞれの修飾クラスの計 75 個を追加した。サブパス `@yasmro/schatten/css/box`・`/css/flex`・`/css/grid` も追加した（各 0.3 KB 前後、予算 1.5 KB）。`asChild`・逆方向・`order`・ブレークポイント用の prop は無く、自分の要素には `boxVariants()`・`flexVariants()`・`gridVariants()` でクラスを付ける。
+
+- [#833](https://github.com/yasmro/schatten/pull/833) [`1d04401`](https://github.com/yasmro/schatten/commit/1d044017056739da161fe75d42842fe3498b1f86) Thanks [@yasmro](https://github.com/yasmro)! - feat(Progress): native の `<progress>` を土台にした `Progress`（lv1）を追加した。`value`（省略か `null` で indeterminate）、`max`（既定 `100`）、`size`（`sm` / `md` / `lg`）を受け取り、名前は `aria-label`・`aria-labelledby`・`<label htmlFor>` のどれかで付けるようにした。角は丸めず、バーは薄い尾から先端の `--color-solid` へ濃くなるようにした。
+  
+  CSS API: `.st-progress` と `.st-progress--sm` / `--md` / `--lg` を追加した。
+
+- [#826](https://github.com/yasmro/schatten/pull/826) [`33ebf61`](https://github.com/yasmro/schatten/commit/33ebf61f5c27026df6256b557466b52bdbf0af24) Thanks [@yasmro](https://github.com/yasmro)! - feat(Sidebar): `SidebarLink` に `formatCount` を追加した。`notificationCount` を `99+` や `1,024` の形で表示でき、返した文字列が見た目とリンクの名前（「Inbox 99+」）の両方に使われるので、音声操作の利用者が見えている文字をそのまま言える（WCAG 2.5.3）。実数を読ませたいときは `countLabel` に書く。`hasDot` とは組み合わせられず、渡さなければ従来どおりである。
+  
+  CSS API: 変更はない。
+
 ## 1.6.0
 
 ### Minor Changes

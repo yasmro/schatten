@@ -81,11 +81,11 @@ const SCREENSHOT_ONLY_SPEC = [
 
 const INTERACTION_SPEC = `${SCREENSHOT_ONLY_SPEC}\ntest('X / primary action works on real click', async ({ page }) => {\n  await page.getByRole('button').click()\n})\n`
 
-// The default `.tsx` uses `forwardRef` + `{...props}` so the advisory
-// refTest / testidTest columns are *applicable*; the default `.test.tsx`
+// The default `.tsx` uses `forwardRef` + `{...props}` so the
+// test-existence refTest / testidTest columns are *applicable*; the default `.test.tsx`
 // carries all three positive signals (ref-lands, testid pass-through, and —
 // when the name is in ROLE_NAME_CONTRACT — a role+name assertion). Individual
-// signals can be turned off per test to exercise the advisory-missing path.
+// signals can be turned off per test to exercise the missing path.
 // (The audit only greps these files, so the strings need only contain the
 // heuristic markers — they are never executed.)
 const COMPONENT_TSX =
@@ -247,11 +247,10 @@ describe('auditComponent', () => {
       exempt: false,
     })
     expect(row.missing).toEqual([])
-    expect(row.advisories).toEqual([])
     expect(row.files.tsx).toBe('present')
     expect(row.files.parityStories).toBe('present')
     expect(row.files.paritySnap).toBe('present')
-    // The default fixture ships all three advisory signals → all present.
+    // The default fixture ships all three test-existence signals → all present.
     expect(row.files.refTest).toBe('present')
     expect(row.files.testidTest).toBe('present')
     expect(row.files.roleTest).toBe('present')
@@ -650,7 +649,7 @@ describe('renderTable / renderJson', () => {
       '| Component | tsx | css | stories | test | vrt | vrt.roster | interaction | index | snap | export | cssapi.fx | parity.stories | parity.vrt | parity.snap | ref.test | testid.test | role.test |',
     )
     // A/B (Button): interaction is n/a — the parity series covers the real-browser
-    // contract. The three advisory columns are all present in the fixture.
+    // contract. The three test-existence columns are all present in the fixture.
     expect(out).toContain(
       '| Button | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |',
     )
@@ -659,13 +658,13 @@ describe('renderTable / renderJson', () => {
       '| Dialog | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — | — | — | ✓ | ✓ | ✓ |',
     )
     expect(out).toContain('_All lv1 / lv2 components have required companions._')
-    expect(out).toContain('Advisory (non-blocking) test-existence gaps: ⚠ 0')
+    expect(out).not.toContain('⚠')
   })
 
-  it('renders advisory gaps with the ⚠ glyph and a dedicated non-blocking section', () => {
+  it('renders test-existence gaps as blocking ✗ in the missing list', () => {
     const lv1Dir = makeLv1Dir()
     // Radio is in ROLE_NAME_CONTRACT and forwardRef+spread by default; drop all
-    // three advisory signals so every advisory column is missing.
+    // three test-existence signals so every such column is missing.
     const dir = makeComponent(lv1Dir, 'Radio', {
       snapshots: ['x-light.png', 'parity-x-light.png'],
       parityStories: true,
@@ -675,18 +674,35 @@ describe('renderTable / renderJson', () => {
       roleNameTest: false,
     })
     const row = auditComponent({ name: 'Radio', componentDir: dir, exported: true, exempt: false })
-    // Advisory, not blocking: `missing` stays empty, `advisories` holds them.
-    expect(row.missing).toEqual([])
-    expect(row.advisories).toHaveLength(3)
+    expect(row.missing).toHaveLength(3)
     const out = renderTable([row], { generatedAt: fixedAt })
-    // ⚠ (advisory) glyph, not ✗ (blocking).
     expect(out).toContain(
-      '| Radio | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | ✓ | ⚠ | ⚠ | ⚠ |',
+      '| Radio | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | ✓ | n/a | ✓ | ✓ | ✓ | ✗ | ✗ | ✗ |',
     )
-    expect(out).toContain('### Test-existence gaps (advisory — non-blocking)')
+    expect(out).toContain('### Missing files (action required)')
+    expect(out).toContain('For a test-existence gap')
+    // Gap-only: the scaffolding advice is left out.
+    expect(out).not.toContain('/add-lv1-component')
+    expect(out).not.toContain('barrel-export drift')
     expect(out).toContain("no `getByRole('radio', { name })`")
-    // The required-companion tree is still clean → the blocking summary is green.
-    expect(out).toContain('_All lv1 / lv2 components have required companions._')
+    expect(out).not.toContain('advisory')
+    expect(out).not.toContain('⚠')
+  })
+
+  it('keeps the scaffolding advice and adds the test-existence line when a file is also missing', () => {
+    const lv1Dir = makeLv1Dir()
+    const dir = makeComponent(lv1Dir, 'Radio', {
+      vrt: false,
+      snapshots: ['x-light.png', 'parity-x-light.png'],
+      parityStories: true,
+      parityVrt: true,
+      roleNameTest: false,
+    })
+    const row = auditComponent({ name: 'Radio', componentDir: dir, exported: true, exempt: false })
+    const out = renderTable([row], { generatedAt: fixedAt })
+    expect(out).toContain('Radio.vrt.spec.ts')
+    expect(out).toContain('/add-lv1-component')
+    expect(out).toContain('For a test-existence gap')
   })
 
   it('lists missing files per component when present', () => {
@@ -706,6 +722,8 @@ describe('renderTable / renderJson', () => {
     const out = renderTable([row], { generatedAt: fixedAt })
     expect(out).toContain('### Missing files (action required)')
     expect(out).toContain('NewLv1.test.tsx')
+    expect(out).not.toContain('For a test-existence gap')
+    expect(out).toContain('/add-lv1-component')
     expect(out).toContain('src/components/lv1/index.ts re-export')
     expect(out).toContain('### Recommended actions')
   })
@@ -772,7 +790,7 @@ describe('renderTable / renderJson', () => {
   it('matches the documented JSON schema', () => {
     const out = renderJson(sampleRows(), { generatedAt: fixedAt })
     const parsed = JSON.parse(out)
-    expect(parsed.$schemaVersion).toBe(3)
+    expect(parsed.$schemaVersion).toBe(4)
     expect(parsed.generatedAt).toBe(fixedAt)
     expect(parsed.totals).toEqual({
       components: 2,
@@ -781,17 +799,16 @@ describe('renderTable / renderJson', () => {
       lv2Components: 0,
       lv2AllRequiredPresent: 0,
       lv2MissingAny: 0,
-      advisoryGaps: 0,
     })
     expect(parsed.lv2).toEqual([])
     expect(parsed.lv1[0].name).toBe('Button')
-    expect(parsed.lv1[0].advisories).toEqual([])
+    expect(parsed.lv1[0]).not.toHaveProperty('advisories')
     expect(parsed.lv1[0].files.refTest).toBe('present')
     expect(parsed.lv1[1].exempt).toBe(true)
     expect(parsed.lv1[1].files.parityStories).toBe('exempt')
   })
 
-  it('reports advisories in the JSON payload and totals.advisoryGaps', () => {
+  it('counts a test-existence gap in missing and totals.missingAny', () => {
     const lv1Dir = makeLv1Dir()
     const dir = makeComponent(lv1Dir, 'Text', {
       snapshots: ['x-light.png', 'parity-x-light.png'],
@@ -801,11 +818,9 @@ describe('renderTable / renderJson', () => {
     })
     const row = auditComponent({ name: 'Text', componentDir: dir, exported: true, exempt: false })
     const parsed = JSON.parse(renderJson([row], { generatedAt: fixedAt }))
-    expect(parsed.totals.advisoryGaps).toBe(1)
-    expect(parsed.lv1[0].advisories).toHaveLength(1)
     expect(parsed.lv1[0].files.roleTest).toBe('missing')
-    // Advisory gaps do NOT count as required-file failures.
-    expect(parsed.totals.missingAny).toBe(0)
+    expect(parsed.lv1[0].missing).toHaveLength(1)
+    expect(parsed.totals.missingAny).toBe(1)
   })
 })
 
@@ -953,7 +968,7 @@ describe('hasInteractionTest', () => {
   })
 })
 
-describe('advisory test-existence predicates', () => {
+describe('test-existence predicates', () => {
   it('usesForwardRef / spreadsProps read the component source', () => {
     expect(usesForwardRef('const X = forwardRef((p, r) => null)')).toBe(true)
     expect(usesForwardRef('const X = (p) => null')).toBe(false)
@@ -1011,7 +1026,7 @@ describe('advisory test-existence predicates', () => {
   })
 })
 
-describe('auditComponent — advisory columns applicability', () => {
+describe('auditComponent — test-existence columns applicability', () => {
   it('keeps refTest/testidTest na when the component is not forwardRef / does not spread', () => {
     const lv1Dir = makeLv1Dir()
     // A component whose .tsx neither uses forwardRef nor spreads props.
@@ -1035,12 +1050,22 @@ describe('auditComponent — advisory columns applicability', () => {
     expect(row.files.refTest).toBe('na')
     expect(row.files.testidTest).toBe('na')
     expect(row.files.roleTest).toBe('na')
-    expect(row.advisories).toEqual([])
+    expect(row.missing.filter((m) => m.includes('test in Plain.test.tsx'))).toEqual([])
   })
 
-  it('routes advisory gaps into advisories, never into missing', () => {
+  it('leaves the test-existence columns na when the test file is missing', () => {
     const lv1Dir = makeLv1Dir()
-    // Button is in ROLE_NAME_CONTRACT; drop every advisory signal.
+    const dir = makeComponent(lv1Dir, 'Button', { test: false })
+    const row = auditComponent({ name: 'Button', componentDir: dir, exported: true, exempt: false })
+    expect(row.files.refTest).toBe('na')
+    expect(row.files.testidTest).toBe('na')
+    expect(row.files.roleTest).toBe('na')
+    expect(row.missing).toContain('Button.test.tsx')
+  })
+
+  it('routes test-existence gaps into missing and fails hasFailures', () => {
+    const lv1Dir = makeLv1Dir()
+    // Button is in ROLE_NAME_CONTRACT; drop every test-existence signal.
     const dir = makeComponent(lv1Dir, 'Button', {
       snapshots: ['x-light.png', 'parity-x-light.png'],
       parityStories: true,
@@ -1053,10 +1078,8 @@ describe('auditComponent — advisory columns applicability', () => {
     expect(row.files.refTest).toBe('missing')
     expect(row.files.testidTest).toBe('missing')
     expect(row.files.roleTest).toBe('missing')
-    expect(row.advisories).toHaveLength(3)
-    expect(row.missing).toEqual([])
-    // hasFailures ignores advisories.
-    expect(hasFailures({ rows: [row], orphanedExports: [] })).toBe(false)
+    expect(row.missing).toHaveLength(3)
+    expect(hasFailures({ rows: [row], orphanedExports: [] })).toBe(true)
   })
 })
 

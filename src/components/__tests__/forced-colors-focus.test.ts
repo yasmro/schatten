@@ -73,6 +73,11 @@ const HIGHLIGHT_ITEMS: Record<string, { item: RegExp; inherit?: RegExp[] }> = {
   },
 }
 
+// Stylesheets that use `Highlight` for something other than a highlighted item.
+// Progress fills its bar with it; a bar is not an item, so the item rules above
+// do not apply (its own forced-colors rule is pinned by Progress.vrt.spec.ts).
+const HIGHLIGHT_NOT_AN_ITEM = ['lv1/Progress/Progress.css']
+
 // Every system colour that paints a selection or a highlight.
 const HIGHLIGHT_COLOR =
   /\b(?:Highlight|HighlightText|SelectedItem|SelectedItemText|Mark|MarkText)\b/
@@ -133,6 +138,7 @@ describe('forced-colors highlight', () => {
     const using = stylesheets()
       .filter(({ css }) => HIGHLIGHT_COLOR.test(css.replace(/\/\*[\s\S]*?\*\//g, '')))
       .map(({ file }) => file)
+      .filter((file) => !HIGHLIGHT_NOT_AN_ITEM.includes(file))
       .sort()
     expect(using).toEqual(Object.keys(HIGHLIGHT_ITEMS).sort())
   })

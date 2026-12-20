@@ -1,5 +1,6 @@
 export { type AvatarVariants, avatarVariants } from './avatar'
 export { type BadgeVariants, badgeVariants } from './badge'
+export { type BoxVariants, boxVariants } from './box'
 export { breadcrumbLinkVariants, breadcrumbVariants } from './breadcrumb'
 export { type ButtonVariants, buttonVariants } from './button'
 export { type CalloutVariants, calloutVariants } from './callout'
@@ -14,8 +15,11 @@ export {
   fieldsetChildrenVariants,
   fieldsetVariants,
 } from './fieldset'
+export { type FlexVariants, flexVariants } from './flex'
+export { type GridVariants, gridVariants } from './grid'
 export { type IconVariants, iconVariants } from './icon'
 export { type InputVariants, inputVariants, inputWrapperVariants } from './input'
+export { type ProgressVariants, progressVariants } from './progress'
 export { type RadioVariants, radioVariants } from './radio'
 export { type SelectTriggerVariants, selectTriggerVariants } from './select'
 export { sidebarLinkVariants } from './sidebar'

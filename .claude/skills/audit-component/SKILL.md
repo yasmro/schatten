@@ -498,6 +498,12 @@ That is the entirety of this section's contribution. If the audit
 catches itself reasoning about `console.log` or `useEffect` deps, stop
 — that is `pnpm lint`'s job.
 
+### changeset.md
+
+Not a component rule — it governs the prose of `.changeset/*.md`, which a
+per-component audit does not read. Skip it; report no finding. (Check a
+changeset against it in review, not here.)
+
 ## Output format
 
 Emit one section per rule, plus the closing wrap-up. Use this template:

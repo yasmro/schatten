@@ -10,6 +10,7 @@
 import '../components/lv1/Accordion/Accordion.css'
 import '../components/lv1/Avatar/Avatar.css'
 import '../components/lv1/Badge/Badge.css'
+import '../components/lv1/Box/Box.css'
 import '../components/lv1/Breadcrumb/Breadcrumb.css'
 import '../components/lv1/Button/Button.css'
 import '../components/lv1/Callout/Callout.css'
@@ -21,9 +22,12 @@ import '../components/lv1/Dialog/Dialog.css'
 import '../components/lv1/DropdownMenu/DropdownMenu.css'
 import '../components/lv1/Field/Field.css'
 import '../components/lv1/FieldSet/FieldSet.css'
+import '../components/lv1/Flex/Flex.css'
+import '../components/lv1/Grid/Grid.css'
 import '../components/lv1/Icon/Icon.css'
 import '../components/lv1/Input/Input.css'
 import '../components/lv1/Popover/Popover.css'
+import '../components/lv1/Progress/Progress.css'
 import '../components/lv1/Radio/Radio.css'
 import '../components/lv1/Select/Select.css'
 import '../components/lv1/Separator/Separator.css'
@@ -109,6 +113,10 @@ const ChromeStyles = () => (
       border-bottom: 1px solid var(--color-border);
     }
     .cssapi-doc__attr-table th { font-weight: 500; }
+    .cssapi-doc__attr-table--wide { max-width: none; min-width: 40rem; }
+    .cssapi-doc__scroll { overflow-x: auto; margin-bottom: 1rem; }
+    .cssapi-doc__nowrap { white-space: nowrap; }
+    .cssapi-doc__link { text-decoration: underline; text-underline-offset: 0.2em; }
     .cssapi-doc__attr-table td:last-child,
     .cssapi-doc__attr-table th:last-child {
       padding-right: 0;
@@ -141,6 +149,13 @@ const ChromeStyles = () => (
       gap: 0.75rem;
     }
     .cssapi-doc__stack--tight { gap: 0.5rem; }
+    .cssapi-doc__layout-frame {
+      padding: 0.25rem 0.5rem;
+      border: 1px solid var(--color-border);
+      background-color: var(--color-surface);
+      color: var(--color-foreground-muted);
+      font-size: 0.75rem;
+    }
     .cssapi-doc__col-narrow { width: 5rem; }
     .cssapi-doc__col-wide   { width: 18rem; }
     .cssapi-doc__col-form   { width: 20rem; }
@@ -218,7 +233,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 30 lv1 components)',
+  name: 'Reference (all 34 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -1990,12 +2005,18 @@ export const Reference: Story = {
         <Section
           id="avatar"
           title="Avatar — .st-avatar"
-          intro="User's profile image with an initials fallback. One size axis (--sm / --md / --lg → 32 / 40 / 48px); the image→fallback swap is JS-driven (Radix), so vanilla HTML renders a static avatar. Fixed circle. The fallback font-size tracks the root size via a descendant rule, so a vanilla consumer writes only the root --size modifier."
+          intro="User's profile image with an initials fallback. One size axis (--sm / --md / --lg → 32 / 40 / 48px); the image→fallback swap is JS-driven (Radix), so vanilla HTML renders a static avatar. Fixed circle. The fallback font-size tracks the root size via a descendant rule, so a vanilla consumer writes only the root --size modifier. An optional presence dot (.st-avatar__status) takes its state from [data-status]; each state has its own shape (filled / notched / barred / hollow), so colour is not the only signal."
           attributes={[
             {
               name: 'alt="…"',
               meaning: 'Accessible name for the image; use alt="" when the avatar is decorative',
               required: 'recommended',
+            },
+            {
+              name: 'data-status="online | away | busy | offline"',
+              meaning:
+                'On .st-avatar__status: which presence the dot shows. Also set role="img" and aria-label on the dot — it carries no text',
+              required: 'when a dot is shown',
             },
           ]}
         >
@@ -2010,9 +2031,39 @@ export const Reference: Story = {
               <span className="st-avatar__fallback">CD</span>
             </span>
           </div>
+          <div className="cssapi-doc__row">
+            <span className="st-avatar st-avatar--md">
+              <span className="st-avatar__fallback">JD</span>
+              <span
+                className="st-avatar__status"
+                data-status="online"
+                role="img"
+                aria-label="Online"
+              />
+            </span>
+            <span className="st-avatar st-avatar--md">
+              <span className="st-avatar__fallback">JD</span>
+              <span className="st-avatar__status" data-status="away" role="img" aria-label="Away" />
+            </span>
+            <span className="st-avatar st-avatar--md">
+              <span className="st-avatar__fallback">JD</span>
+              <span className="st-avatar__status" data-status="busy" role="img" aria-label="Busy" />
+            </span>
+            <span className="st-avatar st-avatar--md">
+              <span className="st-avatar__fallback">JD</span>
+              <span
+                className="st-avatar__status"
+                data-status="offline"
+                role="img"
+                aria-label="Offline"
+              />
+            </span>
+          </div>
           <CodeBlock>{`<!-- size: --sm | --md | --lg (32 / 40 / 48px); circle fixed -->
 <!-- image:    <img class="st-avatar__image"> (JS swaps to fallback on load error) -->
-<!-- fallback: <span class="st-avatar__fallback">JD</span> (initials) -->`}</CodeBlock>
+<!-- fallback: <span class="st-avatar__fallback">JD</span> (initials) -->
+<!-- status:   <span class="st-avatar__status" data-status="online" role="img" aria-label="Online"></span>
+               last child of the root; online (filled) | away (notch) | busy (bar) | offline (ring) -->`}</CodeBlock>
         </Section>
 
         <Section
@@ -2052,6 +2103,96 @@ export const Reference: Story = {
   <div class="st-skeleton" style="height:1rem;width:200px" aria-hidden="true"></div>
   <div class="st-skeleton" style="height:3rem;width:3rem;border-radius:9999px" aria-hidden="true"></div>
 </div>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="box"
+          title="Box — .st-box"
+          intro="Padding container. Padding is author configuration and goes through modifier classes: --p-<step> (all sides), --px-<step> (left / right), --py-<step> (top / bottom). The step is a --spacing-<step> token: 0 | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16. A Box has no role of its own; the element you choose decides it."
+        >
+          <div className="cssapi-doc__stack">
+            <div className="st-box st-box--p-4 st-box--py-2 cssapi-doc__layout-frame">
+              p-4, py-2
+            </div>
+          </div>
+          <CodeBlock>{`<!-- padding: --p-<step>; one axis: --px-<step> / --py-<step> (the axis wins over --p-*) -->
+<div class="st-box st-box--p-4 st-box--py-2">…</div>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="flex"
+          title="Flex — .st-flex"
+          intro="Flex container. Modifiers: --row | --column, --wrap, --inline (inline-flex), --gap-<step>, --align-<start|center|end|stretch|baseline> (align-items), --justify-<start|center|end|between> (justify-content). Reverse directions and order are not provided: they split the visual order from the DOM and focus order. On a ul / ol, add role='list': the preflight removes list-style and Safari then drops the list semantics."
+        >
+          <div className="cssapi-doc__stack">
+            <div className="st-flex st-flex--row st-flex--gap-4 st-flex--align-center">
+              <span className="cssapi-doc__layout-frame">One</span>
+              <span className="cssapi-doc__layout-frame">Two</span>
+              <span className="cssapi-doc__layout-frame">Three</span>
+            </div>
+          </div>
+          <CodeBlock>{`<div class="st-flex st-flex--row st-flex--gap-4 st-flex--align-center">…</div>
+
+<!-- a list: keep the semantics Safari drops when list-style is none -->
+<ul class="st-flex st-flex--column st-flex--gap-2" role="list">
+  <li>…</li>
+</ul>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="grid"
+          title="Grid — .st-grid"
+          intro="Grid container. Modifiers: --cols-<1|2|3|4|6|12> (equal columns), --fit-<sm|md|lg|xl> (as many columns of at least 12rem | 16rem | 20rem | 28rem as fit, reflowing without a breakpoint), --gap-<step>, --align-<start|center|end|stretch> (align-items). Use one of --cols-* and --fit-*, not both."
+        >
+          <div className="cssapi-doc__stack">
+            <div className="st-grid st-grid--cols-3 st-grid--gap-2">
+              <span className="cssapi-doc__layout-frame">1</span>
+              <span className="cssapi-doc__layout-frame">2</span>
+              <span className="cssapi-doc__layout-frame">3</span>
+            </div>
+          </div>
+          <CodeBlock>{`<div class="st-grid st-grid--cols-3 st-grid--gap-2">…</div>
+<div class="st-grid st-grid--fit-md st-grid--gap-4">…</div>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="progress"
+          title="Progress — .st-progress"
+          intro="Progress bar on the native <progress> element: the browser supplies the progressbar role and the value. Modifiers: --sm | --md | --lg (4 / 8 / 12px thick; the size modifier is required). Indeterminate is the HTML state :indeterminate, so leave the value attribute out. Write max next to value (the native default is 1, not 100). Name it with aria-label, aria-labelledby or a <label for>: axe does not report a nameless <progress>. Use aria-valuetext to announce steps ('3 of 5 steps') instead of a percentage. There is no state colour (success / error) and no value text."
+        >
+          <div className="cssapi-doc__stack">
+            <progress
+              className="st-progress st-progress--sm"
+              value={25}
+              max={100}
+              aria-label="Small, 25%"
+            />
+            <progress
+              className="st-progress st-progress--md"
+              value={60}
+              max={100}
+              aria-label="Medium, 60%"
+            />
+            <progress
+              className="st-progress st-progress--lg"
+              value={100}
+              max={100}
+              aria-label="Large, 100%"
+            />
+            <progress
+              className="st-progress st-progress--md"
+              max={100}
+              aria-label="Indeterminate"
+            />
+          </div>
+          <CodeBlock>{`<progress class="st-progress st-progress--md" value="60" max="100" aria-label="Upload"></progress>
+
+<!-- indeterminate: no value attribute -->
+<progress class="st-progress st-progress--md" max="100" aria-label="Loading"></progress>
+
+<!-- named by a visible label -->
+<label for="setup">Setup</label>
+<progress id="setup" class="st-progress st-progress--md" value="3" max="5" aria-valuetext="3 of 5 steps"></progress>`}</CodeBlock>
         </Section>
 
         <Section
@@ -2458,6 +2599,117 @@ export const Reference: Story = {
      __item-icon / __item-indicator / __checkbox-item / __radio-item /
      __sub-trigger / __sub-trigger-chevron -->`}</CodeBlock>
         </Section>
+      </div>
+    </>
+  ),
+}
+
+const RECORD_URL =
+  'https://github.com/yasmro/schatten/blob/develop/docs/verification/framework-agnostic.md'
+const SCOPE_URL =
+  'https://github.com/yasmro/schatten/blob/develop/.claude/rules/css-api.md#vanilla-html-scope--what-the-class-api-does-without-react'
+
+const VERIFIED_RUNS: { env: string; how: string; result: string; when: string }[] = [
+  {
+    env: 'Vanilla HTML',
+    how: 'Local dist/schatten.css, opened as a static file',
+    result:
+      'Styles, light / dark, seasonal, hover / focus, disabled, error, Spinner: pass (7 checks)',
+    when: 'v0.14.0, 2026-07-09',
+  },
+  {
+    env: 'Vanilla HTML',
+    how: 'The same page, local dist',
+    result: 'All 25 sections render; Mode × Special (4 combinations) resolve as expected',
+    when: 'v1.0 candidate, 2026-07-18 (25 lv1)',
+  },
+  {
+    env: 'Vanilla HTML via CDN',
+    how: 'jsdelivr, pinned @0.15.0',
+    result: 'Bytes equal the npm tarball (77,259 bytes); the same 7 browser checks pass',
+    when: 'v0.15.0, 2026-07-15',
+  },
+  {
+    env: 'Astro',
+    how: 'import "@yasmro/schatten/schatten.css"',
+    result: 'Build passes; the generated HTML and bundle CSS carry the classes and tokens',
+    when: 'v0.14.0, 2026-07-09 (build and output check)',
+  },
+  {
+    env: 'Vue',
+    how: 'import "@yasmro/schatten/schatten.css", plus a per-component subpath',
+    result: 'Build passes; the CSS bundle is 77 KB (11.7 KB gzip)',
+    when: 'v0.14.0, 2026-07-09 (build and output check)',
+  },
+]
+
+/**
+ * Where the framework-agnostic measurements are, and which components the class
+ * API covers on its own. Prose and tables only — usage guidance lives on the
+ * site (storybook-guideline "Usage prose lives on the site").
+ */
+export const VerifiedEnvironments: Story = {
+  name: 'Verified environments',
+  render: () => (
+    <>
+      <ChromeStyles />
+      <div className="cssapi-doc">
+        <h1 className="st-text st-text--heading st-text--2xl st-text--default cssapi-doc__title-spacing">
+          CSS API — verified environments
+        </h1>
+        <p className="st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing">
+          The class API has been run in Vanilla HTML, Astro, Vue and over the jsdelivr CDN. The
+          results below are a dated summary; the full record, with the measured values, is{' '}
+          <a className="cssapi-doc__link" href={RECORD_URL} target="_blank" rel="noreferrer">
+            docs/verification/framework-agnostic.md
+          </a>
+          .
+        </p>
+
+        <p className="st-text st-text--body st-text--sm st-text--muted cssapi-doc__intro-spacing">
+          On a narrow screen the table scrolls sideways.
+        </p>
+        <section
+          className="cssapi-doc__scroll"
+          aria-label="Verified environments"
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: horizontally scrollable region — keyboard users need focus to scroll it (axe scrollable-region-focusable)
+          tabIndex={0}
+        >
+          <table className="cssapi-doc__attr-table cssapi-doc__attr-table--wide">
+            <thead>
+              <tr>
+                <th scope="col">Environment</th>
+                <th scope="col">How</th>
+                <th scope="col">Result</th>
+                <th scope="col">Measured on</th>
+              </tr>
+            </thead>
+            <tbody>
+              {VERIFIED_RUNS.map((r) => (
+                <tr key={r.env}>
+                  <td>{r.env}</td>
+                  <td>{r.how}</td>
+                  <td>{r.result}</td>
+                  <td className="cssapi-doc__nowrap">{r.when}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+
+        <p className="st-text st-text--body st-text--md st-text--muted cssapi-doc__intro-spacing">
+          These runs are not repeated on every release. Each row carries its own version and date.
+          The newest browser run covers the 25 lv1 of that v1.0 candidate; lv1 added since are not
+          in any run. A CI check (<code>pnpm check:harness</code>) keeps the vanilla sample page
+          complete for every lv1, but it does not open it in a browser.
+        </p>
+        <p className="st-text st-text--body st-text--md st-text--muted">
+          Which lv1 work from the class API alone, and which need the React layer, is the{' '}
+          <a className="cssapi-doc__link" href={SCOPE_URL} target="_blank" rel="noreferrer">
+            Vanilla HTML scope table
+          </a>{' '}
+          in css-api.md.
+        </p>
       </div>
     </>
   ),

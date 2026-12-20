@@ -69,10 +69,11 @@ const DATA_COMPONENT_RE = /data-component="([^"]+)"/g
 // component to an alphabetical insert here instead of generating the
 // parity story+spec (see .claude/skills/add-lv1-component/SKILL.md
 // Step 3 item 7). The hard-code is acceptable today because the set is
-// small (7 components) and the source of truth lives in the rule doc
-// next door. If lv1 count grows past ~30 and tracking gets noisy,
-// promote to a `// schatten-classification: B` header comment that
-// gets parsed.
+// small and the source of truth lives in the rule doc next door. The
+// consumer-facing table in css-api.md ("Vanilla HTML scope") lists every lv1
+// with its class; src/docs/VanillaScope.drift.test.ts fails when that table
+// and this set disagree. If tracking gets noisy, promote to a
+// `// schatten-classification: B` header comment that gets parsed.
 export const PARITY_EXEMPT = new Set([
   'Accordion',
   'Avatar',
@@ -105,16 +106,14 @@ export const LV2_INTERACTIVE = new Set(['ConfirmDialog', 'DatePicker'])
 // scripts/check-lv1-export-integrity.mjs — kept in sync deliberately.
 const FROM_RE = /from\s+['"]\.\/([^'"/.]+)['"]/g
 
-// ── Test-existence advisory checks ───────────────────────────────────
+// ── Test-existence checks ────────────────────────────────────────────
 // The required-companion columns above verify that the *files* exist. These
 // three heuristic columns go one level deeper: they check that the required
 // *common-case unit test* the guidelines demand is actually present inside
-// `{Name}.test.tsx`. They are ADVISORY (non-blocking) — reported and glyphed
-// distinctly, but never fed into `row.missing` / `hasFailures`, so a false
-// positive can't fail a PR. This mirrors the repo's staged-gate promotion
-// pattern (#307 audit job Phase 1 → Phase 2; #346 a11y): land the signal as a
-// warn column, confirm it catches the known backlog, then promote to blocking
-// in a follow-up issue (#474).
+// `{Name}.test.tsx`. They are BLOCKING since #474: a gap goes into
+// `row.missing` and fails `--check`, like any other required companion. They
+// started as warn-only columns (#472), following the staged-gate pattern of
+// #307 (audit job) and #346 (a11y), and were promoted once the tree had no gap.
 //
 // The three contracts, each sourced from a `.claude/rules/` doc:
 //   1. ref-lands  — testing-guideline "ref reaches the underlying DOM node".
@@ -124,7 +123,8 @@ const FROM_RE = /from\s+['"]\.\/([^'"/.]+)['"]/g
 //
 // grep-based heuristics have unavoidable false positives; the direction is
 // chosen to be safe (a component that genuinely has the test is never flagged;
-// an unusual test shape may over-flag, which is advisory noise, not a failure).
+// an unusual test shape may over-flag — then widen the predicate, or add the
+// plain assertion the guideline asks for).
 
 // `forwardRef(` in the component source → a ref-lands test is expected.
 const FORWARD_REF_RE = /\bforwardRef\b/
@@ -163,11 +163,12 @@ const TESTID_ASSERT_RE =
 //
 // MAINTENANCE: hand-maintained in alphabetical order, mirroring PARITY_EXEMPT.
 // When a new lv1 or lv2 lands that exposes a role + accessible name on its own
-// root, add it here; otherwise leave it out (the column stays `na`,
-// advisory-safe). The map is keyed by name and shared by both layers — an lv2
-// such as EmptyState (a heading named by its title) belongs here too.
+// root, add it here; otherwise leave it out (the column stays `na`, and no
+// gap is reported). The map is keyed by name and shared by both layers — an
+// lv2 such as EmptyState (a heading named by its title) belongs here too.
 // Pinned by scripts/__tests__/audit-coverage.test.ts.
 export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
+  AvatarGroup: 'group',
   Badge: 'img',
   Button: 'button',
   Checkbox: 'checkbox',
@@ -180,6 +181,7 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
   FieldSet: 'group',
   Input: 'textbox',
   PageHeader: 'heading',
+  Progress: 'progressbar',
   Radio: 'radio',
   Sidebar: 'navigation',
   Switch: 'switch',
@@ -202,8 +204,8 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
 //   - live region named by content, not an accessible name: `Spinner`
 //     (`role="status"`; see ROLE_NAME_CONTRACT note), `Toast` (Sonner live region)
 //   - role-less by default (consumer supplies the role): `Callout`
-//   - no accessible-name-bearing role on the root: `Avatar` `Card` `Icon`
-//     `Separator` `Skeleton` `Field` `Table`
+//   - no accessible-name-bearing role on the root: `Avatar` `Box` `Card` `Flex`
+//     `Grid` `Icon` `Separator` `Skeleton` `Field` `Table`
 //   - compound/portal wrapper whose *own* role is not the primary test surface
 //     (named via a part / Field / options instead): `Accordion` `DropdownMenu` `Popover`
 //     `Select` (combobox named via Field/placeholder; asserted on options) `Tabs`
@@ -215,11 +217,14 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
 export const ROLE_NAME_EXEMPT = new Set([
   'Accordion',
   'Avatar',
+  'Box',
   'Breadcrumb',
   'Callout',
   'Card',
   'DropdownMenu',
   'Field',
+  'Flex',
+  'Grid',
   'Icon',
   'Popover',
   'Select',
@@ -415,10 +420,9 @@ const REQUIRED_KEYS = /** @type {const} */ ([
   'cssApiFixture',
 ])
 const PARITY_KEYS = /** @type {const} */ (['parityStories', 'parityVrt', 'paritySnap'])
-// Advisory (non-blocking) test-existence columns — see the block above. These
-// feed `row.advisories`, never `row.missing`, and render with a distinct warn
-// glyph so a reviewer can tell them apart from the blocking required columns.
-const ADVISORY_KEYS = /** @type {const} */ (['refTest', 'testidTest', 'roleTest'])
+// Test-existence columns — see the block above. They feed `row.missing` like
+// the required columns, and render with the same `✗` glyph.
+const TEST_EXISTENCE_KEYS = /** @type {const} */ (['refTest', 'testidTest', 'roleTest'])
 
 /**
  * @typedef {'present' | 'missing' | 'exempt' | 'na'} CellState
@@ -450,7 +454,6 @@ const ADVISORY_KEYS = /** @type {const} */ (['refTest', 'testidTest', 'roleTest'
  *   layer: Layer,
  *   files: AuditFiles,
  *   missing: string[],
- *   advisories: string[],
  *   exempt: boolean,
  * }} AuditRow
  */
@@ -676,24 +679,26 @@ export function auditComponent({
       files.paritySnap = cell(countSnapshots(componentDir, (n) => n.startsWith('parity-')) >= 1)
     }
 
-    // Advisory (non-blocking) test-existence columns. Each is `na` unless the
+    // Test-existence columns. Each is `na` unless the
     // component's own shape makes the test *required*: refTest only for
     // forwardRef components, testidTest only for `{...props}`-spreading ones,
     // roleTest only for components in ROLE_NAME_CONTRACT. Read the sources
-    // once; a missing test file yields empty strings → the applicable column
-    // resolves to `missing` (the `test` column above already flags the file).
+    // once.
     const tsxSource = readFileSync(tsxPath, 'utf8')
     const testSource = present(`${name}.test.tsx`)
       ? readFileSync(path.join(componentDir, `${name}.test.tsx`), 'utf8')
       : ''
-    files.refTest = usesForwardRef(tsxSource)
+    // With no test file the `test` column already fails; report the three
+    // columns as `na` rather than repeating the same gap three more times.
+    const hasTestFile = files.test === 'present'
+    files.refTest = hasTestFile && usesForwardRef(tsxSource)
       ? cell(hasRefLandsTest(testSource))
       : 'na'
-    files.testidTest = spreadsProps(tsxSource)
+    files.testidTest = hasTestFile && spreadsProps(tsxSource)
       ? cell(hasTestidPassthroughTest(testSource))
       : 'na'
     const contractRole = /** @type {Record<string, string>} */ (ROLE_NAME_CONTRACT)[name]
-    files.roleTest = contractRole
+    files.roleTest = hasTestFile && contractRole
       ? cell(hasRoleNameTest(testSource, contractRole))
       : 'na'
   }
@@ -729,28 +734,25 @@ export function auditComponent({
   if (files.parityVrt === 'missing') missing.push(`${name}.parity.vrt.spec.ts`)
   if (files.paritySnap === 'missing') missing.push('__snapshots__/parity-*.png (no parity baseline)')
 
-  // Advisory (non-blocking) — deliberately NOT merged into `missing`, so a
-  // false positive never fails `--check` / `hasFailures`.
-  /** @type {string[]} */
-  const advisories = []
+  // Test-existence gaps (blocking since #474).
   if (files.refTest === 'missing') {
-    advisories.push(
+    missing.push(
       `ref-lands test in ${name}.test.tsx — forwardRef but no \`ref.current\`/\`.current\` assertion (testing-guideline "ref reaches the underlying DOM node")`,
     )
   }
   if (files.testidTest === 'missing') {
-    advisories.push(
+    missing.push(
       `data-testid pass-through test in ${name}.test.tsx — spreads \`{...props}\` but no \`data-testid\` + testid/attribute assertion (component-testid-guideline "Verifying compliance" step 2)`,
     )
   }
   if (files.roleTest === 'missing') {
     const role = /** @type {Record<string, string>} */ (ROLE_NAME_CONTRACT)[name]
-    advisories.push(
+    missing.push(
       `role+accessible-name assertion in ${name}.test.tsx — no \`getByRole('${role}', { name })\` (component-architecture §8 / testing-guideline "query by role first")`,
     )
   }
 
-  return { name, layer, files, missing, advisories, exempt }
+  return { name, layer, files, missing, exempt }
 }
 
 /**
@@ -777,20 +779,6 @@ const CELL_GLYPH = {
   na: 'n/a',
 }
 
-const ADVISORY_KEY_SET = new Set(ADVISORY_KEYS)
-
-/**
- * Glyph for one cell. Advisory columns render a `missing` as the warn glyph
- * `⚠` (not the blocking `✗`) so the table itself signals that a gap in those
- * columns does not fail CI.
- * @param {string} key
- * @param {CellState} state
- */
-function glyphFor(key, state) {
-  if (ADVISORY_KEY_SET.has(key) && state === 'missing') return '⚠'
-  return CELL_GLYPH[state]
-}
-
 // lv2 rows drop the lv1-only columns: the CSS API fixture and the parity
 // series never apply (lv2 is React-only — lv2-composition-guideline §5.0).
 const LV2_REQUIRED_KEYS = /** @type {const} */ ([
@@ -815,7 +803,7 @@ function rowCells(row, requiredKeys, parityKeys) {
   return [
     ...requiredKeys.map((k) => CELL_GLYPH[row.files[k]]),
     ...parityKeys.map((k) => CELL_GLYPH[row.files[k]]),
-    ...ADVISORY_KEYS.map((k) => glyphFor(k, row.files[k])),
+    ...TEST_EXISTENCE_KEYS.map((k) => CELL_GLYPH[row.files[k]]),
   ]
 }
 
@@ -850,17 +838,12 @@ export function renderTable(rows, opts = {}) {
   const lv2Total = lv2Rows.length
   const lv2Ok = lv2Rows.filter((r) => r.missing.length === 0).length
 
-  const advisoryTotal = allRows.reduce((n, r) => n + r.advisories.length, 0)
-
   const lines = []
   if (format === 'markdown') {
     lines.push(`## Coverage Audit Report (${date})`)
     lines.push('')
     lines.push(`lv1 components: ${total} — required ✓ ${allOk} / missing ✗ ${broken}`)
     lines.push(`lv2 components: ${lv2Total} — required ✓ ${lv2Ok} / missing ✗ ${lv2Total - lv2Ok}`)
-    lines.push(
-      `Advisory (non-blocking) test-existence gaps: ⚠ ${advisoryTotal} — see "Test-existence gaps" below.`,
-    )
     lines.push('')
     lines.push(
       '| Component | tsx | css | stories | test | vrt | vrt.roster | interaction | index | snap | export | cssapi.fx | parity.stories | parity.vrt | parity.snap | ref.test | testid.test | role.test |',
@@ -887,22 +870,22 @@ export function renderTable(rows, opts = {}) {
       lines.push('')
     }
     lines.push(
-      '_Legend: ✓ present · ✗ missing (blocking) · ⚠ advisory gap (non-blocking) · — exempt · n/a not applicable. The last three columns (`ref.test` / `testid.test` / `role.test`) are advisory — a ⚠ there never fails `--check`._',
+      '_Legend: ✓ present · ✗ missing (blocking) · — exempt · n/a not applicable. The last three columns (`ref.test` / `testid.test` / `role.test`) check the common-case unit tests inside `{Name}.test.tsx`; a ✗ there fails `--check` like any other column._',
     )
     lines.push('')
   } else {
     lines.push(`Coverage Audit Report (${date})`)
-    lines.push(`lv1 components: ${total}  required: ${allOk}  missing: ${broken}  advisory: ${advisoryTotal}`)
+    lines.push(`lv1 components: ${total}  required: ${allOk}  missing: ${broken}`)
     lines.push(`lv2 components: ${lv2Total}  required: ${lv2Ok}  missing: ${lv2Total - lv2Ok}`)
     lines.push('')
-    lines.push(['Component', ...REQUIRED_KEYS, ...PARITY_KEYS, ...ADVISORY_KEYS].join('\t'))
+    lines.push(['Component', ...REQUIRED_KEYS, ...PARITY_KEYS, ...TEST_EXISTENCE_KEYS].join('\t'))
     for (const row of rows) {
       lines.push([row.name, ...rowCells(row, REQUIRED_KEYS, PARITY_KEYS)].join('\t'))
     }
     lines.push('')
     if (lv2Rows.length > 0) {
       lines.push('lv2:')
-      lines.push(['Component', ...LV2_REQUIRED_KEYS, ...ADVISORY_KEYS].join('\t'))
+      lines.push(['Component', ...LV2_REQUIRED_KEYS, ...TEST_EXISTENCE_KEYS].join('\t'))
       for (const row of lv2Rows) {
         lines.push([row.name, ...rowCells(row, LV2_REQUIRED_KEYS, [])].join('\t'))
       }
@@ -923,41 +906,36 @@ export function renderTable(rows, opts = {}) {
     lines.push(
       format === 'markdown' ? '### Recommended actions' : 'Recommended actions:',
     )
-    lines.push('- Run `/add-lv1-component` to scaffold missing companions for a new lv1.')
-    lines.push('- Run `/add-lv2-component` to scaffold missing companions for a new lv2.')
-    lines.push(
-      '- For an existing lv1 missing only the VRT spec, run `/add-vrt-spec` then `pnpm test:vrt` to capture baselines.',
-    )
-    lines.push(
-      '- For a 区分 C/D component missing its interaction test, add a non-screenshot Playwright test driving the primary operation (see vrt-spec-guideline §区分 C/D; Toast / Popover / Select are the patterns to copy). No baseline needed.',
-    )
-    lines.push('- For barrel-export drift, add the matching `export { ... } from \'./{Name}\'` line to `src/components/lv1/index.ts`.')
-    if (broken_rows.some((r) => r.layer === 'lv2')) {
+    const testExistenceLine =
+      '- For a test-existence gap (`ref.test` / `testid.test` / `role.test`), add the matching assertion to `{Name}.test.tsx`. If the test already exists and the check is a false positive, widen the predicate in `scripts/audit-coverage.mjs` (and add a test for it).'
+    // A row is gap-only when every `missing` entry is one of its
+    // test-existence gaps; then the scaffolding advice below does not apply.
+    const isGapOnly = (/** @type {AuditRow} */ r) =>
+      r.missing.length === TEST_EXISTENCE_KEYS.filter((k) => r.files[k] === 'missing').length
+    if (broken_rows.every(isGapOnly)) {
+      lines.push(testExistenceLine)
+    } else {
+      lines.push('- Run `/add-lv1-component` to scaffold missing companions for a new lv1.')
+      lines.push('- Run `/add-lv2-component` to scaffold missing companions for a new lv2.')
       lines.push(
-        '- For an lv2, follow the companion set in lv2-composition-guideline §6.1 (no `add-lv2-component` skill yet); its barrel is `src/components/lv2/index.ts`.',
+        '- For an existing lv1 missing only the VRT spec, run `/add-vrt-spec` then `pnpm test:vrt` to capture baselines.',
       )
+      lines.push(
+        '- For a 区分 C/D component missing its interaction test, add a non-screenshot Playwright test driving the primary operation (see vrt-spec-guideline §区分 C/D; Toast / Popover / Select are the patterns to copy). No baseline needed.',
+      )
+      if (broken_rows.some((r) => TEST_EXISTENCE_KEYS.some((k) => r.files[k] === 'missing'))) {
+        lines.push(testExistenceLine)
+      }
+      lines.push('- For barrel-export drift, add the matching `export { ... } from \'./{Name}\'` line to `src/components/lv1/index.ts`.')
+      if (broken_rows.some((r) => r.layer === 'lv2')) {
+        lines.push(
+          '- For an lv2, follow the companion set in lv2-composition-guideline §6.1 (no `add-lv2-component` skill yet); its barrel is `src/components/lv2/index.ts`.',
+        )
+      }
     }
     lines.push('')
   } else {
     lines.push(format === 'markdown' ? '_All lv1 / lv2 components have required companions._' : 'All lv1 / lv2 components have required companions.')
-    lines.push('')
-  }
-
-  // Advisory (non-blocking) test-existence gaps — reported separately from the
-  // blocking "Missing files" section so the two never blur together. These do
-  // NOT affect the exit code (`hasFailures` ignores `advisories`).
-  const advisory_rows = allRows.filter((r) => r.advisories.length > 0)
-  if (advisory_rows.length > 0) {
-    lines.push(
-      format === 'markdown'
-        ? '### Test-existence gaps (advisory — non-blocking)'
-        : 'Test-existence gaps (advisory — non-blocking):',
-    )
-    for (const row of advisory_rows) {
-      for (const item of row.advisories) {
-        lines.push(`- ${label(row)}: ${item}`)
-      }
-    }
     lines.push('')
   }
 
@@ -995,23 +973,24 @@ export function renderJson(rows, opts = {}) {
   const total = rows.length
   const allOk = rows.filter((r) => r.missing.length === 0).length
   const lv2Ok = lv2Rows.filter((r) => r.missing.length === 0).length
-  // $schemaVersion 2 (#-audit-test-existence): adds the advisory test-existence
+  // $schemaVersion 2 (#-audit-test-existence): adds the test-existence
   // columns (`files.refTest` / `.testidTest` / `.roleTest`), the per-row
   // `advisories` array, and `totals.advisoryGaps`. Purely additive over v1.
   // $schemaVersion 3 (#125): adds the `lv2` array and `totals.lv2*`;
   // `totals.advisoryGaps` now counts lv1 + lv2. `components` /
   // `allRequiredPresent` / `missingAny` stay lv1-only.
-  const advisoryGaps = [...rows, ...lv2Rows].reduce((n, r) => n + r.advisories.length, 0)
+  // $schemaVersion 4 (#474): the test-existence gaps are blocking, so the
+  // `advisories` array and `totals.advisoryGaps` are removed — the gaps are in
+  // `missing` now.
   /** @param {AuditRow} r */
   const entry = (r) => ({
     name: r.name,
     files: r.files,
     missing: r.missing,
-    advisories: r.advisories,
     exempt: r.exempt,
   })
   const payload = {
-    $schemaVersion: 3,
+    $schemaVersion: 4,
     generatedAt,
     lv1: rows.map(entry),
     lv2: lv2Rows.map(entry),
@@ -1022,7 +1001,6 @@ export function renderJson(rows, opts = {}) {
       lv2Components: lv2Rows.length,
       lv2AllRequiredPresent: lv2Ok,
       lv2MissingAny: lv2Rows.length - lv2Ok,
-      advisoryGaps,
     },
   }
   return `${JSON.stringify(payload, null, 2)}\n`

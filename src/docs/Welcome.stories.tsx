@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CircleCheck, Inbox, Search } from 'lucide-react'
+import { Check, CircleCheck, Inbox, Search } from 'lucide-react'
 import {
   Accordion,
   AccordionContent,
@@ -8,6 +8,7 @@ import {
 } from '../components/lv1/Accordion'
 import { Avatar } from '../components/lv1/Avatar'
 import { Badge } from '../components/lv1/Badge'
+import { Box } from '../components/lv1/Box'
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -30,8 +31,11 @@ import {
 } from '../components/lv1/Combobox'
 import { Field } from '../components/lv1/Field'
 import { FieldSet } from '../components/lv1/FieldSet'
+import { Flex } from '../components/lv1/Flex'
+import { Grid } from '../components/lv1/Grid'
 import { Icon } from '../components/lv1/Icon'
 import { Input } from '../components/lv1/Input'
+import { Progress } from '../components/lv1/Progress'
 import { Radio, RadioGroup } from '../components/lv1/Radio'
 import {
   Select,
@@ -57,9 +61,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/lv1/Tabs
 import { Text } from '../components/lv1/Text'
 import { Textarea } from '../components/lv1/Textarea'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../components/lv1/Tooltip'
+import { AvatarGroup } from '../components/lv2/AvatarGroup'
 import { DatePicker } from '../components/lv2/DatePicker'
 import { EmptyState } from '../components/lv2/EmptyState'
 import { PageHeader } from '../components/lv2/PageHeader'
+import { SITE_URL } from './docs-ui'
 import { WELCOME_DEEP_LINKS, type WelcomeDeepLink } from './Welcome.links'
 
 const meta: Meta = {
@@ -226,6 +232,19 @@ export const Overview: Story = {
           Built with React, Radix UI, and class-variance-authority — Tailwind-free on the consumer
           side.
         </p>
+        <p className="text-sm text-foreground-muted leading-relaxed mt-4">
+          This Storybook is the live catalog: every component, token, and theme, rendered. To learn
+          how to use them, read{' '}
+          <a
+            href={SITE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-info-emphasis underline"
+          >
+            the Schatten site
+          </a>
+          .
+        </p>
       </div>
 
       {/* 2. What & Why — the evaluator's "what is this / why does it exist" */}
@@ -237,7 +256,7 @@ export const Overview: Story = {
             href="https://ui.shadcn.com/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-info underline"
+            className="text-info-emphasis underline"
           >
             shadcn/ui
           </a>{' '}
@@ -487,6 +506,47 @@ export const Overview: Story = {
           </ComponentCard>
 
           <ComponentCard
+            name="Box"
+            description="Container that sets padding from the spacing scale."
+            storyPath="components-lv1-box"
+          >
+            <Box padding={3} className="border border-border text-xs text-foreground-muted">
+              padding 3
+            </Box>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Flex"
+            description="Row or column with a spacing-scale gap."
+            storyPath="components-lv1-flex"
+          >
+            <Flex gap={2} align="center" className="text-xs text-foreground-muted">
+              <Icon icon={Check} size="sm" />
+              <span>Saved</span>
+            </Flex>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Grid"
+            description="Equal columns, or as many as fit, with a spacing-scale gap."
+            storyPath="components-lv1-grid"
+          >
+            <Grid columns={3} gap={2} className="w-40 text-xs text-foreground-muted">
+              <span>1</span>
+              <span>2</span>
+              <span>3</span>
+            </Grid>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Progress"
+            description="Bar that shows how far a task has got, or that work is ongoing."
+            storyPath="components-lv1-progress"
+          >
+            <Progress aria-label="Upload" value={60} className="w-40" />
+          </ComponentCard>
+
+          <ComponentCard
             name="Table"
             description="Presentational data table."
             storyPath="components-lv1-table"
@@ -677,6 +737,25 @@ export const Overview: Story = {
             <div className="w-44 scale-90">
               <EmptyState size="sm" icon={Inbox} title="No messages" />
             </div>
+          </ComponentCard>
+
+          <ComponentCard
+            name="AvatarGroup"
+            description="Overlapping avatars with a +N chip for the rest."
+            storyPath="components-lv2-avatargroup"
+          >
+            <AvatarGroup
+              size="sm"
+              max={3}
+              aria-label="Members"
+              items={[
+                { name: 'Yuki Ono', fallback: 'YO' },
+                { name: 'Aki Baba', fallback: 'AB' },
+                { name: 'Chie Kato', fallback: 'CK' },
+                { name: 'Dai Endo', fallback: 'DE' },
+                { name: 'Emi Fuji', fallback: 'EF' },
+              ]}
+            />
           </ComponentCard>
 
           <ComponentCard

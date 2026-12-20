@@ -642,6 +642,51 @@ export const vanillaHtml = `
   </div>
 </section>
 
+<section class="cssapi-fixture__sample" data-component="box">
+  <span class="cssapi-fixture__sample-label">Box — .st-box</span>
+  <div class="st-box st-box--p-4 st-box--py-2" style="border: 1px solid var(--color-border); color: var(--color-foreground-muted); font-size: 0.75rem; width: 16rem;">Padded 16px, 8px top and bottom</div>
+</section>
+
+<section class="cssapi-fixture__sample" data-component="flex">
+  <span class="cssapi-fixture__sample-label">Flex — .st-flex</span>
+  <div class="st-flex st-flex--row st-flex--gap-4 st-flex--align-center st-flex--justify-between" style="width: 24rem;">
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">One</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem; padding-top: 1.5rem; padding-bottom: 1.5rem;">Two</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Three</div>
+  </div>
+  <div class="st-flex st-flex--column st-flex--gap-2" style="width: 8rem; margin-top: 1rem;">
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Stacked 1</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Stacked 2</div>
+  </div>
+</section>
+
+<section class="cssapi-fixture__sample" data-component="grid">
+  <span class="cssapi-fixture__sample-label">Grid — .st-grid</span>
+  <div class="st-grid st-grid--cols-3 st-grid--gap-2" style="width: 24rem;">
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">1</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">2</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">3</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">4</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">5</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">6</div>
+  </div>
+  <div class="st-grid st-grid--fit-sm st-grid--gap-4" style="width: 30rem; margin-top: 1rem;">
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Fit 1</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Fit 2</div>
+    <div style="padding: 0.5rem 0.75rem; border: 1px solid var(--color-border); background-color: var(--color-surface); color: var(--color-foreground-muted); font-size: 0.75rem;">Fit 3</div>
+  </div>
+</section>
+
+<section class="cssapi-fixture__sample" data-component="progress">
+  <span class="cssapi-fixture__sample-label">Progress — .st-progress</span>
+  <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 20rem;">
+    <progress class="st-progress st-progress--sm" value="25" max="100" aria-label="Small, 25%"></progress>
+    <progress class="st-progress st-progress--md" value="60" max="100" aria-label="Medium, 60%"></progress>
+    <progress class="st-progress st-progress--lg" value="100" max="100" aria-label="Large, 100%"></progress>
+    <progress class="st-progress st-progress--md" max="100" aria-label="Indeterminate"></progress>
+  </div>
+</section>
+
 <section class="cssapi-fixture__sample" data-component="datecalendar">
   <span class="cssapi-fixture__sample-label">DateCalendar — .st-date-calendar (static markup; navigation and selection need JS)</span>
   <div class="st-date-calendar" role="group" aria-label="Date">
@@ -732,6 +777,12 @@ export const vanillaHtml = `
     <span class="st-avatar st-avatar--sm"><span class="st-avatar__fallback">JD</span></span>
     <span class="st-avatar st-avatar--md"><span class="st-avatar__fallback">AB</span></span>
     <span class="st-avatar st-avatar--lg"><span class="st-avatar__fallback">CD</span></span>
+  </div>
+  <div class="cssapi-fixture__sample-row">
+    <span class="st-avatar st-avatar--md"><span class="st-avatar__fallback">JD</span><span class="st-avatar__status" data-status="online" role="img" aria-label="Online"></span></span>
+    <span class="st-avatar st-avatar--md"><span class="st-avatar__fallback">JD</span><span class="st-avatar__status" data-status="away" role="img" aria-label="Away"></span></span>
+    <span class="st-avatar st-avatar--md"><span class="st-avatar__fallback">JD</span><span class="st-avatar__status" data-status="busy" role="img" aria-label="Busy"></span></span>
+    <span class="st-avatar st-avatar--md"><span class="st-avatar__fallback">JD</span><span class="st-avatar__status" data-status="offline" role="img" aria-label="Offline"></span></span>
   </div>
 </section>
 

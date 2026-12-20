@@ -92,7 +92,7 @@ read.
 ## Schatten-specific context
 
 - The `.claude/rules/` contract docs — `api-stability`,
-  `component-api-conventions`, `component-architecture`,
+  `changeset`, `component-api-conventions`, `component-architecture`,
   `component-testid-guideline`, `css-api`, `field-context-guideline`,
   `lint-rules-guideline`, `lv2-composition-guideline`,
   `state-token-guideline`, `storybook-guideline`, `testing-guideline`,

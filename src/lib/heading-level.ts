@@ -1,6 +1,6 @@
-export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
+import { warnOnce } from './warn-once'
 
-const warned = new Set<string>()
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6
 
 /**
  * Turns a `headingLevel` prop into a level that is safe to build `h${level}`
@@ -14,8 +14,8 @@ const warned = new Set<string>()
  *
  * A converted or clamped or fallen-back value warns once per component and value
  * outside production, except a numeric string already inside 1–6. The warning
- * is raised while rendering, not in an effect: the set of seen values keeps it
- * to one line even under StrictMode's double render.
+ * is raised while rendering, not in an effect: `warnOnce` keeps it to one line
+ * even under StrictMode's double render.
  */
 export function resolveHeadingLevel(
   value: number,
@@ -33,14 +33,9 @@ export function resolveHeadingLevel(
   const isClampable =
     Number.isInteger(n) || n === Number.POSITIVE_INFINITY || n === Number.NEGATIVE_INFINITY
   const resolved: HeadingLevel = isClampable ? (n < 1 ? 1 : 6) : fallback
-  if (process.env.NODE_ENV !== 'production') {
-    const key = `${component}:${String(value)}`
-    if (!warned.has(key)) {
-      warned.add(key)
-      console.warn(
-        `${component}: \`headingLevel\` ${String(value)} is not a whole number from 1 to 6, so it is rendered as h${resolved}.`,
-      )
-    }
-  }
+  warnOnce(
+    `${component}:${String(value)}`,
+    `${component}: \`headingLevel\` ${String(value)} is not a whole number from 1 to 6, so it is rendered as h${resolved}.`,
+  )
   return resolved
 }

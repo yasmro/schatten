@@ -97,6 +97,7 @@ rendering one without React is outside the contract; compose the lv1 classes ins
 
 | Component (lv2) | React | HTML + CSS only |
 | --- | :-: | :-: |
+| `AvatarGroup` | ✅ | ❌ |
 | `ConfirmDialog` | ✅ | ❌ |
 | `DatePicker` | ✅ | ❌ |
 | `EmptyState` | ✅ | ❌ |
@@ -912,13 +913,14 @@ import '@yasmro/schatten/css/button'
 
 Available components (one subpath per lv1, plus each lv2 that ships CSS of its own):
 <!-- generated:lv1-components:start -->
-`accordion` · `avatar` · `badge` · `box` · `breadcrumb` · `button` ·
-`callout` · `card` · `checkbox` · `combobox` · `datecalendar` ·
-`datepicker` · `dialog` · `dropdownmenu` · `emptystate` · `field` ·
-`fieldset` · `flex` · `grid` · `icon` · `input` · `pageheader` ·
-`popover` · `progress` · `radio` · `select` · `separator` ·
-`sidebar` · `skeleton` · `spinner` · `switch` · `table` · `tabs` ·
-`text` · `textarea` · `toast` · `tooltip`.
+`accordion` · `avatar` · `avatargroup` · `badge` · `box` ·
+`breadcrumb` · `button` · `callout` · `card` · `checkbox` ·
+`combobox` · `datecalendar` · `datepicker` · `dialog` ·
+`dropdownmenu` · `emptystate` · `field` · `fieldset` · `flex` ·
+`grid` · `icon` · `input` · `pageheader` · `popover` · `progress` ·
+`radio` · `select` · `separator` · `sidebar` · `skeleton` ·
+`spinner` · `switch` · `table` · `tabs` · `text` · `textarea` ·
+`toast` · `tooltip`.
 <!-- generated:lv1-components:end -->
 
 Import `@yasmro/schatten/reset.css` once, before the component files. The

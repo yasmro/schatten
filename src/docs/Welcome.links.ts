@@ -179,6 +179,7 @@ export const WELCOME_COMPONENT_SLUGS = [
   'components-lv1-checkbox',
   'components-lv1-radio',
   'components-lv1-switch',
+  'components-lv2-avatargroup',
   'components-lv2-datepicker',
   'components-lv2-emptystate',
   'components-lv2-pageheader',

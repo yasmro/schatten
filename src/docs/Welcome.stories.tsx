@@ -61,6 +61,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/lv1/Tabs
 import { Text } from '../components/lv1/Text'
 import { Textarea } from '../components/lv1/Textarea'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../components/lv1/Tooltip'
+import { AvatarGroup } from '../components/lv2/AvatarGroup'
 import { DatePicker } from '../components/lv2/DatePicker'
 import { EmptyState } from '../components/lv2/EmptyState'
 import { PageHeader } from '../components/lv2/PageHeader'
@@ -736,6 +737,25 @@ export const Overview: Story = {
             <div className="w-44 scale-90">
               <EmptyState size="sm" icon={Inbox} title="No messages" />
             </div>
+          </ComponentCard>
+
+          <ComponentCard
+            name="AvatarGroup"
+            description="Overlapping avatars with a +N chip for the rest."
+            storyPath="components-lv2-avatargroup"
+          >
+            <AvatarGroup
+              size="sm"
+              max={3}
+              aria-label="Members"
+              items={[
+                { name: 'Yuki Ono', fallback: 'YO' },
+                { name: 'Aki Baba', fallback: 'AB' },
+                { name: 'Chie Kato', fallback: 'CK' },
+                { name: 'Dai Endo', fallback: 'DE' },
+                { name: 'Emi Fuji', fallback: 'EF' },
+              ]}
+            />
           </ComponentCard>
 
           <ComponentCard

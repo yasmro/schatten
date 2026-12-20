@@ -20,12 +20,12 @@
             "description": "Image URL. When omitted — or when the image fails to load — the `fallback`\ninitials are shown instead.",
             "defaultValue": null,
             "parent": {
-              "name": "AvatarBaseProps",
+              "name": "AvatarProps",
               "fileName": "src/components/lv1/Avatar/Avatar.tsx"
             },
             "declarations": [
               {
-                "name": "AvatarBaseProps",
+                "name": "AvatarProps",
                 "fileName": "src/components/lv1/Avatar/Avatar.tsx"
               }
             ]
@@ -39,12 +39,12 @@
             "description": "Alt text for the image, and the avatar's accessible name while the image is\nshown. Pass the person's name for a meaningful avatar, or `\"\"` when the\navatar is decorative (a visible name sits next to it).",
             "defaultValue": null,
             "parent": {
-              "name": "AvatarBaseProps",
+              "name": "AvatarProps",
               "fileName": "src/components/lv1/Avatar/Avatar.tsx"
             },
             "declarations": [
               {
-                "name": "AvatarBaseProps",
+                "name": "AvatarProps",
                 "fileName": "src/components/lv1/Avatar/Avatar.tsx"
               }
             ]
@@ -58,12 +58,12 @@
             "description": "Initials shown when there is no image, or while/after the image fails to\nload — e.g. `\"JD\"`. A short string only; for an icon fallback, compose your\nown element around `Avatar` (icon support can be added additively later).",
             "defaultValue": null,
             "parent": {
-              "name": "AvatarBaseProps",
+              "name": "AvatarProps",
               "fileName": "src/components/lv1/Avatar/Avatar.tsx"
             },
             "declarations": [
               {
-                "name": "AvatarBaseProps",
+                "name": "AvatarProps",
                 "fileName": "src/components/lv1/Avatar/Avatar.tsx"
               }
             ]
@@ -79,12 +79,12 @@
               "value": "'md'"
             },
             "parent": {
-              "name": "AvatarBaseProps",
+              "name": "AvatarProps",
               "fileName": "src/components/lv1/Avatar/Avatar.tsx"
             },
             "declarations": [
               {
-                "name": "AvatarBaseProps",
+                "name": "AvatarProps",
                 "fileName": "src/components/lv1/Avatar/Avatar.tsx"
               }
             ]
@@ -98,12 +98,12 @@
             "description": "Delay in milliseconds before the fallback is shown, to avoid a flash of\ninitials while a fast-loading image is still in flight. Forwarded to Radix\n`Avatar.Fallback`.",
             "defaultValue": null,
             "parent": {
-              "name": "AvatarBaseProps",
+              "name": "AvatarProps",
               "fileName": "src/components/lv1/Avatar/Avatar.tsx"
             },
             "declarations": [
               {
-                "name": "AvatarBaseProps",
+                "name": "AvatarProps",
                 "fileName": "src/components/lv1/Avatar/Avatar.tsx"
               }
             ]
@@ -129,15 +129,15 @@
                 }
               ]
             },
-            "description": "",
+            "description": "Presence dot on the bottom-inline-end corner. Omit it for no dot. Pass\n`statusLabel` with it.\n- `online` — filled dot\n- `away` — filled dot with a notch cut out\n- `busy` — filled dot with a bar across it\n- `offline` — hollow ring\n\nColour is not the only signal: each value has its own shape.",
             "defaultValue": null,
             "parent": {
-              "name": "AvatarStatusProps",
+              "name": "AvatarProps",
               "fileName": "src/components/lv1/Avatar/Avatar.tsx"
             },
             "declarations": [
               {
-                "name": "TypeLiteral",
+                "name": "AvatarProps",
                 "fileName": "src/components/lv1/Avatar/Avatar.tsx"
               }
             ]
@@ -148,15 +148,15 @@
             "type": {
               "name": "string"
             },
-            "description": "What the dot means, e.g. `\"Online\"`. A dot carries no text, so this is the\nonly thing assistive technology gets. Schatten embeds no wording; pass it\nin your language. Must not be empty.",
+            "description": "What the dot means, e.g. `\"Online\"`. A dot carries no text, so this is the\nonly thing assistive technology gets. Schatten embeds no wording; pass it in\nyour language.\n\nRequired with `status`, but **not enforced by the type**: it is plain\noptional so that `AvatarProps` stays an `interface` and `extends`, `Omit`,\n`Pick` and `<Avatar {...props} />` keep working. A missing or blank label\ninstead warns outside production and hides the dot from assistive\ntechnology. Enforcing it in the type later (a union on `status`) would break\nthose uses, so it would be a major change.",
             "defaultValue": null,
             "parent": {
-              "name": "AvatarStatusProps",
+              "name": "AvatarProps",
               "fileName": "src/components/lv1/Avatar/Avatar.tsx"
             },
             "declarations": [
               {
-                "name": "TypeLiteral",
+                "name": "AvatarProps",
                 "fileName": "src/components/lv1/Avatar/Avatar.tsx"
               }
             ]
@@ -235,7 +235,7 @@
         },
         "status": {
           "name": "status",
-          "description": "",
+          "description": "Presence dot on the bottom-inline-end corner. Omit it for no dot. Pass\n`statusLabel` with it.\n- `online` — filled dot\n- `away` — filled dot with a notch cut out\n- `busy` — filled dot with a bar across it\n- `offline` — hollow ring\n\nColour is not the only signal: each value has its own shape.",
           "type": {
             "required": false,
             "raw": "\"online\" | \"away\" | \"busy\" | \"offline\"",
@@ -255,7 +255,7 @@
         },
         "statusLabel": {
           "name": "statusLabel",
-          "description": "What the dot means, e.g. `\"Online\"`. A dot carries no text, so this is the\nonly thing assistive technology gets. Schatten embeds no wording; pass it\nin your language. Must not be empty.",
+          "description": "What the dot means, e.g. `\"Online\"`. A dot carries no text, so this is the\nonly thing assistive technology gets. Schatten embeds no wording; pass it in\nyour language.\n\nRequired with `status`, but **not enforced by the type**: it is plain\noptional so that `AvatarProps` stays an `interface` and `extends`, `Omit`,\n`Pick` and `<Avatar {...props} />` keep working. A missing or blank label\ninstead warns outside production and hides the dot from assistive\ntechnology. Enforcing it in the type later (a union on `status`) would break\nthose uses, so it would be a major change.",
           "type": {
             "required": false,
             "name": "string"

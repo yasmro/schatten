@@ -348,6 +348,17 @@
         "$ref": "../services/core/story-docs/components-lv1-tooltip.json#/components/components-lv1-tooltip"
       }
     },
+    "components-lv2-avatargroup": {
+      "id": "components-lv2-avatargroup",
+      "name": "AvatarGroup",
+      "description": "A row of overlapping `Avatar`s with a \"+N\" chip for the members beyond `max`.\n\nGive the group a name with `aria-label` or `aria-labelledby` (\"Project\nmembers\"): the root is `role=\"group\"`. Each avatar is an image named by the\nmember's `name`; the chip is named by `overflowLabel`. The names of the\nfolded members are not read out, only their count. Nothing in it takes focus,\nso a screen that needs a link or a Tooltip per member should not use it.\n\nThe 2px ring between avatars is a `box-shadow` outside the box, so it also shows\naround the first avatar: inside a parent with `overflow: hidden`, leave a margin.\n\nlv2 — React only. Without React, compose the `.st-avatar` classes directly.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv2-avatargroup.json#/components/components-lv2-avatargroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv2-avatargroup.json#/components/components-lv2-avatargroup"
+      }
+    },
     "components-lv2-confirmdialog": {
       "id": "components-lv2-confirmdialog",
       "name": "ConfirmDialog",

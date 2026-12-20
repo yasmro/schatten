@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/61 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">47/61 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/61 without API description</a><span class="filter-pill ok" aria-disabled="true">374 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/374 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/61 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">47/61 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/61 without API description</a><span class="filter-pill ok" aria-disabled="true">375 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/375 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -1666,9 +1666,9 @@ disables every item.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Avatar</h2>
       <div class="badges">
-        <label for="c-2-components-lv1-avatar-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-2-components-lv1-avatar-props" class="badge ok as-toggle">7 prop types</label>
         
-        <label for="c-2-components-lv1-avatar-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-2-components-lv1-avatar-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -1691,7 +1691,11 @@ added additively later.
 the accessible name while the image is shown. When only the `fallback`
 initials are visible (no/failed image), the initials are not a reliable name;
 for a standalone meaningful avatar, pass `aria-label` (the full name) or place
-a visible label next to it.</div>
+a visible label next to it.
+
+**Status dot.** `status` + `statusLabel` draw a presence dot whose label is read
+as `role=&quot;img&quot;`. The dot is not a live region: to announce a change of presence,
+put the avatar inside a `role=&quot;status&quot;` element that stays mounted.</div>
     
   </div>
 
@@ -1711,7 +1715,7 @@ a visible label next to it.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="badge ok">7 prop types</span>
             </div>
             <pre><code>Component: src/components/lv1/Avatar/Avatar.tsx::Avatar</code></pre>
             <pre><code>Props:</code></pre>
@@ -1748,7 +1752,33 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#3
  * Image URL. When omitted — or when the image fails to load — the `fallback`
  * initials are shown instead.
  */
-src?: string</code></pre>
+src?: string
+
+/**
+ * Presence dot on the bottom-inline-end corner. Omit it for no dot. Pass
+ * `statusLabel` with it.
+ * - `online` — filled dot
+ * - `away` — filled dot with a notch cut out
+ * - `busy` — filled dot with a bar across it
+ * - `offline` — hollow ring
+ * 
+ * Colour is not the only signal: each value has its own shape.
+ */
+status?: &quot;online&quot; | &quot;away&quot; | &quot;busy&quot; | &quot;offline&quot;
+
+/**
+ * What the dot means, e.g. `&quot;Online&quot;`. A dot carries no text, so this is the
+ * only thing assistive technology gets. Schatten embeds no wording; pass it in
+ * your language.
+ * 
+ * Required with `status`, but **not enforced by the type**: it is plain
+ * optional so that `AvatarProps` stays an `interface` and `extends`, `Omit`,
+ * `Pick` and `&lt;Avatar {...props} /&gt;` keep working. A missing or blank label
+ * instead warns outside production and hides the dot from assistive
+ * technology. Enforcing it in the type later (a union on `status`) would break
+ * those uses, so it would be a major change.
+ */
+statusLabel?: string</code></pre>
           </div>
         </div>
     
@@ -1832,6 +1862,62 @@ src?: string</code></pre>
               
               <pre><code>const WithBrokenImage = () =&gt; (
   &lt;Avatar src=&quot;/this-avatar-image-does-not-exist.png&quot; alt=&quot;Broken&quot; fallback=&quot;JD&quot; size=&quot;lg&quot; /&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">With Status</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const WithStatus = () =&gt; (
+  &lt;div className=&quot;flex flex-col gap-6&quot;&gt;
+    {([&#39;sm&#39;, &#39;md&#39;, &#39;lg&#39;] as const).map((size) =&gt; (
+      &lt;div key={size} className=&quot;flex items-center gap-6&quot;&gt;
+        {STATUSES.map(({ status, label }) =&gt; (
+          &lt;Avatar
+            key={status}
+            src={IMAGE_SRC}
+            alt={`${label} user`}
+            fallback=&quot;JD&quot;
+            size={size}
+            status={status}
+            statusLabel={label}
+          /&gt;
+        ))}
+        {STATUSES.map(({ status, label }) =&gt; (
+          &lt;Avatar
+            key={`f-${status}`}
+            fallback=&quot;JD&quot;
+            size={size}
+            status={status}
+            statusLabel={`${label} (initials)`}
+          /&gt;
+        ))}
+      &lt;/div&gt;
+    ))}
+    &lt;div
+      className=&quot;flex items-center gap-6 rounded-lg p-4&quot;
+      style={
+        {
+          background: &#39;var(--color-surface)&#39;,
+          &#39;--schatten-avatar-status-ring&#39;: &#39;var(--color-surface)&#39;,
+        } as CSSProperties
+      }
+    &gt;
+      {STATUSES.map(({ status, label }) =&gt; (
+        &lt;Avatar
+          key={status}
+          fallback=&quot;JD&quot;
+          size=&quot;md&quot;
+          status={status}
+          statusLabel={`${label} on a surface`}
+        /&gt;
+      ))}
+    &lt;/div&gt;
+  &lt;/div&gt;
 );</code></pre>
               
             </div>
@@ -17021,12 +17107,18 @@ const Reference = () =&gt; (
       &lt;Section
         id=&quot;avatar&quot;
         title=&quot;Avatar — .st-avatar&quot;
-        intro=&quot;User&#39;s profile image with an initials fallback. One size axis (--sm / --md / --lg → 32 / 40 / 48px); the image→fallback swap is JS-driven (Radix), so vanilla HTML renders a static avatar. Fixed circle. The fallback font-size tracks the root size via a descendant rule, so a vanilla consumer writes only the root --size modifier.&quot;
+        intro=&quot;User&#39;s profile image with an initials fallback. One size axis (--sm / --md / --lg → 32 / 40 / 48px); the image→fallback swap is JS-driven (Radix), so vanilla HTML renders a static avatar. Fixed circle. The fallback font-size tracks the root size via a descendant rule, so a vanilla consumer writes only the root --size modifier. An optional presence dot (.st-avatar__status) takes its state from [data-status]; each state has its own shape (filled / notched / barred / hollow), so colour is not the only signal.&quot;
         attributes={[
           {
             name: &#39;alt=&quot;…&quot;&#39;,
             meaning: &#39;Accessible name for the image; use alt=&quot;&quot; when the avatar is decorative&#39;,
             required: &#39;recommended&#39;,
+          },
+          {
+            name: &#39;data-status=&quot;online | away | busy | offline&quot;&#39;,
+            meaning:
+              &#39;On .st-avatar__status: which presence the dot shows. Also set role=&quot;img&quot; and aria-label on the dot — it carries no text&#39;,
+            required: &#39;when a dot is shown&#39;,
           },
         ]}
       &gt;
@@ -17041,9 +17133,39 @@ const Reference = () =&gt; (
             &lt;span className=&quot;st-avatar__fallback&quot;&gt;CD&lt;/span&gt;
           &lt;/span&gt;
         &lt;/div&gt;
+        &lt;div className=&quot;cssapi-doc__row&quot;&gt;
+          &lt;span className=&quot;st-avatar st-avatar--md&quot;&gt;
+            &lt;span className=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt;
+            &lt;span
+              className=&quot;st-avatar__status&quot;
+              data-status=&quot;online&quot;
+              role=&quot;img&quot;
+              aria-label=&quot;Online&quot;
+            /&gt;
+          &lt;/span&gt;
+          &lt;span className=&quot;st-avatar st-avatar--md&quot;&gt;
+            &lt;span className=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt;
+            &lt;span className=&quot;st-avatar__status&quot; data-status=&quot;away&quot; role=&quot;img&quot; aria-label=&quot;Away&quot; /&gt;
+          &lt;/span&gt;
+          &lt;span className=&quot;st-avatar st-avatar--md&quot;&gt;
+            &lt;span className=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt;
+            &lt;span className=&quot;st-avatar__status&quot; data-status=&quot;busy&quot; role=&quot;img&quot; aria-label=&quot;Busy&quot; /&gt;
+          &lt;/span&gt;
+          &lt;span className=&quot;st-avatar st-avatar--md&quot;&gt;
+            &lt;span className=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt;
+            &lt;span
+              className=&quot;st-avatar__status&quot;
+              data-status=&quot;offline&quot;
+              role=&quot;img&quot;
+              aria-label=&quot;Offline&quot;
+            /&gt;
+          &lt;/span&gt;
+        &lt;/div&gt;
         &lt;CodeBlock&gt;{`&lt;!-- size: --sm | --md | --lg (32 / 40 / 48px); circle fixed --&gt;
 &lt;!-- image:    &lt;img class=&quot;st-avatar__image&quot;&gt; (JS swaps to fallback on load error) --&gt;
-&lt;!-- fallback: &lt;span class=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt; (initials) --&gt;`}&lt;/CodeBlock&gt;
+&lt;!-- fallback: &lt;span class=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt; (initials) --&gt;
+&lt;!-- status:   &lt;span class=&quot;st-avatar__status&quot; data-status=&quot;online&quot; role=&quot;img&quot; aria-label=&quot;Online&quot;&gt;&lt;/span&gt;
+               last child of the root; online (filled) | away (notch) | busy (bar) | offline (ring) --&gt;`}&lt;/CodeBlock&gt;
       &lt;/Section&gt;
 
       &lt;Section
@@ -35560,12 +35682,18 @@ const Reference = () =&gt; (
       &lt;Section
         id=&quot;avatar&quot;
         title=&quot;Avatar — .st-avatar&quot;
-        intro=&quot;User&#39;s profile image with an initials fallback. One size axis (--sm / --md / --lg → 32 / 40 / 48px); the image→fallback swap is JS-driven (Radix), so vanilla HTML renders a static avatar. Fixed circle. The fallback font-size tracks the root size via a descendant rule, so a vanilla consumer writes only the root --size modifier.&quot;
+        intro=&quot;User&#39;s profile image with an initials fallback. One size axis (--sm / --md / --lg → 32 / 40 / 48px); the image→fallback swap is JS-driven (Radix), so vanilla HTML renders a static avatar. Fixed circle. The fallback font-size tracks the root size via a descendant rule, so a vanilla consumer writes only the root --size modifier. An optional presence dot (.st-avatar__status) takes its state from [data-status]; each state has its own shape (filled / notched / barred / hollow), so colour is not the only signal.&quot;
         attributes={[
           {
             name: &#39;alt=&quot;…&quot;&#39;,
             meaning: &#39;Accessible name for the image; use alt=&quot;&quot; when the avatar is decorative&#39;,
             required: &#39;recommended&#39;,
+          },
+          {
+            name: &#39;data-status=&quot;online | away | busy | offline&quot;&#39;,
+            meaning:
+              &#39;On .st-avatar__status: which presence the dot shows. Also set role=&quot;img&quot; and aria-label on the dot — it carries no text&#39;,
+            required: &#39;when a dot is shown&#39;,
           },
         ]}
       &gt;
@@ -35580,9 +35708,39 @@ const Reference = () =&gt; (
             &lt;span className=&quot;st-avatar__fallback&quot;&gt;CD&lt;/span&gt;
           &lt;/span&gt;
         &lt;/div&gt;
+        &lt;div className=&quot;cssapi-doc__row&quot;&gt;
+          &lt;span className=&quot;st-avatar st-avatar--md&quot;&gt;
+            &lt;span className=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt;
+            &lt;span
+              className=&quot;st-avatar__status&quot;
+              data-status=&quot;online&quot;
+              role=&quot;img&quot;
+              aria-label=&quot;Online&quot;
+            /&gt;
+          &lt;/span&gt;
+          &lt;span className=&quot;st-avatar st-avatar--md&quot;&gt;
+            &lt;span className=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt;
+            &lt;span className=&quot;st-avatar__status&quot; data-status=&quot;away&quot; role=&quot;img&quot; aria-label=&quot;Away&quot; /&gt;
+          &lt;/span&gt;
+          &lt;span className=&quot;st-avatar st-avatar--md&quot;&gt;
+            &lt;span className=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt;
+            &lt;span className=&quot;st-avatar__status&quot; data-status=&quot;busy&quot; role=&quot;img&quot; aria-label=&quot;Busy&quot; /&gt;
+          &lt;/span&gt;
+          &lt;span className=&quot;st-avatar st-avatar--md&quot;&gt;
+            &lt;span className=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt;
+            &lt;span
+              className=&quot;st-avatar__status&quot;
+              data-status=&quot;offline&quot;
+              role=&quot;img&quot;
+              aria-label=&quot;Offline&quot;
+            /&gt;
+          &lt;/span&gt;
+        &lt;/div&gt;
         &lt;CodeBlock&gt;{`&lt;!-- size: --sm | --md | --lg (32 / 40 / 48px); circle fixed --&gt;
 &lt;!-- image:    &lt;img class=&quot;st-avatar__image&quot;&gt; (JS swaps to fallback on load error) --&gt;
-&lt;!-- fallback: &lt;span class=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt; (initials) --&gt;`}&lt;/CodeBlock&gt;
+&lt;!-- fallback: &lt;span class=&quot;st-avatar__fallback&quot;&gt;JD&lt;/span&gt; (initials) --&gt;
+&lt;!-- status:   &lt;span class=&quot;st-avatar__status&quot; data-status=&quot;online&quot; role=&quot;img&quot; aria-label=&quot;Online&quot;&gt;&lt;/span&gt;
+               last child of the root; online (filled) | away (notch) | busy (bar) | offline (ring) --&gt;`}&lt;/CodeBlock&gt;
       &lt;/Section&gt;
 
       &lt;Section

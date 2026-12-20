@@ -76,7 +76,7 @@
             "name": "size",
             "required": false,
             "type": {
-              "name": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\" | \"2xl\" | null | undefined"
+              "name": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\" | \"2xl\" | null | undefined"
             },
             "description": "Size of the text. Available sizes depend on the variant.",
             "defaultValue": {
@@ -257,11 +257,11 @@
           "type": {
             "required": false,
             "name": "other",
-            "value": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\" | \"2xl\" | null | undefined"
+            "value": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\" | \"2xl\" | null | undefined"
           },
           "table": {
             "type": {
-              "summary": "\"sm\" | \"md\" | \"lg\" | \"xs\" | \"xl\" | \"2xl\" | null | undefined"
+              "summary": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\" | \"2xl\" | null | undefined"
             },
             "defaultValue": {
               "summary": "'md'"

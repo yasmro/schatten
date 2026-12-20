@@ -15,7 +15,7 @@
     "components-lv1-avatar": {
       "id": "components-lv1-avatar",
       "name": "Avatar",
-      "description": "A user's profile image, falling back to initials when the image is absent or\nfails to load — for profile headers, comment authors, and member lists.\n\n`Avatar` is a **flat** wrapper over the three-part `@radix-ui/react-avatar`\nprimitive (Root / Image / Fallback): you pass `src` / `alt` / `fallback` as\nprops and Schatten composes the parts internally, keeping Radix's\nimage→fallback load-status wiring intact. This is the sanctioned\nflat-over-multi-part-Radix exception — see component-architecture §2.\n\n**Shape is a fixed circle** in v1 (`--radius-full`); a square variant can be\nadded additively later.\n\n**Accessibility.** Avatar carries no role of its own — the `<img alt>` supplies\nthe accessible name while the image is shown. When only the `fallback`\ninitials are visible (no/failed image), the initials are not a reliable name;\nfor a standalone meaningful avatar, pass `aria-label` (the full name) or place\na visible label next to it.",
+      "description": "A user's profile image, falling back to initials when the image is absent or\nfails to load — for profile headers, comment authors, and member lists.\n\n`Avatar` is a **flat** wrapper over the three-part `@radix-ui/react-avatar`\nprimitive (Root / Image / Fallback): you pass `src` / `alt` / `fallback` as\nprops and Schatten composes the parts internally, keeping Radix's\nimage→fallback load-status wiring intact. This is the sanctioned\nflat-over-multi-part-Radix exception — see component-architecture §2.\n\n**Shape is a fixed circle** in v1 (`--radius-full`); a square variant can be\nadded additively later.\n\n**Accessibility.** Avatar carries no role of its own — the `<img alt>` supplies\nthe accessible name while the image is shown. When only the `fallback`\ninitials are visible (no/failed image), the initials are not a reliable name;\nfor a standalone meaningful avatar, pass `aria-label` (the full name) or place\na visible label next to it.\n\n**Status dot.** `status` + `statusLabel` draw a presence dot whose label is read\nas `role=\"img\"`. The dot is not a live region: to announce a change of presence,\nput the avatar inside a `role=\"status\"` element that stays mounted.",
       "docgen": {
         "$ref": "../services/core/docgen/components-lv1-avatar.json#/components/components-lv1-avatar"
       },
@@ -32,6 +32,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/components-lv1-badge.json#/components/components-lv1-badge"
+      }
+    },
+    "components-lv1-box": {
+      "id": "components-lv1-box",
+      "name": "Box",
+      "description": "Box — a container that sets padding from the spacing scale (`--spacing-*`).\nIt has no role of its own; `as` picks the element.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-box.json#/components/components-lv1-box"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-box.json#/components/components-lv1-box"
       }
     },
     "components-lv1-breadcrumb": {
@@ -149,6 +160,28 @@
         "$ref": "../services/core/story-docs/components-lv1-fieldset.json#/components/components-lv1-fieldset"
       }
     },
+    "components-lv1-flex": {
+      "id": "components-lv1-flex",
+      "name": "Flex",
+      "description": "Flex — a flex container whose direction, gap, alignment and wrapping are\nprops. It has no role of its own; `as` picks the element.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-flex.json#/components/components-lv1-flex"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-flex.json#/components/components-lv1-flex"
+      }
+    },
+    "components-lv1-grid": {
+      "id": "components-lv1-grid",
+      "name": "Grid",
+      "description": "Grid — a grid container whose columns, gap and alignment are props. It has\nno role of its own; `as` picks the element.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-grid.json#/components/components-lv1-grid"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-grid.json#/components/components-lv1-grid"
+      }
+    },
     "components-lv1-icon": {
       "id": "components-lv1-icon",
       "name": "Icon",
@@ -178,6 +211,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/components-lv1-popover.json#/components/components-lv1-popover"
+      }
+    },
+    "components-lv1-progress": {
+      "id": "components-lv1-progress",
+      "name": "Progress",
+      "description": "A bar that shows how far a task has got, built on the native `<progress>`\nelement. The browser supplies the `progressbar` role and the value; Schatten\nadds the look.\n\n**Give it a name.** Unlike a `div role=\"progressbar\"`, a native `<progress>`\nwith no name is not reported by axe, so the check is ours: pass `aria-label`\nor `aria-labelledby`, or point a `<label htmlFor>` at its `id`. It warns once,\nin development, when no `aria-label`, `aria-labelledby` or `<label>` names it.\n(The check runs after the first render, so a `<label>` added later still\ntriggers it.)\n\n- **Determinate** — `<Progress aria-label=\"Upload\" value={60} />`.\n- **Steps** — the default announcement is a percentage (\"60%\"). To read it as\n  steps, pass `aria-valuetext`:\n  `<Progress value={3} max={5} aria-valuetext=\"3 of 5 steps\" aria-label=\"Setup\" />`.\n- **Indeterminate** — leave `value` out (or `null`). The bar moves until\n  something finishes.\n\nThe track is a faint tint, so at `value={0}` the bar's full length is hard to\nsee. Put a label beside it where that matters.\n\nProgress shows no text of its own. Put a `<label>` or `Text` beside it for a\nvisible \"60%\". It does not announce changes either: for a completion\nmessage, place a `role=\"status\"` region that stays mounted.\n\nUnder `prefers-reduced-motion: reduce` the indeterminate bar pulses in place\ninstead of sliding.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-progress.json#/components/components-lv1-progress"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-progress.json#/components/components-lv1-progress"
       }
     },
     "components-lv1-radio": {
@@ -313,6 +357,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/components-lv1-tooltip.json#/components/components-lv1-tooltip"
+      }
+    },
+    "components-lv2-avatargroup": {
+      "id": "components-lv2-avatargroup",
+      "name": "AvatarGroup",
+      "description": "A row of overlapping `Avatar`s with a \"+N\" chip for the members beyond `max`.\n\nGive the group a name with `aria-label` or `aria-labelledby` (\"Project\nmembers\"): the root is `role=\"group\"`. Each avatar is an image named by the\nmember's `name`; the chip is named by `overflowLabel`. The names of the\nfolded members are not read out, only their count. Nothing in it takes focus,\nso a screen that needs a link or a Tooltip per member should not use it.\n\nThe 2px ring between avatars is a `box-shadow` outside the box, so it also shows\naround the first avatar: inside a parent with `overflow: hidden`, leave a margin.\n\nlv2 — React only. Without React, compose the `.st-avatar` classes directly.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv2-avatargroup.json#/components/components-lv2-avatargroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv2-avatargroup.json#/components/components-lv2-avatargroup"
       }
     },
     "components-lv2-confirmdialog": {

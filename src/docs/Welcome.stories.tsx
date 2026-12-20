@@ -35,6 +35,7 @@ import { Flex } from '../components/lv1/Flex'
 import { Grid } from '../components/lv1/Grid'
 import { Icon } from '../components/lv1/Icon'
 import { Input } from '../components/lv1/Input'
+import { Progress } from '../components/lv1/Progress'
 import { Radio, RadioGroup } from '../components/lv1/Radio'
 import {
   Select,
@@ -535,6 +536,14 @@ export const Overview: Story = {
               <span>2</span>
               <span>3</span>
             </Grid>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Progress"
+            description="Bar that shows how far a task has got, or that work is ongoing."
+            storyPath="components-lv1-progress"
+          >
+            <Progress aria-label="Upload" value={60} className="w-40" />
           </ComponentCard>
 
           <ComponentCard

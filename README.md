@@ -77,6 +77,7 @@ size**, exactly the chain the React layer emits.
 | `Icon` | ✅ | ✅ |
 | `Input` | ✅ | ✅ |
 | `Popover` | ✅ | ⚠️ |
+| `Progress` | ✅ | ✅ |
 | `Radio` | ✅ | ✅ |
 | `Select` | ✅ | ⚠️ |
 | `Separator` | ✅ | ✅ |
@@ -916,10 +917,10 @@ Available components (one subpath per lv1, plus each lv2 that ships CSS of its o
 `breadcrumb` · `button` · `callout` · `card` · `checkbox` ·
 `combobox` · `datecalendar` · `datepicker` · `dialog` ·
 `dropdownmenu` · `emptystate` · `field` · `fieldset` · `flex` ·
-`grid` · `icon` · `input` · `pageheader` · `popover` · `radio` ·
-`select` · `separator` · `sidebar` · `skeleton` · `spinner` ·
-`switch` · `table` · `tabs` · `text` · `textarea` · `toast` ·
-`tooltip`.
+`grid` · `icon` · `input` · `pageheader` · `popover` · `progress` ·
+`radio` · `select` · `separator` · `sidebar` · `skeleton` ·
+`spinner` · `switch` · `table` · `tabs` · `text` · `textarea` ·
+`toast` · `tooltip`.
 <!-- generated:lv1-components:end -->
 
 Import `@yasmro/schatten/reset.css` once, before the component files. The

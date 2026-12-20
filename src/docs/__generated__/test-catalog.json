@@ -8427,6 +8427,327 @@
       }
     }
   },
+  "Progress": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Progress/Progress.browser.test.tsx",
+        "group": "",
+        "title": "paints the bar with --color-solid and the track with --color-surface-hover"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.browser.test.tsx",
+        "group": "",
+        "title": "keeps the bar 3:1 against the track in light mode"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.browser.test.tsx",
+        "group": "",
+        "title": "keeps the bar 3:1 against the track in dark mode"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.browser.test.tsx",
+        "group": "",
+        "title": "changes the bar colour with a seasonal theme"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.browser.test.tsx",
+        "group": "",
+        "title": "keeps the bar 3:1 against the track in every seasonal theme, light and dark"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.browser.test.tsx",
+        "group": "",
+        "title": "gives the three sizes 4, 8 and 12px of thickness"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "",
+        "title": "renders a progressbar that is found by role and name"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "",
+        "title": "does not add a role of its own to the native element"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "",
+        "title": "forwards className alongside the block class"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "",
+        "title": "forwards data-testid and other attributes to the root"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "",
+        "title": "forwards ref to the <progress> element"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "",
+        "title": "passes aria-valuetext through"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "value and max",
+        "title": "writes value and max as attributes"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "value and max",
+        "title": "defaults max to 100"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "value and max",
+        "title": "keeps value 0 as a determinate bar"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "indeterminate",
+        "title": "has no value attribute when value is omitted"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "indeterminate",
+        "title": "has no value attribute when value is null"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "invalid values",
+        "title": "clamps a value above max and warns"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "invalid values",
+        "title": "clamps a negative value to 0 and warns"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "invalid values",
+        "title": "shows indeterminate for NaN and warns"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "invalid values",
+        "title": "shows indeterminate for Infinity and warns"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "invalid values",
+        "title": "falls back to max 100 for max 0 and warns"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "invalid values",
+        "title": "falls back to max 100 for a negative max and warns"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "invalid values",
+        "title": "does not warn for a valid value"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "accessible name",
+        "title": "is taken from aria-label"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "accessible name",
+        "title": "is taken from aria-labelledby"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "accessible name",
+        "title": "is taken from a <label htmlFor>"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "accessible name",
+        "title": "warns when no aria-label, aria-labelledby or <label> names it"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "accessible name",
+        "title": "warns when it has an id but no <label> points at it"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "accessible name",
+        "title": "does not warn when a <label htmlFor> points at it"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "accessible name",
+        "title": "does not warn when %s is given"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "warnings are not repeated on re-render",
+        "title": "warns once for a nameless bar across re-renders"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "warnings are not repeated on re-render",
+        "title": "warns once for a clamped value across re-renders of the same value"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "warnings are not repeated on re-render",
+        "title": "warns again when the value changes to another invalid one"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "class API",
+        "title": "defaults to st-progress--md"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "class API",
+        "title": "emits a distinct class per size"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.test.tsx",
+        "group": "class API",
+        "title": "progressVariants() returns the same chain for a non-React element"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Progress/Progress.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "story": "values",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "story": "sizes",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "story": "indeterminate",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "story": "with-label",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / reduced motion turns the indeterminate slide into a pulse"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / the indeterminate bar slides when motion is allowed"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / the indeterminate bar slides right to left in a right-to-left page"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / the corners are square: all four corners are painted like the row they sit in"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / forced colors keeps the track border"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / forced colors paints the bar with Highlight and the track with Canvas"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / forced colors paints the indeterminate band with Highlight"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / the bar is 3:1 against the track at the tail and the tip, in every mode and season"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "progressbar",
+        "roleTest": true,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
   "Radio": {
     "level": "lv1",
     "unit": [

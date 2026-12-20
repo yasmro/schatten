@@ -134,6 +134,7 @@ export {
   PopoverTrigger,
   type PopoverTriggerProps,
 } from './Popover'
+export { Progress, type ProgressProps } from './Progress'
 export { Radio, RadioGroup, type RadioGroupProps, type RadioProps } from './Radio'
 export {
   Select,

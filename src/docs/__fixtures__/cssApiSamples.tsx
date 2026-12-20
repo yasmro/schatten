@@ -53,6 +53,7 @@ import {
   Grid,
   Icon,
   Input,
+  Progress,
   Radio,
   RadioGroup,
   Separator,
@@ -431,6 +432,16 @@ export function ReactSamples() {
             </div>
           ))}
         </Grid>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="progress">
+        <span className="cssapi-fixture__sample-label">Progress — .st-progress</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '20rem' }}>
+          <Progress size="sm" value={25} aria-label="Small, 25%" />
+          <Progress size="md" value={60} aria-label="Medium, 60%" />
+          <Progress size="lg" value={100} aria-label="Large, 100%" />
+          <Progress size="md" aria-label="Indeterminate" />
+        </div>
       </section>
 
       <section className="cssapi-fixture__sample" data-component="datecalendar">

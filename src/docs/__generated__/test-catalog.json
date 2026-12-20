@@ -429,7 +429,42 @@
       {
         "file": "src/components/lv1/Avatar/Avatar.test.tsx",
         "group": "status dot",
-        "title": "rejects status without statusLabel at the type level"
+        "title": "warns and hides the dot from assistive technology when statusLabel is missing"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "warns and hides the dot when statusLabel is only whitespace"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "does not warn without a status, even when statusLabel is missing"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "AvatarProps compatibility (types)",
+        "title": "can be extended with `interface X extends AvatarProps`"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "AvatarProps compatibility (types)",
+        "title": "can be narrowed with Omit and Pick"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "AvatarProps compatibility (types)",
+        "title": "can be spread into <Avatar> from a wrapper, an Omit and an extended type"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "AvatarProps compatibility (types)",
+        "title": "does not make statusLabel a type error (the check is a dev-time warning)"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "AvatarProps compatibility (types)",
+        "title": "still rejects a status value outside the four"
       }
     ],
     "screenshots": [

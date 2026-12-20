@@ -1,12 +1,27 @@
 import { render, screen } from '@testing-library/react'
 import { createRef } from 'react'
-import { describe, expect, it, vi } from 'vitest'
-import { Avatar } from './Avatar'
+import { describe, expect, expectTypeOf, it, vi } from 'vitest'
+import { Avatar, type AvatarProps, type AvatarStatus } from './Avatar'
 
 // Note: Radix mounts the <img> only after the image reports `loaded`, and jsdom
 // never loads images / fires the load event — so in unit tests the fallback is
 // always what renders. The image element and the image→fallback swap are covered
 // in a real browser by Avatar.vrt.spec.ts (the interaction test), not here.
+
+// Wrappers a consumer would write against the public types. They live at module
+// level so that `pnpm typecheck` checks them (and biome allows them).
+function Wrapper(props: AvatarProps) {
+  return <Avatar {...props} />
+}
+function OmitWrapper(props: Omit<AvatarProps, 'size'>) {
+  return <Avatar {...props} size="sm" />
+}
+interface ExtendedAvatarProps extends AvatarProps {
+  extra?: number
+}
+function ExtWrapper({ extra: _extra, ...props }: ExtendedAvatarProps) {
+  return <Avatar {...props} />
+}
 
 describe('Avatar', () => {
   it('renders the fallback initials', () => {
@@ -146,9 +161,77 @@ describe('Avatar', () => {
       warn.mockRestore()
     })
 
-    it('rejects status without statusLabel at the type level', () => {
-      // @ts-expect-error `status` needs `statusLabel`
-      render(<Avatar fallback="JD" status="online" />)
+    it('warns and hides the dot from assistive technology when statusLabel is missing', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      const { container } = render(<Avatar fallback="JD" status="online" />)
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('statusLabel'))
+      const dot = container.querySelector('.st-avatar__status')
+      expect(dot).toHaveAttribute('aria-hidden', 'true')
+      expect(dot).not.toHaveAttribute('role')
+      expect(dot).not.toHaveAttribute('aria-label')
+      warn.mockRestore()
+    })
+
+    it('warns and hides the dot when statusLabel is only whitespace', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      const { container } = render(<Avatar fallback="JD" status="busy" statusLabel="   " />)
+      expect(warn).toHaveBeenCalledWith(expect.stringContaining('statusLabel'))
+      expect(container.querySelector('.st-avatar__status')).toHaveAttribute('aria-hidden', 'true')
+      warn.mockRestore()
+    })
+
+    it('does not warn without a status, even when statusLabel is missing', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<Avatar fallback="JD" />)
+      expect(warn).not.toHaveBeenCalled()
+      warn.mockRestore()
+    })
+  })
+
+  // AvatarProps stays an `interface` and status / statusLabel stay optional, so
+  // every type a consumer already built on it keeps compiling (api-stability.md:
+  // a minor must be additive). `pnpm typecheck` is what runs these.
+  describe('AvatarProps compatibility (types)', () => {
+    it('can be extended with `interface X extends AvatarProps`', () => {
+      interface MyAvatarProps extends AvatarProps {
+        extra?: number
+      }
+      expectTypeOf<MyAvatarProps>().toMatchTypeOf<AvatarProps>()
+      expectTypeOf<MyAvatarProps['status']>().toEqualTypeOf<AvatarStatus | undefined>()
+    })
+
+    it('can be narrowed with Omit and Pick', () => {
+      type WithoutSize = Omit<AvatarProps, 'size'>
+      type OnlyStatus = Pick<AvatarProps, 'status' | 'statusLabel'>
+      expectTypeOf<WithoutSize>().not.toHaveProperty('size')
+      expectTypeOf<OnlyStatus>().toEqualTypeOf<{
+        status?: AvatarStatus | undefined
+        statusLabel?: string | undefined
+      }>()
+    })
+
+    it('can be spread into <Avatar> from a wrapper, an Omit and an extended type', () => {
+      render(
+        <>
+          <Wrapper fallback="A" status="online" statusLabel="Online" />
+          <OmitWrapper fallback="B" />
+          <ExtWrapper fallback="C" />
+        </>,
+      )
+      expect(screen.getByRole('img', { name: 'Online' })).toBeInTheDocument()
+    })
+
+    it('does not make statusLabel a type error (the check is a dev-time warning)', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      const props: AvatarProps = { fallback: 'JD', status: 'online' }
+      render(<Avatar {...props} />)
+      warn.mockRestore()
+    })
+
+    it('still rejects a status value outside the four', () => {
+      // @ts-expect-error not a status
+      const bad: AvatarProps = { status: 'bogus' }
+      expect(bad).toBeDefined()
     })
   })
 })

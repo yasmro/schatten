@@ -10,7 +10,7 @@ export type AvatarStatus = 'online' | 'away' | 'busy' | 'offline'
 // Public props are native <span> props (the element Radix Avatar.Root renders)
 // plus Schatten's own flat API — Radix types never appear in the public
 // signature (api-stability.md §Radix type boundary).
-interface AvatarBaseProps
+export interface AvatarProps
   extends Omit<ComponentPropsWithoutRef<'span'>, 'children'>,
     AvatarVariants {
   /**
@@ -44,40 +44,32 @@ interface AvatarBaseProps
    * `Avatar.Fallback`.
    */
   delayMs?: number
+
+  /**
+   * Presence dot on the bottom-inline-end corner. Omit it for no dot. Pass
+   * `statusLabel` with it.
+   * - `online` — filled dot
+   * - `away` — filled dot with a notch cut out
+   * - `busy` — filled dot with a bar across it
+   * - `offline` — hollow ring
+   *
+   * Colour is not the only signal: each value has its own shape.
+   */
+  status?: AvatarStatus
+  /**
+   * What the dot means, e.g. `"Online"`. A dot carries no text, so this is the
+   * only thing assistive technology gets. Schatten embeds no wording; pass it in
+   * your language.
+   *
+   * Required with `status`, but **not enforced by the type**: it is plain
+   * optional so that `AvatarProps` stays an `interface` and `extends`, `Omit`,
+   * `Pick` and `<Avatar {...props} />` keep working. A missing or blank label
+   * instead warns outside production and hides the dot from assistive
+   * technology. Enforcing it in the type later (a union on `status`) would break
+   * those uses, so it would be a major change.
+   */
+  statusLabel?: string
 }
-
-type AvatarStatusProps =
-  | {
-      /**
-       * Presence dot on the bottom-inline-end corner. Omit it for no dot. Requires
-       * `statusLabel`.
-       * - `online` — filled dot
-       * - `away` — filled dot with a notch cut out
-       * - `busy` — filled dot with a bar across it
-       * - `offline` — hollow ring
-       *
-       * Colour is not the only signal: each value has its own shape.
-       */
-      status?: undefined
-      /**
-       * What the dot means, e.g. `"Online"`. A dot carries no text, so this is the
-       * only thing assistive technology gets. Schatten embeds no wording; pass it
-       * in your language. Must not be empty.
-       */
-      statusLabel?: string
-    }
-  | {
-      status: AvatarStatus
-      statusLabel: string
-    }
-
-/**
- * Props for {@link Avatar} — native `<span>` attributes (without `children`) plus
- * Schatten's flat API. `status` and `statusLabel` come together: the type allows
- * both or neither (`status` alone is a type error), like `SidebarLink`'s
- * `hasDot` / `dotLabel`.
- */
-export type AvatarProps = AvatarBaseProps & AvatarStatusProps
 
 /**
  * A user's profile image, falling back to initials when the image is absent or
@@ -114,13 +106,13 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
       )
     }
 
-    // The type requires `statusLabel`, but cannot rule out '' (an empty
-    // translation, for example).
+    // The type does not require `statusLabel` (see its TSDoc), so a missing or
+    // blank one is caught here at dev time and the dot is hidden from AT.
     const isStatusUnnamed = status !== undefined && !statusLabel?.trim()
     useEffect(() => {
       if (process.env.NODE_ENV !== 'production' && isStatusUnnamed) {
         console.warn(
-          'Avatar: `statusLabel` is empty. A dot carries no text, so assistive technology gets nothing. ' +
+          'Avatar: `statusLabel` is missing or empty. A dot carries no text, so assistive technology gets nothing. ' +
             'Pass what the dot means, e.g. `statusLabel="Online"`.',
         )
       }

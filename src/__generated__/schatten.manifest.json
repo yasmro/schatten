@@ -17,6 +17,7 @@
     "st-avatar-group--sm",
     "st-avatar__fallback",
     "st-avatar__image",
+    "st-avatar__status",
     "st-backdrop",
     "st-backdrop--deep",
     "st-backdrop--vivid",
@@ -430,6 +431,7 @@
     "data-range-start",
     "data-side",
     "data-state",
+    "data-status",
     "data-theme"
   ],
   "cssVariables": [

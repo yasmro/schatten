@@ -212,6 +212,126 @@
     "level": "lv1",
     "unit": [
       {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "",
+        "title": "online is a plain filled dot with no image and no border"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "",
+        "title": "away has a notch cut out with a conic gradient"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "",
+        "title": "busy has a bar across it drawn with a linear gradient"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "",
+        "title": "offline is a hollow ring with a 2px border and no image"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "",
+        "title": "gives every status a different shape"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "online takes --color-success"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "away takes --color-warning"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "busy takes --color-error"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "offline takes --color-foreground-muted"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "online has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "away has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "busy has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "light",
+        "title": "offline has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "online takes --color-success"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "away takes --color-warning"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "busy takes --color-error"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "offline takes --color-foreground-muted"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "online has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "away has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "busy has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "dark",
+        "title": "offline has at least 3:1 against the ring"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "clipping",
+        "title": "does not clip the dot that overhangs the root"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "clipping",
+        "title": "keeps clipping the root when there is no dot"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.browser.test.tsx",
+        "group": "clipping",
+        "title": "puts the dot on the inline-end, block-end corner of the root"
+      },
+      {
         "file": "src/components/lv1/Avatar/Avatar.test.tsx",
         "group": "",
         "title": "renders the fallback initials"
@@ -270,6 +390,106 @@
         "file": "src/components/lv1/Avatar/Avatar.test.tsx",
         "group": "class API",
         "title": "emits the root + fallback sub-element classes"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "renders no dot when status is omitted"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "renders a dot named by statusLabel"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "puts each status in data-status"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "draws the dot as a direct child of the root, and ref stays on the root"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "does not put data-testid on the dot"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "warns and hides the dot from assistive technology when statusLabel is empty"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "does not warn when statusLabel is given"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "warns and hides the dot from assistive technology when statusLabel is missing"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "warns and hides the dot when statusLabel is only whitespace"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "status dot",
+        "title": "does not warn without a status, even when statusLabel is missing"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "warning dedupe",
+        "title": "warns once for many avatars that lack statusLabel"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "warning dedupe",
+        "title": "warns once under StrictMode, which renders and runs effects twice"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "warning dedupe",
+        "title": "does not warn again on a re-render"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "warning dedupe",
+        "title": "warns once about a missing alt across many avatars, re-renders and StrictMode"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "warning dedupe",
+        "title": "still warns about alt and statusLabel separately (different causes)"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "AvatarProps compatibility (types)",
+        "title": "can be extended with `interface X extends AvatarProps`"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "AvatarProps compatibility (types)",
+        "title": "can be narrowed with Omit and Pick"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "AvatarProps compatibility (types)",
+        "title": "can be spread into <Avatar> from a wrapper, an Omit and an extended type"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "AvatarProps compatibility (types)",
+        "title": "does not make statusLabel a type error (the check is a dev-time warning)"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "AvatarProps compatibility (types)",
+        "title": "still rejects a status value outside the four"
       }
     ],
     "screenshots": [
@@ -308,12 +528,28 @@
           "light",
           "dark"
         ]
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.vrt.spec.ts",
+        "story": "with-status",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
       }
     ],
     "interactions": [
       {
         "file": "src/components/lv1/Avatar/Avatar.vrt.spec.ts",
         "title": "Avatar / broken image falls back to initials"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.vrt.spec.ts",
+        "title": "Avatar / status dot keeps its shapes under forced colors"
       }
     ],
     "aspects": {

@@ -2004,12 +2004,18 @@ export const Reference: Story = {
         <Section
           id="avatar"
           title="Avatar — .st-avatar"
-          intro="User's profile image with an initials fallback. One size axis (--sm / --md / --lg → 32 / 40 / 48px); the image→fallback swap is JS-driven (Radix), so vanilla HTML renders a static avatar. Fixed circle. The fallback font-size tracks the root size via a descendant rule, so a vanilla consumer writes only the root --size modifier."
+          intro="User's profile image with an initials fallback. One size axis (--sm / --md / --lg → 32 / 40 / 48px); the image→fallback swap is JS-driven (Radix), so vanilla HTML renders a static avatar. Fixed circle. The fallback font-size tracks the root size via a descendant rule, so a vanilla consumer writes only the root --size modifier. An optional presence dot (.st-avatar__status) takes its state from [data-status]; each state has its own shape (filled / notched / barred / hollow), so colour is not the only signal."
           attributes={[
             {
               name: 'alt="…"',
               meaning: 'Accessible name for the image; use alt="" when the avatar is decorative',
               required: 'recommended',
+            },
+            {
+              name: 'data-status="online | away | busy | offline"',
+              meaning:
+                'On .st-avatar__status: which presence the dot shows. Also set role="img" and aria-label on the dot — it carries no text',
+              required: 'when a dot is shown',
             },
           ]}
         >
@@ -2024,9 +2030,39 @@ export const Reference: Story = {
               <span className="st-avatar__fallback">CD</span>
             </span>
           </div>
+          <div className="cssapi-doc__row">
+            <span className="st-avatar st-avatar--md">
+              <span className="st-avatar__fallback">JD</span>
+              <span
+                className="st-avatar__status"
+                data-status="online"
+                role="img"
+                aria-label="Online"
+              />
+            </span>
+            <span className="st-avatar st-avatar--md">
+              <span className="st-avatar__fallback">JD</span>
+              <span className="st-avatar__status" data-status="away" role="img" aria-label="Away" />
+            </span>
+            <span className="st-avatar st-avatar--md">
+              <span className="st-avatar__fallback">JD</span>
+              <span className="st-avatar__status" data-status="busy" role="img" aria-label="Busy" />
+            </span>
+            <span className="st-avatar st-avatar--md">
+              <span className="st-avatar__fallback">JD</span>
+              <span
+                className="st-avatar__status"
+                data-status="offline"
+                role="img"
+                aria-label="Offline"
+              />
+            </span>
+          </div>
           <CodeBlock>{`<!-- size: --sm | --md | --lg (32 / 40 / 48px); circle fixed -->
 <!-- image:    <img class="st-avatar__image"> (JS swaps to fallback on load error) -->
-<!-- fallback: <span class="st-avatar__fallback">JD</span> (initials) -->`}</CodeBlock>
+<!-- fallback: <span class="st-avatar__fallback">JD</span> (initials) -->
+<!-- status:   <span class="st-avatar__status" data-status="online" role="img" aria-label="Online"></span>
+               last child of the root; online (filled) | away (notch) | busy (bar) | offline (ring) -->`}</CodeBlock>
         </Section>
 
         <Section

@@ -1,8 +1,12 @@
 import * as AvatarPrimitive from '@radix-ui/react-avatar'
 import { type ComponentPropsWithoutRef, forwardRef } from 'react'
 import { cn } from '../../../lib/utils'
+import { warnOnce } from '../../../lib/warn-once'
 import { type AvatarVariants, avatarVariants } from '../../../variants/avatar'
 import './Avatar.css'
+
+/** Presence shown by the dot on an {@link Avatar}. */
+export type AvatarStatus = 'online' | 'away' | 'busy' | 'offline'
 
 // Public props are native <span> props (the element Radix Avatar.Root renders)
 // plus Schatten's own flat API — Radix types never appear in the public
@@ -41,6 +45,31 @@ export interface AvatarProps
    * `Avatar.Fallback`.
    */
   delayMs?: number
+
+  /**
+   * Presence dot on the bottom-inline-end corner. Omit it for no dot. Pass
+   * `statusLabel` with it.
+   * - `online` — filled dot
+   * - `away` — filled dot with a notch cut out
+   * - `busy` — filled dot with a bar across it
+   * - `offline` — hollow ring
+   *
+   * Colour is not the only signal: each value has its own shape.
+   */
+  status?: AvatarStatus
+  /**
+   * What the dot means, e.g. `"Online"`. A dot carries no text, so this is the
+   * only thing assistive technology gets. Schatten embeds no wording; pass it in
+   * your language.
+   *
+   * Required with `status`, but **not enforced by the type**: it is plain
+   * optional so that `AvatarProps` stays an `interface` and `extends`, `Omit`,
+   * `Pick` and `<Avatar {...props} />` keep working. A missing or blank label
+   * instead warns outside production and hides the dot from assistive
+   * technology. Enforcing it in the type later (a union on `status`) would break
+   * those uses, so it would be a major change.
+   */
+  statusLabel?: string
 }
 
 /**
@@ -61,16 +90,35 @@ export interface AvatarProps
  * initials are visible (no/failed image), the initials are not a reliable name;
  * for a standalone meaningful avatar, pass `aria-label` (the full name) or place
  * a visible label next to it.
+ *
+ * **Status dot.** `status` + `statusLabel` draw a presence dot whose label is read
+ * as `role="img"`. The dot is not a live region: to announce a change of presence,
+ * put the avatar inside a `role="status"` element that stays mounted.
  */
 export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
-  ({ className, size, src, alt, fallback, delayMs, ...props }, ref) => {
+  ({ className, size, src, alt, fallback, delayMs, status, statusLabel, ...props }, ref) => {
+    // Both warnings are raised while rendering and deduped per cause (warnOnce),
+    // so many avatars, re-renders and StrictMode's double render print one line.
+    //
     // An image with no alt has no accessible name (axe `image-alt`). The
     // component's own a11y VRT can't catch it because every story passes alt,
     // so warn the developer at dev time. `alt=""` (explicit decorative) is
     // intentional and does NOT warn — only an omitted `alt` does.
-    if (process.env.NODE_ENV !== 'production' && src != null && alt === undefined) {
-      console.warn(
+    if (src != null && alt === undefined) {
+      warnOnce(
+        'Avatar:alt',
         'Avatar: `src` was provided without `alt`. Pass `alt` (e.g. the person’s name) so the image has an accessible name, or `alt=""` if the avatar is purely decorative.',
+      )
+    }
+
+    // The type does not require `statusLabel` (see its TSDoc), so a missing or
+    // blank one is caught here at dev time and the dot is hidden from AT.
+    const isStatusUnnamed = status !== undefined && !statusLabel?.trim()
+    if (isStatusUnnamed) {
+      warnOnce(
+        'Avatar:statusLabel',
+        'Avatar: `statusLabel` is missing or empty. A dot carries no text, so assistive technology gets nothing. ' +
+          'Pass what the dot means, e.g. `statusLabel="Online"`.',
       )
     }
 
@@ -84,6 +132,15 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
         <AvatarPrimitive.Fallback className="st-avatar__fallback" delayMs={delayMs}>
           {fallback}
         </AvatarPrimitive.Fallback>
+        {status !== undefined && (
+          <span
+            className="st-avatar__status"
+            data-status={status}
+            {...(isStatusUnnamed
+              ? { 'aria-hidden': true }
+              : { role: 'img', 'aria-label': statusLabel })}
+          />
+        )}
       </AvatarPrimitive.Root>
     )
   },

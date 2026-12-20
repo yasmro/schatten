@@ -443,6 +443,31 @@
       },
       {
         "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "warning dedupe",
+        "title": "warns once for many avatars that lack statusLabel"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "warning dedupe",
+        "title": "warns once under StrictMode, which renders and runs effects twice"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "warning dedupe",
+        "title": "does not warn again on a re-render"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "warning dedupe",
+        "title": "warns once about a missing alt across many avatars, re-renders and StrictMode"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
+        "group": "warning dedupe",
+        "title": "still warns about alt and statusLabel separately (different causes)"
+      },
+      {
+        "file": "src/components/lv1/Avatar/Avatar.test.tsx",
         "group": "AvatarProps compatibility (types)",
         "title": "can be extended with `interface X extends AvatarProps`"
       },

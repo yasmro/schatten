@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
-import { createRef } from 'react'
-import { describe, expect, expectTypeOf, it, vi } from 'vitest'
+import { createRef, StrictMode } from 'react'
+import { beforeEach, describe, expect, expectTypeOf, it, vi } from 'vitest'
+import { resetWarnOnce } from '../../../lib/warn-once'
 import { Avatar, type AvatarProps, type AvatarStatus } from './Avatar'
 
 // Note: Radix mounts the <img> only after the image reports `loaded`, and jsdom
@@ -24,6 +25,9 @@ function ExtWrapper({ extra: _extra, ...props }: ExtendedAvatarProps) {
 }
 
 describe('Avatar', () => {
+  // Warnings are deduped per cause across the module; each test starts fresh.
+  beforeEach(() => resetWarnOnce())
+
   it('renders the fallback initials', () => {
     render(<Avatar fallback="JD" />)
     expect(screen.getByText('JD')).toBeInTheDocument()
@@ -184,6 +188,66 @@ describe('Avatar', () => {
       const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
       render(<Avatar fallback="JD" />)
       expect(warn).not.toHaveBeenCalled()
+      warn.mockRestore()
+    })
+  })
+
+  describe('warning dedupe', () => {
+    it('warns once for many avatars that lack statusLabel', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(
+        <>
+          {Array.from({ length: 20 }, (_, i) => (
+            // biome-ignore lint/suspicious/noArrayIndexKey: static list in a test
+            <Avatar key={i} fallback="JD" status="online" />
+          ))}
+        </>,
+      )
+      expect(warn).toHaveBeenCalledTimes(1)
+      warn.mockRestore()
+    })
+
+    it('warns once under StrictMode, which renders and runs effects twice', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(
+        <StrictMode>
+          <Avatar fallback="JD" status="online" />
+        </StrictMode>,
+      )
+      expect(warn).toHaveBeenCalledTimes(1)
+      warn.mockRestore()
+    })
+
+    it('does not warn again on a re-render', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      const { rerender } = render(<Avatar fallback="JD" status="online" />)
+      rerender(<Avatar fallback="JD" status="online" size="lg" />)
+      expect(warn).toHaveBeenCalledTimes(1)
+      warn.mockRestore()
+    })
+
+    it('warns once about a missing alt across many avatars, re-renders and StrictMode', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      const { rerender } = render(
+        <StrictMode>
+          <Avatar src="/a.jpg" fallback="A" />
+          <Avatar src="/b.jpg" fallback="B" />
+        </StrictMode>,
+      )
+      rerender(
+        <StrictMode>
+          <Avatar src="/a.jpg" fallback="A" size="lg" />
+          <Avatar src="/b.jpg" fallback="B" />
+        </StrictMode>,
+      )
+      expect(warn).toHaveBeenCalledTimes(1)
+      warn.mockRestore()
+    })
+
+    it('still warns about alt and statusLabel separately (different causes)', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+      render(<Avatar src="/a.jpg" fallback="A" status="online" />)
+      expect(warn).toHaveBeenCalledTimes(2)
       warn.mockRestore()
     })
   })

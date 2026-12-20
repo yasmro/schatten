@@ -1,6 +1,7 @@
 import * as AvatarPrimitive from '@radix-ui/react-avatar'
-import { type ComponentPropsWithoutRef, forwardRef, useEffect } from 'react'
+import { type ComponentPropsWithoutRef, forwardRef } from 'react'
 import { cn } from '../../../lib/utils'
+import { warnOnce } from '../../../lib/warn-once'
 import { type AvatarVariants, avatarVariants } from '../../../variants/avatar'
 import './Avatar.css'
 
@@ -96,12 +97,16 @@ export interface AvatarProps
  */
 export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
   ({ className, size, src, alt, fallback, delayMs, status, statusLabel, ...props }, ref) => {
+    // Both warnings are raised while rendering and deduped per cause (warnOnce),
+    // so many avatars, re-renders and StrictMode's double render print one line.
+    //
     // An image with no alt has no accessible name (axe `image-alt`). The
     // component's own a11y VRT can't catch it because every story passes alt,
     // so warn the developer at dev time. `alt=""` (explicit decorative) is
     // intentional and does NOT warn — only an omitted `alt` does.
-    if (process.env.NODE_ENV !== 'production' && src != null && alt === undefined) {
-      console.warn(
+    if (src != null && alt === undefined) {
+      warnOnce(
+        'Avatar:alt',
         'Avatar: `src` was provided without `alt`. Pass `alt` (e.g. the person’s name) so the image has an accessible name, or `alt=""` if the avatar is purely decorative.',
       )
     }
@@ -109,14 +114,13 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(
     // The type does not require `statusLabel` (see its TSDoc), so a missing or
     // blank one is caught here at dev time and the dot is hidden from AT.
     const isStatusUnnamed = status !== undefined && !statusLabel?.trim()
-    useEffect(() => {
-      if (process.env.NODE_ENV !== 'production' && isStatusUnnamed) {
-        console.warn(
-          'Avatar: `statusLabel` is missing or empty. A dot carries no text, so assistive technology gets nothing. ' +
-            'Pass what the dot means, e.g. `statusLabel="Online"`.',
-        )
-      }
-    }, [isStatusUnnamed])
+    if (isStatusUnnamed) {
+      warnOnce(
+        'Avatar:statusLabel',
+        'Avatar: `statusLabel` is missing or empty. A dot carries no text, so assistive technology gets nothing. ' +
+          'Pass what the dot means, e.g. `statusLabel="Online"`.',
+      )
+    }
 
     return (
       <AvatarPrimitive.Root

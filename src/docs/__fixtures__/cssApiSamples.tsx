@@ -458,6 +458,12 @@ export function ReactSamples() {
           <Avatar fallback="AB" size="md" />
           <Avatar fallback="CD" size="lg" />
         </div>
+        <div className="cssapi-fixture__sample-row">
+          <Avatar fallback="JD" size="md" status="online" statusLabel="Online" />
+          <Avatar fallback="JD" size="md" status="away" statusLabel="Away" />
+          <Avatar fallback="JD" size="md" status="busy" statusLabel="Busy" />
+          <Avatar fallback="JD" size="md" status="offline" statusLabel="Offline" />
+        </div>
       </section>
 
       <section className="cssapi-fixture__sample" data-component="table">

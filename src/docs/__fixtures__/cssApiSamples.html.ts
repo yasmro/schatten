@@ -778,6 +778,12 @@ export const vanillaHtml = `
     <span class="st-avatar st-avatar--md"><span class="st-avatar__fallback">AB</span></span>
     <span class="st-avatar st-avatar--lg"><span class="st-avatar__fallback">CD</span></span>
   </div>
+  <div class="cssapi-fixture__sample-row">
+    <span class="st-avatar st-avatar--md"><span class="st-avatar__fallback">JD</span><span class="st-avatar__status" data-status="online" role="img" aria-label="Online"></span></span>
+    <span class="st-avatar st-avatar--md"><span class="st-avatar__fallback">JD</span><span class="st-avatar__status" data-status="away" role="img" aria-label="Away"></span></span>
+    <span class="st-avatar st-avatar--md"><span class="st-avatar__fallback">JD</span><span class="st-avatar__status" data-status="busy" role="img" aria-label="Busy"></span></span>
+    <span class="st-avatar st-avatar--md"><span class="st-avatar__fallback">JD</span><span class="st-avatar__status" data-status="offline" role="img" aria-label="Offline"></span></span>
+  </div>
 </section>
 
 <section class="cssapi-fixture__sample" data-component="table">

@@ -2,8 +2,11 @@
 '@yasmro/schatten': minor
 ---
 
-Add the layout primitives `Box`, `Flex` and `Grid` (lv1), set padding, gaps, direction, alignment and columns from the `--spacing-*` scale with props or `.st-*` classes (#823, ADR-0011, which supersedes ADR-0010).
+feat(Box / Flex / Grid): レイアウト用の `Box`・`Flex`・`Grid`（lv1）を追加した。受け取る props は次のとおりで、間隔は `--spacing-*` の段（`0` / `1` / `2` / `3` / `4` / `6` / `8` / `12` / `16`）で指定する。`as` を `ul` / `ol` にするときは、preflight が `list-style` を外し Safari（VoiceOver）で一覧の意味が消えるため、`role="list"` を自分で渡す。
 
-- `Box`: `padding` / `paddingX` / `paddingY`. `Flex`: `direction` (`row` / `column`), `wrap`, `inline`, `gap`, `align`, `justify`. `Grid`: `columns` (`1` / `2` / `3` / `4` / `6` / `12`), `autoFit` (`sm` / `md` / `lg` / `xl` — columns of at least 12rem / 16rem / 20rem / 28rem, reflowing without a breakpoint), `gap`, `align`. Spacing steps are `0 | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16`, each the `--spacing-<step>` token of the same number.
-- `as` picks the element from a closed set: `div`, `span`, `section`, `article`, `aside`, `nav`, `ul`, `ol`. On `ul` / `ol`, pass `role="list"` yourself: the preflight removes `list-style`, and Safari (VoiceOver) then drops the list semantics. There is no `asChild`, no reverse direction, no `order` and no breakpoint prop; `boxVariants()` / `flexVariants()` / `gridVariants()` give the classes for your own element.
-- CSS API: 75 new public classes — `.st-box` (`--p-<step>`, `--px-<step>`, `--py-<step>`), `.st-flex` (`--row` / `--column`, `--wrap`, `--inline`, `--gap-<step>`, `--align-*`, `--justify-*`), `.st-grid` (`--cols-<n>`, `--fit-<sm|md|lg|xl>`, `--gap-<step>`, `--align-*`). They sit in `@layer components`; the `utilities` layer stays empty. New per-component subpaths `@yasmro/schatten/css/box`, `/css/flex` and `/css/grid` (each about 0.3 KB brotli, budget 1.5 KB). The `css/*` aggregate rises to about 17.9 KB of its 20 KB budget; no budget was raised.
+- `Box`: `padding` / `paddingX` / `paddingY` / `as`
+- `Flex`: `direction`（`row` / `column`）/ `wrap` / `inline` / `gap` / `align` / `justify` / `as`
+- `Grid`: `columns`（`1` / `2` / `3` / `4` / `6` / `12`）/ `autoFit`（`sm` / `md` / `lg` / `xl`）/ `gap` / `align` / `as`
+- `as`: `div` / `span` / `section` / `article` / `aside` / `nav` / `ul` / `ol`
+
+CSS API: `.st-box`・`.st-flex`・`.st-grid` と、それぞれの修飾クラスの計 75 個を追加した。サブパス `@yasmro/schatten/css/box`・`/css/flex`・`/css/grid` も追加した（各 0.3 KB 前後、予算 1.5 KB）。`asChild`・逆方向・`order`・ブレークポイント用の prop は無く、自分の要素には `boxVariants()`・`flexVariants()`・`gridVariants()` でクラスを付ける。

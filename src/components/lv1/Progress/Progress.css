@@ -10,8 +10,11 @@
  * every block with a size axis (css-api.md). Indeterminate is the HTML state
  * `:indeterminate` (no `value` attribute), not a class.
  *
- * Colours: the track is `--color-surface-hover` and the bar `--color-solid`, so
- * a seasonal Special tints the bar through the theme ramp. No state colour
+ * Corners are square (radius 0).
+ *
+ * Colours: the track is `--color-surface-hover` and the bar a gradient from a
+ * faint tail to `--color-solid` at the tip, so a seasonal Special tints the bar
+ * through the theme ramp. No state colour
  * (success / error): the amount is carried by the length, never by colour.
  *
  * The track is a quiet tint on purpose (about 1.2:1 against the page in light
@@ -62,12 +65,31 @@
 
 @layer components {
   .st-progress {
+    /* The bar's fill: a faint tail that turns solid at the tip. The tail is the
+     * solid colour mixed 70% into the track, held to 70% of the length, then it
+     * rises to `--color-solid` at the tip. 70% is the least mix that keeps the
+     * tail 3:1 or more against the track in light and dark, with the default
+     * ramp and all eight seasonal Specials (WCAG 1.4.11; measured on rendered
+     * pixels in Progress.vrt.spec.ts: 3.05:1 at the worst). Both colours come
+     * from Mode-picked tokens, so a Special tints it and dark mode flips it.
+     * Private variables: not part of the public surface. */
+    --schatten-progress-tail: color-mix(
+      in oklab,
+      var(--color-solid) 70%,
+      var(--color-surface-hover)
+    );
+    --schatten-progress-fill: linear-gradient(
+      to right,
+      var(--schatten-progress-tail) 0%,
+      var(--schatten-progress-tail) 70%,
+      var(--color-solid) 100%
+    );
     display: block;
     inline-size: 100%;
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--radius-pill, 9999px);
+    border-radius: 0;
     overflow: hidden;
     appearance: none;
     -webkit-appearance: none;
@@ -91,22 +113,31 @@
   /* ===== track and bar ===== */
   .st-progress::-webkit-progress-bar {
     background-color: var(--color-surface-hover);
-    border-radius: var(--radius-pill, 9999px);
   }
   .st-progress::-webkit-progress-value {
     background-color: var(--color-solid);
-    border-radius: var(--radius-pill, 9999px);
+    background-image: var(--schatten-progress-fill);
     transition: inline-size var(--motion-feedback, 200ms);
   }
   .st-progress::-moz-progress-bar {
     background-color: var(--color-solid);
-    border-radius: var(--radius-pill, 9999px);
+    background-image: var(--schatten-progress-fill);
     transition: inline-size var(--motion-feedback, 200ms);
+  }
+
+  /* Right to left: the bar fills from the right, so the gradient runs the same way. */
+  .st-progress:dir(rtl) {
+    --schatten-progress-fill: linear-gradient(
+      to left,
+      var(--schatten-progress-tail) 0%,
+      var(--schatten-progress-tail) 70%,
+      var(--color-solid) 100%
+    );
   }
 
   /* ===== indeterminate (no `value` attribute) ===== */
   .st-progress:indeterminate {
-    background-image: linear-gradient(90deg, var(--color-solid), var(--color-solid));
+    background-image: var(--schatten-progress-fill);
     background-size: 40% 100%;
     background-repeat: no-repeat;
     animation: schatten-progress-slide 1.6s ease-in-out infinite;
@@ -118,6 +149,7 @@
   .st-progress:indeterminate::-webkit-progress-value,
   .st-progress:indeterminate::-moz-progress-bar {
     background-color: transparent;
+    background-image: none;
   }
 
   /* Reduced motion: no slide, no transition. The band rests mid-track and the
@@ -146,6 +178,7 @@
     .st-progress::-webkit-progress-value,
     .st-progress::-moz-progress-bar {
       background-color: Highlight;
+      background-image: none;
     }
     .st-progress:indeterminate {
       background-image: linear-gradient(90deg, Highlight, Highlight);

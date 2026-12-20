@@ -161,3 +161,61 @@ test('Progress / forced colors paints the indeterminate band with Highlight', as
   expect(await pixelAt(page, track, 0.2)).toBe(highlight)
   expect(await pixelAt(page, track, 0.8)).toBe(canvas)
 })
+
+// WCAG 1.4.11: the bar must stand out from the track by 3:1 at both ends. The
+// bar is a gradient from a faint tail to a solid tip, so the tail is the weak
+// end. A pseudo-element cannot be read with getComputedStyle, so this samples
+// rendered pixels.
+const SEASONS = [
+  'none',
+  'spring-early',
+  'spring-late',
+  'summer-early',
+  'summer-peak',
+  'autumn-early',
+  'autumn-late',
+  'winter-early',
+  'winter-deep',
+] as const
+
+function luminance([r, g, b]: number[]): number {
+  const lin = (c: number) => {
+    const v = c / 255
+    return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+  }
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+}
+
+function contrast(a: string, b: string): number {
+  const [hi, lo] = [luminance(a.split(',').map(Number)), luminance(b.split(',').map(Number))].sort(
+    (x, y) => y - x,
+  )
+  return (hi + 0.05) / (lo + 0.05)
+}
+
+test('Progress / the bar is 3:1 against the track at the tail and the tip, in every mode and season', async ({
+  page,
+}) => {
+  const worst: string[] = []
+  for (const theme of themes) {
+    for (const season of SEASONS) {
+      await page.goto(
+        `/iframe.html?id=${STORY_ID_PREFIX}--values&globals=theme:${theme};season:${season}&viewMode=story`,
+      )
+      const root = await ready(page)
+      const track = root.locator('progress[value="50"]')
+      const tail = await pixelAt(page, track, 0.005)
+      const tip = await pixelAt(page, track, 0.49)
+      const empty = await pixelAt(page, track, 0.9)
+      expect(tail, `${theme} ${season}: the bar is a gradient, not flat`).not.toBe(tip)
+      for (const [end, color] of [
+        ['tail', tail],
+        ['tip', tip],
+      ] as const) {
+        const ratio = contrast(color, empty)
+        if (ratio < 3) worst.push(`${theme} ${season} ${end}: ${ratio.toFixed(2)}`)
+      }
+    }
+  }
+  expect(worst).toEqual([])
+})

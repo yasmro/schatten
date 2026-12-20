@@ -8225,6 +8225,10 @@
       {
         "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
         "title": "Progress / forced colors paints the indeterminate band with Highlight"
+      },
+      {
+        "file": "src/components/lv1/Progress/Progress.vrt.spec.ts",
+        "title": "Progress / the bar is 3:1 against the track at the tail and the tip, in every mode and season"
       }
     ],
     "aspects": {

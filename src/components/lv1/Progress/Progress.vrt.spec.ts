@@ -166,7 +166,7 @@ test('Progress / forced colors paints the indeterminate band with Highlight', as
 // bar is a gradient from a faint tail to a solid tip, so the tail is the weak
 // end. A pseudo-element cannot be read with getComputedStyle, so this samples
 // rendered pixels.
-const SEASONS = [
+const SEASONS: string[] = [
   'none',
   'spring-early',
   'spring-late',
@@ -176,7 +176,7 @@ const SEASONS = [
   'autumn-late',
   'winter-early',
   'winter-deep',
-] as const
+]
 
 function luminance([r, g, b]: number[]): number {
   const lin = (c: number) => {

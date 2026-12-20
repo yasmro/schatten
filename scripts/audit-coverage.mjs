@@ -168,6 +168,7 @@ const TESTID_ASSERT_RE =
 // lv2 such as EmptyState (a heading named by its title) belongs here too.
 // Pinned by scripts/__tests__/audit-coverage.test.ts.
 export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
+  AvatarGroup: 'group',
   Badge: 'img',
   Button: 'button',
   Checkbox: 'checkbox',

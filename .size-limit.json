@@ -91,6 +91,12 @@
   { "name": "css/flex", "path": "dist/css/flex.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/grid", "path": "dist/css/grid.css", "limit": "1.5 KB", "rolldown": false },
   {
+    "name": "css/avatargroup",
+    "path": "dist/css/avatargroup.css",
+    "limit": "1.5 KB",
+    "rolldown": false
+  },
+  {
     "name": "css/pageheader",
     "path": "dist/css/pageheader.css",
     "limit": "1.5 KB",

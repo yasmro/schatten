@@ -16,9 +16,9 @@
         "components-lv1-tag--playground": {
           "id": "components-lv1-tag--playground",
           "name": "Playground",
-          "snippet": "import { Badge, Tag } from '@yasmro/schatten';\n\nconst Playground = () => <Tag size=\"md\" onRemove={() => {}}>Apple</Tag>;",
+          "snippet": "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst Playground = () => <Tag size=\"md\" onRemove={() => {}}>Apple</Tag>;",
           "template": [
-            "import { Badge, Tag } from '@yasmro/schatten';\n\nconst Playground = () => <Tag",
+            "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst Playground = () => <Tag",
             {
               "kind": "attr",
               "arg": "size",
@@ -56,56 +56,65 @@
         "components-lv1-tag--sizes": {
           "id": "components-lv1-tag--sizes",
           "name": "Sizes",
-          "snippet": "import { Badge, Tag } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <div className=\"flex items-center gap-4\">\n      {SIZES.map((size) => (\n        <Tag key={size} size={size}>\n          {size}\n        </Tag>\n      ))}\n    </div>\n    <div className=\"flex items-center gap-4\">\n      {SIZES.map((size) => (\n        <Tag key={size} size={size} onRemove={() => {}}>\n          {size}\n        </Tag>\n      ))}\n    </div>\n  </div>\n);",
+          "snippet": "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <div className=\"flex items-center gap-4\">\n      {SIZES.map((size) => (\n        <Tag key={size} size={size}>\n          {size}\n        </Tag>\n      ))}\n    </div>\n    <div className=\"flex items-center gap-4\">\n      {SIZES.map((size) => (\n        <Tag key={size} size={size} onRemove={() => {}}>\n          {size}\n        </Tag>\n      ))}\n    </div>\n  </div>\n);",
           "template": [
-            "import { Badge, Tag } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <div className=\"flex items-center gap-4\">\n      {SIZES.map((size) => (\n        <Tag key={size} size={size}>\n          {size}\n        </Tag>\n      ))}\n    </div>\n    <div className=\"flex items-center gap-4\">\n      {SIZES.map((size) => (\n        <Tag key={size} size={size} onRemove={() => {}}>\n          {size}\n        </Tag>\n      ))}\n    </div>\n  </div>\n);"
+            "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <div className=\"flex items-center gap-4\">\n      {SIZES.map((size) => (\n        <Tag key={size} size={size}>\n          {size}\n        </Tag>\n      ))}\n    </div>\n    <div className=\"flex items-center gap-4\">\n      {SIZES.map((size) => (\n        <Tag key={size} size={size} onRemove={() => {}}>\n          {size}\n        </Tag>\n      ))}\n    </div>\n  </div>\n);"
           ],
           "description": "All sizes, display-only and removable."
         },
         "components-lv1-tag--removable": {
           "id": "components-lv1-tag--removable",
           "name": "Removable",
-          "snippet": "import { Badge, Tag } from '@yasmro/schatten';\n\nconst Removable = () => (\n  <div className=\"flex flex-wrap items-center gap-4\">\n    <Tag onRemove={() => {}}>Apple</Tag>\n    <Tag icon={Check} onRemove={() => {}}>\n      Done\n    </Tag>\n    <Tag onRemove={() => {}} removeLabel=\"りんごを削除\">\n      りんご\n    </Tag>\n  </div>\n);",
+          "snippet": "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst Removable = () => (\n  <div className=\"flex flex-wrap items-center gap-4\">\n    <Tag onRemove={() => {}}>Apple</Tag>\n    <Tag icon={Check} onRemove={() => {}}>\n      Done\n    </Tag>\n    <Tag onRemove={() => {}} removeLabel=\"りんごを削除\">\n      りんご\n    </Tag>\n  </div>\n);",
           "template": [
-            "import { Badge, Tag } from '@yasmro/schatten';\n\nconst Removable = () => (\n  <div className=\"flex flex-wrap items-center gap-4\">\n    <Tag onRemove={() => {}}>Apple</Tag>\n    <Tag icon={Check} onRemove={() => {}}>\n      Done\n    </Tag>\n    <Tag onRemove={() => {}} removeLabel=\"りんごを削除\">\n      りんご\n    </Tag>\n  </div>\n);"
+            "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst Removable = () => (\n  <div className=\"flex flex-wrap items-center gap-4\">\n    <Tag onRemove={() => {}}>Apple</Tag>\n    <Tag icon={Check} onRemove={() => {}}>\n      Done\n    </Tag>\n    <Tag onRemove={() => {}} removeLabel=\"りんごを削除\">\n      りんご\n    </Tag>\n  </div>\n);"
           ],
           "description": "Removable tags with and without a leading icon, and a translated remove name."
         },
         "components-lv1-tag--disabled": {
           "id": "components-lv1-tag--disabled",
           "name": "Disabled",
-          "snippet": "import { Badge, Tag } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-3\">\n    {SIZES.map((size) => (\n      <div key={size} className=\"flex items-center gap-4\">\n        <Tag size={size} disabled>\n          {size}\n        </Tag>\n        <Tag size={size} disabled onRemove={() => {}}>\n          {size}\n        </Tag>\n      </div>\n    ))}\n  </div>\n);",
+          "snippet": "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-3\">\n    {SIZES.map((size) => (\n      <div key={size} className=\"flex items-center gap-4\">\n        <Tag size={size} disabled>\n          {size}\n        </Tag>\n        <Tag size={size} disabled onRemove={() => {}}>\n          {size}\n        </Tag>\n      </div>\n    ))}\n  </div>\n);",
           "template": [
-            "import { Badge, Tag } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-3\">\n    {SIZES.map((size) => (\n      <div key={size} className=\"flex items-center gap-4\">\n        <Tag size={size} disabled>\n          {size}\n        </Tag>\n        <Tag size={size} disabled onRemove={() => {}}>\n          {size}\n        </Tag>\n      </div>\n    ))}\n  </div>\n);"
+            "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-3\">\n    {SIZES.map((size) => (\n      <div key={size} className=\"flex items-center gap-4\">\n        <Tag size={size} disabled>\n          {size}\n        </Tag>\n        <Tag size={size} disabled onRemove={() => {}}>\n          {size}\n        </Tag>\n      </div>\n    ))}\n  </div>\n);"
           ],
           "description": "Disabled tags: the remove button is natively disabled. Without `onRemove` the tag only dims."
         },
         "components-lv1-tag--focus-ring": {
           "id": "components-lv1-tag--focus-ring",
           "name": "Focus Ring",
-          "snippet": "import { Badge, Tag } from '@yasmro/schatten';\n\nconst FocusRing = () => (\n  <div className=\"flex items-center gap-6 p-2\">\n    {SIZES.map((size) => (\n      <Tag key={size} size={size} onRemove={() => {}}>\n        {size}\n      </Tag>\n    ))}\n  </div>\n);",
+          "snippet": "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst FocusRing = () => (\n  <div className=\"flex items-center gap-6 p-2\">\n    {SIZES.map((size) => (\n      <Tag key={size} size={size} onRemove={() => {}}>\n        {size}\n      </Tag>\n    ))}\n  </div>\n);",
           "template": [
-            "import { Badge, Tag } from '@yasmro/schatten';\n\nconst FocusRing = () => (\n  <div className=\"flex items-center gap-6 p-2\">\n    {SIZES.map((size) => (\n      <Tag key={size} size={size} onRemove={() => {}}>\n        {size}\n      </Tag>\n    ))}\n  </div>\n);"
+            "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst FocusRing = () => (\n  <div className=\"flex items-center gap-6 p-2\">\n    {SIZES.map((size) => (\n      <Tag key={size} size={size} onRemove={() => {}}>\n        {size}\n      </Tag>\n    ))}\n  </div>\n);"
           ],
           "description": "The focus ring of the remove button at each size. The VRT presses Tab to move\nfocus to each button in turn (a small ring is lost under the 1% threshold in\na larger frame, so this frame holds only the three tags)."
         },
         "components-lv1-tag--in-list": {
           "id": "components-lv1-tag--in-list",
           "name": "In List",
-          "snippet": "import { Badge, Tag } from '@yasmro/schatten';\n\nconst InList = () => <RemovableList />;",
+          "snippet": "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst InList = () => <RemovableList />;",
           "template": [
-            "import { Badge, Tag } from '@yasmro/schatten';\n\nconst InList = () => <RemovableList />;"
+            "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst InList = () => <RemovableList />;"
           ],
           "description": "A wrapping list of removable tags. The 24px hit area of one remove button\nmust not reach the next tag's: the gap is the smallest we recommend (8px)."
         },
         "components-lv1-tag--versus-badge": {
           "id": "components-lv1-tag--versus-badge",
           "name": "Versus Badge",
-          "snippet": "import { Badge, Tag } from '@yasmro/schatten';\n\nconst VersusBadge = () => (\n  <div className=\"flex flex-col gap-4\">\n    {SIZES.map((size) => (\n      <div key={size} className=\"flex items-center gap-4\">\n        <span className=\"w-8 text-xs text-foreground-muted\">{size}</span>\n        <Badge size={size}>Active</Badge>\n        <Tag size={size}>Design</Tag>\n        <Tag size={size} onRemove={() => {}}>\n          Design\n        </Tag>\n      </div>\n    ))}\n    <div className=\"flex items-center gap-4 text-xs text-foreground-muted\">\n      <span className=\"w-8\" />\n      <span>Badge: a state</span>\n      <span>Tag: a value</span>\n      <span>Tag: a value the user can remove</span>\n    </div>\n  </div>\n);",
+          "snippet": "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst VersusBadge = () => (\n  <div className=\"flex flex-col gap-4\">\n    {SIZES.map((size) => (\n      <div key={size} className=\"flex items-center gap-4\">\n        <span className=\"w-8 text-xs text-foreground-muted\">{size}</span>\n        <Badge size={size}>Active</Badge>\n        <Tag size={size}>Design</Tag>\n        <Tag size={size} onRemove={() => {}}>\n          Design\n        </Tag>\n      </div>\n    ))}\n    <div className=\"flex items-center gap-4 text-xs text-foreground-muted\">\n      <span className=\"w-8\" />\n      <span>Badge: a state</span>\n      <span>Tag: a value</span>\n      <span>Tag: a value the user can remove</span>\n    </div>\n  </div>\n);",
           "template": [
-            "import { Badge, Tag } from '@yasmro/schatten';\n\nconst VersusBadge = () => (\n  <div className=\"flex flex-col gap-4\">\n    {SIZES.map((size) => (\n      <div key={size} className=\"flex items-center gap-4\">\n        <span className=\"w-8 text-xs text-foreground-muted\">{size}</span>\n        <Badge size={size}>Active</Badge>\n        <Tag size={size}>Design</Tag>\n        <Tag size={size} onRemove={() => {}}>\n          Design\n        </Tag>\n      </div>\n    ))}\n    <div className=\"flex items-center gap-4 text-xs text-foreground-muted\">\n      <span className=\"w-8\" />\n      <span>Badge: a state</span>\n      <span>Tag: a value</span>\n      <span>Tag: a value the user can remove</span>\n    </div>\n  </div>\n);"
+            "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst VersusBadge = () => (\n  <div className=\"flex flex-col gap-4\">\n    {SIZES.map((size) => (\n      <div key={size} className=\"flex items-center gap-4\">\n        <span className=\"w-8 text-xs text-foreground-muted\">{size}</span>\n        <Badge size={size}>Active</Badge>\n        <Tag size={size}>Design</Tag>\n        <Tag size={size} onRemove={() => {}}>\n          Design\n        </Tag>\n      </div>\n    ))}\n    <div className=\"flex items-center gap-4 text-xs text-foreground-muted\">\n      <span className=\"w-8\" />\n      <span>Badge: a state</span>\n      <span>Tag: a value</span>\n      <span>Tag: a value the user can remove</span>\n    </div>\n  </div>\n);"
           ],
-          "description": "A neutral subtle `Badge` and a `Tag` at each size. They share the square corners and\ntype; the Tag surface is lighter (the border stays), and only the Tag can carry a remove button. The row\nlabels say which to reach for."
+          "description": "A neutral subtle `Badge` and a `Tag` at each size. They share the type. The Badge is a\npill with a fill; the Tag has square corners and only a border, and only the Tag can carry\na remove button. The row labels say which to reach for."
+        },
+        "components-lv1-tag--on-surfaces": {
+          "id": "components-lv1-tag--on-surfaces",
+          "name": "On Surfaces",
+          "snippet": "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst OnSurfaces = () => {\n  const row = (\n    <div className=\"flex flex-wrap items-center gap-3\">\n      <Button variant=\"secondary\">Secondary</Button>\n      <Badge>Active</Badge>\n      <Tag>Design</Tag>\n      <Tag onRemove={() => {}}>Apple</Tag>\n      <Tag disabled onRemove={() => {}}>\n        Pear\n      </Tag>\n    </div>\n  )\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div>{row}</div>\n      <Card variant=\"filled\">\n        <CardContent className=\"pt-6\">{row}</CardContent>\n      </Card>\n      <Card variant=\"plain\">\n        <CardContent className=\"pt-6\">{row}</CardContent>\n      </Card>\n    </div>\n  )\n};",
+          "template": [
+            "import { Badge, Button, Card, CardContent, Tag } from '@yasmro/schatten';\n\nconst OnSurfaces = () => {\n  const row = (\n    <div className=\"flex flex-wrap items-center gap-3\">\n      <Button variant=\"secondary\">Secondary</Button>\n      <Badge>Active</Badge>\n      <Tag>Design</Tag>\n      <Tag onRemove={() => {}}>Apple</Tag>\n      <Tag disabled onRemove={() => {}}>\n        Pear\n      </Tag>\n    </div>\n  )\n  return (\n    <div className=\"flex flex-col gap-4\">\n      <div>{row}</div>\n      <Card variant=\"filled\">\n        <CardContent className=\"pt-6\">{row}</CardContent>\n      </Card>\n      <Card variant=\"plain\">\n        <CardContent className=\"pt-6\">{row}</CardContent>\n      </Card>\n    </div>\n  )\n};"
+          ],
+          "description": "A `Tag` has no fill, so it takes the colour of the surface under it. The same row on the\npage, on a filled `Card` and on a plain `Card`, next to a Secondary `Button` and a\n`Badge`: the label and the border keep their contrast on each, and the Tag is not the\nwhite of the Button."
         }
       }
     }

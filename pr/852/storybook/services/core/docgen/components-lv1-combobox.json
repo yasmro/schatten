@@ -1,0 +1,94 @@
+{
+  "components": {
+    "components-lv1-combobox": {
+      "id": "components-lv1-combobox",
+      "path": "./src/components/lv1/Combobox/Combobox.stories.tsx",
+      "name": "ComboboxTrigger",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "ComboboxTrigger",
+        "exportName": "ComboboxTrigger",
+        "filePath": "src/components/lv1/Combobox/Combobox.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the combobox trigger.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "ComboboxTriggerProps",
+              "fileName": "src/components/lv1/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxTriggerProps",
+                "fileName": "src/components/lv1/Combobox/Combobox.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Displays the combobox trigger in an error state with error border and ring.\nInside a `<Field>`, either the field's error or this prop turns it on.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ComboboxTriggerProps",
+              "fileName": "src/components/lv1/Combobox/Combobox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ComboboxTriggerProps",
+                "fileName": "src/components/lv1/Combobox/Combobox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Size of the combobox trigger.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Displays the combobox trigger in an error state with error border and ring.\nInside a `<Field>`, either the field's error or this prop turns it on.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

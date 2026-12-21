@@ -48,7 +48,8 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement>, TagVariants {
  * can remove it, use `Tag`. If it says something about the state of a thing,
  * use `Badge`. Do not give a `Tag` a state colour (it has no tone and its
  * surface is lighter than a neutral `Badge`), and do not put a remove button
- * on a `Badge`.
+ * on a `Badge`. Both have square corners, so the shape does not tell them apart:
+ * the lighter surface and the remove button do.
  *
  * Accessibility contract (component-architecture.md §8): the root is a
  * role-less `<span>`, like `Callout`. Whether a group of tags is a list is the

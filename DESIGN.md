@@ -346,9 +346,10 @@ Stacking order uses the `--z-*` tokens (`--z-dropdown` through `--z-toast`).
 ## Shapes
 
 The `rounded` keys map to `--radius-<key>`. Corners are small. Use the
-role tokens: `pill` for badges, radios, and switches; `control` for buttons and
-inputs; `surface` for dialogs and menus. Buttons, inputs, and dialogs render
-square today; `control` and `surface` are defined for when that changes.
+role tokens: `pill` for radios and switches, whose round shape marks their
+function; `control` for buttons and inputs; `surface` for dialogs and menus.
+Buttons, inputs, dialogs, badges, and tags render square today; `control` and
+`surface` are defined for when that changes.
 
 ## Motion & Micro-interaction
 

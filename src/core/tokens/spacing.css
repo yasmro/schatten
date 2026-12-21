@@ -36,13 +36,14 @@
   --radius-full: 9999px;
 
   /* Border radius — semantic (用途別). Value-preserving aliases over the
-     primitive scale: pill is applied today (Badge / Radio / Switch); control
-     / surface are defined for forward use but NOT yet applied — Button /
-     Input / Dialog currently render square, and rounding them is a visual
-     change deferred to a designer spike (#145). */
+     primitive scale: pill is applied today (Radio / Switch — shapes that mark
+     their function); control / surface are defined for forward use but NOT
+     yet applied — Button / Input / Dialog / Badge / Tag render square
+     (--radius-none), and rounding them is a visual change deferred to a
+     designer spike (#145). */
   --radius-control: var(--radius-md); /* button / input */
   --radius-surface: var(--radius-lg); /* dialog / select content */
-  --radius-pill: var(--radius-full); /* badge / radio / switch */
+  --radius-pill: var(--radius-full); /* radio / switch */
 
   /* Shadows — primitive scale */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);

@@ -1,0 +1,15 @@
+{
+  "components": {
+    "components-lv1-skeleton": {
+      "id": "components-lv1-skeleton",
+      "path": "./src/components/lv1/Skeleton/Skeleton.stories.tsx",
+      "name": "Skeleton",
+      "description": "A shimmering placeholder shown while content is loading.\n\nSkeleton is purely decorative: it carries `aria-hidden=\"true\"` by default\nand exposes no role. Announce the loading state on the *container* instead\n— e.g. `<div role=\"status\" aria-busy=\"true\">…skeletons…</div>` — so a screen\nreader hears \"loading\" once rather than a wall of empty placeholders.\n\nSize and shape are set via `className`:\n- text line — `className=\"h-4 w-[200px]\"`\n- avatar    — `className=\"h-12 w-12 rounded-full\"`\n\nThe shimmer animation is disabled automatically under\n`prefers-reduced-motion: reduce`.",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Skeleton\" component.\nsrc/components/lv1/Skeleton/Skeleton.stories.tsx: (4:0)\n> 4 | const meta: Meta<typeof Skeleton> = {\n    | ^\n\n./src/components/lv1/Skeleton/Skeleton.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Skeleton } from './Skeleton'\n\nconst meta: Meta<typeof Skeleton> = {\n  title: 'Components/lv1/Skeleton',\n  component: Skeleton,\n  parameters: {\n    layout: 'centered',\n  },\n  tags: ['autodocs'],\n  argTypes: {\n    className: {\n      description:\n        'Utility classes that set the placeholder size and shape (width / height / border-radius).',\n      control: 'text',\n      table: {\n        type: { summary: 'string' },\n      },\n    },\n  },\n}\n\nexport default meta\ntype Story = StoryObj<typeof Skeleton>\n\nexport const Playground: Story = {\n  name: 'Playground',\n  args: {\n    className: 'h-4 w-[200px]',\n  },\n}\n\nexport const Text: Story = {\n  name: 'Text',\n  render: () => (\n    <div className=\"w-[300px] space-y-2\">\n      <Skeleton className=\"h-4 w-full\" />\n      <Skeleton className=\"h-4 w-full\" />\n      <Skeleton className=\"h-4 w-3/4\" />\n    </div>\n  ),\n}\n\nexport const Shapes: Story = {\n  name: 'Shapes',\n  render: () => (\n    // Square block placeholders (default corners) at a few sizes — e.g. a\n    // thumbnail, a banner, a media tile. Rounding is opt-in via `rounded-*`.\n    <div className=\"flex items-center gap-6\">\n      <Skeleton className=\"h-16 w-16\" />\n      <Skeleton className=\"h-16 w-40\" />\n      <Skeleton className=\"h-24 w-32\" />\n    </div>\n  ),\n}\n\nexport const Card: Story = {\n  name: 'Card',\n  render: () => (\n    // The container owns the loading announcement; the skeletons are decorative.\n    <div role=\"status\" aria-busy=\"true\" className=\"flex w-[320px] items-center gap-4\">\n      <Skeleton className=\"h-12 w-12 rounded-full\" />\n      <div className=\"flex-1 space-y-2\">\n        <Skeleton className=\"h-4 w-full\" />\n        <Skeleton className=\"h-4 w-2/3\" />\n      </div>\n      <span className=\"sr-only\">Loading…</span>\n    </div>\n  ),\n}\n"
+      }
+    }
+  }
+}

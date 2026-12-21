@@ -1,0 +1,14 @@
+{
+  "components": {
+    "components-lv1-spinner": {
+      "id": "components-lv1-spinner",
+      "path": "./src/components/lv1/Spinner/Spinner.stories.tsx",
+      "name": "Spinner",
+      "jsDocTags": {},
+      "error": {
+        "name": "No component import found",
+        "message": "No component file found for the \"Spinner\" component.\nsrc/components/lv1/Spinner/Spinner.stories.tsx: (4:0)\n> 4 | const meta: Meta<typeof Spinner> = {\n    | ^\n\n./src/components/lv1/Spinner/Spinner.stories.tsx:\nimport type { Meta, StoryObj } from '@storybook/react-vite'\nimport { Spinner } from './Spinner'\n\nconst meta: Meta<typeof Spinner> = {\n  title: 'Components/lv1/Spinner',\n  component: Spinner,\n  parameters: {\n    layout: 'centered',\n  },\n  tags: ['autodocs'],\n  argTypes: {\n    variant: {\n      description: 'Color variant of the spinner.',\n      control: 'select',\n      options: ['default', 'inverted'],\n      table: {\n        type: { summary: '\"default\" | \"inverted\"' },\n        defaultValue: { summary: 'default' },\n      },\n    },\n    type: {\n      description: 'Spinner animation type.',\n      control: 'select',\n      options: ['default', 'ripple'],\n      table: {\n        type: { summary: '\"default\" | \"ripple\"' },\n        defaultValue: { summary: 'default' },\n      },\n    },\n    size: {\n      description: 'Size of the spinner.',\n      control: 'select',\n      options: ['sm', 'md', 'lg'],\n      table: {\n        type: { summary: '\"sm\" | \"md\" | \"lg\"' },\n        defaultValue: { summary: 'md' },\n      },\n    },\n    label: {\n      description: 'Accessible label for screen readers.',\n      control: 'text',\n      table: {\n        type: { summary: 'string' },\n        defaultValue: { summary: 'Loading' },\n      },\n    },\n  },\n}\n\nexport default meta\ntype Story = StoryObj<typeof Spinner>\n\nexport const Playground: Story = {\n  name: 'Playground',\n  args: {\n    type: 'default',\n    size: 'md',\n    label: 'Loading',\n  },\n}\n\nexport const AllTypes: Story = {\n  name: 'All Types',\n  render: () => (\n    <div className=\"flex items-center gap-8\">\n      <Spinner type=\"default\" />\n      <Spinner type=\"ripple\" />\n    </div>\n  ),\n}\n\nexport const Sizes: Story = {\n  name: 'Sizes',\n  render: () => (\n    <div className=\"flex items-center gap-8\">\n      <Spinner size=\"sm\" />\n      <Spinner size=\"md\" />\n      <Spinner size=\"lg\" />\n    </div>\n  ),\n}\n\nexport const OnDarkBackground: Story = {\n  name: 'On Dark Background',\n  render: () => (\n    <div className=\"flex items-center gap-8 rounded-lg bg-solid p-8\">\n      <Spinner variant=\"inverted\" type=\"default\" />\n      <Spinner variant=\"inverted\" type=\"ripple\" />\n    </div>\n  ),\n}\n"
+      }
+    }
+  }
+}

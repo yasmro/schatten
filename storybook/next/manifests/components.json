@@ -26,7 +26,7 @@
     "components-lv1-badge": {
       "id": "components-lv1-badge",
       "name": "Badge",
-      "description": "Badge displays small status descriptors. Two axes drive its\nappearance:\n\n- **`variant`** — semantic tone (`neutral` / `success` / `error` /\n  `warning` / `info`). State variants reuse the same state semantic\n  tokens as Toast and Callout.\n- **`appearance`** — visual weight (`subtle` (default) / `solid` /\n  `outline`). Value names align 1:1 with the underlying token\n  suffix (`bg-{state}-subtle`, `bg-{state}`).\n\nReach for `subtle` for ambient list rows and status tags, `solid` for\nemphasis, and `outline` for the lightest, border-only style.\n\nBadge is intentionally state-oriented (no `destructive` variant) —\nuse `error` for \"failed/invalid\" tags. For destructive *actions*,\nuse `<Button variant=\"destructive\">`. There is intentionally **no\nbrand-accent variant** — Pattern B keeps a single non-state surface\n(`neutral`) plus the four state variants.",
+      "description": "Badge displays small status descriptors. Two axes drive its\nappearance:\n\n- **`variant`** — semantic tone (`neutral` / `success` / `error` /\n  `warning` / `info`). State variants reuse the same state semantic\n  tokens as Toast and Callout.\n- **`appearance`** — visual weight (`subtle` (default) / `solid` /\n  `outline`). Value names align 1:1 with the underlying token\n  suffix (`bg-{state}-subtle`, `bg-{state}`).\n\n### Badge or Tag\n\n- **`Badge`** marks a **state** the system reports (\"Active\", \"Failed\"). The user\n  does not edit it.\n- **`Tag`** is a **value the user added and can remove** (a filter, a recipient).\n\nIf the user can take it away, use `Tag`. If it says something about the state of a\nthing, use `Badge`. Do not put a remove button on a `Badge`. The two side by side\nare in `Components/lv1/Tag` → \"Versus Badge\".\n\nReach for `subtle` for ambient list rows and status tags, `solid` for\nemphasis, and `outline` for the lightest, border-only style.\n\nBadge is intentionally state-oriented (no `destructive` variant) —\nuse `error` for \"failed/invalid\" tags. For destructive *actions*,\nuse `<Button variant=\"destructive\">`. There is intentionally **no\nbrand-accent variant** — Pattern B keeps a single non-state surface\n(`neutral`) plus the four state variants.",
       "docgen": {
         "$ref": "../services/core/docgen/components-lv1-badge.json#/components/components-lv1-badge"
       },
@@ -315,6 +315,17 @@
       },
       "stories": {
         "$ref": "../services/core/story-docs/components-lv1-tabs.json#/components/components-lv1-tabs"
+      }
+    },
+    "components-lv1-tag": {
+      "id": "components-lv1-tag",
+      "name": "Tag",
+      "description": "Tag — a small label for a value the user can add and remove. With `onRemove`\nit ends in a remove (×) button. It has no tone.\n\n### Tag or Badge\n\n- **`Badge`** marks a **state** the system reports: \"Active\", \"Failed\", \"3 new\".\n  The user does not edit it. It has a tone (`success` / `error` / …).\n- **`Tag`** is a **value the user added and can remove**: a filter, a recipient,\n  a keyword. It has no tone and may carry a remove button.\n\nIf the user can take it away, use `Tag`. If it says something about the state of\na thing, use `Badge`. See \"Versus Badge\" below for the two side by side.\n\nDo not put a remove button on a `Badge`. Do not give a `Tag` a state colour\n(`success` / `error`): show the state with a `Badge` next to it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-tag.json#/components/components-lv1-tag"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-tag.json#/components/components-lv1-tag"
       }
     },
     "components-lv1-text": {

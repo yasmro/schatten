@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/61 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">47/61 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/61 without API description</a><span class="filter-pill ok" aria-disabled="true">375 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/375 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/62 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">48/62 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/62 without API description</a><span class="filter-pill ok" aria-disabled="true">383 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/383 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -2721,6 +2721,16 @@ appearance:
 - **`appearance`** — visual weight (`subtle` (default) / `solid` /
   `outline`). Value names align 1:1 with the underlying token
   suffix (`bg-{state}-subtle`, `bg-{state}`).
+
+### Badge or Tag
+
+- **`Badge`** marks a **state** the system reports (&quot;Active&quot;, &quot;Failed&quot;). The user
+  does not edit it.
+- **`Tag`** is a **value the user added and can remove** (a filter, a recipient).
+
+If the user can take it away, use `Tag`. If it says something about the state of a
+thing, use `Badge`. Do not put a remove button on a `Badge`. The two side by side
+are in `Components/lv1/Tag` → &quot;Versus Badge&quot;.
 
 Reach for `subtle` for ambient list rows and status tags, `solid` for
 emphasis, and `outline` for the lightest, border-only style.
@@ -15336,7 +15346,7 @@ export const ParityComparison: Story = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Reference (all 34 lv1 components)</span>
+                <span class="ex-name">Reference (all 35 lv1 components)</span>
                 <span class="badge ok">story ok</span>
               </div>
               
@@ -17295,6 +17305,108 @@ const Reference = () =&gt; (
 &lt;!-- named by a visible label --&gt;
 &lt;label for=&quot;setup&quot;&gt;Setup&lt;/label&gt;
 &lt;progress id=&quot;setup&quot; class=&quot;st-progress st-progress--md&quot; value=&quot;3&quot; max=&quot;5&quot; aria-valuetext=&quot;3 of 5 steps&quot;&gt;&lt;/progress&gt;`}&lt;/CodeBlock&gt;
+      &lt;/Section&gt;
+
+      &lt;Section
+        id=&quot;tag&quot;
+        title=&quot;Tag — .st-tag&quot;
+        intro=&quot;Label for a value the user can add and remove. Modifiers: --sm | --md | --lg (the size modifier is required). Elements: __label (the text) and __remove (a bare remove button, written only when the tag is removable). It is neutral only: for a status use Badge. Disabled is [data-disabled=&#39;true&#39;] on the block plus the native disabled attribute on the button. The button&#39;s hit area is widened to 24 × 24px with a pseudo-element, so keep 8px between tags.&quot;
+        attributes={[
+          {
+            name: &#39;aria-label=&quot;Remove&quot; + aria-labelledby&#39;,
+            meaning:
+              &#39;Name the remove button &quot;Remove&quot; + the label: aria-label=&quot;Remove&quot; and aria-labelledby=&quot;&lt;button id&gt; &lt;label id&gt;&quot;. The React layer writes this for you&#39;,
+            required: &#39;on the remove button&#39;,
+          },
+          {
+            name: &#39;data-disabled&#39;,
+            meaning: &#39;Set to &quot;true&quot; on the block to dim the tag. Also set disabled on the button&#39;,
+            required: &#39;when disabled&#39;,
+          },
+        ]}
+      &gt;
+        &lt;div className=&quot;cssapi-doc__stack&quot;&gt;
+          &lt;div className=&quot;cssapi-doc__row cssapi-doc__row--tight&quot;&gt;
+            &lt;span className=&quot;st-tag st-tag--sm&quot;&gt;
+              &lt;span className=&quot;st-tag__label&quot;&gt;sm&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span className=&quot;st-tag st-tag--md&quot;&gt;
+              &lt;span className=&quot;st-tag__label&quot;&gt;md&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span className=&quot;st-tag st-tag--lg&quot;&gt;
+              &lt;span className=&quot;st-tag__label&quot;&gt;lg&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;cssapi-doc__row cssapi-doc__row--tight&quot;&gt;
+            &lt;span className=&quot;st-tag st-tag--md&quot;&gt;
+              &lt;span id=&quot;cssapi-tag-apple&quot; className=&quot;st-tag__label&quot;&gt;
+                Apple
+              &lt;/span&gt;
+              &lt;button
+                type=&quot;button&quot;
+                id=&quot;cssapi-tag-apple-remove&quot;
+                className=&quot;st-tag__remove&quot;
+                aria-label=&quot;Remove&quot;
+                aria-labelledby=&quot;cssapi-tag-apple-remove cssapi-tag-apple&quot;
+              &gt;
+                &lt;svg
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  strokeWidth=&quot;2&quot;
+                  strokeLinecap=&quot;round&quot;
+                  strokeLinejoin=&quot;round&quot;
+                  aria-hidden=&quot;true&quot;
+                &gt;
+                  &lt;path d=&quot;M18 6 6 18&quot; /&gt;
+                  &lt;path d=&quot;m6 6 12 12&quot; /&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+            &lt;/span&gt;
+            &lt;span className=&quot;st-tag st-tag--md&quot; data-disabled=&quot;true&quot;&gt;
+              &lt;span id=&quot;cssapi-tag-pear&quot; className=&quot;st-tag__label&quot;&gt;
+                Pear
+              &lt;/span&gt;
+              &lt;button
+                type=&quot;button&quot;
+                id=&quot;cssapi-tag-pear-remove&quot;
+                className=&quot;st-tag__remove&quot;
+                aria-label=&quot;Remove&quot;
+                aria-labelledby=&quot;cssapi-tag-pear-remove cssapi-tag-pear&quot;
+                disabled
+              &gt;
+                &lt;svg
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  strokeWidth=&quot;2&quot;
+                  strokeLinecap=&quot;round&quot;
+                  strokeLinejoin=&quot;round&quot;
+                  aria-hidden=&quot;true&quot;
+                &gt;
+                  &lt;path d=&quot;M18 6 6 18&quot; /&gt;
+                  &lt;path d=&quot;m6 6 12 12&quot; /&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;CodeBlock&gt;{`&lt;!-- display-only --&gt;
+&lt;span class=&quot;st-tag st-tag--md&quot;&gt;&lt;span class=&quot;st-tag__label&quot;&gt;Design&lt;/span&gt;&lt;/span&gt;
+
+&lt;!-- removable: the button is named &quot;Remove Apple&quot; --&gt;
+&lt;span class=&quot;st-tag st-tag--md&quot;&gt;
+  &lt;span id=&quot;tag-apple&quot; class=&quot;st-tag__label&quot;&gt;Apple&lt;/span&gt;
+  &lt;button type=&quot;button&quot; id=&quot;tag-apple-remove&quot; class=&quot;st-tag__remove&quot;
+    aria-label=&quot;Remove&quot; aria-labelledby=&quot;tag-apple-remove tag-apple&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/span&gt;
+
+&lt;!-- disabled --&gt;
+&lt;span class=&quot;st-tag st-tag--md&quot; data-disabled=&quot;true&quot;&gt;…&lt;button … disabled&gt;…&lt;/button&gt;&lt;/span&gt;`}&lt;/CodeBlock&gt;
       &lt;/Section&gt;
 
       &lt;Section
@@ -23257,6 +23369,349 @@ selected tab as the list scrolls.</div>
   </div>
 </article>
 <article
+  id="components-lv1-tag"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="Tag">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> Tag</h2>
+      <div class="badges">
+        <label for="c-50-components-lv1-tag-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-50-components-lv1-tag-info" class="badge info as-toggle">1 info</label>
+        <label for="c-50-components-lv1-tag-stories" class="badge ok as-toggle">8 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/lv1/Tag/Tag.stories.tsx">components-lv1-tag · ./src/components/lv1/Tag/Tag.stories.tsx</div>
+    
+    <div class="hint">Tag — a small label for a value the user can add and remove. With `onRemove`
+it ends in a remove (×) button. It has no tone.
+
+### Tag or Badge
+
+- **`Badge`** marks a **state** the system reports: &quot;Active&quot;, &quot;Failed&quot;, &quot;3 new&quot;.
+  The user does not edit it. It has a tone (`success` / `error` / …).
+- **`Tag`** is a **value the user added and can remove**: a filter, a recipient,
+  a keyword. It has no tone and may carry a remove button.
+
+If the user can take it away, use `Tag`. If it says something about the state of
+a thing, use `Badge`. See &quot;Versus Badge&quot; below for the two side by side.
+
+Do not put a remove button on a `Badge`. Do not give a `Tag` a state colour
+(`success` / `error`): show the state with a `Badge` next to it.</div>
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-50-components-lv1-tag-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-50-components-lv1-tag-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-50-components-lv1-tag-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">Specify an @import jsdoc tag on your component or your stories meta such as @import import { Tag } from &#39;my-design-system&#39;;</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">5 prop types</span>
+            </div>
+            <pre><code>Component: src/components/lv1/Tag/Tag.tsx::Tag</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Dims the tag and disables the remove button. Without `onRemove` it only
+ * dims the tag.
+ */
+disabled?: boolean = false
+
+/**
+ * Lucide icon component rendered before the label. Pass the component, not a
+ * name string, so icon imports stay tree-shakeable.
+ */
+icon?: LucideIcon
+
+/**
+ * Called when the remove button is clicked. The remove button is rendered
+ * only when this is given; without it the tag is display-only.
+ * 
+ * `Tag` does not handle Backspace / Delete on the tag, and it does not move
+ * focus after a removal (the button leaves the DOM with the tag). The caller
+ * decides where focus goes.
+ */
+onRemove?: (event: MouseEvent&lt;HTMLButtonElement, MouseEvent&gt;) =&gt; void
+
+/**
+ * Accessible name of the remove button. Replaces the whole name.
+ * Pass it to translate the name, or when `children` is not plain text
+ * (an icon, a component) and &quot;Remove&quot; + its text would not read well.
+ */
+removeLabel?: string = &quot;Remove&quot; + the tag label, e.g. &quot;Remove Apple&quot;
+
+/**
+ * Size of the tag.
+ */
+size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">React vs Vanilla HTML</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>import { Tag } from &#39;@yasmro/schatten&#39;;
+
+const Parity = () =&gt; (
+  &lt;div className=&quot;grid grid-cols-2 gap-12&quot;&gt;
+    &lt;div className=&quot;space-y-3&quot;&gt;
+      &lt;p className=&quot;text-xs mb-2 text-foreground-muted&quot;&gt;React&lt;/p&gt;
+      {SIZES.map((size) =&gt; (
+        &lt;div key={size} className=&quot;flex flex-wrap items-center gap-3&quot;&gt;
+          &lt;Tag size={size}&gt;{size}&lt;/Tag&gt;
+          &lt;Tag size={size} icon={Check} onRemove={() =&gt; {}}&gt;
+            {size}
+          &lt;/Tag&gt;
+          &lt;Tag size={size} disabled onRemove={() =&gt; {}}&gt;
+            {size}
+          &lt;/Tag&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+
+    &lt;div className=&quot;space-y-3&quot;&gt;
+      &lt;p className=&quot;text-xs mb-2 text-foreground-muted&quot;&gt;Vanilla HTML&lt;/p&gt;
+      {SIZES.map((size) =&gt; (
+        &lt;div key={size} className=&quot;flex flex-wrap items-center gap-3&quot;&gt;
+          &lt;span className={`st-tag st-tag--${size}`}&gt;
+            &lt;span className=&quot;st-tag__label&quot;&gt;{size}&lt;/span&gt;
+          &lt;/span&gt;
+          &lt;span className={`st-tag st-tag--${size}`}&gt;
+            &lt;CheckVanilla /&gt;
+            &lt;span id={`parity-ok-${size}`} className=&quot;st-tag__label&quot;&gt;
+              {size}
+            &lt;/span&gt;
+            &lt;button
+              type=&quot;button&quot;
+              id={`parity-ok-${size}-remove`}
+              className=&quot;st-tag__remove&quot;
+              aria-label=&quot;Remove&quot;
+              aria-labelledby={`parity-ok-${size}-remove parity-ok-${size}`}
+            &gt;
+              &lt;XVanilla /&gt;
+            &lt;/button&gt;
+          &lt;/span&gt;
+          &lt;span className={`st-tag st-tag--${size}`} data-disabled=&quot;true&quot;&gt;
+            &lt;span id={`parity-off-${size}`} className=&quot;st-tag__label&quot;&gt;
+              {size}
+            &lt;/span&gt;
+            &lt;button
+              type=&quot;button&quot;
+              id={`parity-off-${size}-remove`}
+              className=&quot;st-tag__remove&quot;
+              aria-label=&quot;Remove&quot;
+              aria-labelledby={`parity-off-${size}-remove parity-off-${size}`}
+              disabled
+            &gt;
+              &lt;XVanilla /&gt;
+            &lt;/button&gt;
+          &lt;/span&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Interactive single instance — always the first export (storybook-guideline.md).</div>
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
+
+const Playground = () =&gt; &lt;Tag size=&quot;md&quot; onRemove={() =&gt; {}}&gt;Apple&lt;/Tag&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">All sizes, display-only and removable.</div>
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
+
+const Sizes = () =&gt; (
+  &lt;div className=&quot;flex flex-col gap-3&quot;&gt;
+    &lt;div className=&quot;flex items-center gap-4&quot;&gt;
+      {SIZES.map((size) =&gt; (
+        &lt;Tag key={size} size={size}&gt;
+          {size}
+        &lt;/Tag&gt;
+      ))}
+    &lt;/div&gt;
+    &lt;div className=&quot;flex items-center gap-4&quot;&gt;
+      {SIZES.map((size) =&gt; (
+        &lt;Tag key={size} size={size} onRemove={() =&gt; {}}&gt;
+          {size}
+        &lt;/Tag&gt;
+      ))}
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Removable</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Removable tags with and without a leading icon, and a translated remove name.</div>
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
+
+const Removable = () =&gt; (
+  &lt;div className=&quot;flex flex-wrap items-center gap-4&quot;&gt;
+    &lt;Tag onRemove={() =&gt; {}}&gt;Apple&lt;/Tag&gt;
+    &lt;Tag icon={Check} onRemove={() =&gt; {}}&gt;
+      Done
+    &lt;/Tag&gt;
+    &lt;Tag onRemove={() =&gt; {}} removeLabel=&quot;りんごを削除&quot;&gt;
+      りんご
+    &lt;/Tag&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Disabled</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Disabled tags: the remove button is natively disabled. Without `onRemove` the tag only dims.</div>
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
+
+const Disabled = () =&gt; (
+  &lt;div className=&quot;flex flex-col gap-3&quot;&gt;
+    {SIZES.map((size) =&gt; (
+      &lt;div key={size} className=&quot;flex items-center gap-4&quot;&gt;
+        &lt;Tag size={size} disabled&gt;
+          {size}
+        &lt;/Tag&gt;
+        &lt;Tag size={size} disabled onRemove={() =&gt; {}}&gt;
+          {size}
+        &lt;/Tag&gt;
+      &lt;/div&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Focus Ring</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The focus ring of the remove button at each size. The VRT presses Tab to move
+focus to each button in turn (a small ring is lost under the 1% threshold in
+a larger frame, so this frame holds only the three tags).</div>
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
+
+const FocusRing = () =&gt; (
+  &lt;div className=&quot;flex items-center gap-6 p-2&quot;&gt;
+    {SIZES.map((size) =&gt; (
+      &lt;Tag key={size} size={size} onRemove={() =&gt; {}}&gt;
+        {size}
+      &lt;/Tag&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In List</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A wrapping list of removable tags. The 24px hit area of one remove button
+must not reach the next tag&#39;s: the gap is the smallest we recommend (8px).</div>
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
+
+const InList = () =&gt; &lt;RemovableList /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Versus Badge</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A neutral subtle `Badge` and a `Tag` at each size. They share the pill shape and
+type; the Tag surface is lighter (the border stays), and only the Tag can carry a remove button. The row
+labels say which to reach for.</div>
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
+
+const VersusBadge = () =&gt; (
+  &lt;div className=&quot;flex flex-col gap-4&quot;&gt;
+    {SIZES.map((size) =&gt; (
+      &lt;div key={size} className=&quot;flex items-center gap-4&quot;&gt;
+        &lt;span className=&quot;w-8 text-xs text-foreground-muted&quot;&gt;{size}&lt;/span&gt;
+        &lt;Badge size={size}&gt;Active&lt;/Badge&gt;
+        &lt;Tag size={size}&gt;Design&lt;/Tag&gt;
+        &lt;Tag size={size} onRemove={() =&gt; {}}&gt;
+          Design
+        &lt;/Tag&gt;
+      &lt;/div&gt;
+    ))}
+    &lt;div className=&quot;flex items-center gap-4 text-xs text-foreground-muted&quot;&gt;
+      &lt;span className=&quot;w-8&quot; /&gt;
+      &lt;span&gt;Badge: a state&lt;/span&gt;
+      &lt;span&gt;Tag: a value&lt;/span&gt;
+      &lt;span&gt;Tag: a value the user can remove&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="patterns-testing"
   class="card 
   has-error
@@ -23271,9 +23726,9 @@ selected tab as the list scrolls.</div>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Testing</h2>
       <div class="badges">
-        <label for="c-50-patterns-testing-err" class="badge err as-toggle">API error</label>
-        <label for="c-50-patterns-testing-info" class="badge info as-toggle">1 info</label>
-        <label for="c-50-patterns-testing-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-51-patterns-testing-err" class="badge err as-toggle">API error</label>
+        <label for="c-51-patterns-testing-info" class="badge info as-toggle">1 info</label>
+        <label for="c-51-patterns-testing-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -23285,9 +23740,9 @@ selected tab as the list scrolls.</div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-50-patterns-testing-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-50-patterns-testing-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-50-patterns-testing-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-51-patterns-testing-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-51-patterns-testing-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-51-patterns-testing-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -23890,9 +24345,9 @@ outside the component subtree. Put the testid on the Content, scope from page.</
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Text</h2>
       <div class="badges">
-        <label for="c-51-components-lv1-text-props" class="badge ok as-toggle">8 prop types</label>
-        <label for="c-51-components-lv1-text-info" class="badge info as-toggle">1 info</label>
-        <label for="c-51-components-lv1-text-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-52-components-lv1-text-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-52-components-lv1-text-info" class="badge info as-toggle">1 info</label>
+        <label for="c-52-components-lv1-text-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -23934,11 +24389,11 @@ to an arbitrary element (e.g. a framework `&lt;Link&gt;`), use
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-51-components-lv1-text-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-51-components-lv1-text-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-52-components-lv1-text-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-52-components-lv1-text-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-51-components-lv1-text-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-52-components-lv1-text-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -24393,9 +24848,9 @@ const Truncated = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Textarea</h2>
       <div class="badges">
-        <label for="c-52-components-lv1-textarea-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-52-components-lv1-textarea-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-52-components-lv1-textarea-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-53-components-lv1-textarea-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-53-components-lv1-textarea-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-53-components-lv1-textarea-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -24408,11 +24863,11 @@ const Truncated = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-52-components-lv1-textarea-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-52-components-lv1-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-53-components-lv1-textarea-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-53-components-lv1-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-52-components-lv1-textarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-53-components-lv1-textarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -24689,9 +25144,9 @@ const ReadOnlyWithError = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ThemeAudit</h2>
       <div class="badges">
-        <label for="c-53-theming-theme-audit-err" class="badge err as-toggle">API error</label>
-        <label for="c-53-theming-theme-audit-info" class="badge info as-toggle">1 info</label>
-        <label for="c-53-theming-theme-audit-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-54-theming-theme-audit-err" class="badge err as-toggle">API error</label>
+        <label for="c-54-theming-theme-audit-info" class="badge info as-toggle">1 info</label>
+        <label for="c-54-theming-theme-audit-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -24703,9 +25158,9 @@ const ReadOnlyWithError = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-53-theming-theme-audit-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-53-theming-theme-audit-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-53-theming-theme-audit-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-54-theming-theme-audit-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-54-theming-theme-audit-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-54-theming-theme-audit-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -25160,9 +25615,9 @@ between the light and dark columns; `--color-info` stays pinned to blue.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ThemeInitScript</h2>
       <div class="badges">
-        <label for="c-54-theming-themeinitscript-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-55-theming-themeinitscript-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-54-theming-themeinitscript-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-55-theming-themeinitscript-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -25185,10 +25640,10 @@ instead of rendering this component.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-54-theming-themeinitscript-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-55-theming-themeinitscript-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-54-theming-themeinitscript-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-55-theming-themeinitscript-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25265,9 +25720,9 @@ storageKey?: string = &#39;schatten-theme&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ThemeProvider</h2>
       <div class="badges">
-        <label for="c-55-theming-themeprovider-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-56-theming-themeprovider-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-55-theming-themeprovider-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-56-theming-themeprovider-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -25301,10 +25756,10 @@ export default function RootLayout({ children }) {
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-55-theming-themeprovider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-56-theming-themeprovider-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-55-theming-themeprovider-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-56-theming-themeprovider-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25464,9 +25919,9 @@ with the new tokens with no React reconciliation.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toaster</h2>
       <div class="badges">
-        <label for="c-56-components-lv1-toast-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-57-components-lv1-toast-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-56-components-lv1-toast-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-57-components-lv1-toast-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -25492,10 +25947,10 @@ each toast&#39;s body is rendered by Schatten via `toast.custom()` (see Toast.ts
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-56-components-lv1-toast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-57-components-lv1-toast-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-56-components-lv1-toast-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-57-components-lv1-toast-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25860,9 +26315,9 @@ switch. Turn the bar off with `&lt;Toaster showTimer={false}&gt;`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TooltipContent</h2>
       <div class="badges">
-        <label for="c-57-components-lv1-tooltip-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-57-components-lv1-tooltip-info" class="badge info as-toggle">1 info</label>
-        <label for="c-57-components-lv1-tooltip-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-58-components-lv1-tooltip-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-58-components-lv1-tooltip-info" class="badge info as-toggle">1 info</label>
+        <label for="c-58-components-lv1-tooltip-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -25875,11 +26330,11 @@ switch. Turn the bar off with `&lt;Toaster showTimer={false}&gt;`.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-57-components-lv1-tooltip-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-57-components-lv1-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-58-components-lv1-tooltip-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-58-components-lv1-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-57-components-lv1-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-58-components-lv1-tooltip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -26100,9 +26555,9 @@ hover / focus behavior interactively.</div>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Typography</h2>
       <div class="badges">
-        <label for="c-58-tokens-typography-err" class="badge err as-toggle">API error</label>
-        <label for="c-58-tokens-typography-info" class="badge info as-toggle">1 info</label>
-        <label for="c-58-tokens-typography-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-59-tokens-typography-err" class="badge err as-toggle">API error</label>
+        <label for="c-59-tokens-typography-info" class="badge info as-toggle">1 info</label>
+        <label for="c-59-tokens-typography-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -26114,9 +26569,9 @@ hover / focus behavior interactively.</div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-58-tokens-typography-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-58-tokens-typography-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-58-tokens-typography-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-59-tokens-typography-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-59-tokens-typography-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-59-tokens-typography-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -26718,9 +27173,9 @@ export const Typography: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Welcome</h2>
       <div class="badges">
-        <label for="c-59-welcome-err" class="badge err as-toggle">API error</label>
-        <label for="c-59-welcome-info" class="badge info as-toggle">1 info</label>
-        <label for="c-59-welcome-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-60-welcome-err" class="badge err as-toggle">API error</label>
+        <label for="c-60-welcome-info" class="badge info as-toggle">1 info</label>
+        <label for="c-60-welcome-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -26732,9 +27187,9 @@ export const Typography: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-59-welcome-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-59-welcome-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-59-welcome-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-60-welcome-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-60-welcome-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-60-welcome-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -26746,8 +27201,8 @@ export const Typography: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Welcome.stories.tsx: (71:0)
-&gt; 71 | const meta: Meta = {
+src/docs/Welcome.stories.tsx: (72:0)
+&gt; 72 | const meta: Meta = {
      | ^
 
 ./src/docs/Welcome.stories.tsx:
@@ -26811,6 +27266,7 @@ import {
   TableRow,
 } from &#39;../components/lv1/Table&#39;
 import { Tabs, TabsContent, TabsList, TabsTrigger } from &#39;../components/lv1/Tabs&#39;
+import { Tag } from &#39;../components/lv1/Tag&#39;
 import { Text } from &#39;../components/lv1/Text&#39;
 import { Textarea } from &#39;../components/lv1/Textarea&#39;
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from &#39;../components/lv1/Tooltip&#39;
@@ -27325,6 +27781,14 @@ export const Overview: Story = {
           &lt;/ComponentCard&gt;
 
           &lt;ComponentCard
+            name=&quot;Tag&quot;
+            description=&quot;Small label for a value the user can add and remove.&quot;
+            storyPath=&quot;components-lv1-tag&quot;
+          &gt;
+            &lt;Tag onRemove={() =&gt; {}}&gt;Apple&lt;/Tag&gt;
+          &lt;/ComponentCard&gt;
+
+          &lt;ComponentCard
             name=&quot;Tabs&quot;
             description=&quot;Switches between content panels.&quot;
             storyPath=&quot;components-lv1-tabs&quot;
@@ -27652,6 +28116,7 @@ export const Overview: Story = {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Tag,
   Text,
   Textarea,
   Tooltip,
@@ -28021,6 +28486,14 @@ import { CircleCheck } from 'lucide-react';</code></pre>
         &lt;/ComponentCard&gt;
 
         &lt;ComponentCard
+          name=&quot;Tag&quot;
+          description=&quot;Small label for a value the user can add and remove.&quot;
+          storyPath=&quot;components-lv1-tag&quot;
+        &gt;
+          &lt;Tag onRemove={() =&gt; {}}&gt;Apple&lt;/Tag&gt;
+        &lt;/ComponentCard&gt;
+
+        &lt;ComponentCard
           name=&quot;Tabs&quot;
           description=&quot;Switches between content panels.&quot;
           storyPath=&quot;components-lv1-tabs&quot;
@@ -28285,9 +28758,9 @@ import { CircleCheck } from 'lucide-react';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Z-Index</h2>
       <div class="badges">
-        <label for="c-60-tokens-z-index-err" class="badge err as-toggle">API error</label>
-        <label for="c-60-tokens-z-index-info" class="badge info as-toggle">1 info</label>
-        <label for="c-60-tokens-z-index-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-61-tokens-z-index-err" class="badge err as-toggle">API error</label>
+        <label for="c-61-tokens-z-index-info" class="badge info as-toggle">1 info</label>
+        <label for="c-61-tokens-z-index-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -28299,9 +28772,9 @@ import { CircleCheck } from 'lucide-react';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-60-tokens-z-index-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-60-tokens-z-index-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-60-tokens-z-index-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-61-tokens-z-index-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-61-tokens-z-index-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-61-tokens-z-index-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -33911,7 +34384,7 @@ export const ParityComparison: Story = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Reference (all 34 lv1 components)</span>
+                <span class="ex-name">Reference (all 35 lv1 components)</span>
                 <span class="badge ok">story ok</span>
               </div>
               
@@ -35870,6 +36343,108 @@ const Reference = () =&gt; (
 &lt;!-- named by a visible label --&gt;
 &lt;label for=&quot;setup&quot;&gt;Setup&lt;/label&gt;
 &lt;progress id=&quot;setup&quot; class=&quot;st-progress st-progress--md&quot; value=&quot;3&quot; max=&quot;5&quot; aria-valuetext=&quot;3 of 5 steps&quot;&gt;&lt;/progress&gt;`}&lt;/CodeBlock&gt;
+      &lt;/Section&gt;
+
+      &lt;Section
+        id=&quot;tag&quot;
+        title=&quot;Tag — .st-tag&quot;
+        intro=&quot;Label for a value the user can add and remove. Modifiers: --sm | --md | --lg (the size modifier is required). Elements: __label (the text) and __remove (a bare remove button, written only when the tag is removable). It is neutral only: for a status use Badge. Disabled is [data-disabled=&#39;true&#39;] on the block plus the native disabled attribute on the button. The button&#39;s hit area is widened to 24 × 24px with a pseudo-element, so keep 8px between tags.&quot;
+        attributes={[
+          {
+            name: &#39;aria-label=&quot;Remove&quot; + aria-labelledby&#39;,
+            meaning:
+              &#39;Name the remove button &quot;Remove&quot; + the label: aria-label=&quot;Remove&quot; and aria-labelledby=&quot;&lt;button id&gt; &lt;label id&gt;&quot;. The React layer writes this for you&#39;,
+            required: &#39;on the remove button&#39;,
+          },
+          {
+            name: &#39;data-disabled&#39;,
+            meaning: &#39;Set to &quot;true&quot; on the block to dim the tag. Also set disabled on the button&#39;,
+            required: &#39;when disabled&#39;,
+          },
+        ]}
+      &gt;
+        &lt;div className=&quot;cssapi-doc__stack&quot;&gt;
+          &lt;div className=&quot;cssapi-doc__row cssapi-doc__row--tight&quot;&gt;
+            &lt;span className=&quot;st-tag st-tag--sm&quot;&gt;
+              &lt;span className=&quot;st-tag__label&quot;&gt;sm&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span className=&quot;st-tag st-tag--md&quot;&gt;
+              &lt;span className=&quot;st-tag__label&quot;&gt;md&lt;/span&gt;
+            &lt;/span&gt;
+            &lt;span className=&quot;st-tag st-tag--lg&quot;&gt;
+              &lt;span className=&quot;st-tag__label&quot;&gt;lg&lt;/span&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+          &lt;div className=&quot;cssapi-doc__row cssapi-doc__row--tight&quot;&gt;
+            &lt;span className=&quot;st-tag st-tag--md&quot;&gt;
+              &lt;span id=&quot;cssapi-tag-apple&quot; className=&quot;st-tag__label&quot;&gt;
+                Apple
+              &lt;/span&gt;
+              &lt;button
+                type=&quot;button&quot;
+                id=&quot;cssapi-tag-apple-remove&quot;
+                className=&quot;st-tag__remove&quot;
+                aria-label=&quot;Remove&quot;
+                aria-labelledby=&quot;cssapi-tag-apple-remove cssapi-tag-apple&quot;
+              &gt;
+                &lt;svg
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  strokeWidth=&quot;2&quot;
+                  strokeLinecap=&quot;round&quot;
+                  strokeLinejoin=&quot;round&quot;
+                  aria-hidden=&quot;true&quot;
+                &gt;
+                  &lt;path d=&quot;M18 6 6 18&quot; /&gt;
+                  &lt;path d=&quot;m6 6 12 12&quot; /&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+            &lt;/span&gt;
+            &lt;span className=&quot;st-tag st-tag--md&quot; data-disabled=&quot;true&quot;&gt;
+              &lt;span id=&quot;cssapi-tag-pear&quot; className=&quot;st-tag__label&quot;&gt;
+                Pear
+              &lt;/span&gt;
+              &lt;button
+                type=&quot;button&quot;
+                id=&quot;cssapi-tag-pear-remove&quot;
+                className=&quot;st-tag__remove&quot;
+                aria-label=&quot;Remove&quot;
+                aria-labelledby=&quot;cssapi-tag-pear-remove cssapi-tag-pear&quot;
+                disabled
+              &gt;
+                &lt;svg
+                  xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                  viewBox=&quot;0 0 24 24&quot;
+                  fill=&quot;none&quot;
+                  stroke=&quot;currentColor&quot;
+                  strokeWidth=&quot;2&quot;
+                  strokeLinecap=&quot;round&quot;
+                  strokeLinejoin=&quot;round&quot;
+                  aria-hidden=&quot;true&quot;
+                &gt;
+                  &lt;path d=&quot;M18 6 6 18&quot; /&gt;
+                  &lt;path d=&quot;m6 6 12 12&quot; /&gt;
+                &lt;/svg&gt;
+              &lt;/button&gt;
+            &lt;/span&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;CodeBlock&gt;{`&lt;!-- display-only --&gt;
+&lt;span class=&quot;st-tag st-tag--md&quot;&gt;&lt;span class=&quot;st-tag__label&quot;&gt;Design&lt;/span&gt;&lt;/span&gt;
+
+&lt;!-- removable: the button is named &quot;Remove Apple&quot; --&gt;
+&lt;span class=&quot;st-tag st-tag--md&quot;&gt;
+  &lt;span id=&quot;tag-apple&quot; class=&quot;st-tag__label&quot;&gt;Apple&lt;/span&gt;
+  &lt;button type=&quot;button&quot; id=&quot;tag-apple-remove&quot; class=&quot;st-tag__remove&quot;
+    aria-label=&quot;Remove&quot; aria-labelledby=&quot;tag-apple-remove tag-apple&quot;&gt;
+    &lt;svg aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;/button&gt;
+&lt;/span&gt;
+
+&lt;!-- disabled --&gt;
+&lt;span class=&quot;st-tag st-tag--md&quot; data-disabled=&quot;true&quot;&gt;…&lt;button … disabled&gt;…&lt;/button&gt;&lt;/span&gt;`}&lt;/CodeBlock&gt;
       &lt;/Section&gt;
 
       &lt;Section
@@ -39889,8 +40464,8 @@ export const Typography: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Welcome.stories.tsx: (71:0)
-&gt; 71 | const meta: Meta = {
+src/docs/Welcome.stories.tsx: (72:0)
+&gt; 72 | const meta: Meta = {
      | ^
 
 ./src/docs/Welcome.stories.tsx:
@@ -39954,6 +40529,7 @@ import {
   TableRow,
 } from &#39;../components/lv1/Table&#39;
 import { Tabs, TabsContent, TabsList, TabsTrigger } from &#39;../components/lv1/Tabs&#39;
+import { Tag } from &#39;../components/lv1/Tag&#39;
 import { Text } from &#39;../components/lv1/Text&#39;
 import { Textarea } from &#39;../components/lv1/Textarea&#39;
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from &#39;../components/lv1/Tooltip&#39;
@@ -40468,6 +41044,14 @@ export const Overview: Story = {
           &lt;/ComponentCard&gt;
 
           &lt;ComponentCard
+            name=&quot;Tag&quot;
+            description=&quot;Small label for a value the user can add and remove.&quot;
+            storyPath=&quot;components-lv1-tag&quot;
+          &gt;
+            &lt;Tag onRemove={() =&gt; {}}&gt;Apple&lt;/Tag&gt;
+          &lt;/ComponentCard&gt;
+
+          &lt;ComponentCard
             name=&quot;Tabs&quot;
             description=&quot;Switches between content panels.&quot;
             storyPath=&quot;components-lv1-tabs&quot;
@@ -40795,6 +41379,7 @@ export const Overview: Story = {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Tag,
   Text,
   Textarea,
   Tooltip,
@@ -41161,6 +41746,14 @@ import { CircleCheck } from 'lucide-react';</code></pre>
               &lt;/TableRow&gt;
             &lt;/TableBody&gt;
           &lt;/Table&gt;
+        &lt;/ComponentCard&gt;
+
+        &lt;ComponentCard
+          name=&quot;Tag&quot;
+          description=&quot;Small label for a value the user can add and remove.&quot;
+          storyPath=&quot;components-lv1-tag&quot;
+        &gt;
+          &lt;Tag onRemove={() =&gt; {}}&gt;Apple&lt;/Tag&gt;
         &lt;/ComponentCard&gt;
 
         &lt;ComponentCard

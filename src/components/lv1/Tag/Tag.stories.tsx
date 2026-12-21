@@ -187,7 +187,7 @@ export const InList: Story = {
 }
 
 /**
- * A neutral subtle `Badge` and a `Tag` at each size. They share the pill shape and
+ * A neutral subtle `Badge` and a `Tag` at each size. They share the square corners and
  * type; the Tag surface is lighter (the border stays), and only the Tag can carry a remove button. The row
  * labels say which to reach for.
  */

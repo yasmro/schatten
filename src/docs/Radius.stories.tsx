@@ -38,7 +38,7 @@ const PRIMITIVE_RADII = [
  * `status` records whether the token is actually consumed by a component today
  * (`applied`) or defined for forward use but not yet wired to any surface
  * (`defined-only`). `--radius-control` / `--radius-surface` are define-only on
- * purpose: Button / Input / Dialog / Select content render square today, and
+ * purpose: Button / Input / Dialog / Tag / Select content render square today, and
  * rounding them is a visual change deferred to a designer spike (#145). This is
  * an accepted, visualized state — see css-api.md "Define-only single-value
  * semantic tokens are allowed".
@@ -183,7 +183,7 @@ export const RadiusUsage: Story = {
         <GuideRow
           surface="Pill"
           token="--radius-pill"
-          note="Fully-rounded chips and toggles. (Alias of --radius-full; applied to Badge / Radio / Switch.)"
+          note="Fully-rounded chips and toggles. (Alias of --radius-full; applied to Badge / Radio / Switch. Tag stays square.)"
         />
         <GuideRow
           surface="Control"

@@ -46,9 +46,13 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement>, TagVariants {
  * Tag or Badge: a `Badge` marks a state the system reports ("Active",
  * "Failed"); a `Tag` is a value the user added and can take away. If the user
  * can remove it, use `Tag`. If it says something about the state of a thing,
- * use `Badge`. Do not give a `Tag` a state colour (it has no tone and its
- * surface is lighter than a neutral `Badge`), and do not put a remove button
- * on a `Badge`.
+ * use `Badge`. Do not give a `Tag` a state colour (it has no tone), and do not
+ * put a remove button on a `Badge`. The two differ in shape and fill: a `Badge`
+ * is a pill with a fill, a `Tag` has square corners and only a border.
+ *
+ * Tag or Button: a `Tag` has square corners like a `Button`, but no fill (a
+ * Secondary `Button` is white) and it ends in a × when removable. A `Tag` is not
+ * an action; use `Button` for one.
  *
  * Accessibility contract (component-architecture.md §8): the root is a
  * role-less `<span>`, like `Callout`. Whether a group of tags is a list is the

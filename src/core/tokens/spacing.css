@@ -38,8 +38,8 @@
   /* Border radius — semantic (用途別). Value-preserving aliases over the
      primitive scale: pill is applied today (Badge / Radio / Switch); control
      / surface are defined for forward use but NOT yet applied — Button /
-     Input / Dialog currently render square, and rounding them is a visual
-     change deferred to a designer spike (#145). */
+     Input / Dialog / Tag currently render square, and rounding them is a
+     visual change deferred to a designer spike (#145). */
   --radius-control: var(--radius-md); /* button / input */
   --radius-surface: var(--radius-lg); /* dialog / select content */
   --radius-pill: var(--radius-full); /* badge / radio / switch */

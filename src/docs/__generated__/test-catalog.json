@@ -11388,6 +11388,18 @@
       },
       {
         "file": "src/components/lv1/Tag/Tag.vrt.spec.ts",
+        "story": "on-surfaces",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.vrt.spec.ts",
         "story": "focus-ring",
         "screenshot": [
           "light",

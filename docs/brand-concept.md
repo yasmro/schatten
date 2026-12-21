@@ -275,6 +275,18 @@ Schatten の性格を表す言葉は、次の 4 語である。各語は §2.4 �
 層は枠線と面の階調で示す。
 Card・Dialog・Toast の影も強めない（[decision log](decisions/2026-12-overlay-shadow-scale.md)）。
 
+### 3.5 角は直角を基本とし、丸は形に役割があるときだけ使う
+
+Schatten の角は直角を基本とする。Button・Input・Dialog・Tag は直角である。
+丸い角（`--radius-pill`）は、Radio・Switch・Badge が使う。
+Radio の丸は「ひとつだけ選ぶ」、Switch の丸いつまみは「動かす」を、形で示す。
+Badge の丸は、押せる部品（Button）ではなく、状態を示す印だと形で示す。
+装飾のために角を丸めない。形に役割がある部品を新しく足すときだけ、丸を使ってよい。
+
+Tag は直角で、背景を塗らず、枠線だけで描く。値を持つ部品として、丸い Badge とは形で、
+白い Secondary Button とは塗りで離す
+（[decision log](decisions/2026-12-badge-round-tag-square.md)）。
+
 ---
 
 ## 4. 未決

@@ -9,10 +9,12 @@
  * - State:        `[data-disabled="true"]` on the block (the same attribute
  *                 `Field` / `FieldSet` use) and `:disabled` on the remove button
  *
- * The look shares the square corners, type and size of a neutral subtle `Badge`,
- * written out here so `css/tag` works on its own. The surface is lighter
- * (`--color-surface`, not `--color-surface-hover`) so the two read as different
- * things side by side: a Badge marks a state, a Tag is a value the user holds.
+ * The look shares the type and size of a neutral `Badge`, written out here so
+ * `css/tag` works on its own. Two things keep a Tag apart from its neighbours:
+ * the corners are square (a `Badge` is a pill) and there is no fill, only a
+ * border, so it does not read as a `Badge` (a state) and its surface is not the
+ * white of a Secondary `Button` (`--color-surface`). A Tag is a value the user
+ * holds; it has no tone, and the remove button is what makes it operable.
  *
  * The remove button is a bare `<button>`, not `Button` (`.st-callout__close` is
  * the precedent): it carries none of Button's text-button padding. On `sm` it is
@@ -33,7 +35,7 @@
     border-style: solid;
     border-color: var(--color-border-strong);
     border-radius: var(--radius-none, 0);
-    background-color: var(--color-surface);
+    background-color: transparent;
     color: var(--color-foreground);
     font-weight: 600;
     -webkit-font-smoothing: antialiased;
@@ -53,13 +55,13 @@
 
   /* ===== disabled ===== */
   .st-tag[data-disabled="true"] {
-    background-color: var(--color-surface-disabled);
+    background-color: transparent;
     color: var(--color-foreground-disabled);
     border-color: var(--color-border-disabled);
   }
   /* The label is real text in a plain <span>, so WCAG 1.4.3 still applies to it
    * (only the disabled button is exempt): foreground-disabled measures 3.83:1.
-   * It keeps the muted ink; the surface, border and icons carry "disabled". */
+   * It keeps the muted ink; the border and icons carry "disabled". */
   .st-tag[data-disabled="true"] .st-tag__label {
     color: var(--color-foreground-muted);
   }

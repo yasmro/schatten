@@ -2,6 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Check } from 'lucide-react'
 import { useState } from 'react'
 import { Badge } from '../Badge'
+import { Button } from '../Button'
+import { Card, CardContent } from '../Card'
 import { Tag } from './Tag'
 
 /**
@@ -20,6 +22,12 @@ import { Tag } from './Tag'
  *
  * Do not put a remove button on a `Badge`. Do not give a `Tag` a state colour
  * (`success` / `error`): show the state with a `Badge` next to it.
+ *
+ * ### Tag or Button
+ *
+ * A `Tag` has square corners like a `Button`, so it is told apart by its look: no fill (a
+ * Secondary `Button` is white), a smaller size and type, and a × at the end. A `Tag` is not an
+ * action. Use `Button` for an action; the only thing a `Tag` does is remove itself.
  */
 const meta: Meta<typeof Tag> = {
   title: 'Components/lv1/Tag',
@@ -187,9 +195,9 @@ export const InList: Story = {
 }
 
 /**
- * A neutral subtle `Badge` and a `Tag` at each size. They share the square corners and
- * type; the Tag surface is lighter (the border stays), and only the Tag can carry a remove button. The row
- * labels say which to reach for.
+ * A neutral subtle `Badge` and a `Tag` at each size. They share the type. The Badge is a
+ * pill with a fill; the Tag has square corners and only a border, and only the Tag can carry
+ * a remove button. The row labels say which to reach for.
  */
 export const VersusBadge: Story = {
   name: 'Versus Badge',
@@ -213,4 +221,38 @@ export const VersusBadge: Story = {
       </div>
     </div>
   ),
+}
+
+/**
+ * A `Tag` has no fill, so it takes the colour of the surface under it. The same row on the
+ * page, on a filled `Card` and on a plain `Card`, next to a Secondary `Button` and a
+ * `Badge`: the label and the border keep their contrast on each, and the Tag is not the
+ * white of the Button.
+ */
+export const OnSurfaces: Story = {
+  name: 'On Surfaces',
+  render: () => {
+    const row = (
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="secondary">Secondary</Button>
+        <Badge>Active</Badge>
+        <Tag>Design</Tag>
+        <Tag onRemove={() => {}}>Apple</Tag>
+        <Tag disabled onRemove={() => {}}>
+          Pear
+        </Tag>
+      </div>
+    )
+    return (
+      <div className="flex flex-col gap-4">
+        <div>{row}</div>
+        <Card variant="filled">
+          <CardContent className="pt-6">{row}</CardContent>
+        </Card>
+        <Card variant="plain">
+          <CardContent className="pt-6">{row}</CardContent>
+        </Card>
+      </div>
+    )
+  },
 }

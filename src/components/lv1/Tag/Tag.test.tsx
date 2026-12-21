@@ -102,6 +102,15 @@ describe('Tag', () => {
       expect(button).not.toHaveAttribute('aria-labelledby')
     })
 
+    it('treats an empty removeLabel as not given', () => {
+      render(
+        <Tag onRemove={() => {}} removeLabel="">
+          Apple
+        </Tag>,
+      )
+      expect(screen.getByRole('button', { name: 'Remove Apple' })).toBeInTheDocument()
+    })
+
     it('is a native type="button" and does not submit a form', async () => {
       const onSubmit = vi.fn((e: { preventDefault: () => void }) => e.preventDefault())
       render(

@@ -88,7 +88,7 @@ export const Tag = forwardRef<HTMLSpanElement, TagProps>(
             id={removeId}
             className="st-tag__remove"
             disabled={disabled}
-            aria-label={removeLabel ?? 'Remove'}
+            aria-label={removeLabel || 'Remove'}
             // Default name: this button's own aria-label ("Remove") + the label.
             // A custom `removeLabel` replaces the whole name, so no labelledby.
             aria-labelledby={removeLabel ? undefined : `${removeId} ${labelId}`}

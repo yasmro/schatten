@@ -11269,6 +11269,11 @@
       {
         "file": "src/components/lv1/Tag/Tag.test.tsx",
         "group": "with onRemove",
+        "title": "treats an empty removeLabel as not given"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "with onRemove",
         "title": "is a native type=\\\"button\\\" and does not submit a form"
       },
       {

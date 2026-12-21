@@ -1,0 +1,198 @@
+{
+  "components": {
+    "components-lv1-tag": {
+      "id": "components-lv1-tag",
+      "path": "./src/components/lv1/Tag/Tag.stories.tsx",
+      "name": "Tag",
+      "description": "Tag — a small label for a value the user can add and remove. With `onRemove`\nit ends in a remove (×) button. It has no tone: for a status marker use `Badge`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Tag",
+        "exportName": "Tag",
+        "filePath": "src/components/lv1/Tag/Tag.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the tag.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "TagProps",
+              "fileName": "src/components/lv1/Tag/Tag.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagProps",
+                "fileName": "src/components/lv1/Tag/Tag.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "LucideIcon"
+            },
+            "description": "Lucide icon component rendered before the label. Pass the component, not a\nname string, so icon imports stay tree-shakeable.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagProps",
+              "fileName": "src/components/lv1/Tag/Tag.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagProps",
+                "fileName": "src/components/lv1/Tag/Tag.tsx"
+              }
+            ]
+          },
+          "onRemove": {
+            "name": "onRemove",
+            "required": false,
+            "type": {
+              "name": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+            },
+            "description": "Called when the remove button is clicked. The remove button is rendered\nonly when this is given; without it the tag is display-only.\n\n`Tag` does not handle Backspace / Delete on the tag, and it does not move\nfocus after a removal (the button leaves the DOM with the tag). The caller\ndecides where focus goes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagProps",
+              "fileName": "src/components/lv1/Tag/Tag.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagProps",
+                "fileName": "src/components/lv1/Tag/Tag.tsx"
+              }
+            ]
+          },
+          "removeLabel": {
+            "name": "removeLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the remove button. Replaces the whole name.\nPass it to translate the name, or when `children` is not plain text\n(an icon, a component) and \"Remove\" + its text would not read well.",
+            "defaultValue": {
+              "value": "\"Remove\" + the tag label, e.g. \"Remove Apple\""
+            },
+            "parent": {
+              "name": "TagProps",
+              "fileName": "src/components/lv1/Tag/Tag.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagProps",
+                "fileName": "src/components/lv1/Tag/Tag.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Dims the tag and disables the remove button. Without `onRemove` it only\ndims the tag.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TagProps",
+              "fileName": "src/components/lv1/Tag/Tag.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagProps",
+                "fileName": "src/components/lv1/Tag/Tag.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Size of the tag.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Lucide icon component rendered before the label. Pass the component, not a\nname string, so icon imports stay tree-shakeable.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "LucideIcon"
+          },
+          "table": {
+            "type": {
+              "summary": "LucideIcon"
+            }
+          }
+        },
+        "onRemove": {
+          "name": "onRemove",
+          "description": "Called when the remove button is clicked. The remove button is rendered\nonly when this is given; without it the tag is display-only.\n\n`Tag` does not handle Backspace / Delete on the tag, and it does not move\nfocus after a removal (the button leaves the DOM with the tag). The caller\ndecides where focus goes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: MouseEvent<HTMLButtonElement, MouseEvent>) => void"
+            }
+          }
+        },
+        "removeLabel": {
+          "name": "removeLabel",
+          "description": "Accessible name of the remove button. Replaces the whole name.\nPass it to translate the name, or when `children` is not plain text\n(an icon, a component) and \"Remove\" + its text would not read well.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "\"Remove\" + the tag label, e.g. \"Remove Apple\""
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Dims the tag and disables the remove button. Without `onRemove` it only\ndims the tag.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/62 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">48/62 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/62 without API description</a><span class="filter-pill ok" aria-disabled="true">382 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/382 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/62 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">48/62 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/62 without API description</a><span class="filter-pill ok" aria-disabled="true">383 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/383 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -2721,6 +2721,16 @@ appearance:
 - **`appearance`** — visual weight (`subtle` (default) / `solid` /
   `outline`). Value names align 1:1 with the underlying token
   suffix (`bg-{state}-subtle`, `bg-{state}`).
+
+### Badge or Tag
+
+- **`Badge`** marks a **state** the system reports (&quot;Active&quot;, &quot;Failed&quot;). The user
+  does not edit it.
+- **`Tag`** is a **value the user added and can remove** (a filter, a recipient).
+
+If the user can take it away, use `Tag`. If it says something about the state of a
+thing, use `Badge`. Do not put a remove button on a `Badge`. The two side by side
+are in `Components/lv1/Tag` → &quot;Versus Badge&quot;.
 
 Reach for `subtle` for ambient list rows and status tags, `solid` for
 emphasis, and `outline` for the lightest, border-only style.
@@ -23375,7 +23385,7 @@ selected tab as the list scrolls.</div>
       <div class="badges">
         <label for="c-50-components-lv1-tag-props" class="badge ok as-toggle">5 prop types</label>
         <label for="c-50-components-lv1-tag-info" class="badge info as-toggle">1 info</label>
-        <label for="c-50-components-lv1-tag-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-50-components-lv1-tag-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -23383,7 +23393,20 @@ selected tab as the list scrolls.</div>
     <div class="meta" title="./src/components/lv1/Tag/Tag.stories.tsx">components-lv1-tag · ./src/components/lv1/Tag/Tag.stories.tsx</div>
     
     <div class="hint">Tag — a small label for a value the user can add and remove. With `onRemove`
-it ends in a remove (×) button. It has no tone: for a status marker use `Badge`.</div>
+it ends in a remove (×) button. It has no tone.
+
+### Tag or Badge
+
+- **`Badge`** marks a **state** the system reports: &quot;Active&quot;, &quot;Failed&quot;, &quot;3 new&quot;.
+  The user does not edit it. It has a tone (`success` / `error` / …).
+- **`Tag`** is a **value the user added and can remove**: a filter, a recipient,
+  a keyword. It has no tone and may carry a remove button.
+
+If the user can take it away, use `Tag`. If it says something about the state of
+a thing, use `Badge`. See &quot;Versus Badge&quot; below for the two side by side.
+
+Do not put a remove button on a `Badge`. Do not give a `Tag` a state colour
+(`success` / `error`): show the state with a `Badge` next to it.</div>
     
   </div>
 
@@ -23534,7 +23557,7 @@ const Parity = () =&gt; (
               </div>
               
               <div class="hint">Interactive single instance — always the first export (storybook-guideline.md).</div>
-              <pre><code>import { Tag } from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
 
 const Playground = () =&gt; &lt;Tag size=&quot;md&quot; onRemove={() =&gt; {}}&gt;Apple&lt;/Tag&gt;;</code></pre>
               
@@ -23546,7 +23569,7 @@ const Playground = () =&gt; &lt;Tag size=&quot;md&quot; onRemove={() =&gt; {}}&g
               </div>
               
               <div class="hint">All sizes, display-only and removable.</div>
-              <pre><code>import { Tag } from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
 
 const Sizes = () =&gt; (
   &lt;div className=&quot;flex flex-col gap-3&quot;&gt;
@@ -23575,7 +23598,7 @@ const Sizes = () =&gt; (
               </div>
               
               <div class="hint">Removable tags with and without a leading icon, and a translated remove name.</div>
-              <pre><code>import { Tag } from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
 
 const Removable = () =&gt; (
   &lt;div className=&quot;flex flex-wrap items-center gap-4&quot;&gt;
@@ -23597,7 +23620,7 @@ const Removable = () =&gt; (
               </div>
               
               <div class="hint">Disabled tags: the remove button is natively disabled. Without `onRemove` the tag only dims.</div>
-              <pre><code>import { Tag } from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
 
 const Disabled = () =&gt; (
   &lt;div className=&quot;flex flex-col gap-3&quot;&gt;
@@ -23624,7 +23647,7 @@ const Disabled = () =&gt; (
               <div class="hint">The focus ring of the remove button at each size. The VRT presses Tab to move
 focus to each button in turn (a small ring is lost under the 1% threshold in
 a larger frame, so this frame holds only the three tags).</div>
-              <pre><code>import { Tag } from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
 
 const FocusRing = () =&gt; (
   &lt;div className=&quot;flex items-center gap-6 p-2&quot;&gt;
@@ -23645,9 +23668,42 @@ const FocusRing = () =&gt; (
               
               <div class="hint">A wrapping list of removable tags. The 24px hit area of one remove button
 must not reach the next tag&#39;s: the gap is the smallest we recommend (8px).</div>
-              <pre><code>import { Tag } from &#39;@yasmro/schatten&#39;;
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
 
 const InList = () =&gt; &lt;RemovableList /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Versus Badge</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A neutral subtle `Badge` and a `Tag` at each size. They share the pill shape and
+type; the Tag surface is lighter (the border stays), and only the Tag can carry a remove button. The row
+labels say which to reach for.</div>
+              <pre><code>import { Badge, Tag } from &#39;@yasmro/schatten&#39;;
+
+const VersusBadge = () =&gt; (
+  &lt;div className=&quot;flex flex-col gap-4&quot;&gt;
+    {SIZES.map((size) =&gt; (
+      &lt;div key={size} className=&quot;flex items-center gap-4&quot;&gt;
+        &lt;span className=&quot;w-8 text-xs text-foreground-muted&quot;&gt;{size}&lt;/span&gt;
+        &lt;Badge size={size}&gt;Active&lt;/Badge&gt;
+        &lt;Tag size={size}&gt;Design&lt;/Tag&gt;
+        &lt;Tag size={size} onRemove={() =&gt; {}}&gt;
+          Design
+        &lt;/Tag&gt;
+      &lt;/div&gt;
+    ))}
+    &lt;div className=&quot;flex items-center gap-4 text-xs text-foreground-muted&quot;&gt;
+      &lt;span className=&quot;w-8&quot; /&gt;
+      &lt;span&gt;Badge: a state&lt;/span&gt;
+      &lt;span&gt;Tag: a value&lt;/span&gt;
+      &lt;span&gt;Tag: a value the user can remove&lt;/span&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
               
             </div>
         </div>

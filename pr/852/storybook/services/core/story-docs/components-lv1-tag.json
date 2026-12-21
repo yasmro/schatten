@@ -105,7 +105,7 @@
           "template": [
             "import { Badge, Tag } from '@yasmro/schatten';\n\nconst VersusBadge = () => (\n  <div className=\"flex flex-col gap-4\">\n    {SIZES.map((size) => (\n      <div key={size} className=\"flex items-center gap-4\">\n        <span className=\"w-8 text-xs text-foreground-muted\">{size}</span>\n        <Badge size={size}>Active</Badge>\n        <Tag size={size}>Design</Tag>\n        <Tag size={size} onRemove={() => {}}>\n          Design\n        </Tag>\n      </div>\n    ))}\n    <div className=\"flex items-center gap-4 text-xs text-foreground-muted\">\n      <span className=\"w-8\" />\n      <span>Badge: a state</span>\n      <span>Tag: a value</span>\n      <span>Tag: a value the user can remove</span>\n    </div>\n  </div>\n);"
           ],
-          "description": "A neutral subtle `Badge` and a `Tag` at each size. They share the pill shape and\ntype; the Tag surface is lighter (the border stays), and only the Tag can carry a remove button. The row\nlabels say which to reach for."
+          "description": "A neutral subtle `Badge` and a `Tag` at each size. They share the square corners and\ntype; the Tag surface is lighter (the border stays), and only the Tag can carry a remove button. The row\nlabels say which to reach for."
         }
       }
     }

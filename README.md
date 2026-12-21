@@ -87,6 +87,7 @@ size**, exactly the chain the React layer emits.
 | `Switch` | ✅ | ✅ |
 | `Table` | ✅ | ✅ |
 | `Tabs` | ✅ | ⚠️ |
+| `Tag` | ✅ | ✅ |
 | `Text` | ✅ | ✅ |
 | `Textarea` | ✅ | ✅ |
 | `Toast` | ✅ | ⚠️ |
@@ -919,8 +920,8 @@ Available components (one subpath per lv1, plus each lv2 that ships CSS of its o
 `dropdownmenu` · `emptystate` · `field` · `fieldset` · `flex` ·
 `grid` · `icon` · `input` · `pageheader` · `popover` · `progress` ·
 `radio` · `select` · `separator` · `sidebar` · `skeleton` ·
-`spinner` · `switch` · `table` · `tabs` · `text` · `textarea` ·
-`toast` · `tooltip`.
+`spinner` · `switch` · `table` · `tabs` · `tag` · `text` ·
+`textarea` · `toast` · `tooltip`.
 <!-- generated:lv1-components:end -->
 
 Import `@yasmro/schatten/reset.css` once, before the component files. The
@@ -1249,6 +1250,12 @@ versions they were taken under) are recorded in each example's
 Primitive components live under `src/components/lv1/`:
 
 Badge · Button · Callout · Checkbox · Dialog · DropdownMenu · Field · FieldSet · Icon · Input · Popover · Radio · Select · Separator · Skeleton · Spinner · Switch · Tabs · Text · Textarea · Toast · Tooltip
+
+**Badge or Tag?** A `Badge` marks a state the system reports ("Active", "Failed").
+A `Tag` is a value the user added and can remove (a filter, a recipient), and can
+carry a remove button. If the user can take it away, use `Tag`; if it describes
+the state of a thing, use `Badge`. Do not put a remove button on a `Badge`, and do
+not give a `Tag` a state colour.
 
 Run `pnpm dev` to browse live examples and prop documentation in Storybook
 (see [Development](#development)).

@@ -76,6 +76,9 @@
 @import "../components/lv1/Separator/Separator.css";
 @import "../components/lv1/Text/Text.css";
 @import "../components/lv1/Icon/Icon.css";
+/* #835 — Tag (`.st-tag` class API). Authors only its own block rules and a bare
+ * remove button, so layer placement is not order-sensitive. */
+@import "../components/lv1/Tag/Tag.css";
 /* #267 sweep-2 — Spinner (animations) + Badge / Callout class API */
 @import "../components/lv1/Spinner/Spinner.css";
 @import "../components/lv1/Badge/Badge.css";

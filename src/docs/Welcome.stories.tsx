@@ -58,6 +58,7 @@ import {
   TableRow,
 } from '../components/lv1/Table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/lv1/Tabs'
+import { Tag } from '../components/lv1/Tag'
 import { Text } from '../components/lv1/Text'
 import { Textarea } from '../components/lv1/Textarea'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../components/lv1/Tooltip'
@@ -569,6 +570,14 @@ export const Overview: Story = {
                 </TableRow>
               </TableBody>
             </Table>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Tag"
+            description="Small label for a value the user can add and remove."
+            storyPath="components-lv1-tag"
+          >
+            <Tag onRemove={() => {}}>Apple</Tag>
           </ComponentCard>
 
           <ComponentCard

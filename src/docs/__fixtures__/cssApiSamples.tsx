@@ -75,6 +75,7 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Tag,
   Text,
   Textarea,
 } from '../../components/lv1'
@@ -441,6 +442,23 @@ export function ReactSamples() {
           <Progress size="md" value={60} aria-label="Medium, 60%" />
           <Progress size="lg" value={100} aria-label="Large, 100%" />
           <Progress size="md" aria-label="Indeterminate" />
+        </div>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="tag">
+        <span className="cssapi-fixture__sample-label">Tag — .st-tag</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <Tag size="sm">sm</Tag>
+            <Tag size="md">md</Tag>
+            <Tag size="lg">lg</Tag>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <Tag onRemove={() => {}}>Apple</Tag>
+            <Tag disabled onRemove={() => {}}>
+              Pear
+            </Tag>
+          </div>
         </div>
       </section>
 

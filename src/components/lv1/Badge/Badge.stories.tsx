@@ -35,6 +35,16 @@ import { Badge } from './Badge'
  *   `outline`). Value names align 1:1 with the underlying token
  *   suffix (`bg-{state}-subtle`, `bg-{state}`).
  *
+ * ### Badge or Tag
+ *
+ * - **`Badge`** marks a **state** the system reports ("Active", "Failed"). The user
+ *   does not edit it.
+ * - **`Tag`** is a **value the user added and can remove** (a filter, a recipient).
+ *
+ * If the user can take it away, use `Tag`. If it says something about the state of a
+ * thing, use `Badge`. Do not put a remove button on a `Badge`. The two side by side
+ * are in `Components/lv1/Tag` → "Versus Badge".
+ *
  * Reach for `subtle` for ambient list rows and status tags, `solid` for
  * emphasis, and `outline` for the lightest, border-only style.
  *

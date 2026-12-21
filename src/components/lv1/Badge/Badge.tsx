@@ -45,6 +45,15 @@ export interface BadgeProps extends HTMLAttributes<HTMLDivElement>, BadgeVariant
   iconPosition?: 'start' | 'end'
 }
 
+/**
+ * Badge — a small static marker for a state the system reports ("Active",
+ * "Failed", "3 new"). It has a tone (`variant`) and is never edited by the user.
+ *
+ * Badge or Tag: if the user can take the label away (a filter, a recipient, a
+ * keyword), use `Tag`, which can carry a remove button. If the label says
+ * something about the state of a thing, use `Badge`. Do not put a remove button
+ * on a `Badge`; compose a `Tag` instead.
+ */
 export const Badge = forwardRef<HTMLDivElement, BadgeProps>(
   (
     {

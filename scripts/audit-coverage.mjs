@@ -185,6 +185,7 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
   Radio: 'radio',
   Sidebar: 'navigation',
   Switch: 'switch',
+  Tag: 'button',
   Text: 'heading',
   Textarea: 'textbox',
 })

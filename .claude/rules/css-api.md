@@ -200,6 +200,7 @@ directly:
 | State | Attribute | Selector example |
 |---|---|---|
 | Disabled | `:disabled` (HTML) | `.st-btn:disabled` |
+| Disabled (non-form block) | `[data-disabled="true"]` on the block, plus `:disabled` on its button | `.st-tag[data-disabled="true"]` |
 | Indeterminate progress | `:indeterminate` (HTML, a `<progress>` with no `value`) | `.st-progress:indeterminate` |
 | Read-only | `:read-only` (HTML) | `.st-input:read-only` |
 | Error / invalid | `[aria-invalid="true"]` | `.st-input[aria-invalid="true"]` |
@@ -687,6 +688,7 @@ fails otherwise, so a new lv1 cannot land without a row.
 | Spinner | A | Complete. Animates with CSS only. |
 | Switch | B | Native `<button role="switch">`; the consumer flips `aria-checked` and `data-state`. |
 | Table | A | Complete. |
+| Tag | A | Complete. Write the remove button and its name (`aria-label="Remove"` + `aria-labelledby` on the button and the label) yourself. |
 | Tabs | D | Static tabs and panel. Panel switching needs JS. |
 | Text | A | Complete. |
 | Textarea | B | Native `<textarea>`. Set `aria-invalid` for the error look. |
@@ -710,7 +712,7 @@ The record of what was measured in Vanilla HTML, Astro, Vue and over the
 jsdelivr CDN is
 [docs/verification/framework-agnostic.md](../../docs/verification/framework-agnostic.md).
 It was measured at 25 lv1, so it does not cover every row above: Accordion,
-Box, Breadcrumb, Combobox, DateCalendar, Flex, Grid, Progress and Sidebar came later, and the Astro and Vue
+Box, Breadcrumb, Combobox, DateCalendar, Flex, Grid, Progress, Sidebar and Tag came later, and the Astro and Vue
 runs checked the build output, not individual rows. The table is not a
 measurement of every row.
 The vanilla sample for classes A and B is

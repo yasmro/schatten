@@ -687,6 +687,31 @@ export const vanillaHtml = `
   </div>
 </section>
 
+<section class="cssapi-fixture__sample" data-component="tag">
+  <span class="cssapi-fixture__sample-label">Tag — .st-tag</span>
+  <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span class="st-tag st-tag--sm"><span class="st-tag__label">sm</span></span>
+      <span class="st-tag st-tag--md"><span class="st-tag__label">md</span></span>
+      <span class="st-tag st-tag--lg"><span class="st-tag__label">lg</span></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span class="st-tag st-tag--md">
+        <span id="fixture-tag-apple" class="st-tag__label">Apple</span>
+        <button type="button" id="fixture-tag-apple-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="fixture-tag-apple-remove fixture-tag-apple">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </span>
+      <span class="st-tag st-tag--md" data-disabled="true">
+        <span id="fixture-tag-pear" class="st-tag__label">Pear</span>
+        <button type="button" id="fixture-tag-pear-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="fixture-tag-pear-remove fixture-tag-pear" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </span>
+    </div>
+  </div>
+</section>
+
 <section class="cssapi-fixture__sample" data-component="datecalendar">
   <span class="cssapi-fixture__sample-label">DateCalendar — .st-date-calendar (static markup; navigation and selection need JS)</span>
   <div class="st-date-calendar" role="group" aria-label="Date">

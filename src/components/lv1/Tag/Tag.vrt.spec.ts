@@ -8,6 +8,7 @@ const stories = [
   'removable',
   'disabled',
   'in-list',
+  'versus-badge',
   // 'playground' — interactive only; not a distinct visual state
   // 'focus-ring' — shot by its own test below: each size needs Tab presses first
 ] as const

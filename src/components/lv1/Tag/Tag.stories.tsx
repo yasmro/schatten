@@ -1,11 +1,25 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Check } from 'lucide-react'
 import { useState } from 'react'
+import { Badge } from '../Badge'
 import { Tag } from './Tag'
 
 /**
  * Tag — a small label for a value the user can add and remove. With `onRemove`
- * it ends in a remove (×) button. It has no tone: for a status marker use `Badge`.
+ * it ends in a remove (×) button. It has no tone.
+ *
+ * ### Tag or Badge
+ *
+ * - **`Badge`** marks a **state** the system reports: "Active", "Failed", "3 new".
+ *   The user does not edit it. It has a tone (`success` / `error` / …).
+ * - **`Tag`** is a **value the user added and can remove**: a filter, a recipient,
+ *   a keyword. It has no tone and may carry a remove button.
+ *
+ * If the user can take it away, use `Tag`. If it says something about the state of
+ * a thing, use `Badge`. See "Versus Badge" below for the two side by side.
+ *
+ * Do not put a remove button on a `Badge`. Do not give a `Tag` a state colour
+ * (`success` / `error`): show the state with a `Badge` next to it.
  */
 const meta: Meta<typeof Tag> = {
   title: 'Components/lv1/Tag',
@@ -170,4 +184,33 @@ function RemovableList() {
 export const InList: Story = {
   name: 'In List',
   render: () => <RemovableList />,
+}
+
+/**
+ * A neutral subtle `Badge` and a `Tag` at each size. They share the pill shape and
+ * type; the Tag surface is lighter (the border stays), and only the Tag can carry a remove button. The row
+ * labels say which to reach for.
+ */
+export const VersusBadge: Story = {
+  name: 'Versus Badge',
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {SIZES.map((size) => (
+        <div key={size} className="flex items-center gap-4">
+          <span className="w-8 text-xs text-foreground-muted">{size}</span>
+          <Badge size={size}>Active</Badge>
+          <Tag size={size}>Design</Tag>
+          <Tag size={size} onRemove={() => {}}>
+            Design
+          </Tag>
+        </div>
+      ))}
+      <div className="flex items-center gap-4 text-xs text-foreground-muted">
+        <span className="w-8" />
+        <span>Badge: a state</span>
+        <span>Tag: a value</span>
+        <span>Tag: a value the user can remove</span>
+      </div>
+    </div>
+  ),
 }

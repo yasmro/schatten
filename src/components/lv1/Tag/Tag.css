@@ -9,8 +9,10 @@
  * - State:        `[data-disabled="true"]` on the block (the same attribute
  *                 `Field` / `FieldSet` use) and `:disabled` on the remove button
  *
- * The look (pill shape, type, size, neutral colours) is the same as a neutral
- * subtle `Badge`, written out here so `css/tag` works on its own.
+ * The look shares the pill shape, type and size of a neutral subtle `Badge`,
+ * written out here so `css/tag` works on its own. The surface is lighter
+ * (`--color-surface`, not `--color-surface-hover`) so the two read as different
+ * things side by side: a Badge marks a state, a Tag is a value the user holds.
  *
  * The remove button is a bare `<button>`, not `Button` (`.st-callout__close` is
  * the precedent): it carries none of Button's text-button padding. On `sm` it is
@@ -31,7 +33,7 @@
     border-style: solid;
     border-color: var(--color-border-strong);
     border-radius: var(--radius-pill, 9999px);
-    background-color: var(--color-surface-hover);
+    background-color: var(--color-surface);
     color: var(--color-foreground);
     font-weight: 600;
     -webkit-font-smoothing: antialiased;

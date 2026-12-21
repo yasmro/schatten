@@ -114,6 +114,15 @@ className on `TooltipContent`, etc.
 Used by: `Button`, `Input`, `Badge`, `Callout`, `Spinner`, `Text`, `Textarea`,
 `Field`, `FieldSet`, `Checkbox`, `Switch`, `Tag`, `DateCalendar`, `DateRangeCalendar`.
 
+**Tag or Badge.** Both are flat and look alike, so the line is by meaning, not
+by looks. `Badge` marks a state the system reports ("Active", "Failed") and has a
+tone. `Tag` is a value the user added and can remove (a filter, a recipient) and
+has no tone. The deciding question: *can the user take it away?* Yes → `Tag`.
+It describes the state of a thing → `Badge`. Counter-examples: a remove button on
+a `Badge`, and a `success` / `error` colour on a `Tag`. Compose a `Tag` next to a
+`Badge` instead. `Tag`'s lighter surface keeps the two apart side by side
+(Storybook: `Components/lv1/Tag` → "Versus Badge").
+
 **When to ship as flat:** when the component is one styled tag with variants
 and has at most one content injection point (its `children`). If consumers
 need to inject content at multiple slots, that is a sign you have a

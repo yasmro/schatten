@@ -1251,6 +1251,12 @@ Primitive components live under `src/components/lv1/`:
 
 Badge · Button · Callout · Checkbox · Dialog · DropdownMenu · Field · FieldSet · Icon · Input · Popover · Radio · Select · Separator · Skeleton · Spinner · Switch · Tabs · Text · Textarea · Toast · Tooltip
 
+**Badge or Tag?** A `Badge` marks a state the system reports ("Active", "Failed").
+A `Tag` is a value the user added and can remove (a filter, a recipient), and can
+carry a remove button. If the user can take it away, use `Tag`; if it describes
+the state of a thing, use `Badge`. Do not put a remove button on a `Badge`, and do
+not give a `Tag` a state colour.
+
 Run `pnpm dev` to browse live examples and prop documentation in Storybook
 (see [Development](#development)).
 

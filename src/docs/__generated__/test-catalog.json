@@ -11158,6 +11158,284 @@
       }
     }
   },
+  "Tag": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Tag/Tag.browser.test.tsx",
+        "group": "disabled remove button",
+        "title": "draws the × in the disabled foreground in light mode"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.browser.test.tsx",
+        "group": "disabled remove button",
+        "title": "draws the × in the disabled foreground in dark mode"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.browser.test.tsx",
+        "group": "disabled remove button",
+        "title": "draws the × in the normal foreground when enabled"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.browser.test.tsx",
+        "group": "remove button hit area",
+        "title": "is at least 24 × 24px on sm, although the button is drawn smaller"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.browser.test.tsx",
+        "group": "remove button hit area",
+        "title": "is at least 24 × 24px on md"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.browser.test.tsx",
+        "group": "remove button hit area",
+        "title": "is at least 24 × 24px on lg"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.browser.test.tsx",
+        "group": "remove button hit area",
+        "title": "is centred on the drawn button"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.browser.test.tsx",
+        "group": "remove button hit area",
+        "title": "does not make the sm tag taller than a Badge (20px)"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "",
+        "title": "renders the label"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "",
+        "title": "renders a role-less root"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "",
+        "title": "forwards ref to the root element"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "",
+        "title": "forwards className and data-testid to the root"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "",
+        "title": "applies a distinct class for each size and defaults to md"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "",
+        "title": "renders the label in .st-tag__label"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "",
+        "title": "renders an aria-hidden icon before the label"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "without onRemove",
+        "title": "renders no remove button"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "without onRemove",
+        "title": "only dims the tag when disabled"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "with onRemove",
+        "title": "names the remove button \\\"Remove\\\" + the label"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "with onRemove",
+        "title": "names the remove button when children contain an icon element"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "with onRemove",
+        "title": "does not put the leading icon into the name"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "with onRemove",
+        "title": "replaces the whole name with removeLabel"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "with onRemove",
+        "title": "is a native type=\\\"button\\\" and does not submit a form"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "with onRemove",
+        "title": "calls onRemove once on click"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "with onRemove",
+        "title": "calls onRemove once on Enter"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "with onRemove",
+        "title": "calls onRemove once on Space"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "with onRemove",
+        "title": "hides the × icon from assistive technology"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "with onRemove",
+        "title": "does not handle Backspace or Delete on the tag"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "disabled",
+        "title": "sets data-disabled=\\\"true\\\" on the root"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "disabled",
+        "title": "omits data-disabled when not disabled"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "disabled",
+        "title": "disables the remove button natively and does not call onRemove"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Tag/Tag.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.vrt.spec.ts",
+        "story": "sizes",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.vrt.spec.ts",
+        "story": "removable",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.vrt.spec.ts",
+        "story": "disabled",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.vrt.spec.ts",
+        "story": "in-list",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.vrt.spec.ts",
+        "story": "focus-ring",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv1/Tag/Tag.vrt.spec.ts",
+        "title": "Tag / remove button hit area is at least 24 x 24px on sm"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.vrt.spec.ts",
+        "title": "Tag / a click inside the widened hit area removes the tag"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.vrt.spec.ts",
+        "title": "Tag / forced colors keeps the focus ring of the remove button"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "button",
+        "roleTest": true,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
   "Text": {
     "level": "lv1",
     "unit": [

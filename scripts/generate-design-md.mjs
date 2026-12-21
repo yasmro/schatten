@@ -341,6 +341,7 @@ export const VARIANT_OWNERS = {
   // The thumb takes the `size` of its Switch; there is no prop of its own.
   switchThumbVariants: null,
   tableVariants: { level: 'lv1', component: 'Table', parts: ['Table'] },
+  tagVariants: { level: 'lv1', component: 'Tag', parts: ['Tag'] },
   textVariants: { level: 'lv1', component: 'Text', parts: ['Text'] },
   textareaVariants: { level: 'lv1', component: 'Textarea', parts: ['Textarea'] },
   toastVariants: { level: 'lv1', component: 'Toast', parts: ['toast'] },

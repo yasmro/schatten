@@ -362,7 +362,7 @@ hover and state changes use `feedback`. Each key maps to `--motion-<key>`. With
 
 Build UI from Schatten's components before writing new CSS.
 
-- **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Box`, `Breadcrumb`, `Button`, `Callout`, `Card`, `Checkbox`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Flex`, `Grid`, `Icon`, `Input`, `Popover`, `Progress`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Text`, `Textarea`, `Toast`, `Tooltip`
+- **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Box`, `Breadcrumb`, `Button`, `Callout`, `Card`, `Checkbox`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Flex`, `Grid`, `Icon`, `Input`, `Popover`, `Progress`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Tag`, `Text`, `Textarea`, `Toast`, `Tooltip`
 - **Composites (lv2)** — React only: `AvatarGroup`, `ConfirmDialog`, `DatePicker`, `EmptyState`, `PageHeader`
 
 **React**: `import '@yasmro/schatten/schatten.css'` once, then
@@ -436,6 +436,7 @@ only the `true` side, and `false` is the same as leaving them out.
 | `Table` | `.st-table` | `striped` | `true` |
 | `Table` | `.st-table` | `bordered` | `true` |
 | `Table` | `.st-table` | `hoverable` | `true` |
+| `Tag` | `.st-tag` | `size` | `sm`, `md` (default), `lg` |
 | `Text` | `.st-text` | `variant` | `body` (default), `label`, `heading` |
 | `Text` | `.st-text` | `family` | `sans` (default), `serif` |
 | `Text` | `.st-text` | `leading` | `none`, `tight`, `snug`, `normal`, `relaxed`, `loose` |

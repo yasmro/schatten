@@ -36,6 +36,7 @@ import '../components/lv1/Skeleton/Skeleton.css'
 import '../components/lv1/Spinner/Spinner.css'
 import '../components/lv1/Switch/Switch.css'
 import '../components/lv1/Table/Table.css'
+import '../components/lv1/Tag/Tag.css'
 import '../components/lv1/Tabs/Tabs.css'
 import '../components/lv1/Text/Text.css'
 import '../components/lv1/Textarea/Textarea.css'
@@ -233,7 +234,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 34 lv1 components)',
+  name: 'Reference (all 35 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -2193,6 +2194,108 @@ export const Reference: Story = {
 <!-- named by a visible label -->
 <label for="setup">Setup</label>
 <progress id="setup" class="st-progress st-progress--md" value="3" max="5" aria-valuetext="3 of 5 steps"></progress>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="tag"
+          title="Tag — .st-tag"
+          intro="Label for a value the user can add and remove. Modifiers: --sm | --md | --lg (the size modifier is required). Elements: __label (the text) and __remove (a bare remove button, written only when the tag is removable). It is neutral only: for a status use Badge. Disabled is [data-disabled='true'] on the block plus the native disabled attribute on the button. The button's hit area is widened to 24 × 24px with a pseudo-element, so keep 8px between tags."
+          attributes={[
+            {
+              name: 'aria-label="Remove" + aria-labelledby',
+              meaning:
+                'Name the remove button "Remove" + the label: aria-label="Remove" and aria-labelledby="<button id> <label id>". The React layer writes this for you',
+              required: 'on the remove button',
+            },
+            {
+              name: 'data-disabled',
+              meaning: 'Set to "true" on the block to dim the tag. Also set disabled on the button',
+              required: 'when disabled',
+            },
+          ]}
+        >
+          <div className="cssapi-doc__stack">
+            <div className="cssapi-doc__row cssapi-doc__row--tight">
+              <span className="st-tag st-tag--sm">
+                <span className="st-tag__label">sm</span>
+              </span>
+              <span className="st-tag st-tag--md">
+                <span className="st-tag__label">md</span>
+              </span>
+              <span className="st-tag st-tag--lg">
+                <span className="st-tag__label">lg</span>
+              </span>
+            </div>
+            <div className="cssapi-doc__row cssapi-doc__row--tight">
+              <span className="st-tag st-tag--md">
+                <span id="cssapi-tag-apple" className="st-tag__label">
+                  Apple
+                </span>
+                <button
+                  type="button"
+                  id="cssapi-tag-apple-remove"
+                  className="st-tag__remove"
+                  aria-label="Remove"
+                  aria-labelledby="cssapi-tag-apple-remove cssapi-tag-apple"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </span>
+              <span className="st-tag st-tag--md" data-disabled="true">
+                <span id="cssapi-tag-pear" className="st-tag__label">
+                  Pear
+                </span>
+                <button
+                  type="button"
+                  id="cssapi-tag-pear-remove"
+                  className="st-tag__remove"
+                  aria-label="Remove"
+                  aria-labelledby="cssapi-tag-pear-remove cssapi-tag-pear"
+                  disabled
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </span>
+            </div>
+          </div>
+          <CodeBlock>{`<!-- display-only -->
+<span class="st-tag st-tag--md"><span class="st-tag__label">Design</span></span>
+
+<!-- removable: the button is named "Remove Apple" -->
+<span class="st-tag st-tag--md">
+  <span id="tag-apple" class="st-tag__label">Apple</span>
+  <button type="button" id="tag-apple-remove" class="st-tag__remove"
+    aria-label="Remove" aria-labelledby="tag-apple-remove tag-apple">
+    <svg aria-hidden="true">…</svg>
+  </button>
+</span>
+
+<!-- disabled -->
+<span class="st-tag st-tag--md" data-disabled="true">…<button … disabled>…</button></span>`}</CodeBlock>
         </Section>
 
         <Section

@@ -112,7 +112,7 @@ className on `TooltipContent`, etc.
 ```
 
 Used by: `Button`, `Input`, `Badge`, `Callout`, `Spinner`, `Text`, `Textarea`,
-`Field`, `FieldSet`, `Checkbox`, `Switch`, `DateCalendar`, `DateRangeCalendar`.
+`Field`, `FieldSet`, `Checkbox`, `Switch`, `Tag`, `DateCalendar`, `DateRangeCalendar`.
 
 **When to ship as flat:** when the component is one styled tag with variants
 and has at most one content injection point (its `children`). If consumers

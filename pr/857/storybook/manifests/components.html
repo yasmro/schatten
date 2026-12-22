@@ -15274,7 +15274,6 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#3
   MultiSelectItem,
   MultiSelectLabel,
   MultiSelectList,
-  MultiSelectSeparator,
   MultiSelectTrigger,
 } from '@yasmro/schatten';</code></pre>
               </div>
@@ -15375,7 +15374,8 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#3
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Open panel with groups, a separator, selected options and a disabled one.</div>
+              <div class="hint">Open panel with labelled groups, selected options and a disabled one. The labels and the
+spacing already divide the groups, so there is no `MultiSelectSeparator` between them.</div>
               <pre><code>const OpenContent = () =&gt; (
   &lt;MultiSelect defaultOpen defaultValue={[&#39;apple&#39;, &#39;cherry&#39;]}&gt;
     &lt;MultiSelectTrigger aria-label=&quot;Fruits&quot; /&gt;
@@ -15388,7 +15388,6 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#3
             Pear
           &lt;/MultiSelectItem&gt;
         &lt;/MultiSelectGroup&gt;
-        &lt;MultiSelectSeparator /&gt;
         &lt;MultiSelectGroup&gt;
           &lt;MultiSelectLabel&gt;Stone&lt;/MultiSelectLabel&gt;
           &lt;MultiSelectItem value=&quot;cherry&quot;&gt;Cherry&lt;/MultiSelectItem&gt;

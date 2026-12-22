@@ -328,6 +328,17 @@
         "$ref": "../services/core/story-docs/components-lv1-tag.json#/components/components-lv1-tag"
       }
     },
+    "components-lv1-tagsinput": {
+      "id": "components-lv1-tagsinput",
+      "name": "TagsInput",
+      "description": "TagsInput — one field that holds a list of tags and an input. Press Enter or\ntype a delimiter (`,` by default) to turn the typed word into a `Tag`. Remove a\ntag with its × button, or with Backspace in an empty input. The value is a\n`string[]`.\n\nEvery tag's remove button is in the Tab order. After a tag is removed, focus\nreturns to the input. Enter with an empty input does not stop the form from\nsubmitting.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-tagsinput.json#/components/components-lv1-tagsinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-tagsinput.json#/components/components-lv1-tagsinput"
+      }
+    },
     "components-lv1-text": {
       "id": "components-lv1-text",
       "name": "Text",

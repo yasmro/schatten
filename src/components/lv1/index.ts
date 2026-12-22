@@ -192,6 +192,12 @@ export {
   type TabsTriggerProps,
 } from './Tabs'
 export { Tag, type TagProps } from './Tag'
+export {
+  TagsInput,
+  type TagsInputLabels,
+  type TagsInputProps,
+  type TagsInputRejectReason,
+} from './TagsInput'
 export { Text, type TextProps } from './Text'
 export { Textarea, type TextareaProps } from './Textarea'
 export {

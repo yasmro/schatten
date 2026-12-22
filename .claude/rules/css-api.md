@@ -688,6 +688,7 @@ fails otherwise, so a new lv1 cannot land without a row.
 | Spinner | A | Complete. Animates with CSS only. |
 | Switch | B | Native `<button role="switch">`; the consumer flips `aria-checked` and `data-state`. |
 | Table | A | Complete. |
+| TagsInput | D | Static field only. Adding a tag on Enter or a delimiter, removing it, the announcements and the form values need JS. |
 | Tag | A | Complete. Write the remove button and its name (`aria-label="Remove"` + `aria-labelledby` on the button and the label) yourself. |
 | Tabs | D | Static tabs and panel. Panel switching needs JS. |
 | Text | A | Complete. |
@@ -712,7 +713,7 @@ The record of what was measured in Vanilla HTML, Astro, Vue and over the
 jsdelivr CDN is
 [docs/verification/framework-agnostic.md](../../docs/verification/framework-agnostic.md).
 It was measured at 25 lv1, so it does not cover every row above: Accordion,
-Box, Breadcrumb, Combobox, DateCalendar, Flex, Grid, Progress, Sidebar and Tag came later, and the Astro and Vue
+Box, Breadcrumb, Combobox, DateCalendar, Flex, Grid, Progress, Sidebar, Tag and TagsInput came later, and the Astro and Vue
 runs checked the build output, not individual rows. The table is not a
 measurement of every row.
 The vanilla sample for classes A and B is

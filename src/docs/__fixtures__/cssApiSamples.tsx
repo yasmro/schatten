@@ -76,6 +76,7 @@ import {
   TabsList,
   TabsTrigger,
   Tag,
+  TagsInput,
   Text,
   Textarea,
 } from '../../components/lv1'
@@ -459,6 +460,21 @@ export function ReactSamples() {
               Pear
             </Tag>
           </div>
+        </div>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="tagsinput">
+        <span className="cssapi-fixture__sample-label">
+          TagsInput — .st-tags-input (static markup; adding and removing tags need JS)
+        </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '22rem' }}>
+          <TagsInput
+            aria-label="Keywords"
+            placeholder="Add a keyword"
+            defaultValue={['design', 'a11y']}
+          />
+          <TagsInput aria-label="Error" placeholder="Error" isError />
+          <TagsInput aria-label="Disabled" disabled defaultValue={['pear']} />
         </div>
       </section>
 

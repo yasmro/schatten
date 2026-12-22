@@ -37,6 +37,7 @@ import '../components/lv1/Spinner/Spinner.css'
 import '../components/lv1/Switch/Switch.css'
 import '../components/lv1/Table/Table.css'
 import '../components/lv1/Tag/Tag.css'
+import '../components/lv1/TagsInput/TagsInput.css'
 import '../components/lv1/Tabs/Tabs.css'
 import '../components/lv1/Text/Text.css'
 import '../components/lv1/Textarea/Textarea.css'
@@ -234,7 +235,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 35 lv1 components)',
+  name: 'Reference (all 36 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -2296,6 +2297,97 @@ export const Reference: Story = {
 
 <!-- disabled -->
 <span class="st-tag st-tag--md" data-disabled="true">…<button … disabled>…</button></span>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="tagsinput"
+          title="TagsInput — .st-tags-input"
+          intro="One bordered field that holds tags and a text input. Modifiers: --sm | --md | --lg (the size modifier is required). Elements: __list (the <ul role='list'> of tags, display: contents), __item (one <li> holding a .st-tag), __input (the text input), __status (a visually hidden role='status' region) and __native-input (an empty hidden input that blocks submission with required). It is static markup: adding a tag on Enter or a delimiter, removing it, the announcements and the form values need your own JS (or the React layer). Error, read-only and disabled are read off the inner input."
+          attributes={[
+            {
+              name: 'aria-invalid',
+              meaning: 'Set to "true" on the __input to draw the error border and ring',
+              required: 'when invalid',
+            },
+            {
+              name: 'readonly / disabled',
+              meaning: 'Set on the __input to draw the read-only or disabled field',
+              required: 'when read-only / disabled',
+            },
+            {
+              name: 'aria-labelledby / aria-label',
+              meaning:
+                'Name the <ul role="list"> of tags and the input. A <div> cannot be named, so the field itself carries no name',
+              required: 'on the list and the input',
+            },
+          ]}
+        >
+          <div className="cssapi-doc__stack" style={{ width: '22rem' }}>
+            <div className="st-tags-input st-tags-input--md">
+              {/* biome-ignore lint/a11y/noRedundantRoles: display: contents plus list-style: none make Safari drop the list role */}
+              <ul role="list" className="st-tags-input__list" aria-label="Keywords">
+                <li className="st-tags-input__item">
+                  <span className="st-tag st-tag--md">
+                    <span id="cssapi-ti-design" className="st-tag__label">
+                      design
+                    </span>
+                    <button
+                      type="button"
+                      id="cssapi-ti-design-remove"
+                      className="st-tag__remove"
+                      aria-label="Remove"
+                      aria-labelledby="cssapi-ti-design-remove cssapi-ti-design"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                      </svg>
+                    </button>
+                  </span>
+                </li>
+              </ul>
+              <input
+                type="text"
+                className="st-tags-input__input"
+                aria-label="Keywords"
+                placeholder="Add a keyword"
+              />
+              <div role="status" className="st-tags-input__status" />
+            </div>
+            <div className="st-tags-input st-tags-input--md">
+              <input
+                type="text"
+                className="st-tags-input__input"
+                aria-label="Error"
+                aria-invalid="true"
+                placeholder="Error"
+              />
+            </div>
+          </div>
+          <CodeBlock>{`<div class="st-tags-input st-tags-input--md">
+  <ul role="list" class="st-tags-input__list" aria-label="Keywords">
+    <li class="st-tags-input__item">
+      <span class="st-tag st-tag--md">
+        <span id="ti-design" class="st-tag__label">design</span>
+        <button type="button" id="ti-design-remove" class="st-tag__remove"
+          aria-label="Remove" aria-labelledby="ti-design-remove ti-design">
+          <svg aria-hidden="true">…</svg>
+        </button>
+      </span>
+    </li>
+  </ul>
+  <input type="text" class="st-tags-input__input" aria-label="Keywords" />
+  <div role="status" class="st-tags-input__status"></div>
+</div>`}</CodeBlock>
         </Section>
 
         <Section

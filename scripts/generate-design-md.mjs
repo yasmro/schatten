@@ -342,6 +342,7 @@ export const VARIANT_OWNERS = {
   switchThumbVariants: null,
   tableVariants: { level: 'lv1', component: 'Table', parts: ['Table'] },
   tagVariants: { level: 'lv1', component: 'Tag', parts: ['Tag'] },
+  tagsInputVariants: { level: 'lv1', component: 'TagsInput', parts: ['TagsInput'] },
   textVariants: { level: 'lv1', component: 'Text', parts: ['Text'] },
   textareaVariants: { level: 'lv1', component: 'Textarea', parts: ['Textarea'] },
   toastVariants: { level: 'lv1', component: 'Toast', parts: ['toast'] },

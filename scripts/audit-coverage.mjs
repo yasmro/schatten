@@ -84,6 +84,7 @@ export const PARITY_EXEMPT = new Set([
   'Popover',
   'Select',
   'Tabs',
+  'TagsInput',
   'Toast',
   'Tooltip',
 ])
@@ -186,6 +187,7 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
   Sidebar: 'navigation',
   Switch: 'switch',
   Tag: 'button',
+  TagsInput: 'textbox',
   Text: 'heading',
   Textarea: 'textbox',
 })

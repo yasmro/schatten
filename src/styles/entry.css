@@ -91,6 +91,9 @@
 @import "../components/lv1/Input/Input.css";
 @import "../components/lv1/Textarea/Textarea.css";
 @import "../components/lv1/Radio/Radio.css";
+/* #836 — TagsInput. Composes Tag and borrows Input's field look; import after
+ * Tag.css (above) so equal-specificity ties resolve in source order. */
+@import "../components/lv1/TagsInput/TagsInput.css";
 /* #270 sweep-5 — Tooltip (keyframes + class API) + Select class API */
 @import "../components/lv1/Tooltip/Tooltip.css";
 @import "../components/lv1/Select/Select.css";

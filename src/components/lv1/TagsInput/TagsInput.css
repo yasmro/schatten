@@ -1,0 +1,152 @@
+/*
+ * TagsInput — `.st-tags-input` class API.
+ *
+ * - Block:        `.st-tags-input` — one bordered field that holds the tags and
+ *                 the input. Owns the border, background, focus ring and the
+ *                 error / read-only / disabled surfaces.
+ * - size:         `--sm` | `--md` | `--lg` (the only modifier axis). The size of
+ *                 the `Tag`s inside is the React layer's job (it passes `size`).
+ * - Sub-elements: `__list` (the `<ul>` of tags), `__item` (one `<li>`),
+ *                 `__input` (the text input), `__status` (the live region that
+ *                 announces adding and removing; visually hidden),
+ *                 `__native-input` (an empty, hidden text input that blocks form
+ *                 submission with `required` while there is no tag).
+ * - State:        read off the inner `__input` through `:has()`, as `Input` does:
+ *                 `[aria-invalid="true"]`, `:read-only`, `:disabled`.
+ *
+ * The tags wrap onto further lines and the input takes the rest of the last one,
+ * so `__list` is `display: contents`: its `<li>`s are flex items of the block.
+ * The `<ul role="list">` keeps its list semantics in the accessibility tree.
+ *
+ * Each tag is a `Tag` (its own `.st-tag` CSS), an outlined box with square
+ * corners inside this outlined box. The field's border stays the one `Input` uses
+ * so that the two read as the same kind of control.
+ *
+ * Raw CSS + `var(--color-*)`, per css-api.md.
+ *
+ * See: .claude/rules/css-api.md, #836.
+ */
+@layer components {
+  /* ===== block ===== */
+  .st-tags-input {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    align-items: center;
+    border: 1px solid var(--color-border-strong);
+    background-color: transparent;
+    color: var(--color-foreground);
+    cursor: text;
+    transition:
+      color var(--motion-feedback, 200ms),
+      background-color var(--motion-feedback, 200ms),
+      border-color var(--motion-feedback, 200ms);
+  }
+  .st-tags-input:has(.st-tags-input__input:focus-visible) {
+    outline: 2px solid transparent;
+    box-shadow:
+      0 0 0 2px var(--color-ring-offset),
+      0 0 0 4px var(--color-ring);
+  }
+
+  /* state precedence — source order:
+   * default < [aria-invalid="true"] < :read-only < :disabled */
+  .st-tags-input:has(.st-tags-input__input[aria-invalid="true"]) {
+    border-color: var(--color-error);
+    background-color: var(--color-error-subtle);
+  }
+  .st-tags-input:has(.st-tags-input__input[aria-invalid="true"]:focus-visible) {
+    box-shadow:
+      0 0 0 2px var(--color-ring-offset),
+      0 0 0 4px var(--color-error);
+  }
+  .st-tags-input:has(.st-tags-input__input:read-only) {
+    background-color: var(--color-surface-readonly);
+    border-color: var(--color-border-readonly);
+  }
+  .st-tags-input:has(.st-tags-input__input:disabled) {
+    cursor: not-allowed;
+    background-color: var(--color-surface-disabled);
+    border-color: var(--color-border-disabled);
+    color: var(--color-foreground-disabled);
+  }
+
+  /* ===== size =====
+   * The field grows with its tags, so the height is a minimum. */
+  .st-tags-input--sm {
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    gap: 0.25rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  .st-tags-input--md {
+    min-height: 2.5rem;
+    padding: 0.25rem 0.75rem;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .st-tags-input--lg {
+    min-height: 3rem;
+    padding: 0.25rem 1rem;
+    gap: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  /* ===== tags ===== */
+  .st-tags-input__list {
+    display: contents;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .st-tags-input__item {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  /* ===== input ===== */
+  .st-tags-input__input {
+    flex: 1 1 8rem;
+    min-width: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    outline: none;
+  }
+  .st-tags-input__input::placeholder {
+    color: var(--color-foreground-muted);
+  }
+  .st-tags-input__input:disabled {
+    cursor: not-allowed;
+    color: var(--color-foreground-disabled);
+  }
+
+  /* ===== hidden helpers ===== */
+  /* Visually hidden live region. Always mounted, so a change in its text is read. */
+  .st-tags-input__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+  /* Kept in the layout (a hidden input is not validated) but out of sight, so the
+   * browser can point its "fill in this field" bubble at the field. */
+  .st-tags-input__native-input {
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+}

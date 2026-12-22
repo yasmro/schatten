@@ -450,6 +450,13 @@ describe('TagsInput', () => {
       expect(screen.getByRole('status')).toHaveTextContent('a is already added')
     })
 
+    it('falls back to the default wording for a label given as undefined', () => {
+      render(
+        <TagsInput aria-label="Keywords" defaultValue={['a']} labels={{ remove: undefined }} />,
+      )
+      expect(screen.getByRole('button', { name: 'Remove a' })).toBeInTheDocument()
+    })
+
     it('uses labels for the announcements', async () => {
       const user = userEvent.setup()
       render(<TagsInput aria-label="Keywords" labels={{ added: (tag) => `${tag} を追加した` }} />)

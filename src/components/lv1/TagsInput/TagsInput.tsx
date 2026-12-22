@@ -183,7 +183,14 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
     const isError = field?.isError || isErrorProp
     const disabled = field?.disabled || disabledProp || false
     const ariaDescribedBy = mergeIds(field?.describedBy, ariaDescribedByProp)
-    const labels = { ...DEFAULT_LABELS, ...labelsProp }
+    // An entry given as `undefined` falls back to the default instead of replacing it.
+    const labels: TagsInputLabels = {
+      remove: labelsProp?.remove ?? DEFAULT_LABELS.remove,
+      added: labelsProp?.added ?? DEFAULT_LABELS.added,
+      addedMany: labelsProp?.addedMany ?? DEFAULT_LABELS.addedMany,
+      removed: labelsProp?.removed ?? DEFAULT_LABELS.removed,
+      rejected: labelsProp?.rejected ?? DEFAULT_LABELS.rejected,
+    }
 
     const initialRef = useRef(defaultValue ?? EMPTY)
     const [internal, setInternal] = useState<string[]>(initialRef.current)

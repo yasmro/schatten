@@ -11736,6 +11736,11 @@
       {
         "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
         "group": "accessibility",
+        "title": "falls back to the default wording for a label given as undefined"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "accessibility",
         "title": "uses labels for the announcements"
       },
       {

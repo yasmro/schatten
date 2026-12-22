@@ -50,16 +50,11 @@
       0 0 0 4px var(--color-ring);
   }
 
-  /* state precedence — source order:
+  /* state precedence — source order (the error focus ring is last, see below):
    * default < [aria-invalid="true"] < :read-only < :disabled */
   .st-tags-input:has(.st-tags-input__input[aria-invalid="true"]) {
     border-color: var(--color-error);
     background-color: var(--color-error-subtle);
-  }
-  .st-tags-input:has(.st-tags-input__input[aria-invalid="true"]:focus-visible) {
-    box-shadow:
-      0 0 0 2px var(--color-ring-offset),
-      0 0 0 4px var(--color-error);
   }
   .st-tags-input:has(.st-tags-input__input:read-only) {
     background-color: var(--color-surface-readonly);
@@ -70,6 +65,14 @@
     background-color: var(--color-surface-disabled);
     border-color: var(--color-border-disabled);
     color: var(--color-foreground-disabled);
+  }
+  /* After the read-only / disabled rules: its specificity is higher, so it goes
+   * last (noDescendingSpecificity). A disabled field cannot take focus, and a
+   * read-only one only changes surface and border, so the order changes nothing. */
+  .st-tags-input:has(.st-tags-input__input[aria-invalid="true"]:focus-visible) {
+    box-shadow:
+      0 0 0 2px var(--color-ring-offset),
+      0 0 0 4px var(--color-error);
   }
 
   /* ===== size =====

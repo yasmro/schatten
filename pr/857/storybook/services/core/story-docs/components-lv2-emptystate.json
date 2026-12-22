@@ -1,0 +1,101 @@
+{
+  "components": {
+    "components-lv2-emptystate": {
+      "id": "components-lv2-emptystate",
+      "name": "EmptyState",
+      "path": "./src/components/lv2/EmptyState/EmptyState.stories.tsx",
+      "import": "import { Button, EmptyState } from '@yasmro/schatten';\nimport { Inbox } from 'lucide-react';",
+      "stories": {
+        "components-lv2-emptystate--playground": {
+          "id": "components-lv2-emptystate--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <div className=\"w-[480px]\">\n  <EmptyState\n    icon={Inbox}\n    title=\"No messages yet\"\n    description=\"New messages will appear here.\"\n    action={<Button variant=\"primary\">Send a message</Button>}\n    size=\"md\"\n    align=\"center\"\n  />\n</div>;",
+          "template": [
+            "const Playground = () => <div className=\"w-[480px]\">\n  <EmptyState",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={Inbox}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"No messages yet\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"New messages will appear here.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "action",
+              "text": "\n    action={<Button variant=\"primary\">Send a message</Button>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "align",
+              "text": "\n    align=\"center\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "title",
+                "description",
+                "action",
+                "size",
+                "align"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</div>;"
+          ],
+          "description": "Interactive single instance — adjust the props in the Controls panel."
+        },
+        "components-lv2-emptystate--sizes": {
+          "id": "components-lv2-emptystate--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex w-[560px] flex-col gap-4\">\n    {(['sm', 'md', 'lg'] as const).map((size) => (\n      <EmptyState\n        key={size}\n        size={size}\n        icon={Inbox}\n        title=\"No messages yet\"\n        description=\"New messages will appear here.\"\n        action={<Button variant=\"primary\">Send a message</Button>}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex w-[560px] flex-col gap-4\">\n    {(['sm', 'md', 'lg'] as const).map((size) => (\n      <EmptyState\n        key={size}\n        size={size}\n        icon={Inbox}\n        title=\"No messages yet\"\n        description=\"New messages will appear here.\"\n        action={<Button variant=\"primary\">Send a message</Button>}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "`sm` for a card or table body, `md` for a panel, `lg` for a whole page."
+        },
+        "components-lv2-emptystate--alignments": {
+          "id": "components-lv2-emptystate--alignments",
+          "name": "Alignments",
+          "snippet": "const Alignments = () => (\n  <div className=\"flex w-[480px] flex-col gap-4\">\n    {(['center', 'start'] as const).map((align) => (\n      <EmptyState\n        key={align}\n        align={align}\n        icon={Search}\n        title=\"No results found\"\n        description=\"Try a different search term or remove a filter.\"\n        action={\n          <>\n            <Button variant=\"primary\">Clear filters</Button>\n            <Button variant=\"secondary\">Start over</Button>\n          </>\n        }\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Alignments = () => (\n  <div className=\"flex w-[480px] flex-col gap-4\">\n    {(['center', 'start'] as const).map((align) => (\n      <EmptyState\n        key={align}\n        align={align}\n        icon={Search}\n        title=\"No results found\"\n        description=\"Try a different search term or remove a filter.\"\n        action={\n          <>\n            <Button variant=\"primary\">Clear filters</Button>\n            <Button variant=\"secondary\">Start over</Button>\n          </>\n        }\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "`center` is the default; `start` suits a left-aligned layout."
+        },
+        "components-lv2-emptystate--compositions": {
+          "id": "components-lv2-emptystate--compositions",
+          "name": "Compositions",
+          "snippet": "const Compositions = () => (\n  <div className=\"flex w-[640px] flex-col gap-4\">\n    <EmptyState title=\"Nothing to show\" />\n    <EmptyState title=\"No files\" description=\"Files you upload will appear here.\" />\n    <EmptyState icon={FolderOpen} title=\"This folder is empty\" headingLevel={3} />\n    <EmptyState\n      icon={FolderOpen}\n      title=\"This folder is empty\"\n      description=\"Upload a file or create a new document to get started. Everything you add to this folder is shared with the people who already have access to it.\"\n      action={\n        <>\n          <Button variant=\"primary\" icon={Plus}>\n            New document\n          </Button>\n          <Button variant=\"secondary\">Upload a file</Button>\n          <Button variant=\"tertiary\">Learn more</Button>\n        </>\n      }\n    />\n  </div>\n);",
+          "template": [
+            "const Compositions = () => (\n  <div className=\"flex w-[640px] flex-col gap-4\">\n    <EmptyState title=\"Nothing to show\" />\n    <EmptyState title=\"No files\" description=\"Files you upload will appear here.\" />\n    <EmptyState icon={FolderOpen} title=\"This folder is empty\" headingLevel={3} />\n    <EmptyState\n      icon={FolderOpen}\n      title=\"This folder is empty\"\n      description=\"Upload a file or create a new document to get started. Everything you add to this folder is shared with the people who already have access to it.\"\n      action={\n        <>\n          <Button variant=\"primary\" icon={Plus}>\n            New document\n          </Button>\n          <Button variant=\"secondary\">Upload a file</Button>\n          <Button variant=\"tertiary\">Learn more</Button>\n        </>\n      }\n    />\n  </div>\n);"
+          ],
+          "description": "Every part but `title` is optional. The row of three buttons also pins that\na `Button` icon inside `action` keeps its own size, and that a long\ndescription stays at a readable line length."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

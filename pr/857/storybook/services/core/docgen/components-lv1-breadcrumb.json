@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-lv1-breadcrumb": {
+      "id": "components-lv1-breadcrumb",
+      "path": "./src/components/lv1/Breadcrumb/Breadcrumb.stories.tsx",
+      "name": "Breadcrumb",
+      "description": "The trail of links from the top of a hierarchy down to the current page.\n\nBreadcrumb is a **compound primitive** over native elements (no Radix):\n`Breadcrumb` is the `<nav>`, {@link BreadcrumbList} the `<ol>`,\n{@link BreadcrumbItem} each `<li>`, {@link BreadcrumbLink} an ancestor's\n`<a>`, and {@link BreadcrumbPage} the current page. It has no `variant`,\n`appearance` or `size`.\n\n```tsx\n<Breadcrumb>\n  <BreadcrumbList>\n    <BreadcrumbItem>\n      <BreadcrumbLink href=\"/\">Home</BreadcrumbLink>\n    </BreadcrumbItem>\n    <BreadcrumbItem>\n      <BreadcrumbPage>Settings</BreadcrumbPage>\n    </BreadcrumbItem>\n  </BreadcrumbList>\n</Breadcrumb>\n```\n\n**Separators are drawn by CSS** between adjacent items. Do not write them in\nthe markup: they have no element and no text, so assistive technology does\nnot read them.\n\n**Accessibility.** The `<nav>` is named `\"Breadcrumb\"` by default. Pass\n`aria-label` to name it in the page's language, or `aria-labelledby` to name\nit from visible text.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Breadcrumb",
+        "exportName": "Breadcrumb",
+        "filePath": "src/components/lv1/Breadcrumb/Breadcrumb.tsx",
+        "props": {}
+      },
+      "argTypes": {}
+    }
+  }
+}

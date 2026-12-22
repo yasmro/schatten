@@ -1,0 +1,150 @@
+{
+  "components": {
+    "components-lv1-dialog": {
+      "id": "components-lv1-dialog",
+      "name": "Dialog",
+      "path": "./src/components/lv1/Dialog/Dialog.stories.tsx",
+      "import": "import { Button, Dialog } from '@yasmro/schatten';",
+      "stories": {
+        "components-lv1-dialog--playground": {
+          "id": "components-lv1-dialog--playground",
+          "name": "Playground",
+          "snippet": "const Playground = (args) => {\n  const [isOpen, setIsOpen] = useState(args.isOpen)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open dialog</Button>\n      <Dialog\n        title=\"Delete account\" description=\"This action cannot be undone.\" isCloseButtonVisible cancelButton={{ label: 'Cancel' }}\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        // Wire interactive close handlers in render so the Playground\n        // is usable out of the box. Cancel auto-closes via Radix's\n        // DialogClose; action and sub-action close the dialog on click.\n        actionButton={{\n          ...args.actionButton,\n          onClick: () => setIsOpen(false),\n        }}\n        subActionButton={\n          args.subActionButton\n            ? { ...args.subActionButton, onClick: () => setIsOpen(false) }\n            : undefined\n        }>All data associated with this account will be permanently removed.</Dialog>\n    </>\n  )\n};",
+          "template": [
+            "const Playground = (args) => {\n  const [isOpen, setIsOpen] = useState(args.isOpen)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open dialog</Button>\n      <Dialog",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n        title=\"Delete account\"",
+              "space": "\n        "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": " description=\"This action cannot be undone.\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isCloseButtonVisible",
+              "text": " isCloseButtonVisible",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "cancelButton",
+              "text": " cancelButton={{ label: 'Cancel' }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "isOpen",
+                "onOpenChange",
+                "actionButton",
+                "subActionButton",
+                "title",
+                "description",
+                "isCloseButtonVisible",
+                "cancelButton",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        // Wire interactive close handlers in render so the Playground\n        // is usable out of the box. Cancel auto-closes via Radix's\n        // DialogClose; action and sub-action close the dialog on click.\n        actionButton={{\n          ...args.actionButton,\n          onClick: () => setIsOpen(false),\n        }}\n        subActionButton={\n          args.subActionButton\n            ? { ...args.subActionButton, onClick: () => setIsOpen(false) }\n            : undefined\n        }>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "All data associated with this account will be permanently removed."
+            },
+            "</Dialog>\n    </>\n  )\n};"
+          ]
+        },
+        "components-lv1-dialog--confirm": {
+          "id": "components-lv1-dialog--confirm",
+          "name": "Confirm (primary)",
+          "snippet": "const Confirm = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Save changes\"\n        description=\"Your changes will be saved to this document.\"\n        actionButton={{ label: 'Save', onClick: () => setIsOpen(false) }}\n        cancelButton={{ label: 'Cancel' }}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const Confirm = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Save changes\"\n        description=\"Your changes will be saved to this document.\"\n        actionButton={{ label: 'Save', onClick: () => setIsOpen(false) }}\n        cancelButton={{ label: 'Cancel' }}\n      />\n    </>\n  )\n};"
+          ]
+        },
+        "components-lv1-dialog--destructive": {
+          "id": "components-lv1-dialog--destructive",
+          "name": "Destructive",
+          "snippet": "const Destructive = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button variant=\"destructive\" onClick={() => setIsOpen(true)}>\n        Delete\n      </Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Delete account?\"\n        description=\"This action cannot be undone. All data will be permanently removed.\"\n        actionButton={{\n          label: 'Delete',\n          variant: 'destructive',\n          onClick: () => setIsOpen(false),\n        }}\n        cancelButton={{ label: 'Cancel' }}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const Destructive = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button variant=\"destructive\" onClick={() => setIsOpen(true)}>\n        Delete\n      </Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Delete account?\"\n        description=\"This action cannot be undone. All data will be permanently removed.\"\n        actionButton={{\n          label: 'Delete',\n          variant: 'destructive',\n          onClick: () => setIsOpen(false),\n        }}\n        cancelButton={{ label: 'Cancel' }}\n      />\n    </>\n  )\n};"
+          ]
+        },
+        "components-lv1-dialog--with-sub-action": {
+          "id": "components-lv1-dialog--with-sub-action",
+          "name": "With Sub-Action",
+          "snippet": "const WithSubAction = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Publish article?\"\n        description=\"Your article will be visible to all readers.\"\n        actionButton={{ label: 'Publish', onClick: () => setIsOpen(false) }}\n        cancelButton={{ label: 'Cancel' }}\n        subActionButton={{ label: 'Save as draft', onClick: () => setIsOpen(false) }}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const WithSubAction = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Publish article?\"\n        description=\"Your article will be visible to all readers.\"\n        actionButton={{ label: 'Publish', onClick: () => setIsOpen(false) }}\n        cancelButton={{ label: 'Cancel' }}\n        subActionButton={{ label: 'Save as draft', onClick: () => setIsOpen(false) }}\n      />\n    </>\n  )\n};"
+          ]
+        },
+        "components-lv1-dialog--loading": {
+          "id": "components-lv1-dialog--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Saving…\"\n        description=\"Please wait while we save your changes.\"\n        actionButton={{ label: 'Save', onClick: () => {}, isLoading: true }}\n        cancelButton={{ label: 'Cancel' }}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const Loading = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Saving…\"\n        description=\"Please wait while we save your changes.\"\n        actionButton={{ label: 'Save', onClick: () => {}, isLoading: true }}\n        cancelButton={{ label: 'Cancel' }}\n      />\n    </>\n  )\n};"
+          ]
+        },
+        "components-lv1-dialog--sub-action-loading": {
+          "id": "components-lv1-dialog--sub-action-loading",
+          "name": "Sub-Action Loading",
+          "snippet": "const SubActionLoading = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Publish article?\"\n        description=\"Saving as draft…\"\n        actionButton={{ label: 'Publish', onClick: () => {} }}\n        cancelButton={{ label: 'Cancel' }}\n        subActionButton={{ label: 'Save as draft', onClick: () => {}, isLoading: true }}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const SubActionLoading = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Publish article?\"\n        description=\"Saving as draft…\"\n        actionButton={{ label: 'Publish', onClick: () => {} }}\n        cancelButton={{ label: 'Cancel' }}\n        subActionButton={{ label: 'Save as draft', onClick: () => {}, isLoading: true }}\n      />\n    </>\n  )\n};"
+          ]
+        },
+        "components-lv1-dialog--async-action": {
+          "id": "components-lv1-dialog--async-action",
+          "name": "Async Action",
+          "snippet": "const AsyncAction = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  const [isLoading, setIsLoading] = useState(false)\n\n  const handleSave = async () => {\n    setIsLoading(true)\n    await new Promise((resolve) => setTimeout(resolve, 1500))\n    setIsLoading(false)\n    setIsOpen(false)\n  }\n\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open async dialog</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Submit form?\"\n        description=\"This will submit your form to the server.\"\n        actionButton={{ label: 'Submit', onClick: handleSave, isLoading }}\n        cancelButton={{ label: 'Cancel' }}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const AsyncAction = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  const [isLoading, setIsLoading] = useState(false)\n\n  const handleSave = async () => {\n    setIsLoading(true)\n    await new Promise((resolve) => setTimeout(resolve, 1500))\n    setIsLoading(false)\n    setIsOpen(false)\n  }\n\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open async dialog</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Submit form?\"\n        description=\"This will submit your form to the server.\"\n        actionButton={{ label: 'Submit', onClick: handleSave, isLoading }}\n        cancelButton={{ label: 'Cancel' }}\n      />\n    </>\n  )\n};"
+          ]
+        },
+        "components-lv1-dialog--async-sub-action": {
+          "id": "components-lv1-dialog--async-sub-action",
+          "name": "Async Sub-Action",
+          "snippet": "const AsyncSubAction = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  const [loadingSlot, setLoadingSlot] = useState<'action' | 'sub' | null>(null)\n\n  const handlePublish = async () => {\n    setLoadingSlot('action')\n    await new Promise((resolve) => setTimeout(resolve, 1500))\n    setLoadingSlot(null)\n    setIsOpen(false)\n  }\n  const handleSaveDraft = async () => {\n    setLoadingSlot('sub')\n    await new Promise((resolve) => setTimeout(resolve, 1500))\n    setLoadingSlot(null)\n    setIsOpen(false)\n  }\n\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Publish article?\"\n        description=\"Try clicking Save as draft — only the sub-action shows a spinner.\"\n        actionButton={{\n          label: 'Publish',\n          onClick: handlePublish,\n          isLoading: loadingSlot === 'action',\n        }}\n        cancelButton={{ label: 'Cancel' }}\n        subActionButton={{\n          label: 'Save as draft',\n          onClick: handleSaveDraft,\n          isLoading: loadingSlot === 'sub',\n        }}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const AsyncSubAction = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  const [loadingSlot, setLoadingSlot] = useState<'action' | 'sub' | null>(null)\n\n  const handlePublish = async () => {\n    setLoadingSlot('action')\n    await new Promise((resolve) => setTimeout(resolve, 1500))\n    setLoadingSlot(null)\n    setIsOpen(false)\n  }\n  const handleSaveDraft = async () => {\n    setLoadingSlot('sub')\n    await new Promise((resolve) => setTimeout(resolve, 1500))\n    setLoadingSlot(null)\n    setIsOpen(false)\n  }\n\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Publish article?\"\n        description=\"Try clicking Save as draft — only the sub-action shows a spinner.\"\n        actionButton={{\n          label: 'Publish',\n          onClick: handlePublish,\n          isLoading: loadingSlot === 'action',\n        }}\n        cancelButton={{ label: 'Cancel' }}\n        subActionButton={{\n          label: 'Save as draft',\n          onClick: handleSaveDraft,\n          isLoading: loadingSlot === 'sub',\n        }}\n      />\n    </>\n  )\n};"
+          ]
+        },
+        "components-lv1-dialog--without-close-button": {
+          "id": "components-lv1-dialog--without-close-button",
+          "name": "Without Close Button",
+          "snippet": "const WithoutCloseButton = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        isCloseButtonVisible={false}\n        title=\"Terms of service\"\n        description=\"You must accept the terms to continue.\"\n        actionButton={{ label: 'Accept', onClick: () => setIsOpen(false) }}\n        cancelButton={{ label: 'Decline' }}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const WithoutCloseButton = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        isCloseButtonVisible={false}\n        title=\"Terms of service\"\n        description=\"You must accept the terms to continue.\"\n        actionButton={{ label: 'Accept', onClick: () => setIsOpen(false) }}\n        cancelButton={{ label: 'Decline' }}\n      />\n    </>\n  )\n};"
+          ]
+        },
+        "components-lv1-dialog--info-only": {
+          "id": "components-lv1-dialog--info-only",
+          "name": "Info Only (action only)",
+          "snippet": "const InfoOnly = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Update available\"\n        description=\"A new version of the app is ready. Reload to apply.\"\n        actionButton={{ label: 'OK', onClick: () => setIsOpen(false) }}\n      />\n    </>\n  )\n};",
+          "template": [
+            "const InfoOnly = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Update available\"\n        description=\"A new version of the app is ready. Reload to apply.\"\n        actionButton={{ label: 'OK', onClick: () => setIsOpen(false) }}\n      />\n    </>\n  )\n};"
+          ]
+        },
+        "components-lv1-dialog--long-content": {
+          "id": "components-lv1-dialog--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Privacy policy update\"\n        description=\"Please review the changes before continuing.\"\n        actionButton={{ label: 'Accept', onClick: () => setIsOpen(false) }}\n        cancelButton={{ label: 'Decline' }}\n      >\n        <div className=\"flex flex-col gap-3\">\n          {Array.from({ length: 8 }).map((_, i) => (\n            // biome-ignore lint/suspicious/noArrayIndexKey: stable static fixture content\n            <p key={i}>\n              We have updated our privacy policy to reflect changes in how we handle user data.\n              The updates clarify our practices around analytics, third-party integrations, and\n              the retention of session-level information. By accepting, you acknowledge that you\n              have read and understood the changes. You can review the full policy at any time\n              from your account settings.\n            </p>\n          ))}\n        </div>\n      </Dialog>\n    </>\n  )\n};",
+          "template": [
+            "const LongContent = () => {\n  const [isOpen, setIsOpen] = useState(false)\n  return (\n    <>\n      <Button onClick={() => setIsOpen(true)}>Open</Button>\n      <Dialog\n        isOpen={isOpen}\n        onOpenChange={setIsOpen}\n        title=\"Privacy policy update\"\n        description=\"Please review the changes before continuing.\"\n        actionButton={{ label: 'Accept', onClick: () => setIsOpen(false) }}\n        cancelButton={{ label: 'Decline' }}\n      >\n        <div className=\"flex flex-col gap-3\">\n          {Array.from({ length: 8 }).map((_, i) => (\n            // biome-ignore lint/suspicious/noArrayIndexKey: stable static fixture content\n            <p key={i}>\n              We have updated our privacy policy to reflect changes in how we handle user data.\n              The updates clarify our practices around analytics, third-party integrations, and\n              the retention of session-level information. By accepting, you acknowledge that you\n              have read and understood the changes. You can review the full policy at any time\n              from your account settings.\n            </p>\n          ))}\n        </div>\n      </Dialog>\n    </>\n  )\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

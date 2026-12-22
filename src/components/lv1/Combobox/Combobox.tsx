@@ -21,17 +21,17 @@ import {
   useState,
 } from 'react'
 import { useFieldContext } from '../../../contexts/field'
+import {
+  ENABLED_OPTION_SELECTOR,
+  OPTION_SELECTOR,
+  useListboxNavigation,
+} from '../../../lib/listbox-navigation'
 import { mergeIds } from '../../../lib/merge-ids'
 import { mergeRefs } from '../../../lib/merge-refs'
 import { useControllable } from '../../../lib/use-controllable'
 import { cn } from '../../../lib/utils'
 import { type ComboboxTriggerVariants, comboboxTriggerVariants } from '../../../variants/combobox'
 import './Combobox.css'
-import {
-  ENABLED_OPTION_SELECTOR,
-  OPTION_SELECTOR,
-  useListboxNavigation,
-} from './listbox-navigation'
 
 // Every public Props type below is native-element props plus curated
 // redeclarations — Radix types never appear in the public signature

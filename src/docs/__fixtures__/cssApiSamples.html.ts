@@ -712,6 +712,44 @@ export const vanillaHtml = `
   </div>
 </section>
 
+<section class="cssapi-fixture__sample" data-component="tagsinput">
+  <span class="cssapi-fixture__sample-label">TagsInput — .st-tags-input (static markup; adding and removing tags need JS)</span>
+  <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 22rem;">
+    <div class="st-tags-input st-tags-input--md">
+      <ul role="list" class="st-tags-input__list" aria-label="Keywords">
+        <li class="st-tags-input__item">
+          <span class="st-tag st-tag--md">
+            <span id="fixture-ti-design" class="st-tag__label">design</span>
+            <button type="button" id="fixture-ti-design-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="fixture-ti-design-remove fixture-ti-design"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+          </span>
+        </li>
+        <li class="st-tags-input__item">
+          <span class="st-tag st-tag--md">
+            <span id="fixture-ti-a11y" class="st-tag__label">a11y</span>
+            <button type="button" id="fixture-ti-a11y-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="fixture-ti-a11y-remove fixture-ti-a11y"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+          </span>
+        </li>
+      </ul>
+      <input type="text" class="st-tags-input__input" aria-label="Keywords" placeholder="Add a keyword" />
+      <div role="status" class="st-tags-input__status"></div>
+    </div>
+    <div class="st-tags-input st-tags-input--md">
+      <input type="text" class="st-tags-input__input" aria-label="Error" aria-invalid="true" placeholder="Error" />
+    </div>
+    <div class="st-tags-input st-tags-input--md">
+      <ul role="list" class="st-tags-input__list" aria-label="Disabled keywords">
+        <li class="st-tags-input__item">
+          <span class="st-tag st-tag--md" data-disabled="true">
+            <span id="fixture-ti-off-pear" class="st-tag__label">pear</span>
+            <button type="button" id="fixture-ti-off-pear-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="fixture-ti-off-pear-remove fixture-ti-off-pear" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+          </span>
+        </li>
+      </ul>
+      <input type="text" class="st-tags-input__input" aria-label="Disabled" disabled />
+    </div>
+  </div>
+</section>
+
 <section class="cssapi-fixture__sample" data-component="datecalendar">
   <span class="cssapi-fixture__sample-label">DateCalendar — .st-date-calendar (static markup; navigation and selection need JS)</span>
   <div class="st-date-calendar" role="group" aria-label="Date">

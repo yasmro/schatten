@@ -25,7 +25,7 @@ open index.html         # macOS  (or: xdg-open / just double-click)
   Radio toggle via the few lines of state-flipping JS in the page script
   (`aria-checked` / `data-state` — the wiring the React layer does for you).
 - **区分 C/D** — Accordion, Avatar, Combobox, DateCalendar, Dialog,
-  DropdownMenu, Popover, Select, Tabs, Toast, Tooltip. Shown as **static class
+  DropdownMenu, Popover, Select, Tabs, TagsInput, Toast, Tooltip. Shown as **static class
   rendering only**; their interactive behaviour needs the React layer (see the
   on-page note). There is deliberately no vanilla sample that fakes a C/D
   behaviour: it would imply support Schatten does not ship.

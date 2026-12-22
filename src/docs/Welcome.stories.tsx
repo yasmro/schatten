@@ -59,6 +59,7 @@ import {
 } from '../components/lv1/Table'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/lv1/Tabs'
 import { Tag } from '../components/lv1/Tag'
+import { TagsInput } from '../components/lv1/TagsInput'
 import { Text } from '../components/lv1/Text'
 import { Textarea } from '../components/lv1/Textarea'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../components/lv1/Tooltip'
@@ -578,6 +579,19 @@ export const Overview: Story = {
             storyPath="components-lv1-tag"
           >
             <Tag onRemove={() => {}}>Apple</Tag>
+          </ComponentCard>
+
+          <ComponentCard
+            name="TagsInput"
+            description="Text field that turns typed words into removable tags."
+            storyPath="components-lv1-tagsinput"
+          >
+            <TagsInput
+              aria-label="Keywords"
+              defaultValue={['Apple']}
+              placeholder="Add a keyword"
+              className="w-56"
+            />
           </ComponentCard>
 
           <ComponentCard

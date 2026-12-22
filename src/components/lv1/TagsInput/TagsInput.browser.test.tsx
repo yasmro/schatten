@@ -1,0 +1,81 @@
+import { render } from '@testing-library/react'
+import { afterEach, describe, expect, it } from 'vitest'
+import { TagsInput } from './TagsInput'
+
+// jsdom loads no stylesheet, so computed colours and the layout of wrapping tags
+// are only visible in a real browser (#650).
+
+/** The colour a token resolves to, as the browser computes it. */
+function tokenColor(token: string): string {
+  const probe = document.createElement('span')
+  probe.style.color = `var(${token})`
+  document.body.append(probe)
+  const color = getComputedStyle(probe).color
+  probe.remove()
+  return color
+}
+
+afterEach(() => {
+  document.documentElement.classList.remove('dark')
+})
+
+function field(props: Parameters<typeof TagsInput>[0] = {}) {
+  const { container } = render(<TagsInput aria-label="Keywords" {...props} />)
+  return container.firstChild as HTMLElement
+}
+
+describe('TagsInput', () => {
+  describe('border colour', () => {
+    it('uses the strong border at rest', () => {
+      expect(getComputedStyle(field()).borderTopColor).toBe(tokenColor('--color-border-strong'))
+    })
+
+    it('uses the error border with isError', () => {
+      expect(getComputedStyle(field({ isError: true })).borderTopColor).toBe(
+        tokenColor('--color-error'),
+      )
+    })
+
+    it('uses the disabled border when disabled', () => {
+      expect(getComputedStyle(field({ disabled: true })).borderTopColor).toBe(
+        tokenColor('--color-border-disabled'),
+      )
+    })
+
+    it('uses the read-only surface when read-only', () => {
+      expect(getComputedStyle(field({ readOnly: true })).backgroundColor).toBe(
+        tokenColor('--color-surface-readonly'),
+      )
+    })
+
+    it('uses the disabled border in dark mode too', () => {
+      document.documentElement.classList.add('dark')
+      expect(getComputedStyle(field({ disabled: true })).borderTopColor).toBe(
+        tokenColor('--color-border-disabled'),
+      )
+    })
+  })
+
+  describe('layout', () => {
+    it('puts the input on the same line as the tags while they fit', () => {
+      const root = field({ defaultValue: ['a', 'b'] })
+      const input = root.querySelector('input') as HTMLInputElement
+      const lastTag = root.querySelectorAll('.st-tag')[1] as HTMLElement
+      expect(input.getBoundingClientRect().top).toBeLessThan(lastTag.getBoundingClientRect().bottom)
+    })
+
+    it('wraps the tags and grows the field instead of overflowing', () => {
+      const many = Array.from({ length: 60 }, (_, i) => `tag-${i}`)
+      const root = field({ defaultValue: many })
+      expect(root.scrollWidth).toBeLessThanOrEqual(root.clientWidth)
+      expect(root.getBoundingClientRect().height).toBeGreaterThan(80)
+    })
+
+    it('keeps the list a list although its box is display: contents', () => {
+      const root = field({ defaultValue: ['a'] })
+      const list = root.querySelector('ul') as HTMLElement
+      expect(getComputedStyle(list).display).toBe('contents')
+      expect(list.getAttribute('role')).toBe('list')
+    })
+  })
+})

@@ -11465,6 +11465,500 @@
       }
     }
   },
+  "TagsInput": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "border colour",
+        "title": "uses the strong border at rest"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "border colour",
+        "title": "uses the error border with isError"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "border colour",
+        "title": "uses the disabled border when disabled"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "border colour",
+        "title": "uses the read-only surface when read-only"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "border colour",
+        "title": "uses the disabled border in dark mode too"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "layout",
+        "title": "puts the input on the same line as the tags while they fit"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "layout",
+        "title": "wraps the tags and grows the field instead of overflowing"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "layout",
+        "title": "keeps the list a list although its box is display: contents"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "",
+        "title": "renders a textbox named by aria-label"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "",
+        "title": "forwards ref to the input"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "",
+        "title": "forwards data-testid to the input and className to the field"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "",
+        "title": "applies a size modifier and passes the size to the tags"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "adding tags",
+        "title": "adds the typed text on Enter and clears the input"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "adding tags",
+        "title": "adds the text before a delimiter as soon as it is typed"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "adding tags",
+        "title": "uses the delimiters it is given"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "adding tags",
+        "title": "trims the tag and ignores empty text"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "adding tags",
+        "title": "adds the typed text when the input loses focus"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "adding tags",
+        "title": "keeps the typed text on blur when addOnBlur is false"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "adding tags",
+        "title": "splits pasted text on delimiters, newlines and tabs"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "adding tags",
+        "title": "leaves a paste with no separator to the input"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "rejecting tags",
+        "title": "refuses a duplicate and reports it"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "rejecting tags",
+        "title": "accepts a duplicate with allowDuplicates"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "rejecting tags",
+        "title": "refuses a tag over maxTags; a paste adds only what fits"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "rejecting tags",
+        "title": "refuses a tag that validate rejects"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "removing tags",
+        "title": "removes only the last tag on Backspace in an empty input"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "removing tags",
+        "title": "does not remove a tag on Backspace while the input has text"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "removing tags",
+        "title": "does not remove tags while Backspace is held (repeat)"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "removing tags",
+        "title": "does not remove a tag on Backspace during IME composition"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "removing tags",
+        "title": "removes a tag with its button and returns focus to the input"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "removing tags",
+        "title": "puts every remove button in the Tab order and removes with Enter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "removing tags",
+        "title": "uses labels.remove for the button name"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "removing tags",
+        "title": "shows no remove button when read-only, and ignores Backspace"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "removing tags",
+        "title": "disables the remove buttons and the input when disabled"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "Enter and IME",
+        "title": "cancels Enter only when the input has text"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "Enter and IME",
+        "title": "submits the surrounding form on Enter with an empty input"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "Enter and IME",
+        "title": "does not add a tag on Enter while composing (isComposing)"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "Enter and IME",
+        "title": "does not add a tag on Enter with keyCode 229 (Safari)"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "Enter and IME",
+        "title": "does not split on a delimiter while composing, only after the conversion ends"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "controlled and uncontrolled",
+        "title": "starts from defaultValue and updates itself"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "controlled and uncontrolled",
+        "title": "shows value and reports changes without changing it itself"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "controlled and uncontrolled",
+        "title": "works as a controlled field"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "form",
+        "title": "submits one entry per tag under name"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "form",
+        "title": "does not submit the typed text"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "form",
+        "title": "does not submit a disabled field"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "form",
+        "title": "returns to defaultValue on form reset"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "form",
+        "title": "blocks submission with required only while there are no tags"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "form",
+        "title": "sets aria-required, not native required, on the input"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "accessibility",
+        "title": "names the tag list by the Field label and the input through it"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "accessibility",
+        "title": "renders no empty list"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "accessibility",
+        "title": "has a live region that is mounted from the start"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "accessibility",
+        "title": "announces an added tag, a removed tag and a refusal"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "accessibility",
+        "title": "announces a paste of several tags once"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "accessibility",
+        "title": "says the same sentence again after it was removed and added back"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "accessibility",
+        "title": "falls back to the default wording for a label given as undefined"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "accessibility",
+        "title": "uses labels for the announcements"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "accessibility",
+        "title": "sets aria-invalid with isError and omits it otherwise"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "inside <Field>",
+        "title": "uses the Field id on the input"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "inside <Field>",
+        "title": "inherits isError and disabled from Field"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "inside <Field>",
+        "title": "joins the Field description with its own aria-describedby"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "inside <Field>",
+        "title": "keeps its own isError and disabled inside a Field that has neither"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "inside <Field>",
+        "title": "does not let its own false clear the Field state"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "inside <Field>",
+        "title": "announces required from the Field as aria-required"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "story": "sizes",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "story": "wrapping",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "story": "error-state",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "story": "disabled",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "story": "read-only",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "story": "in-field",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "story": "focus",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "title": "TagsInput / Enter adds a tag and a comma adds one as it is typed"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "title": "TagsInput / a paste is split into several tags"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "title": "TagsInput / Backspace in an empty input removes the last tag only"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "title": "TagsInput / a real click on the remove button removes the tag and returns focus to the input"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "title": "TagsInput / the remove button is reached with Tab and pressed with Enter and Space"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "title": "TagsInput / an IME conversion does not add a tag until it is committed"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "title": "TagsInput / the live region announces and is read again for the same sentence"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "title": "TagsInput / Enter in an empty input still submits the form"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "title": "TagsInput / required blocks submit with no tag and reset returns the default"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "title": "TagsInput / forced colors keeps the focus ring of the field"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.vrt.spec.ts",
+        "title": "TagsInput / the tags wrap and the input stays inside the field"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "textbox",
+        "roleTest": true,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          },
+          {
+            "story": "validation",
+            "skip": "documented"
+          },
+          {
+            "story": "in-form",
+            "skip": "documented"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": true,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": false,
+        "present": false,
+        "status": "na"
+      }
+    }
+  },
   "Text": {
     "level": "lv1",
     "unit": [

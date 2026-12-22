@@ -168,6 +168,7 @@ export const WELCOME_COMPONENT_SLUGS = [
   'components-lv1-progress',
   'components-lv1-table',
   'components-lv1-tag',
+  'components-lv1-tagsinput',
   'components-lv1-tabs',
   'components-lv1-breadcrumb',
   'components-lv1-accordion',

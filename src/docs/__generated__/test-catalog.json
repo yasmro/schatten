@@ -8050,6 +8050,26 @@
       },
       {
         "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "remove button in the field",
+        "title": "is quieter than the label and still readable in light mode"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "remove button in the field",
+        "title": "is quieter than the label and still readable in dark mode"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "remove button in the field",
+        "title": "takes the full ink on hover"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "remove button in the field",
+        "title": "takes the full ink on keyboard focus"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
         "group": "layout",
         "title": "wraps the tags and grows the field instead of overflowing"
       },

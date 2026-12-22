@@ -11,7 +11,6 @@ import {
   MultiSelectItem,
   MultiSelectLabel,
   MultiSelectList,
-  MultiSelectSeparator,
   MultiSelectTrigger,
 } from './MultiSelect'
 
@@ -165,7 +164,10 @@ export const Wrapping: Story = {
   ),
 }
 
-/** Open panel with groups, a separator, selected options and a disabled one. */
+/**
+ * Open panel with labelled groups, selected options and a disabled one. The labels and the
+ * spacing already divide the groups, so there is no `MultiSelectSeparator` between them.
+ */
 export const OpenContent: Story = {
   name: 'Open Content',
   render: () => (
@@ -180,7 +182,6 @@ export const OpenContent: Story = {
               Pear
             </MultiSelectItem>
           </MultiSelectGroup>
-          <MultiSelectSeparator />
           <MultiSelectGroup>
             <MultiSelectLabel>Stone</MultiSelectLabel>
             <MultiSelectItem value="cherry">Cherry</MultiSelectItem>

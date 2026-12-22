@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react'
 import { afterEach, describe, expect, it } from 'vitest'
+import { userEvent } from 'vitest/browser'
 import { MultiSelect, MultiSelectTrigger, type MultiSelectTriggerProps } from './MultiSelect'
 
 // jsdom loads no stylesheet, so computed colours and the layout of wrapping tags
@@ -13,6 +14,36 @@ function tokenColor(token: string): string {
   const color = getComputedStyle(probe).color
   probe.remove()
   return color
+}
+
+/** WCAG contrast of the last layer against the ones painted under it. */
+function contrast(layers: string[]): number {
+  const context = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D
+  const paint = (color: string) => {
+    context.fillStyle = color
+    context.fillRect(0, 0, 1, 1)
+    const [r, g, b] = context.getImageData(0, 0, 1, 1).data
+    const [lr, lg, lb] = [r, g, b].map((channel) => {
+      const c = channel / 255
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * lr + 0.7152 * lg + 0.0722 * lb
+  }
+  const ink = layers[layers.length - 1]
+  const under = layers.slice(0, -1).map(paint).at(-1) as number
+  const over = paint(ink)
+  return (Math.max(under, over) + 0.05) / (Math.min(under, over) + 0.05)
+}
+
+/** The ✕ of the first tag against the page, the field and the tag fill. */
+function removeContrast(root: HTMLElement, page: string): number {
+  const style = (selector: string) => getComputedStyle(root.querySelector(selector) as HTMLElement)
+  return contrast([
+    tokenColor(page),
+    getComputedStyle(root).backgroundColor,
+    style('.st-tag').backgroundColor,
+    style('.st-tag__remove').color,
+  ])
 }
 
 afterEach(() => {
@@ -72,6 +103,46 @@ describe('MultiSelect', () => {
       const style = tagStyle(field({}, { defaultValue: ['Apple'], disabled: true }))
       expect(style.borderTopColor).toBe('rgba(0, 0, 0, 0)')
       expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    })
+  })
+
+  describe('remove button in the field', () => {
+    const removeColor = (root: HTMLElement) =>
+      getComputedStyle(root.querySelector('.st-tag__remove') as HTMLElement).color
+
+    async function expectReadable() {
+      for (const isError of [false, true]) {
+        const root = field({ isError }, { defaultValue: ['Apple'] })
+        expect(removeColor(root)).toBe(tokenColor('--color-foreground-muted'))
+        for (const page of ['--color-background', '--color-surface']) {
+          // 1.4.11 asks 3:1 of the icon; muted ink is a small-text tier, so hold 4.5.
+          expect(removeContrast(root, page)).toBeGreaterThanOrEqual(4.5)
+        }
+      }
+    }
+
+    it('is quieter than the label and still readable in light mode', async () => {
+      await expectReadable()
+    })
+
+    it('is quieter than the label and still readable in dark mode', async () => {
+      document.documentElement.classList.add('dark')
+      await expectReadable()
+    })
+
+    it('takes the full ink on hover', async () => {
+      const root = field({}, { defaultValue: ['Apple'] })
+      await userEvent.hover(root.querySelector('.st-tag__remove') as HTMLElement)
+      expect(removeColor(root)).toBe(tokenColor('--color-foreground'))
+    })
+
+    it('takes the full ink on keyboard focus', async () => {
+      const root = field({}, { defaultValue: ['Apple'] })
+      const button = root.querySelector('.st-tag__remove') as HTMLButtonElement
+      button.tabIndex = 0
+      await userEvent.tab()
+      expect(document.activeElement).toBe(button)
+      expect(removeColor(root)).toBe(tokenColor('--color-foreground'))
     })
   })
 

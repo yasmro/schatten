@@ -114,13 +114,31 @@
 
   /* A Tag inside the field drops its border for a faint fill: with the field's
    * border around it, a second line reads as noise. A standalone Tag keeps its
-   * outline. The tint follows the Tag's own ink, so it works on the error,
-   * read-only and disabled surfaces in both modes. (0,3,0) beats
-   * `.st-tag[data-disabled="true"]` whatever order the two files load in. The
-   * border stays 1px, so the size does not change and forced colors draws it. */
+   * outline. The fill is half of the warm paper tint the panel highlights with;
+   * a disabled tag takes its own cool ink instead, as disabled surfaces do.
+   * (0,3,0) beats `.st-tag[data-disabled="true"]` whatever order the two files
+   * load in. The border stays 1px, so the size does not change and forced colors
+   * draws it. */
   .st-tags-input__list > .st-tags-input__item > .st-tag {
     border-color: transparent;
+    background-color: color-mix(in srgb, var(--color-surface-hover) 50%, transparent);
+  }
+  .st-tags-input__list > .st-tags-input__item > .st-tag[data-disabled="true"] {
     background-color: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  /* The ✕ is quieter than the label until it is pointed at or focused. A disabled
+   * one keeps following the tag's disabled ink. */
+  .st-tags-input__list
+    > .st-tags-input__item
+    > .st-tag:not([data-disabled="true"])
+    > .st-tag__remove {
+    color: var(--color-foreground-muted);
+  }
+  .st-tags-input__list
+    > .st-tags-input__item
+    > .st-tag:not([data-disabled="true"])
+    > .st-tag__remove:is(:hover, :focus-visible) {
+    color: inherit;
   }
 
   /* ===== input ===== */

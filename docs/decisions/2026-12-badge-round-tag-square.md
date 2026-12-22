@@ -41,6 +41,7 @@ Status: Accepted (2026-12-22)
 フィールドの外枠・`Tag` の枠線・リストの区切り線が重なると、煩わしいためである。
 `Badge` との区別は、直角であることと tone がないことで保つ。
 
-- **色**: 新しいトークンは作らず、`color-mix(in srgb, currentColor 8%, transparent)` にする。
-  文字色を薄めた色なので、error・read-only・disabled の面の上でも、light と dark の両方で面より少し濃くなる。
+- **色**: 新しいトークンは作らず、`--color-surface-hover` を半分に薄める。パネルの紙の色と同じ暖かさになる。
+  disabled の `Tag` は、disabled の面に合わせて寒色のまま（`currentColor` の 8%）にする。
+- **✕**: 欄の中では `--color-foreground-muted` にし、hover と focus で文字と同じ濃さに戻す。
 - **実現方法**: `Tag` に prop を足さず、フィールド側の CSS で指定する。公開 API が増えない。

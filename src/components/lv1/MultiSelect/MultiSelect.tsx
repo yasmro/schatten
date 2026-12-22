@@ -884,7 +884,10 @@ MultiSelectItem.displayName = 'MultiSelectItem'
 
 export interface MultiSelectSeparatorProps extends ComponentPropsWithoutRef<'div'> {}
 
-/** Hidden while searching, when it would divide nothing. */
+/**
+ * Hidden while searching, when it would divide nothing. For options without a
+ * group label: groups that have a `MultiSelectLabel` are already divided by it.
+ */
 const MultiSelectSeparator = forwardRef<HTMLDivElement, MultiSelectSeparatorProps>(
   ({ className, ...props }, ref) => {
     const { search } = useMultiSelectContext('MultiSelectSeparator')

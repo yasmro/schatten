@@ -368,6 +368,11 @@ describe('MultiSelect', () => {
       expect(input()).toHaveAttribute('aria-invalid', 'true')
     })
 
+    it('sends an aria-invalid given to the trigger to the input', () => {
+      inField({}, {}, { 'aria-invalid': true })
+      expect(input()).toHaveAttribute('aria-invalid', 'true')
+    })
+
     it('does not open while disabled', async () => {
       const user = userEvent.setup()
       inField({ disabled: true }, { defaultOpen: true, defaultValue: ['apple'] })

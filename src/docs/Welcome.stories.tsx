@@ -594,7 +594,7 @@ export const Overview: Story = {
             storyPath="components-lv1-multiselect"
           >
             <MultiSelect defaultValue={['apple']}>
-              <MultiSelectTrigger aria-label="Fruits" className="w-56" />
+              <MultiSelectTrigger aria-label="Fruits" className="w-40" />
               <MultiSelectContent>
                 <MultiSelectList>
                   <MultiSelectItem value="apple">Apple</MultiSelectItem>

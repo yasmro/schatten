@@ -350,9 +350,9 @@ MultiSelect.displayName = 'MultiSelect'
  * Props for the field that holds the tags and the input.
  *
  * `ref`, `className` and `...rest` (`data-testid`, event handlers) go to the
- * field's `<div>`. The naming and description attributes (`id`, `aria-label`,
- * `aria-labelledby`, `aria-describedby`) go to the `role="combobox"` input
- * inside it.
+ * field's `<div>`. The naming and state attributes (`id`, `aria-label`,
+ * `aria-labelledby`, `aria-describedby`, `aria-invalid`) go to the
+ * `role="combobox"` input inside it.
  *
  * Accessible name: always render it inside a `<Field label="…">` or pass an
  * explicit `aria-label`.
@@ -401,6 +401,7 @@ const MultiSelectTrigger = forwardRef<HTMLDivElement, MultiSelectTriggerProps>(
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledBy,
       'aria-describedby': ariaDescribedByProp,
+      'aria-invalid': ariaInvalid,
       onClick,
       onMouseDown,
       ...props
@@ -571,7 +572,7 @@ const MultiSelectTrigger = forwardRef<HTMLDivElement, MultiSelectTriggerProps>(
               aria-controls={open ? listId : undefined}
               aria-activedescendant={(open && activeId) || undefined}
               aria-autocomplete={searchable ? 'list' : undefined}
-              aria-invalid={isError || undefined}
+              aria-invalid={isError ? true : ariaInvalid}
               aria-required={field?.required || required || undefined}
               aria-describedby={ariaDescribedBy}
               onChange={(event) => {
@@ -642,7 +643,8 @@ const MultiSelectContent = forwardRef<HTMLDivElement, MultiSelectContentProps>(
             }}
             // Esc during an IME conversion cancels the conversion only.
             onEscapeKeyDown={(event) => {
-              if (event.isComposing) event.preventDefault()
+              // keyCode 229 covers Safari, as in `isComposing` of listbox-navigation.
+              if (event.isComposing || event.keyCode === 229) event.preventDefault()
             }}
             onMouseDown={(event) => {
               onMouseDown?.(event)

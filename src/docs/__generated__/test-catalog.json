@@ -8226,6 +8226,11 @@
       {
         "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
         "group": "inside <Field>",
+        "title": "sends an aria-invalid given to the trigger to the input"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "inside <Field>",
         "title": "does not open while disabled"
       },
       {

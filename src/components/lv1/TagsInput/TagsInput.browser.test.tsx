@@ -56,6 +56,24 @@ describe('TagsInput', () => {
     })
   })
 
+  describe('tags in the field', () => {
+    const tagStyle = (root: HTMLElement) =>
+      getComputedStyle(root.querySelector('.st-tag') as HTMLElement)
+
+    it('have a faint fill and no visible border', () => {
+      const style = tagStyle(field({ defaultValue: ['a'] }))
+      expect(style.borderTopColor).toBe('rgba(0, 0, 0, 0)')
+      expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    })
+
+    it('keep the fill and no border when disabled, in dark mode too', () => {
+      document.documentElement.classList.add('dark')
+      const style = tagStyle(field({ defaultValue: ['a'], disabled: true }))
+      expect(style.borderTopColor).toBe('rgba(0, 0, 0, 0)')
+      expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    })
+  })
+
   describe('layout', () => {
     it('puts the input on the same line as the tags while they fit', () => {
       const root = field({ defaultValue: ['a', 'b'] })

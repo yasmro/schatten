@@ -120,7 +120,7 @@ tone. `Tag` is a value the user added and can remove (a filter, a recipient) and
 has no tone. The deciding question: *can the user take it away?* Yes → `Tag`.
 It describes the state of a thing → `Badge`. Counter-examples: a remove button on
 a `Badge`, and a `success` / `error` colour on a `Tag`. Compose a `Tag` next to a
-`Badge` instead. `Badge` is a pill with a fill; `Tag` has square corners and only a border, which keeps the two apart side by side
+`Badge` instead. `Badge` is a pill with a fill; `Tag` has square corners and only a border, which keeps the two apart side by side (inside the field of `TagsInput` / `MultiSelect` it has a faint fill and no border)
 (Storybook: `Components/lv1/Tag` → "Versus Badge").
 
 **When to ship as flat:** when the component is one styled tag with variants

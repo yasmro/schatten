@@ -34,3 +34,13 @@ Status: Accepted (2026-12-22)
 - `Badge` の見た目は変わらない。`Tag` はまだリリースされていないため、利用者への影響はない。
 - `Tag` と `Button` は、どちらも直角である。見分けは、背景の有無（Secondary Button は白）、
   大きさ、削除の × で保つ。
+
+## 追記: フィールドの中の Tag（2026-12-23）
+
+`TagsInput` と `MultiSelect` のフィールドの中に置く `Tag` は、枠線を外して薄く塗る。単独の `Tag` は変えない。
+フィールドの外枠・`Tag` の枠線・リストの区切り線が重なると、煩わしいためである。
+`Badge` との区別は、直角であることと tone がないことで保つ。
+
+- **色**: 新しいトークンは作らず、`color-mix(in srgb, currentColor 8%, transparent)` にする。
+  文字色を薄めた色なので、error・read-only・disabled の面の上でも、light と dark の両方で面より少し濃くなる。
+- **実現方法**: `Tag` に prop を足さず、フィールド側の CSS で指定する。公開 API が増えない。

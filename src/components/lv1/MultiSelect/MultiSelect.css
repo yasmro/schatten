@@ -4,7 +4,8 @@
  * Compound block: `st-multi-select` (DOM-less namespace, like Combobox). The
  * field takes the look of `.st-tags-input` and the panel that of
  * `.st-combobox__*`; both are written out so `css/multiselect` works without
- * them. The tags are `Tag`s: load `css/tag` with it.
+ * them. The tags are `Tag`s: load `css/tag` with it. Inside the field they have
+ * a faint fill and no border.
  *
  * - `.st-multi-select__trigger`        the bordered field. Modifiers `--sm` /
  *                                      `--md` / `--lg`. State: `[data-state]`,
@@ -136,6 +137,17 @@
     display: inline-flex;
     max-width: 100%;
     min-width: 0;
+  }
+
+  /* A Tag inside the field drops its border for a faint fill: with the field's
+   * border around it, a second line reads as noise. A standalone Tag keeps its
+   * outline. The tint follows the Tag's own ink, so it works on the error,
+   * read-only and disabled surfaces in both modes. (0,3,0) beats
+   * `.st-tag[data-disabled="true"]` whatever order the two files load in. The
+   * border stays 1px, so the size does not change and forced colors draws it. */
+  .st-multi-select__tags > .st-multi-select__tag-item > .st-tag {
+    border-color: transparent;
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
   }
   .st-multi-select__input {
     flex: 1 1 4rem;

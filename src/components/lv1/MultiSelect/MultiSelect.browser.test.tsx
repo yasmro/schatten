@@ -57,6 +57,24 @@ describe('MultiSelect', () => {
     })
   })
 
+  describe('tags in the field', () => {
+    const tagStyle = (root: HTMLElement) =>
+      getComputedStyle(root.querySelector('.st-tag') as HTMLElement)
+
+    it('have a faint fill and no visible border', () => {
+      const style = tagStyle(field({}, { defaultValue: ['Apple'] }))
+      expect(style.borderTopColor).toBe('rgba(0, 0, 0, 0)')
+      expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    })
+
+    it('keep the fill and no border when disabled, in dark mode too', () => {
+      document.documentElement.classList.add('dark')
+      const style = tagStyle(field({}, { defaultValue: ['Apple'], disabled: true }))
+      expect(style.borderTopColor).toBe('rgba(0, 0, 0, 0)')
+      expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    })
+  })
+
   describe('layout', () => {
     it('wraps the tags and grows the field instead of overflowing', () => {
       const many = Array.from({ length: 40 }, (_, i) => `value-${i}`)

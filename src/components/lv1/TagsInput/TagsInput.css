@@ -18,9 +18,9 @@
  * so `__list` is `display: contents`: its `<li>`s are flex items of the block.
  * The `<ul role="list">` keeps its list semantics in the accessibility tree.
  *
- * Each tag is a `Tag` (its own `.st-tag` CSS), an outlined box with square
- * corners inside this outlined box. The field's border stays the one `Input` uses
- * so that the two read as the same kind of control.
+ * Each tag is a `Tag` (its own `.st-tag` CSS), drawn here without its border and
+ * with a faint fill. The field's border stays the one `Input` uses so that the
+ * two read as the same kind of control.
  *
  * Raw CSS + `var(--color-*)`, per css-api.md.
  *
@@ -110,6 +110,17 @@
     display: inline-flex;
     max-width: 100%;
     min-width: 0;
+  }
+
+  /* A Tag inside the field drops its border for a faint fill: with the field's
+   * border around it, a second line reads as noise. A standalone Tag keeps its
+   * outline. The tint follows the Tag's own ink, so it works on the error,
+   * read-only and disabled surfaces in both modes. (0,3,0) beats
+   * `.st-tag[data-disabled="true"]` whatever order the two files load in. The
+   * border stays 1px, so the size does not change and forced colors draws it. */
+  .st-tags-input__list > .st-tags-input__item > .st-tag {
+    border-color: transparent;
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
   }
 
   /* ===== input ===== */

@@ -8040,6 +8040,16 @@
       },
       {
         "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "tags in the field",
+        "title": "have a faint fill and no visible border"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "tags in the field",
+        "title": "keep the fill and no border when disabled, in dark mode too"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
         "group": "layout",
         "title": "wraps the tags and grows the field instead of overflowing"
       },
@@ -11884,6 +11894,16 @@
         "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
         "group": "border colour",
         "title": "uses the disabled border in dark mode too"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "tags in the field",
+        "title": "have a faint fill and no visible border"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "tags in the field",
+        "title": "keep the fill and no border when disabled, in dark mode too"
       },
       {
         "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",

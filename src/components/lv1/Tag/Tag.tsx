@@ -63,7 +63,9 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement>, TagVariants {
  * can remove it, use `Tag`. If it says something about the state of a thing,
  * use `Badge`. Do not give a `Tag` a state colour (it has no tone), and do not
  * put a remove button on a `Badge`. The two differ in shape and fill: a `Badge`
- * is a pill with a fill, a `Tag` has square corners and only a border.
+ * is a pill with a fill, a `Tag` has square corners and only a border. Inside
+ * the field of `TagsInput` / `MultiSelect` it is drawn with a faint fill and no
+ * border instead; the square corners still tell it from a `Badge`.
  *
  * Tag or Button: a `Tag` has square corners like a `Button`, but no fill (a
  * Secondary `Button` is white) and it ends in a × when removable. A `Tag` is not

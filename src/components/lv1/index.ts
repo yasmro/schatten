@@ -123,6 +123,27 @@ export { Grid, type GridProps } from './Grid'
 export { Icon, type IconProps } from './Icon'
 export { Input, type InputProps } from './Input'
 export {
+  MultiSelect,
+  MultiSelectContent,
+  type MultiSelectContentProps,
+  MultiSelectEmpty,
+  type MultiSelectEmptyProps,
+  MultiSelectGroup,
+  type MultiSelectGroupProps,
+  MultiSelectItem,
+  type MultiSelectItemProps,
+  MultiSelectLabel,
+  type MultiSelectLabelProps,
+  type MultiSelectLabels,
+  MultiSelectList,
+  type MultiSelectListProps,
+  type MultiSelectProps,
+  MultiSelectSeparator,
+  type MultiSelectSeparatorProps,
+  MultiSelectTrigger,
+  type MultiSelectTriggerProps,
+} from './MultiSelect'
+export {
   Popover,
   PopoverAnchor,
   type PopoverAnchorProps,

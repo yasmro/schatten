@@ -1,31 +1,30 @@
 import * as PopoverPrimitive from '@radix-ui/react-popover'
 import { Check, ChevronDown, Search } from 'lucide-react'
 import {
-  Children,
   type ComponentPropsWithoutRef,
   createContext,
   forwardRef,
-  isValidElement,
   type KeyboardEvent,
   type MouseEvent,
-  type ReactElement,
   type ReactNode,
   type RefObject,
   useCallback,
   useContext,
   useEffect,
   useId,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from 'react'
 import { useFieldContext } from '../../../contexts/field'
+import { useListboxNavigation } from '../../../lib/listbox-navigation'
 import {
-  ENABLED_OPTION_SELECTOR,
-  OPTION_SELECTOR,
-  useListboxNavigation,
-} from '../../../lib/listbox-navigation'
+  defaultFilter,
+  textOf,
+  useActiveOption,
+  useIsomorphicLayoutEffect,
+  useOptionLabels,
+} from '../../../lib/listbox-options'
 import { mergeIds } from '../../../lib/merge-ids'
 import { mergeRefs } from '../../../lib/merge-refs'
 import { useControllable } from '../../../lib/use-controllable'
@@ -36,26 +35,6 @@ import './Combobox.css'
 // Every public Props type below is native-element props plus curated
 // redeclarations — Radix types never appear in the public signature
 // (api-stability.md §Radix type boundary).
-
-/** `useLayoutEffect` without the server-render warning. */
-const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
-
-/** Case- and width-insensitive, so `ｱｲｳ` finds `アイウ` and `abc` finds `ABC`. */
-const normalize = (text: string) => text.normalize('NFKC').toLowerCase()
-
-const defaultFilter = (text: string, search: string) =>
-  normalize(text).includes(normalize(search.trim()))
-
-/** The text of a React node, for matching when `textValue` is not given. */
-const textOf = (node: ReactNode): string =>
-  Children.toArray(node)
-    .map((child) => {
-      if (typeof child === 'string' || typeof child === 'number') return String(child)
-      return isValidElement(child)
-        ? textOf((child as ReactElement<{ children?: ReactNode }>).props.children)
-        : ''
-    })
-    .join('')
 
 /** How the panel and the listbox are named — see `panelName` in the root. */
 interface PanelName {
@@ -214,47 +193,7 @@ const Combobox = ({
   const nativeInputRef = useRef<HTMLInputElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
 
-  // Options only exist in the DOM while the panel is open, so their labels are
-  // kept here for the trigger. Entries outlive the option: a selected option
-  // that a server search no longer returns must still display.
-  const labels = useRef(new Map<string, string>())
-  // Which item owns each value, per pass (the hidden label pass and the open
-  // panel can both be mounted while the panel fades out). Unlike the labels,
-  // an owner is released when its item unmounts.
-  const owners = useRef(new Map<string, string>())
-  const [labelVersion, setLabelVersion] = useState(0)
-  const valueRef = useRef(value)
-  valueRef.current = value
-
-  const registerLabel = useCallback(
-    (itemValue: string, label: string, owner: string, inPanel: boolean) => {
-      const key = `${inPanel ? 'panel' : 'hidden'}:${itemValue}`
-      const current = owners.current.get(key)
-      if (current !== undefined && current !== owner) {
-        // The first item with a value keeps it.
-        if (process.env.NODE_ENV !== 'production') {
-          console.warn(
-            `[Combobox] More than one ComboboxItem has value "${itemValue}". ` +
-              'The first one is used for the trigger label; give each item a unique value.',
-          )
-        }
-        return () => {}
-      }
-      owners.current.set(key, owner)
-      if (labels.current.get(itemValue) !== label) {
-        labels.current.set(itemValue, label)
-        if (itemValue === valueRef.current) setLabelVersion((version) => version + 1)
-      }
-      return () => {
-        if (owners.current.get(key) === owner) owners.current.delete(key)
-      }
-    },
-    [],
-  )
-  // A new function per label version, so the context changes and the trigger
-  // re-renders when the selected label arrives.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: labelVersion is the change signal for the ref-held Map
-  const labelOf = useCallback((itemValue: string) => labels.current.get(itemValue), [labelVersion])
+  const { labelOf, registerLabel } = useOptionLabels('Combobox', [value])
 
   const onSearchChangeRef = useRef(onSearchChange)
   onSearchChangeRef.current = onSearchChange
@@ -599,31 +538,7 @@ const ComboboxListbox = forwardRef<HTMLDivElement, ComboboxListProps>(
   ({ className, children, ...props }, ref) => {
     const { listRef, listId, panelName, search, activeId, setActiveId, setIsEmpty } =
       useComboboxContext('ComboboxList')
-    const previousSearch = useRef(search)
-
-    // Runs after every render: the options can change without any prop here,
-    // when a server search resolves.
-    useLayoutEffect(() => {
-      const list = listRef.current
-      if (!list) return
-      setIsEmpty(!list.querySelector(OPTION_SELECTOR))
-
-      const first = list.querySelector<HTMLElement>(ENABLED_OPTION_SELECTOR)
-      if (search !== previousSearch.current) {
-        previousSearch.current = search
-        setActiveId(first?.id ?? null)
-        first?.scrollIntoView({ block: 'nearest' })
-      } else if (
-        !activeId ||
-        !list.querySelector(`[id="${activeId}"]:not([aria-disabled="true"])`)
-      ) {
-        const next =
-          list.querySelector<HTMLElement>(`${ENABLED_OPTION_SELECTOR}[aria-selected="true"]`) ??
-          first
-        setActiveId(next?.id ?? null)
-        next?.scrollIntoView({ block: 'nearest' })
-      }
-    })
+    useActiveOption({ listRef, search, activeId, setActiveId, setIsEmpty })
 
     return (
       <div

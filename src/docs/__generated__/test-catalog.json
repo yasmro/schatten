@@ -8015,6 +8015,388 @@
       }
     }
   },
+  "MultiSelect": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "border colour",
+        "title": "uses the strong border at rest"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "border colour",
+        "title": "uses the error border with isError"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "border colour",
+        "title": "uses the disabled border when disabled, in dark mode too"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "border colour",
+        "title": "keeps the resting surface for the read-only input of a select-only field"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "layout",
+        "title": "wraps the tags and grows the field instead of overflowing"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "layout",
+        "title": "does not give a select-only input a line of its own"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "layout",
+        "title": "keeps the chevron inside the field"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "layout",
+        "title": "has the heights of Input while nothing is selected"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "rendering",
+        "title": "exposes a combobox named by aria-label"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "rendering",
+        "title": "shows the placeholder only while nothing is selected"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "rendering",
+        "title": "shows a tag with the item text for each value while closed"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "rendering",
+        "title": "falls back to the value when no option has it"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "rendering",
+        "title": "forwards ref, className and data-testid to the field"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "rendering",
+        "title": "applies a distinct class for each size and passes it to the tags"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "selecting",
+        "title": "adds and removes values and keeps the panel open"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "selecting",
+        "title": "marks every option with aria-selected in a multiselectable listbox"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "selecting",
+        "title": "follows a controlled value"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "selecting",
+        "title": "does not select a disabled option"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "selecting",
+        "title": "announces a selection and a removal"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "max",
+        "title": "makes the unselected options unavailable and keeps the selected ones removable"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "max",
+        "title": "announces why when the limit is reached"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "search",
+        "title": "narrows the options, ignoring width and case"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "search",
+        "title": "shows the empty message when nothing matches"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "search",
+        "title": "reports the search text and clears it when the panel closes"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "search",
+        "title": "is read-only without searchable"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "keyboard",
+        "title": "opens with ArrowDown and points aria-activedescendant at the highlight"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "keyboard",
+        "title": "moves the highlight and stops at both ends"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "keyboard",
+        "title": "toggles the highlighted option with Enter and stays open"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "keyboard",
+        "title": "ignores Enter while an IME is composing"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "keyboard",
+        "title": "closes with Escape"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "keyboard",
+        "title": "closes with Tab and moves focus to the next control"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "keyboard",
+        "title": "leaves Enter to the form while closed and searchable"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "keyboard",
+        "title": "removes the last value with Backspace in an empty input"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "keyboard",
+        "title": "keeps the values for a held Backspace or while there is search text"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "removing",
+        "title": "removes a value with its tag button, which is not in the Tab order"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "removing",
+        "title": "removes every value with the clear button"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "removing",
+        "title": "takes translated wording from labels and keeps the default for undefined"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "inside <Field>",
+        "title": "names the input, the listbox and the tag list with the Field label"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "inside <Field>",
+        "title": "takes the error, disabled, required and description from Field"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "inside <Field>",
+        "title": "keeps its own disabled, isError and description inside a Field without them"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "inside <Field>",
+        "title": "does not let its own false clear the Field values"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "inside <Field>",
+        "title": "does not open while disabled"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "form",
+        "title": "submits one entry per value"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "form",
+        "title": "blocks submission with required only while nothing is selected"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "form",
+        "title": "returns to defaultValue on a form reset"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "throws outside <MultiSelect>"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.vrt.spec.ts",
+        "story": "sizes",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.vrt.spec.ts",
+        "story": "states",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.vrt.spec.ts",
+        "story": "wrapping",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.vrt.spec.ts",
+        "story": "open-content",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.interaction.vrt.spec.ts",
+        "title": "MultiSelect / clicks pick several options and the panel stays open"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.interaction.vrt.spec.ts",
+        "title": "MultiSelect / the input, the panel and the listbox take the Field label as their name"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.interaction.vrt.spec.ts",
+        "title": "MultiSelect / typing narrows, Enter picks, Backspace removes and Esc closes"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.interaction.vrt.spec.ts",
+        "title": "MultiSelect / a click on the Field label opens the panel"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.interaction.vrt.spec.ts",
+        "title": "MultiSelect / a real click on a tag button removes the value without opening"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.interaction.vrt.spec.ts",
+        "title": "MultiSelect / the clear button removes every value"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.interaction.vrt.spec.ts",
+        "title": "MultiSelect / Tab skips the tag buttons, closes the panel and reaches Clear"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.interaction.vrt.spec.ts",
+        "title": "MultiSelect / the chevron closes a searchable field and an outside click closes it"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.interaction.vrt.spec.ts",
+        "title": "MultiSelect / a required field stops the submit, then sends and resets"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.interaction.vrt.spec.ts",
+        "title": "MultiSelect / inside a Dialog the list scrolls and Esc closes the panel only"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.vrt.spec.ts",
+        "title": "MultiSelect / reduced motion turns off the open animation"
+      }
+    ],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": "combobox",
+        "roleTest": true,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          },
+          {
+            "story": "searchable",
+            "skip": "documented"
+          },
+          {
+            "story": "in-form",
+            "skip": "documented"
+          },
+          {
+            "story": "in-dialog",
+            "skip": "documented"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": true,
+        "status": "prepared"
+      },
+      "parity": {
+        "required": false,
+        "present": false,
+        "status": "na"
+      }
+    }
+  },
   "PageHeader": {
     "level": "lv2",
     "unit": [
@@ -11315,6 +11697,11 @@
         "file": "src/components/lv1/Tag/Tag.test.tsx",
         "group": "disabled",
         "title": "disables the remove button natively and does not call onRemove"
+      },
+      {
+        "file": "src/components/lv1/Tag/Tag.test.tsx",
+        "group": "",
+        "title": "adds attributes to the remove button and keeps its class, name and click"
       }
     ],
     "screenshots": [

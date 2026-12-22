@@ -82,7 +82,7 @@ consumer composes) and **flat** (one component the consumer uses directly).
 
 Used by: `Select`, `Tooltip`, `Popover`, `DropdownMenu`, `Tabs`, `Accordion`,
 `Radio` (`RadioGroup` + `Radio`) — each over a multi-part Radix primitive —
-`Combobox`, whose part names mirror `Select` over a Radix Popover and a
+`Combobox` and `MultiSelect`, whose part names mirror `Select` over a Radix Popover and a
 self-built listbox, and
 `Breadcrumb` / `Card` / `Table` / `Sidebar`, which mirror a multi-part **native** structure
 (`<nav>` / `<ol>` / `<li>`; `<table>` / `<thead>` / `<tr>` / `<td>`; a card's
@@ -576,6 +576,9 @@ fallback — that policy only holds if the contract below holds.
      (`role="combobox"` on the trigger button, like the Radix Select
      trigger, plus a self-built `role="listbox"` / `role="option"` /
      `role="group"` / `role="status"` inside the Radix Popover panel),
+     [MultiSelect](../../src/components/lv1/MultiSelect/MultiSelect.tsx)
+     (the same self-built listbox, with `role="combobox"` on its text input and a
+     `role="status"` in the field),
      [Spinner](../../src/components/lv1/Spinner/Spinner.tsx)
      (`role="status"`),
      [Separator](../../src/components/lv1/Separator/Separator.tsx)

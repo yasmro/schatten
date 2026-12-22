@@ -64,6 +64,7 @@ const NO_RING_OF_THEIR_OWN = [/st-popover__content/, /aria-invalid/, /st-btn--li
 const HIGHLIGHT_ITEMS: Record<string, { item: RegExp; inherit?: RegExp[] }> = {
   'lv1/Select/Select.css': { item: /^\.st-select__item\[data-highlighted\],/ },
   'lv1/Combobox/Combobox.css': { item: /^\.st-combobox__item\[data-highlighted\]$/ },
+  'lv1/MultiSelect/MultiSelect.css': { item: /^\.st-multi-select__item\[data-highlighted\]$/ },
   'lv1/DropdownMenu/DropdownMenu.css': {
     item: /^\.st-dropdown-menu__item\[data-highlighted\],/,
     inherit: [/__shortcut\b/, /__sub-trigger-chevron\b/],

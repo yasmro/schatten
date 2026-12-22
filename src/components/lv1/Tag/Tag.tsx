@@ -1,5 +1,11 @@
 import { type LucideIcon, X } from 'lucide-react'
-import { forwardRef, type HTMLAttributes, type MouseEvent, useId } from 'react'
+import {
+  type ComponentPropsWithoutRef,
+  forwardRef,
+  type HTMLAttributes,
+  type MouseEvent,
+  useId,
+} from 'react'
 import { cn } from '../../../lib/utils'
 import { type TagVariants, tagVariants } from '../../../variants/tag'
 import './Tag.css'
@@ -31,6 +37,15 @@ export interface TagProps extends HTMLAttributes<HTMLSpanElement>, TagVariants {
    * @default "Remove" + the tag label, e.g. "Remove Apple"
    */
   removeLabel?: string
+  /**
+   * Attributes for the remove button, such as `tabIndex`, `className` or event
+   * handlers. Its type, name, `disabled` and click stay with `Tag` (`onRemove`,
+   * `removeLabel`, `disabled`).
+   */
+  removeButtonProps?: Omit<
+    ComponentPropsWithoutRef<'button'>,
+    'type' | 'children' | 'disabled' | 'aria-label' | 'aria-labelledby' | 'id' | 'onClick'
+  >
   /**
    * Dims the tag and disables the remove button. Without `onRemove` it only
    * dims the tag.
@@ -72,6 +87,7 @@ export const Tag = forwardRef<HTMLSpanElement, TagProps>(
       icon: IconComponent,
       onRemove,
       removeLabel,
+      removeButtonProps,
       disabled = false,
       children,
       ...props
@@ -94,9 +110,10 @@ export const Tag = forwardRef<HTMLSpanElement, TagProps>(
         </span>
         {onRemove && (
           <button
+            {...removeButtonProps}
             type="button"
             id={removeId}
-            className="st-tag__remove"
+            className={cn('st-tag__remove', removeButtonProps?.className)}
             disabled={disabled}
             aria-label={removeLabel || 'Remove'}
             // Default name: this button's own aria-label ("Remove") + the label.

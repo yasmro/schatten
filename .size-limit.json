@@ -106,6 +106,12 @@
   { "name": "css/fieldset", "path": "dist/css/fieldset.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/icon", "path": "dist/css/icon.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/input", "path": "dist/css/input.css", "limit": "1.5 KB", "rolldown": false },
+  {
+    "name": "css/multiselect",
+    "path": "dist/css/multiselect.css",
+    "limit": "1.5 KB",
+    "rolldown": false
+  },
   { "name": "css/popover", "path": "dist/css/popover.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/progress", "path": "dist/css/progress.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/radio", "path": "dist/css/radio.css", "limit": "1.5 KB", "rolldown": false },

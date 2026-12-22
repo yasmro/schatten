@@ -1,0 +1,342 @@
+/*
+ * MultiSelect — `.st-multi-select__*` class API.
+ *
+ * Compound block: `st-multi-select` (DOM-less namespace, like Combobox). The
+ * field takes the look of `.st-tags-input` and the panel that of
+ * `.st-combobox__*`; both are written out so `css/multiselect` works without
+ * them. The tags are `Tag`s: load `css/tag` with it.
+ *
+ * - `.st-multi-select__trigger`        the bordered field. Modifiers `--sm` /
+ *                                      `--md` / `--lg`. State: `[data-state]`,
+ *                                      and the inner input's `[aria-invalid]` /
+ *                                      `:disabled` through `:has()`.
+ * - `.st-multi-select__control`        the wrapping area: tags, then the input.
+ * - `.st-multi-select__tags`           `<ul role="list">`, `display: contents`.
+ * - `.st-multi-select__tag-item`       one `<li>`.
+ * - `.st-multi-select__input`          `<input role="combobox">`.
+ * - `.st-multi-select__clear`          button that removes every value.
+ * - `.st-multi-select__icon`           ChevronDown.
+ * - `.st-multi-select__status`         visually hidden live region.
+ * - `.st-multi-select__content`        portal-mounted panel.
+ * - `.st-multi-select__list` / `__group` / `__label` / `__separator` / `__empty`
+ * - `.st-multi-select__item`           `role="option"`. State: `[aria-selected]`,
+ *                                      `[data-highlighted]`, `[data-disabled]`.
+ * - `.st-multi-select__item-indicator` slot for the Check icon.
+ * - `.st-multi-select__native-input`   empty input behind `required`.
+ *
+ * The panel fades with the popover motion tier and takes no `transform`.
+ * Raw CSS + `var(--color-*)`, per css-api.md. See: #837.
+ */
+
+/* ===== keyframes (layer-out) ===== */
+
+@keyframes multi-select-content-open {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes multi-select-content-close {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@layer components {
+  /* ===== field ===== */
+  .st-multi-select__trigger {
+    position: relative;
+    display: flex;
+    width: 100%;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-border-strong);
+    background-color: transparent;
+    color: var(--color-foreground);
+    cursor: pointer;
+    transition:
+      color var(--motion-feedback, 200ms),
+      background-color var(--motion-feedback, 200ms),
+      border-color var(--motion-feedback, 200ms);
+  }
+  .st-multi-select__trigger:has(.st-multi-select__input:focus-visible) {
+    outline: 2px solid transparent;
+    box-shadow:
+      0 0 0 2px var(--color-ring-offset),
+      0 0 0 4px var(--color-ring);
+  }
+
+  /* state precedence — source order: default < invalid < disabled */
+  .st-multi-select__trigger:has(.st-multi-select__input[aria-invalid="true"]) {
+    border-color: var(--color-error);
+    background-color: var(--color-error-subtle);
+  }
+  .st-multi-select__trigger:has(.st-multi-select__input:disabled) {
+    cursor: not-allowed;
+    background-color: var(--color-surface-disabled);
+    border-color: var(--color-border-disabled);
+    color: var(--color-foreground-disabled);
+  }
+  .st-multi-select__trigger:has(.st-multi-select__input[aria-invalid="true"]:focus-visible) {
+    box-shadow:
+      0 0 0 2px var(--color-ring-offset),
+      0 0 0 4px var(--color-error);
+  }
+
+  /* ===== size — the field grows with its tags, so the height is a minimum ===== */
+  .st-multi-select__trigger--sm {
+    min-height: 2rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+  }
+  .st-multi-select__trigger--md {
+    min-height: 2.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .st-multi-select__trigger--lg {
+    min-height: 3rem;
+    padding: 0.25rem 1rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+
+  /* ===== tags and input ===== */
+  .st-multi-select__control {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .st-multi-select__trigger--sm .st-multi-select__control {
+    gap: 0.25rem;
+  }
+  .st-multi-select__trigger--lg .st-multi-select__control {
+    gap: 0.5rem;
+  }
+  .st-multi-select__tags {
+    display: contents;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .st-multi-select__tag-item {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .st-multi-select__input {
+    flex: 1 1 4rem;
+    width: 4rem;
+    min-width: 0;
+    background-color: transparent;
+    color: inherit;
+    font: inherit;
+    text-overflow: ellipsis;
+    outline: none;
+  }
+  .st-multi-select__input:read-only {
+    cursor: pointer;
+    caret-color: transparent;
+  }
+  .st-multi-select__input::placeholder {
+    color: var(--color-foreground-muted);
+  }
+  .st-multi-select__input:disabled {
+    cursor: not-allowed;
+  }
+  /* Nothing to read or type beside the tags, so it never takes a line of its own. */
+  .st-multi-select__input:read-only:not(:placeholder-shown) {
+    flex-basis: 1px;
+    width: 1px;
+  }
+
+  /* ===== clear / icon ===== */
+  .st-multi-select__clear {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background-color: transparent;
+    color: var(--color-foreground-muted);
+    cursor: pointer;
+  }
+  .st-multi-select__clear:hover {
+    color: var(--color-foreground);
+  }
+  .st-multi-select__clear:focus-visible {
+    outline: 2px solid transparent;
+    box-shadow:
+      0 0 0 2px var(--color-ring-offset),
+      0 0 0 4px var(--color-ring);
+  }
+  .st-multi-select__clear svg {
+    width: 1rem;
+    height: 1rem;
+  }
+  .st-multi-select__icon {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+    color: var(--color-foreground-muted);
+  }
+  .st-multi-select__trigger--sm .st-multi-select__icon {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .st-multi-select__trigger--lg .st-multi-select__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .st-multi-select__trigger:has(.st-multi-select__input:disabled) .st-multi-select__icon {
+    color: var(--color-foreground-disabled);
+  }
+
+  /* ===== content (portal) ===== */
+  .st-multi-select__content {
+    /* Above --z-modal, so it opens in front of a Dialog. Same tier as Select. */
+    z-index: var(--z-popover, 60);
+    width: var(--radix-popover-trigger-width, 16rem);
+    min-width: 12rem;
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    box-shadow: var(--shadow-popover, none);
+  }
+  .st-multi-select__content[data-state="open"] {
+    animation: multi-select-content-open var(--motion-popover-enter, 150ms)
+      var(--motion-ease-enter, cubic-bezier(0.22, 1, 0.36, 1));
+  }
+  .st-multi-select__content[data-state="closed"] {
+    animation: multi-select-content-close var(--motion-popover-exit, 100ms)
+      var(--motion-ease-exit, ease-in);
+  }
+
+  /* ===== list ===== */
+  .st-multi-select__list {
+    max-height: 16rem;
+    overflow-y: auto;
+    padding: 0.25rem;
+  }
+  .st-multi-select__list:empty {
+    display: none;
+  }
+
+  /* ===== empty ===== */
+  .st-multi-select__empty {
+    padding: 1rem 0.75rem;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-foreground-muted);
+  }
+  .st-multi-select__empty:empty {
+    display: none;
+  }
+
+  /* ===== group / label ===== */
+  .st-multi-select__group:not(:has(.st-multi-select__item)) {
+    display: none;
+  }
+  .st-multi-select__label {
+    padding: 0.375rem 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-foreground-muted);
+  }
+
+  /* ===== item ===== */
+  .st-multi-select__item {
+    position: relative;
+    display: flex;
+    width: 100%;
+    cursor: pointer;
+    user-select: none;
+    align-items: center;
+    padding: 0.625rem 0.5rem 0.625rem 2rem;
+    font-size: 0.875rem;
+    transition: background-color var(--motion-feedback, 200ms);
+  }
+  .st-multi-select__item[data-highlighted] {
+    background-color: var(--color-surface-hover);
+  }
+  .st-multi-select__item[data-disabled] {
+    cursor: not-allowed;
+    color: var(--color-foreground-disabled);
+  }
+
+  /* ===== item-indicator ===== */
+  .st-multi-select__item-indicator {
+    position: absolute;
+    left: 0.5rem;
+    display: flex;
+    width: 1rem;
+    height: 1rem;
+    align-items: center;
+    justify-content: center;
+  }
+  .st-multi-select__item-indicator svg {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  /* ===== separator ===== */
+  .st-multi-select__separator {
+    margin: 0.25rem -0.25rem;
+    height: 1px;
+    background-color: var(--color-border-strong);
+  }
+
+  /* ===== hidden helpers ===== */
+  .st-multi-select__status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  /* Kept in the layout (a hidden input is not validated) but out of sight. */
+  .st-multi-select__native-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* ===== reduced motion ===== */
+  @media (prefers-reduced-motion: reduce) {
+    /* `[data-state]` matches the specificity of the open / closed rules above;
+     * a bare class would lose to them and the animation would keep running. */
+    .st-multi-select__content[data-state] {
+      animation: none;
+    }
+  }
+
+  /* Forced colors removes backgrounds, so the highlighted item (the focus
+   * position inside the open panel) needs its own signal. */
+  @media (forced-colors: active) {
+    .st-multi-select__item[data-highlighted] {
+      background-color: Highlight;
+      color: HighlightText;
+      forced-color-adjust: none;
+    }
+  }
+}

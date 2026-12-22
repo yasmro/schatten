@@ -1,0 +1,105 @@
+{
+  "components": {
+    "components-lv1-grid": {
+      "id": "components-lv1-grid",
+      "name": "Grid",
+      "path": "./src/components/lv1/Grid/Grid.stories.tsx",
+      "stories": {
+        "components-lv1-grid--parity": {
+          "id": "components-lv1-grid--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Grid } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid max-w-5xl grid-cols-2 gap-12\">\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">React</p>\n      <Grid columns={3} gap={2} className=\"w-72\">\n        <div className={CELL}>1</div>\n        <div className={CELL}>2</div>\n        <div className={CELL}>3</div>\n        <div className={CELL}>4</div>\n      </Grid>\n      <Grid columns={2} gap={4} align=\"center\" className=\"w-72\">\n        <div className={`${CELL} h-16`}>a</div>\n        <div className={CELL}>b</div>\n      </Grid>\n      <Grid autoFit=\"sm\" gap={2} className=\"w-[30rem]\">\n        <div className={CELL}>f1</div>\n        <div className={CELL}>f2</div>\n        <div className={CELL}>f3</div>\n      </Grid>\n    </div>\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"st-grid st-grid--cols-3 st-grid--gap-2 w-72\">\n        <div className={CELL}>1</div>\n        <div className={CELL}>2</div>\n        <div className={CELL}>3</div>\n        <div className={CELL}>4</div>\n      </div>\n      <div className=\"st-grid st-grid--cols-2 st-grid--gap-4 st-grid--align-center w-72\">\n        <div className={`${CELL} h-16`}>a</div>\n        <div className={CELL}>b</div>\n      </div>\n      <div className=\"st-grid st-grid--fit-sm st-grid--gap-2 w-[30rem]\">\n        <div className={CELL}>f1</div>\n        <div className={CELL}>f2</div>\n        <div className={CELL}>f3</div>\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Grid } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid max-w-5xl grid-cols-2 gap-12\">\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">React</p>\n      <Grid columns={3} gap={2} className=\"w-72\">\n        <div className={CELL}>1</div>\n        <div className={CELL}>2</div>\n        <div className={CELL}>3</div>\n        <div className={CELL}>4</div>\n      </Grid>\n      <Grid columns={2} gap={4} align=\"center\" className=\"w-72\">\n        <div className={`${CELL} h-16`}>a</div>\n        <div className={CELL}>b</div>\n      </Grid>\n      <Grid autoFit=\"sm\" gap={2} className=\"w-[30rem]\">\n        <div className={CELL}>f1</div>\n        <div className={CELL}>f2</div>\n        <div className={CELL}>f3</div>\n      </Grid>\n    </div>\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"st-grid st-grid--cols-3 st-grid--gap-2 w-72\">\n        <div className={CELL}>1</div>\n        <div className={CELL}>2</div>\n        <div className={CELL}>3</div>\n        <div className={CELL}>4</div>\n      </div>\n      <div className=\"st-grid st-grid--cols-2 st-grid--gap-4 st-grid--align-center w-72\">\n        <div className={`${CELL} h-16`}>a</div>\n        <div className={CELL}>b</div>\n      </div>\n      <div className=\"st-grid st-grid--fit-sm st-grid--gap-2 w-[30rem]\">\n        <div className={CELL}>f1</div>\n        <div className={CELL}>f2</div>\n        <div className={CELL}>f3</div>\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-grid--playground": {
+          "id": "components-lv1-grid--playground",
+          "name": "Playground",
+          "snippet": "import { Grid } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Grid columns={3} gap={4} className=\"w-96 max-w-[calc(100vw-6rem)]\">\n    {cells(6)}\n  </Grid>\n);",
+          "template": [
+            "import { Grid } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Grid",
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": " columns={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap={4}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"w-96 max-w-[calc(100vw-6rem)]\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "columns",
+                "gap",
+                "className",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {cells(6)}",
+              "space": "\n    "
+            },
+            "\n  </Grid>\n);"
+          ],
+          "description": "Interactive single instance — always the first export (storybook-guideline.md).",
+          "warning": "Incomplete snippet: `cells` could not be resolved statically."
+        },
+        "components-lv1-grid--columns": {
+          "id": "components-lv1-grid--columns",
+          "name": "Columns",
+          "snippet": "import { Grid } from '@yasmro/schatten';\n\nconst Columns = () => (\n  <div className=\"flex w-96 max-w-[calc(100vw-6rem)] flex-col gap-4\">\n    {([1, 2, 3, 4, 6, 12] as const).map((columns) => (\n      <Grid key={columns} columns={columns} gap={1}>\n        {cells(12)}\n      </Grid>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Grid } from '@yasmro/schatten';\n\nconst Columns = () => (\n  <div className=\"flex w-96 max-w-[calc(100vw-6rem)] flex-col gap-4\">\n    {([1, 2, 3, 4, 6, 12] as const).map((columns) => (\n      <Grid key={columns} columns={columns} gap={1}>\n        {cells(12)}\n      </Grid>\n    ))}\n  </div>\n);"
+          ],
+          "description": "Each column count, 12 cells each."
+        },
+        "components-lv1-grid--auto-fit": {
+          "id": "components-lv1-grid--auto-fit",
+          "name": "Auto fit",
+          "snippet": "import { Grid } from '@yasmro/schatten';\n\nconst AutoFit = () => (\n  <div className=\"flex flex-col gap-4\">\n    {(['sm', 'md', 'lg', 'xl'] as const).map((size) => (\n      <div key={size} className=\"flex flex-col gap-2\">\n        <Grid autoFit={size} gap={2} className=\"w-[44rem] max-w-[calc(100vw-6rem)]\">\n          {cells(5)}\n        </Grid>\n        <Grid autoFit={size} gap={2} className=\"w-[22rem] max-w-[calc(100vw-6rem)]\">\n          {cells(5)}\n        </Grid>\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Grid } from '@yasmro/schatten';\n\nconst AutoFit = () => (\n  <div className=\"flex flex-col gap-4\">\n    {(['sm', 'md', 'lg', 'xl'] as const).map((size) => (\n      <div key={size} className=\"flex flex-col gap-2\">\n        <Grid autoFit={size} gap={2} className=\"w-[44rem] max-w-[calc(100vw-6rem)]\">\n          {cells(5)}\n        </Grid>\n        <Grid autoFit={size} gap={2} className=\"w-[22rem] max-w-[calc(100vw-6rem)]\">\n          {cells(5)}\n        </Grid>\n      </div>\n    ))}\n  </div>\n);"
+          ],
+          "description": "`autoFit` reflows without a breakpoint: the same grid in a narrow and a wide\ncontainer, at each minimum width."
+        },
+        "components-lv1-grid--gaps": {
+          "id": "components-lv1-grid--gaps",
+          "name": "Gaps",
+          "snippet": "import { Grid } from '@yasmro/schatten';\n\nconst Gaps = () => (\n  <div className=\"flex flex-col gap-3\">\n    {STEPS.map((step) => (\n      <Grid key={step} columns={4} gap={step} className=\"w-80 max-w-[calc(100vw-6rem)]\">\n        {cells(4)}\n      </Grid>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Grid } from '@yasmro/schatten';\n\nconst Gaps = () => (\n  <div className=\"flex flex-col gap-3\">\n    {STEPS.map((step) => (\n      <Grid key={step} columns={4} gap={step} className=\"w-80 max-w-[calc(100vw-6rem)]\">\n        {cells(4)}\n      </Grid>\n    ))}\n  </div>\n);"
+          ],
+          "description": "Every spacing step as `gap`, in one frame. The pixel values of each step are pinned by the browser test (`*.browser.test.tsx`), not by this screenshot: a 4px drift is too small for the VRT threshold."
+        },
+        "components-lv1-grid--alignment": {
+          "id": "components-lv1-grid--alignment",
+          "name": "Alignment",
+          "snippet": "import { Grid } from '@yasmro/schatten';\n\nconst Alignment = () => (\n  <div className=\"flex flex-col gap-3\">\n    {(['start', 'center', 'end', 'stretch'] as const).map((align) => (\n      <Grid\n        key={align}\n        columns={3}\n        align={align}\n        gap={2}\n        className=\"w-80 max-w-[calc(100vw-6rem)]\"\n      >\n        <Cell>{align}</Cell>\n        <Cell tall>tall</Cell>\n        <Cell>c</Cell>\n      </Grid>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Grid } from '@yasmro/schatten';\n\nconst Alignment = () => (\n  <div className=\"flex flex-col gap-3\">\n    {(['start', 'center', 'end', 'stretch'] as const).map((align) => (\n      <Grid\n        key={align}\n        columns={3}\n        align={align}\n        gap={2}\n        className=\"w-80 max-w-[calc(100vw-6rem)]\"\n      >\n        <Cell>{align}</Cell>\n        <Cell tall>tall</Cell>\n        <Cell>c</Cell>\n      </Grid>\n    ))}\n  </div>\n);"
+          ],
+          "description": "`align` places each item within its cell on the cross axis."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

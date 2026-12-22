@@ -1164,7 +1164,7 @@ disabled.
 ### Per-component CSS budgets
 
 Every lv1 component's CSS subpath is size-limit-budgeted at **1.5 KB
-brotli**, with a **20 KB** aggregate cap across all 18 components. The
+brotli**, with a **25 KB** aggregate cap across all components. The
 full list lives in [`.size-limit.json`](.size-limit.json), with
 matching entries in the API contract
 ([api-stability.md](.claude/rules/api-stability.md#manifest-as-the-authoritative-api-listing)).

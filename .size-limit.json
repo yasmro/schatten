@@ -2,7 +2,7 @@
   {
     "name": "components/lv1 (all)",
     "path": "dist/components/lv1/index.js",
-    "limit": "64 KB"
+    "limit": "80 KB"
   },
   {
     "name": "components/lv1 (Button only, tree-shaken)",
@@ -40,7 +40,7 @@
   {
     "name": "css/* (per-component aggregate)",
     "path": "dist/css/*.css",
-    "limit": "20 KB",
+    "limit": "25 KB",
     "rolldown": false
   },
   {

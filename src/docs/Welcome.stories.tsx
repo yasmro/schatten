@@ -740,8 +740,9 @@ export const Overview: Story = {
             <TagsInput
               aria-label="Keywords"
               defaultValue={['Apple']}
-              placeholder="Add a keyword"
-              className="w-40"
+              placeholder="Add"
+              // The default input basis (8rem) would take a second line in a card.
+              className="w-40 [&_input]:basis-0"
             />
           </ComponentCard>
 

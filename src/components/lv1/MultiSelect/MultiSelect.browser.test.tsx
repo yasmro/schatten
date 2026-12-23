@@ -191,6 +191,30 @@ describe('MultiSelect', () => {
     })
   })
 
+  describe('text of the tags in the field', () => {
+    function measure(size: 'sm' | 'md' | 'lg') {
+      const root = field({ size }, { defaultValue: ['a'] })
+      const tag = root.querySelector('.st-tag') as HTMLElement
+      const input = root.querySelector('input') as HTMLInputElement
+      const [tagStyle, inputStyle] = [getComputedStyle(tag), getComputedStyle(input)]
+      expect(tagStyle.fontSize).toBe(inputStyle.fontSize)
+      expect(tagStyle.fontWeight).toBe(inputStyle.fontWeight)
+      return tag.getBoundingClientRect().height
+    }
+
+    it('matches the input in sm and stays 20px tall', () => {
+      expect(measure('sm')).toBe(20)
+    })
+
+    it('matches the input in md and stays 26px tall', () => {
+      expect(measure('md')).toBe(26)
+    })
+
+    it('matches the input in lg and stays 30px tall', () => {
+      expect(measure('lg')).toBe(30)
+    })
+  })
+
   describe('layout', () => {
     it('wraps the tags and grows the field instead of overflowing', () => {
       const many = Array.from({ length: 40 }, (_, i) => `value-${i}`)

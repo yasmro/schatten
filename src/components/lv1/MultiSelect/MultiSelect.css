@@ -126,8 +126,19 @@
     padding-block: 0.5rem;
     padding-inline-start: 0.5rem;
   }
+  /* A chosen value reads like the text typed beside it: the field's size and the
+   * regular weight. The block padding keeps the tags 20 / 26 / 30px tall. */
+  .st-multi-select__trigger .st-multi-select__tag-item > .st-tag {
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 400;
+  }
+  .st-multi-select__trigger--sm .st-multi-select__tag-item > .st-tag {
+    padding-block: 0.0625rem;
+  }
+  .st-multi-select__trigger--md .st-multi-select__tag-item > .st-tag,
   .st-multi-select__trigger--lg .st-multi-select__tag-item > .st-tag {
-    padding-block: 0.25rem;
+    padding-block: 0.125rem;
   }
 
   /* ===== tags and input ===== */

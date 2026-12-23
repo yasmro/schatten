@@ -191,6 +191,27 @@ describe('MultiSelect', () => {
     })
   })
 
+  describe('position of the chevron', () => {
+    /** From the icon to the outer edge of the field: end padding plus the 1px border. */
+    function endGap(size: 'sm' | 'md' | 'lg') {
+      const root = field({ size, clearable: true }, { defaultValue: ['a'] })
+      const icon = root.querySelector('.st-multi-select__icon') as SVGElement
+      return root.getBoundingClientRect().right - icon.getBoundingClientRect().right
+    }
+
+    it('is that of Combobox and Select in sm', () => {
+      expect(endGap('sm')).toBe(13)
+    })
+
+    it('is that of Combobox and Select in md', () => {
+      expect(endGap('md')).toBe(17)
+    })
+
+    it('is that of Combobox and Select in lg', () => {
+      expect(endGap('lg')).toBe(21)
+    })
+  })
+
   describe('text of the tags in the field', () => {
     function measure(size: 'sm' | 'md' | 'lg') {
       const root = field({ size }, { defaultValue: ['a'] })

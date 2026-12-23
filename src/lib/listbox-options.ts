@@ -101,12 +101,15 @@ export function useActiveOption({
   activeId,
   setActiveId,
   setIsEmpty,
+  keepOnSearchChange,
 }: {
   listRef: RefObject<HTMLElement | null>
   search: string
   activeId: string | null
   setActiveId: (id: string | null) => void
   setIsEmpty: (isEmpty: boolean) => void
+  /** Set to `true` to keep the highlight across the next change of `search`. */
+  keepOnSearchChange?: RefObject<boolean>
 }) {
   const previousSearch = useRef(search)
 
@@ -118,8 +121,13 @@ export function useActiveOption({
     const first = list.querySelector<HTMLElement>(ENABLED_OPTION_SELECTOR)
     if (search !== previousSearch.current) {
       previousSearch.current = search
-      setActiveId(first?.id ?? null)
-      first?.scrollIntoView({ block: 'nearest' })
+      if (keepOnSearchChange?.current) {
+        keepOnSearchChange.current = false
+        list.querySelector(`[id="${activeId}"]`)?.scrollIntoView({ block: 'nearest' })
+      } else {
+        setActiveId(first?.id ?? null)
+        first?.scrollIntoView({ block: 'nearest' })
+      }
     } else if (!activeId || !list.querySelector(`[id="${activeId}"]:not([aria-disabled="true"])`)) {
       const next =
         list.querySelector<HTMLElement>(`${ENABLED_OPTION_SELECTOR}[aria-selected="true"]`) ?? first

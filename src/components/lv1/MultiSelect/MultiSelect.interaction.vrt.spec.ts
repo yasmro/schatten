@@ -45,9 +45,9 @@ test('MultiSelect / typing narrows, Enter picks, Backspace removes and Esc close
   await expect(page.getByRole('option')).toHaveCount(1)
   await page.keyboard.press('Enter')
   await expect(tags(page)).toHaveText(['Mango'])
+  await expect(fruits(page)).toHaveValue('')
+  await expect(page.getByRole('option', { name: 'Apple' })).toBeVisible()
 
-  for (let i = 0; i < 3; i++) await page.keyboard.press('Backspace')
-  await expect(tags(page)).toHaveText(['Mango'])
   await page.keyboard.press('Backspace')
   await expect(tags(page)).toHaveCount(0)
 

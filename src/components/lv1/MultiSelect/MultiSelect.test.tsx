@@ -199,6 +199,61 @@ describe('MultiSelect', () => {
       expect(input()).toHaveValue('')
     })
 
+    const names = () => screen.getAllByRole('option').map((o) => o.textContent)
+    const all = ['Apple', 'Banana', 'Cherry', 'Durian']
+
+    it('clears the search text and keeps the panel open after Enter', async () => {
+      const onSearchChange = vi.fn()
+      const user = userEvent.setup()
+      render(<Fruits onSearchChange={onSearchChange} trigger={{ searchable: true }} />)
+      await user.type(input(), 'che')
+      await user.keyboard('{Enter}')
+      expect(tags()).toEqual(['Cherry'])
+      expect(input()).toHaveValue('')
+      expect(onSearchChange).toHaveBeenLastCalledWith('')
+      expect(names()).toEqual(all)
+      expect(highlighted()).toBe('Cherry')
+    })
+
+    it('clears the search text and keeps the panel open after a click', async () => {
+      const user = userEvent.setup()
+      render(<Fruits trigger={{ searchable: true }} />)
+      await user.type(input(), 'ban')
+      await user.click(option('Banana'))
+      expect(tags()).toEqual(['Banana'])
+      expect(input()).toHaveValue('')
+      expect(names()).toEqual(all)
+      expect(highlighted()).toBe('Banana')
+    })
+
+    it('clears the search text when a selected option is deselected', async () => {
+      const user = userEvent.setup()
+      render(<Fruits defaultValue={['cherry']} trigger={{ searchable: true }} />)
+      await user.type(input(), 'che')
+      await user.keyboard('{Enter}')
+      expect(tags()).toEqual([])
+      expect(input()).toHaveValue('')
+    })
+
+    it('keeps the search text on Enter when nothing matches', async () => {
+      const user = userEvent.setup()
+      render(<Fruits trigger={{ searchable: true }} />)
+      await user.type(input(), 'zzz')
+      await user.keyboard('{Enter}')
+      expect(tags()).toEqual([])
+      expect(input()).toHaveValue('zzz')
+      expect(screen.getByText('No results')).toBeInTheDocument()
+    })
+
+    it('keeps the search text when max rejects the option', async () => {
+      const user = userEvent.setup()
+      render(<Fruits max={1} defaultValue={['apple']} trigger={{ searchable: true }} />)
+      await user.type(input(), 'che')
+      await user.click(option('Cherry'))
+      expect(tags()).toEqual(['Apple'])
+      expect(input()).toHaveValue('che')
+    })
+
     it('is read-only without searchable', () => {
       render(<Fruits />)
       expect(input()).toHaveAttribute('readonly')

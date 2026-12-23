@@ -86,6 +86,9 @@ interface MultiSelectContextValue {
   required: boolean
   search: string
   setSearch: (search: string) => void
+  /** Empties the search text after a choice, keeping the highlight on it. */
+  resetSearchAfterChoice: (id: string) => void
+  keepActiveRef: RefObject<boolean>
   filter: ((text: string, search: string) => boolean) | false
   labelOf: (value: string) => string | undefined
   registerLabel: (value: string, label: string, owner: string, inPanel: boolean) => () => void
@@ -146,9 +149,10 @@ export interface MultiSelectProps {
    */
   onOpenChange?: (open: boolean) => void
   /**
-   * Fired when the search text changes, and with `''` when the panel has
-   * closed and the text is cleared. Pair with `filter={false}` to fetch the
-   * options yourself.
+   * Fired when the search text changes, and with `''` when an option is chosen
+   * or the panel
+   * has closed and the text is cleared. Pair with `filter={false}` to fetch
+   * the options yourself.
    */
   onSearchChange?: (search: string) => void
   /**
@@ -255,6 +259,18 @@ const MultiSelect = ({
     onSearchChangeRef.current?.(next)
   }, [])
 
+  const keepActiveRef = useRef(false)
+  const resetSearchAfterChoice = useCallback(
+    (id: string) => {
+      if (searchRef.current === '') return
+      // Widening the list would otherwise move the highlight to the first option.
+      keepActiveRef.current = true
+      setActiveId(id)
+      setSearch('')
+    },
+    [setSearch],
+  )
+
   // The same sentence twice in a row ("Apple selected", remove, select again)
   // is not read out again, so the region is emptied first and filled later.
   const announceTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
@@ -298,6 +314,8 @@ const MultiSelect = ({
     required,
     search,
     setSearch,
+    resetSearchAfterChoice,
+    keepActiveRef,
     filter,
     labelOf,
     registerLabel,
@@ -669,9 +687,16 @@ export interface MultiSelectListProps extends ComponentPropsWithoutRef<'div'> {}
 
 const MultiSelectListbox = forwardRef<HTMLDivElement, MultiSelectListProps>(
   ({ className, children, ...props }, ref) => {
-    const { listRef, listId, panelName, search, activeId, setActiveId, setIsEmpty } =
+    const { listRef, listId, panelName, search, activeId, setActiveId, setIsEmpty, keepActiveRef } =
       useMultiSelectContext('MultiSelectList')
-    useActiveOption({ listRef, search, activeId, setActiveId, setIsEmpty })
+    useActiveOption({
+      listRef,
+      search,
+      activeId,
+      setActiveId,
+      setIsEmpty,
+      keepOnSearchChange: keepActiveRef,
+    })
 
     return (
       <div
@@ -808,6 +833,7 @@ const MultiSelectItem = forwardRef<HTMLDivElement, MultiSelectItemProps>(
       max,
       search,
       filter,
+      resetSearchAfterChoice,
       registerLabel,
       activeId,
       setActiveId,
@@ -843,6 +869,7 @@ const MultiSelectItem = forwardRef<HTMLDivElement, MultiSelectItemProps>(
       }
       const next = selected ? value.filter((v) => v !== itemValue) : [...value, itemValue]
       setValue(next)
+      resetSearchAfterChoice(id)
       const sentences = [selected ? labels.removed(text) : labels.selected(text)]
       if (!selected && max !== undefined && next.length >= max) {
         sentences.push(labels.maxReached(max))

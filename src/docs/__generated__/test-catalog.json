@@ -8105,6 +8105,21 @@
       },
       {
         "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "position of the chevron",
+        "title": "is that of Combobox and Select in sm"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "position of the chevron",
+        "title": "is that of Combobox and Select in md"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "position of the chevron",
+        "title": "is that of Combobox and Select in lg"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
         "group": "text of the tags in the field",
         "title": "matches the input in sm and stays 20px tall"
       },
@@ -8217,6 +8232,31 @@
         "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
         "group": "search",
         "title": "reports the search text and clears it when the panel closes"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "search",
+        "title": "clears the search text and keeps the panel open after Enter"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "search",
+        "title": "clears the search text and keeps the panel open after a click"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "search",
+        "title": "clears the search text when a selected option is deselected"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "search",
+        "title": "keeps the search text on Enter when nothing matches"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "search",
+        "title": "keeps the search text when max rejects the option"
       },
       {
         "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",

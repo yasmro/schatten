@@ -168,6 +168,29 @@ describe('MultiSelect', () => {
     })
   })
 
+  describe('height with the clear button', () => {
+    const height = (size: 'sm' | 'md' | 'lg') =>
+      field({ size, clearable: true }, { defaultValue: ['a'] }).getBoundingClientRect().height
+
+    it('stays 32px in sm', () => {
+      expect(height('sm')).toBe(32)
+    })
+
+    it('stays 40px in md', () => {
+      expect(height('md')).toBe(40)
+    })
+
+    it('stays 48px in lg', () => {
+      expect(height('lg')).toBe(48)
+    })
+
+    it('keeps a 24px target in sm', () => {
+      const root = field({ size: 'sm', clearable: true }, { defaultValue: ['a'] })
+      const clear = root.querySelector('.st-multi-select__clear') as HTMLElement
+      expect(clear.getBoundingClientRect().height).toBe(24)
+    })
+  })
+
   describe('layout', () => {
     it('wraps the tags and grows the field instead of overflowing', () => {
       const many = Array.from({ length: 40 }, (_, i) => `value-${i}`)

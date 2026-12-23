@@ -92,7 +92,7 @@
 
   /* ===== size — the field grows with its tags, so the height is a minimum ===== */
   .st-multi-select__trigger--sm {
-    --schatten-multi-select-clear-icon: 0.875rem;
+    --schatten-multi-select-clear-icon: 0.75rem;
     min-height: 2rem;
     padding: 0.25rem 0.5rem;
     font-size: 0.75rem;
@@ -105,7 +105,7 @@
     line-height: 1.25rem;
   }
   .st-multi-select__trigger--lg {
-    --schatten-multi-select-clear-icon: 1.25rem;
+    --schatten-multi-select-clear-icon: 1rem;
     min-height: 3rem;
     padding: 0.25rem 1rem;
     font-size: 1rem;
@@ -229,6 +229,11 @@
     color: var(--color-foreground-muted);
     cursor: pointer;
   }
+  /* The 24px target is taller than the 20px line a small field has for its
+   * content, so it reaches into the padding instead of making the field grow. */
+  .st-multi-select__trigger--sm .st-multi-select__clear {
+    margin-block: -0.125rem;
+  }
   .st-multi-select__clear:hover {
     color: var(--color-foreground);
   }
@@ -239,8 +244,8 @@
       0 0 0 4px var(--color-ring);
   }
   .st-multi-select__clear svg {
-    width: var(--schatten-multi-select-clear-icon, 1rem);
-    height: var(--schatten-multi-select-clear-icon, 1rem);
+    width: var(--schatten-multi-select-clear-icon, 0.875rem);
+    height: var(--schatten-multi-select-clear-icon, 0.875rem);
   }
   .st-multi-select__icon {
     width: 1rem;

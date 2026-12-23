@@ -8050,6 +8050,31 @@
       },
       {
         "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "tags on the error surface",
+        "title": "stand out from the surface in light mode"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "tags on the error surface",
+        "title": "stand out from the surface in dark mode"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "position of the placeholder",
+        "title": "is that of Combobox and Select in sm"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "position of the placeholder",
+        "title": "is that of Combobox and Select in md"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
+        "group": "position of the placeholder",
+        "title": "is that of Combobox and Select in lg"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.browser.test.tsx",
         "group": "remove button in the field",
         "title": "is quieter than the label and still readable in light mode"
       },
@@ -12014,6 +12039,16 @@
         "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
         "group": "tags in the field",
         "title": "keep the fill and no border when disabled, in dark mode too"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "tags on the error surface",
+        "title": "take a shade of the ink in light mode"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "tags on the error surface",
+        "title": "take a shade of the ink in dark mode"
       },
       {
         "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",

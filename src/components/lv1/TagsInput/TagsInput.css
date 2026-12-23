@@ -162,6 +162,15 @@
     > .st-tag:not([data-disabled="true"]) {
     background-color: var(--color-surface-hover);
   }
+  /* The warm half tint sinks into the error surface, so take a shade of the ink:
+   * darker than the surface in light, lighter in dark. The tag keeps no tone. A
+   * read-only field shows its own surface, not the error one. */
+  .st-tags-input:has(.st-tags-input__input[aria-invalid="true"]:not(:read-only))
+    .st-tags-input__list
+    > .st-tags-input__item
+    > .st-tag:not([data-disabled="true"]) {
+    background-color: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+  }
   /* The ✕ is quieter than the label until it is pointed at or focused. A disabled
    * one keeps following the tag's disabled ink. */
   .st-tags-input__list

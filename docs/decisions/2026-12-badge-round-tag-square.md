@@ -45,6 +45,8 @@ Status: Accepted (2026-12-22)
   disabled の `Tag` は、disabled の面に合わせて寒色のまま（`currentColor` の 8%）にする。
 - **✕**: 欄の中では `--color-foreground-muted` にし、hover と focus で文字と同じ濃さに戻す。
 - **read-only**: 暖かい面に沈まないよう、`TagsInput` の read-only では `--color-surface-hover` を薄めずに使う。
+- **error**: error の面では暖かい塗りが沈むので、`--color-foreground` の 8% にする。light では面より暗く、dark では明るくなる。`Tag` に状態の色は付けない。
+- **値がない欄**: `MultiSelect` の左右の余白は `Combobox` と同じ 12 / 16 / 20px にし、プレースホルダの開始位置と矢印の位置をそろえる。
 - **余白**: タグがある欄は、上下と左の余白をそろえる（sm 5px・md 6px・lg 8px）。lg の欄の中の `Tag` は、上下の余白を 4px にする。
 - **全消去の ✕**: `MultiSelect` は丸で囲んだ ✕ にし、下向き矢印の側に寄せる。1件を消す ✕ と、役割を形と位置で区別する。
 - **文字**: 欄の中の `Tag` は、入力欄の文字と同じ大きさと太さ（400）にする。確定した値が入力中の文字より小さく見えないようにする。`Tag` の高さは変えない。

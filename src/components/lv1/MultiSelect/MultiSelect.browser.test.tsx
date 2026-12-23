@@ -106,6 +106,47 @@ describe('MultiSelect', () => {
     })
   })
 
+  describe('tags on the error surface', () => {
+    function fillContrast() {
+      const root = field({ isError: true }, { defaultValue: ['Apple'] })
+      const page = tokenColor('--color-background')
+      const surface = getComputedStyle(root).backgroundColor
+      const fill = getComputedStyle(root.querySelector('.st-tag') as HTMLElement).backgroundColor
+      return contrast([page, surface, fill])
+    }
+
+    it('stand out from the surface in light mode', () => {
+      expect(fillContrast()).toBeGreaterThanOrEqual(1.12)
+    })
+
+    it('stand out from the surface in dark mode', () => {
+      document.documentElement.classList.add('dark')
+      expect(fillContrast()).toBeGreaterThanOrEqual(1.12)
+    })
+  })
+
+  describe('position of the placeholder', () => {
+    /** From the outer edge of the field to where the text starts. */
+    function startGap(size: 'sm' | 'md' | 'lg') {
+      const root = field({ size })
+      const input = root.querySelector('input') as HTMLInputElement
+      const padding = Number.parseFloat(getComputedStyle(input).paddingInlineStart)
+      return input.getBoundingClientRect().left + padding - root.getBoundingClientRect().left
+    }
+
+    it('is that of Combobox and Select in sm', () => {
+      expect(startGap('sm')).toBe(13)
+    })
+
+    it('is that of Combobox and Select in md', () => {
+      expect(startGap('md')).toBe(17)
+    })
+
+    it('is that of Combobox and Select in lg', () => {
+      expect(startGap('lg')).toBe(21)
+    })
+  })
+
   describe('remove button in the field', () => {
     const removeColor = (root: HTMLElement) =>
       getComputedStyle(root.querySelector('.st-tag__remove') as HTMLElement).color

@@ -74,6 +74,22 @@ describe('TagsInput', () => {
     })
   })
 
+  describe('tags on the error surface', () => {
+    function fill() {
+      const root = field({ defaultValue: ['a'], isError: true })
+      return getComputedStyle(root.querySelector('.st-tag') as HTMLElement).backgroundColor
+    }
+
+    it('take a shade of the ink in light mode', () => {
+      expect(fill()).toContain('0.08')
+    })
+
+    it('take a shade of the ink in dark mode', () => {
+      document.documentElement.classList.add('dark')
+      expect(fill()).toContain('0.08')
+    })
+  })
+
   describe('spacing around the tags', () => {
     /** Space above and before the first tag, inside the border. */
     function gaps(size: 'sm' | 'md' | 'lg') {

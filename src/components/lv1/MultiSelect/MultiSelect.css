@@ -91,25 +91,25 @@
   }
 
   /* ===== size — the field grows with its tags, so the height is a minimum ===== */
-  /* The end padding is that of Combobox / Select, so the chevrons of stacked
-   * fields line up. */
+  /* The side padding is that of Combobox / Select, so the placeholders and the
+   * chevrons of stacked fields line up. */
   .st-multi-select__trigger--sm {
     --schatten-multi-select-clear-icon: 0.75rem;
     min-height: 2rem;
-    padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+    padding: 0.25rem 0.75rem;
     font-size: 0.75rem;
     line-height: 1rem;
   }
   .st-multi-select__trigger--md {
     min-height: 2.5rem;
-    padding: 0.25rem 1rem 0.25rem 0.75rem;
+    padding: 0.25rem 1rem;
     font-size: 0.875rem;
     line-height: 1.25rem;
   }
   .st-multi-select__trigger--lg {
     --schatten-multi-select-clear-icon: 1rem;
     min-height: 3rem;
-    padding: 0.25rem 1.25rem 0.25rem 1rem;
+    padding: 0.25rem 1.25rem;
     font-size: 1rem;
     line-height: 1.5rem;
   }
@@ -180,6 +180,14 @@
   .st-multi-select__tags > .st-multi-select__tag-item > .st-tag {
     border-color: transparent;
     background-color: color-mix(in srgb, var(--color-surface-hover) 50%, transparent);
+  }
+  /* The warm half tint sinks into the error surface, so take a shade of the ink:
+   * darker than the surface in light, lighter in dark. The tag keeps no tone. */
+  .st-multi-select__trigger:has(.st-multi-select__input[aria-invalid="true"])
+    .st-multi-select__tags
+    > .st-multi-select__tag-item
+    > .st-tag:not([data-disabled="true"]) {
+    background-color: color-mix(in srgb, var(--color-foreground) 8%, transparent);
   }
   .st-multi-select__tags > .st-multi-select__tag-item > .st-tag[data-disabled="true"] {
     background-color: color-mix(in srgb, currentColor 8%, transparent);

@@ -2409,8 +2409,9 @@ export const Reference: Story = {
                   strokeLinejoin="round"
                   aria-hidden="true"
                 >
-                  <path d="M18 6 6 18" />
-                  <path d="m6 6 12 12" />
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m15 9-6 6" />
+                  <path d="m9 9 6 6" />
                 </svg>
               </button>
               <svg

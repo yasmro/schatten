@@ -44,4 +44,7 @@ Status: Accepted (2026-12-22)
 - **色**: 新しいトークンは作らず、`--color-surface-hover` を半分に薄める。パネルの紙の色と同じ暖かさになる。
   disabled の `Tag` は、disabled の面に合わせて寒色のまま（`currentColor` の 8%）にする。
 - **✕**: 欄の中では `--color-foreground-muted` にし、hover と focus で文字と同じ濃さに戻す。
+- **read-only**: 暖かい面に沈まないよう、`TagsInput` の read-only では `--color-surface-hover` を薄めずに使う。
+- **余白**: タグがある欄は、上下と左の余白をそろえる（sm 5px・md 6px・lg 8px）。lg の欄の中の `Tag` は、上下の余白を 4px にする。
+- **全消去の ✕**: `MultiSelect` は丸で囲んだ ✕ にし、下向き矢印の側に寄せる。1件を消す ✕ と、役割を形と位置で区別する。
 - **実現方法**: `Tag` に prop を足さず、フィールド側の CSS で指定する。公開 API が増えない。

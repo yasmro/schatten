@@ -74,6 +74,34 @@ describe('TagsInput', () => {
     })
   })
 
+  describe('spacing around the tags', () => {
+    /** Space above and before the first tag, inside the border. */
+    function gaps(size: 'sm' | 'md' | 'lg') {
+      const root = field({ size, defaultValue: ['a'] })
+      const box = root.getBoundingClientRect()
+      const tag = (root.querySelector('.st-tag') as HTMLElement).getBoundingClientRect()
+      return { top: tag.top - box.top - 1, start: tag.left - box.left - 1, height: box.height }
+    }
+
+    it('is even above and before the tag in sm', () => {
+      expect(gaps('sm')).toEqual({ top: 5, start: 5, height: 32 })
+    })
+
+    it('is even above and before the tag in md', () => {
+      expect(gaps('md')).toEqual({ top: 6, start: 6, height: 40 })
+    })
+
+    it('is even above and before the tag in lg', () => {
+      expect(gaps('lg')).toEqual({ top: 8, start: 8, height: 48 })
+    })
+
+    it('keeps a read-only tag distinct from the read-only surface', () => {
+      const root = field({ defaultValue: ['a'], readOnly: true })
+      const tag = root.querySelector('.st-tag') as HTMLElement
+      expect(getComputedStyle(tag).backgroundColor).toBe(tokenColor('--color-surface-hover'))
+    })
+  })
+
   describe('layout', () => {
     it('puts the input on the same line as the tags while they fit', () => {
       const root = field({ defaultValue: ['a', 'b'] })

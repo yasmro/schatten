@@ -99,6 +99,24 @@
     line-height: 1.5rem;
   }
 
+  /* With tags, the space before the first one equals the space above it, so the
+   * tags do not fill the field edge to edge. The heights stay those of the sizes. */
+  .st-tags-input--sm:has(.st-tags-input__item) {
+    padding-block: 0.3125rem;
+    padding-inline-start: 0.3125rem;
+  }
+  .st-tags-input--md:has(.st-tags-input__item) {
+    padding-block: 0.375rem;
+    padding-inline-start: 0.375rem;
+  }
+  .st-tags-input--lg:has(.st-tags-input__item) {
+    padding-block: 0.5rem;
+    padding-inline-start: 0.5rem;
+  }
+  .st-tags-input--lg .st-tags-input__item > .st-tag {
+    padding-block: 0.25rem;
+  }
+
   /* ===== tags ===== */
   .st-tags-input__list {
     display: contents;
@@ -125,6 +143,13 @@
   }
   .st-tags-input__list > .st-tags-input__item > .st-tag[data-disabled="true"] {
     background-color: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  /* On the warm read-only surface the half tint sinks, so take the full one. */
+  .st-tags-input:has(.st-tags-input__input:read-only)
+    .st-tags-input__list
+    > .st-tags-input__item
+    > .st-tag:not([data-disabled="true"]) {
+    background-color: var(--color-surface-hover);
   }
   /* The ✕ is quieter than the label until it is pointed at or focused. A disabled
    * one keeps following the tag's disabled ink. */

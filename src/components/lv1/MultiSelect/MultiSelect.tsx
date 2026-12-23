@@ -1,5 +1,5 @@
 import * as PopoverPrimitive from '@radix-ui/react-popover'
-import { Check, ChevronDown, X } from 'lucide-react'
+import { Check, ChevronDown, CircleX } from 'lucide-react'
 import {
   type ComponentPropsWithoutRef,
   createContext,
@@ -589,7 +589,7 @@ const MultiSelectTrigger = forwardRef<HTMLDivElement, MultiSelectTriggerProps>(
               aria-label={labels.clear}
               onClick={() => remove(value)}
             >
-              <X aria-hidden="true" />
+              <CircleX aria-hidden="true" />
             </button>
           )}
           <ChevronDown className="st-multi-select__icon" aria-hidden="true" />

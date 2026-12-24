@@ -61,6 +61,9 @@ export interface CellGroupProps extends HTMLAttributes<HTMLElement> {
  * **Pairs.** Use `as="dl"` for label / value pairs. With `div` / `ul` the two
  * are linked only by reading order. In a `dl`, an item without `label` and
  * `value` must contain its own `<dt>` and `<dd>`.
+ *
+ * **Overflow.** The group clips what reaches past its edge. Render a popup
+ * opened from an item through a portal, as the Schatten popovers do.
  */
 export const CellGroup = forwardRef<HTMLElement, CellGroupProps>(
   ({ className, direction, variant, labelPosition, as = 'div', ...props }, ref) => {

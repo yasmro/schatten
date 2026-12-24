@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Badge } from '../Badge'
+import { Button } from '../Button'
 import { Card, CardContent, CardHeader, CardTitle } from '../Card'
 import { Text } from '../Text'
 import { CellGroup, CellGroupItem } from './CellGroup'
@@ -214,5 +215,37 @@ export const InsideCard: Story = {
         </CellGroup>
       </CardContent>
     </Card>
+  ),
+}
+
+/** Controls that touch the group's edges, for the focus ring interaction test. */
+export const FocusRing: Story = {
+  name: 'Focus Ring',
+  render: () => (
+    <div style={{ display: 'grid', gap: 24, width: 360 }}>
+      <CellGroup variant="unframed" direction="row">
+        {['One', 'Two', 'Three', 'Four', 'Five'].map((name) => (
+          <CellGroupItem key={name}>
+            <Button variant="secondary" style={{ width: '100%' }}>
+              {name}
+            </Button>
+          </CellGroupItem>
+        ))}
+      </CellGroup>
+      <CellGroup variant="unframed">
+        <CellGroupItem>
+          <Button variant="secondary" style={{ width: '100%' }}>
+            Stacked
+          </Button>
+        </CellGroupItem>
+      </CellGroup>
+      <CellGroup direction="row">
+        <CellGroupItem>
+          <Button variant="secondary" style={{ width: '100%' }}>
+            Framed
+          </Button>
+        </CellGroupItem>
+      </CellGroup>
+    </div>
   ),
 }

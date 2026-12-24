@@ -29,6 +29,17 @@ const overlaps = (a: DOMRect, b: DOMRect) =>
   a.bottom > b.top + 0.5 &&
   a.top < b.bottom - 0.5
 
+/** Where a cell's content may sit: its box without the border and padding. */
+const contentBox = (item: Element) => {
+  const box = item.getBoundingClientRect()
+  const style = getComputedStyle(item)
+  return {
+    top: box.top,
+    left: box.left + parseFloat(style.borderLeftWidth) + parseFloat(style.paddingLeft),
+    right: box.right - parseFloat(style.borderRightWidth) - parseFloat(style.paddingRight),
+  }
+}
+
 const part = (container: Element, name: string) =>
   container.querySelector(`.st-cell-group__${name}`) as HTMLElement
 
@@ -205,11 +216,12 @@ describe('CellGroup (computed layout)', () => {
       const second = getComputedStyle(item)
       const line = getComputedStyle(item, '::before')
       expect(group.overflow).toBe('clip')
-      expect(second.borderTopWidth).toBe('1px')
-      expect(second.borderTopColor).toBe(group.borderTopColor)
-      expect(second.borderLeftWidth).toBe('0px')
-      expect(line.borderLeftWidth).toBe('1px')
-      expect(line.borderLeftColor).toBe(group.borderTopColor)
+      expect(second.borderTopWidth).toBe('0px')
+      expect(second.borderLeftWidth).toBe('1px')
+      expect(second.borderLeftColor).toBe(group.borderTopColor)
+      expect(line.borderTopWidth).toBe('1px')
+      expect(line.borderTopColor).toBe(group.borderTopColor)
+      expect(line.borderLeftWidth).toBe('0px')
       expect(second.marginLeft).toBe('-1px')
       cleanup()
     }
@@ -225,10 +237,13 @@ describe('CellGroup (computed layout)', () => {
         </CellGroup>,
       )
       for (const item of container.querySelectorAll('.st-cell-group__item')) {
-        const line = getComputedStyle(item, '::before')
-        expect(line.top).toBe('16px')
-        expect(line.bottom).toBe('16px')
-        expect(line.left).toBe(variant === 'framed' ? '0px' : '-17px')
+        // The divider is the cell's own border, so the cell stands off instead.
+        const style = getComputedStyle(item)
+        expect(style.borderLeftWidth).toBe('1px')
+        expect(style.marginTop).toBe('16px')
+        expect(style.marginBottom).toBe('16px')
+        expect(style.paddingTop).toBe('0px')
+        expect(style.paddingBottom).toBe('0px')
       }
       cleanup()
     }
@@ -254,8 +269,7 @@ describe('CellGroup (computed layout)', () => {
         if (dir === 'ltr') expect(box.left + 1).toBeLessThanOrEqual(group.left + 1)
         else expect(box.right - 1).toBeGreaterThanOrEqual(group.right - 1)
       }
-      const second = getComputedStyle(items[1], '::before')
-      expect(dir === 'ltr' ? second.left : second.right).toBe('0px')
+      const second = getComputedStyle(items[1])
       expect(dir === 'ltr' ? second.borderLeftWidth : second.borderRightWidth).toBe('1px')
       cleanup()
     }
@@ -275,24 +289,55 @@ describe('CellGroup (computed layout)', () => {
         )
         const group = part(container, 'item').parentElement as HTMLElement
         const edge = group.getBoundingClientRect()
-        const boxes = [...group.children].map((item) => item.getBoundingClientRect())
+        const boxes = [...group.children].map(contentBox)
         // Cells that share a line: the outer ones touch the group's edges.
         for (const top of new Set(boxes.map((box) => box.top))) {
           const line = boxes.filter((box) => box.top === top)
           expect(Math.min(...line.map((box) => box.left))).toBeCloseTo(edge.left, 0)
           expect(Math.max(...line.map((box) => box.right))).toBeCloseTo(edge.right, 0)
         }
-        for (const item of group.children) {
-          expect(getComputedStyle(item).paddingLeft).toBe('0px')
-          expect(getComputedStyle(item).paddingRight).toBe('0px')
-        }
-        expect(group.scrollWidth).toBeLessThanOrEqual(group.clientWidth)
+        // The parent has no padding and must not scroll, in a mixed direction too.
+        const parent = group.parentElement as HTMLElement
+        parent.style.overflow = 'auto'
+        expect(parent.scrollWidth).toBeLessThanOrEqual(parent.clientWidth)
         cleanup()
       }
     }
   })
 
-  it('keeps the space between unframed cells and carries the row line across it', () => {
+  it('stops the line above a framed cell short of the frame by the cell padding', () => {
+    for (const dir of ['ltr', 'rtl']) {
+      for (const direction of ['row', 'column'] as const) {
+        const { container } = render(
+          <div dir={dir}>
+            <CellGroup direction={direction} style={{ width: 240 }}>
+              <CellGroupItem>a</CellGroupItem>
+              <CellGroupItem>b</CellGroupItem>
+              <CellGroupItem>c</CellGroupItem>
+              <CellGroupItem>d</CellGroupItem>
+            </CellGroup>
+          </div>,
+        )
+        const items = [...container.querySelectorAll('.st-cell-group__item')]
+        const group = items[0].parentElement as HTMLElement
+        const tops = new Map<number, Set<number>>()
+        for (const item of items) {
+          const line = getComputedStyle(item, '::before')
+          // `left` / `right` are measured from the inside of the frame.
+          expect(line.left).toBe('16px')
+          expect(line.right).toBe('16px')
+          expect(line.width).toBe(`${group.clientWidth - 32}px`)
+          // Cells that share a line draw the same line: one unbroken rule.
+          const top = item.getBoundingClientRect().top
+          tops.set(top, (tops.get(top) ?? new Set()).add(parseFloat(line.top)))
+        }
+        for (const lines of tops.values()) expect(lines.size).toBe(1)
+        cleanup()
+      }
+    }
+  })
+
+  it('keeps the space between unframed cells and draws the row line across it', () => {
     const { container } = render(
       <CellGroup variant="unframed" direction="row" style={{ width: 300 }}>
         <CellGroupItem>a</CellGroupItem>
@@ -300,10 +345,35 @@ describe('CellGroup (computed layout)', () => {
       </CellGroup>,
     )
     const [first, second] = [...container.querySelectorAll('.st-cell-group__item')]
-    expect(second.getBoundingClientRect().left - first.getBoundingClientRect().right).toBe(33)
-    const filler = getComputedStyle(second, '::after')
-    expect(filler.width).toBe('33px')
-    expect(filler.borderTopWidth).toBe('1px')
+    expect(contentBox(second).left - contentBox(first).right).toBe(33)
+    const line = getComputedStyle(second, '::before')
+    expect(line.width).toBe('300px')
+    expect(line.borderTopWidth).toBe('1px')
+  })
+
+  it('hides the first divider and the first row line of an unframed row', () => {
+    const { container } = render(
+      <CellGroup variant="unframed" direction="row" style={{ width: 240 }}>
+        <CellGroupItem>a</CellGroupItem>
+        <CellGroupItem>b</CellGroupItem>
+        <CellGroupItem>c</CellGroupItem>
+      </CellGroup>,
+    )
+    const items = [...container.querySelectorAll('.st-cell-group__item')]
+    const group = items[0].parentElement as HTMLElement
+    const edge = group.getBoundingClientRect()
+    // The clip reaches 8px past the start and end edges, and stops 1px inside
+    // the top edge so a subpixel of the first row line cannot show.
+    expect(getComputedStyle(group).clipPath).toBe('inset(1px -8px)')
+    for (const first of [items[0], items[2]]) {
+      expect(first.getBoundingClientRect().left).toBe(edge.left - 17)
+    }
+    // A row line is the 1px just above its cells: outside the group on the
+    // first row, on the row boundary after that.
+    const lineTop = (item: Element) =>
+      item.getBoundingClientRect().top + parseFloat(getComputedStyle(item, '::before').marginTop)
+    expect(lineTop(items[0])).toBeCloseTo(edge.top - 1, 0)
+    expect(lineTop(items[2])).toBeGreaterThan(edge.top + 1)
   })
 
   it('clips an unframed column on the block axis only', () => {
@@ -317,7 +387,7 @@ describe('CellGroup (computed layout)', () => {
     expect(group.overflowY).toBe('clip')
   })
 
-  it('keeps the dividers of a column the full width of the group', () => {
+  it('keeps a column cell the full width of the group', () => {
     const { container } = render(
       <CellGroup style={{ width: 300 }}>
         <CellGroupItem>a</CellGroupItem>
@@ -325,7 +395,6 @@ describe('CellGroup (computed layout)', () => {
       </CellGroup>,
     )
     const item = container.querySelectorAll('.st-cell-group__item')[1]
-    expect(getComputedStyle(item, '::before').content).toBe('none')
     expect(item.getBoundingClientRect().width).toBe(298)
   })
 

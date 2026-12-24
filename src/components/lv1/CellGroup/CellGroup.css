@@ -12,16 +12,19 @@
  * - `__badge` — a small mark at the top right
  * - `__content` — free content that shares a cell with a pair or a badge
  *
- * **Dividers.** Every cell draws its own top (and, in a row, start) line and is
- * pulled 1px outwards. The top line runs to the frame; the start line of a row
- * stops short of the cell's top and bottom. `overflow: clip` hides the lines that fall on the
- * group's edge. A wrapped row therefore keeps its dividers without knowing
- * where it wrapped. `Separator` is not used: a vertical one collapses to 0px in
- * a flex row, and a `<div>` is not allowed inside `ul` / `dl`.
+ * **Dividers.** Every cell draws the line above itself and, in a row, its start
+ * line. The line above is the `::before`, as wide as the group less the cell
+ * padding at each end; the start line is the cell's border, short of the cell's
+ * top and bottom. The group clips the lines that fall on or outside its edge, so
+ * a wrapped row keeps its dividers without knowing where it wrapped. Both are
+ * borders, so forced colors and print draw them. `Separator` is not used: a
+ * vertical one collapses to 0px in a flex row, and a `<div>` is not allowed
+ * inside `ul` / `dl`.
  *
  * **Unframed.** The cells at the edges have no inline padding, so their content
- * meets the group's edges. A row clips at those edges, so a focus ring of an
- * element that touches one is cut on that side.
+ * meets the group's edges, and the line above runs from edge to edge. A control
+ * there keeps a whole focus ring: a column clips on the block axis only, and a
+ * row clips with `clip-path`, past its start and end edges.
  *
  * **A cell with a pair** is a wrapping row: the first line holds the label (or
  * the value under `--label-bottom`) and the badge, the rest take a full line
@@ -38,6 +41,8 @@
  */
 @layer components {
   .st-cell-group {
+    /* The line above each cell is positioned against the group. */
+    position: relative;
     display: flex;
     overflow: clip;
     color: var(--color-foreground);
@@ -61,24 +66,28 @@
     /* A long unbroken value (a price, a URL) wraps instead of being clipped. */
     overflow-wrap: break-word;
     padding: var(--spacing-4, 1rem);
-    border-block-start: 1px solid var(--color-border);
-    margin-block-start: -1px;
   }
-  /* In a row the divider is shorter than the cell: it keeps the cell padding
-   * above and below, so it is as tall as the content. It is a border on a
-   * pseudo-element, so forced colors and print still draw it. The extra 1px of
-   * start padding is the room the line stands in. */
-  .st-cell-group--row > .st-cell-group__item {
-    position: relative;
-    flex: 1 1 6rem;
-    padding-inline-start: calc(var(--spacing-4, 1rem) + 1px);
-    margin-inline-start: -1px;
-  }
-  .st-cell-group--row > .st-cell-group__item::before {
+  /* The line above a cell runs across the whole group, short of its edges by the
+   * cell padding, so it meets the content. It is positioned against the group and
+   * takes only its height from the cell: a cell padding and 1px above the
+   * content. Cells that share a line draw it on the same pixels, so a wrapped row
+   * shows one line. The first row's line falls outside the group. */
+  .st-cell-group__item::before {
     content: "";
     position: absolute;
-    inset-block: var(--spacing-4, 1rem);
-    inset-inline-start: 0;
+    inset: auto var(--spacing-4, 1rem);
+    margin-block-start: calc(-1 * var(--spacing-4, 1rem) - 1px);
+    border-block-start: 1px solid var(--color-border);
+  }
+  /* In a row the divider is the cell's own border, and the cell stands off the
+   * top and bottom by its padding, so the divider is as tall as the content. The
+   * cell is pulled 1px outwards, so the group clips the divider of a cell that
+   * starts a line. */
+  .st-cell-group--row > .st-cell-group__item {
+    flex: 1 1 6rem;
+    margin-block: var(--spacing-4, 1rem);
+    margin-inline-start: -1px;
+    padding-block: 0;
     border-inline-start: 1px solid var(--color-border);
   }
 
@@ -165,32 +174,32 @@
   .st-cell-group.st-cell-group--unframed > .st-cell-group__item {
     padding-inline: 0;
   }
+  .st-cell-group.st-cell-group--unframed > .st-cell-group__item::before {
+    inset-inline: 0;
+  }
   /* A column draws no line past its cells, so only the block axis needs
    * clipping. A focus ring at the start or end edge stays whole. */
   .st-cell-group--unframed.st-cell-group--column {
     overflow-x: visible;
   }
-  /* A row keeps the space between cells in a gap. The divider stands in the
-   * middle of it; for the cell that starts a line it falls outside the group and
-   * is clipped. */
+  /* A row keeps the space between cells in a gap. It clips with `clip-path`, not
+   * `overflow`: the clip reaches half a space past the start and end edges, so a
+   * focus ring there stays whole. It stops 1px inside the top and bottom edges;
+   * at a fractional position a clip at the edge leaves a trace of the first row
+   * line. `contain: layout` keeps what hangs past the edges from scrolling the
+   * parent. */
   .st-cell-group--unframed.st-cell-group--row {
+    position: relative;
+    overflow: visible;
+    clip-path: inset(1px calc(var(--spacing-4, 1rem) / -2));
+    contain: layout;
     column-gap: calc(2 * var(--spacing-4, 1rem) + 1px);
   }
+  /* The divider stands in the middle of the gap. For the cell that starts a line
+   * it falls outside the clip. */
   .st-cell-group--unframed.st-cell-group--row > .st-cell-group__item {
-    flex-basis: calc(6rem - 2 * var(--spacing-4, 1rem));
-    padding-inline: 0;
-    margin-inline-start: 0;
-  }
-  .st-cell-group--unframed.st-cell-group--row > .st-cell-group__item::before {
-    inset-inline-start: calc(-1 * var(--spacing-4, 1rem) - 1px);
-  }
-  /* Carries the line above a wrapped row across the gap. */
-  .st-cell-group--unframed.st-cell-group--row > .st-cell-group__item::after {
-    content: "";
-    position: absolute;
-    inset-block-start: -1px;
-    inset-inline-end: 100%;
-    width: calc(2 * var(--spacing-4, 1rem) + 1px);
-    border-block-start: 1px solid var(--color-border);
+    flex-basis: calc(6rem - var(--spacing-4, 1rem) + 1px);
+    margin-inline-start: calc(-1 * var(--spacing-4, 1rem) - 1px);
+    padding-inline: var(--spacing-4, 1rem) 0;
   }
 }

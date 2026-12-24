@@ -23,7 +23,9 @@ export interface CellGroupProps extends HTMLAttributes<HTMLElement> {
   /**
    * The outer frame.
    * - `framed` — a border around the group
-   * - `unframed` — dividers only (inside a Card or another framed surface)
+   * - `unframed` — dividers only (inside a Card or another framed surface). The
+   *   content of the outer cells meets the group's edges, so it lines up with a
+   *   heading above
    * @default 'framed'
    */
   variant?: CellGroupVariants['variant']
@@ -63,7 +65,9 @@ export interface CellGroupProps extends HTMLAttributes<HTMLElement> {
  * `value` must contain its own `<dt>` and `<dd>`.
  *
  * **Overflow.** The group clips what reaches past its edge. Render a popup
- * opened from an item through a portal, as the Schatten popovers do.
+ * opened from an item through a portal, as the Schatten popovers do. In an
+ * `unframed` row the content touches the group's edges, so a focus ring there is
+ * cut on that side; give such an element its own inset.
  */
 export const CellGroup = forwardRef<HTMLElement, CellGroupProps>(
   ({ className, direction, variant, labelPosition, as = 'div', ...props }, ref) => {

@@ -2194,6 +2194,36 @@
       {
         "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
         "group": "",
+        "title": "keeps the row divider clear of the top and bottom of the cell"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "hides the divider of the cell that starts a line, in both directions"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "lines up the content of an unframed group with its edges"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "keeps the space between unframed cells and carries the row line across it"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "clips an unframed column on the block axis only"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "keeps the dividers of a column the full width of the group"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
         "title": "has no outer border when unframed"
       },
       {

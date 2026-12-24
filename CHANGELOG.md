@@ -1,5 +1,33 @@
 # @yasmro/schatten
 
+## 1.8.0
+
+### Minor Changes
+
+- [#858](https://github.com/yasmro/schatten/pull/858) [`cd10743`](https://github.com/yasmro/schatten/commit/cd107434e43d9f278a3cd54bcfd1281cce0cf9cf) Thanks [@yasmro](https://github.com/yasmro)! - feat(CellGroup): 区画を仕切り線で区切って並べる `CellGroup` と `CellGroupItem` を追加した。区画には `children` のほか、`value`・`label`・`badge` を指定できる。
+  
+  CSS API: `.st-cell-group` とその修飾子、`__item`・`__label`・`__value`・`__badge`・`__content` を追加した。
+
+- [#857](https://github.com/yasmro/schatten/pull/857) [`ff152ff`](https://github.com/yasmro/schatten/commit/ff152ff28d00de0a3dda2822e39755bc5b7dfe1b) Thanks [@yasmro](https://github.com/yasmro)! - feat(MultiSelect): 一覧から複数の値を選んで枠線のない薄い塗りの `Tag` で並べる `MultiSelect`（lv1）を追加した。値は `string[]` で、`searchable`・`clearable`・`max`、`name` ごとの送信、`labels` による読み上げの文言の置き換えに対応する。
+  
+  CSS API: `.st-multi-select__trigger`（`--sm` / `--md` / `--lg`）と、`__control` / `__tags` / `__input` / `__content` / `__item` などの `.st-multi-select__*` を追加した。`css/multiselect` を単体で読み込むときは、タグのために `css/tag` も読み込む。
+
+- [#843](https://github.com/yasmro/schatten/pull/843) [`d885ff8`](https://github.com/yasmro/schatten/commit/d885ff8911aba2f11f18d8235073f1d624410c0d) Thanks [@yasmro](https://github.com/yasmro)! - feat(Tag): 付け外しできるタグ `Tag`（lv1）を追加した。`onRemove` を渡したときだけ削除ボタンが付き、名前は「Remove」とタグの文字をつないだものになる。`removeLabel` で名前の全体を置き換えられ、`size`・`icon`・`disabled` を受け取る。
+  
+  CSS API: `.st-tag`、`.st-tag--sm` / `--md` / `--lg`、`.st-tag__label`、`.st-tag__remove` を追加した。`.size-limit.json` に `css/tag`（1.5 KB 以内）を足した。
+
+- [#857](https://github.com/yasmro/schatten/pull/857) [`ff152ff`](https://github.com/yasmro/schatten/commit/ff152ff28d00de0a3dda2822e39755bc5b7dfe1b) Thanks [@yasmro](https://github.com/yasmro)! - feat(Tag): 削除ボタンに `tabIndex` などの属性を渡す `removeButtonProps` を追加した。名前・`disabled`・クリックは、これまでどおり `Tag` が持つ。
+
+- [#856](https://github.com/yasmro/schatten/pull/856) [`ab45e52`](https://github.com/yasmro/schatten/commit/ab45e52dc79d5801037ff421be40ff9fe685d9c1) Thanks [@yasmro](https://github.com/yasmro)! - feat(TagsInput): 自由入力でタグを増やす `TagsInput`（lv1）を追加した。Enter か区切り文字（既定は `,`）で入力中の文字が枠線のない薄い塗りの `Tag` になり、値は `string[]` で受け取る。貼り付けた文字の分割、`maxTags`・`allowDuplicates`・`validate`、`name` ごとの送信、`labels` による読み上げの文言の置き換えに対応する。
+  
+  CSS API: `.st-tags-input`、`.st-tags-input--sm` / `--md` / `--lg`、`.st-tags-input__list` / `__item` / `__input` / `__status` / `__native-input` を追加した。`.size-limit.json` に `css/tagsinput`（1.5 KB 以内）を足した。
+
+### Patch Changes
+
+- [#854](https://github.com/yasmro/schatten/pull/854) [`7be7744`](https://github.com/yasmro/schatten/commit/7be7744fa48df7f6ac96891afa4696db4ba061d8) Thanks [@yasmro](https://github.com/yasmro)! - docs(size-limit): `components/lv1 (all)` の予算を 64 KB から 80 KB に、`css/*` の合計の予算を 20 KB から 25 KB に上げた。部品ごとの `css/<slug>`（1.5 KB）と `Button only`（12 KB）の予算は変えない。`TagsInput` と `MultiSelect` を足すための余裕で、利用者の操作は要らない。
+
+- [#843](https://github.com/yasmro/schatten/pull/843) [`d885ff8`](https://github.com/yasmro/schatten/commit/d885ff8911aba2f11f18d8235073f1d624410c0d) Thanks [@yasmro](https://github.com/yasmro)! - docs(Tag / Badge): `Tag` と `Badge` の使い分けを、TSDoc と Storybook に書いた。状態を示す印は丸い `Badge`、利用者が足したり外したりする値は直角で枠線だけの `Tag` とし、並べた例 "Versus Badge" を足した。`Tag` と `Button` の見分けと、面の上に置いた例 "On Surfaces" も書いた。
+
 ## 1.7.0
 
 ### Minor Changes

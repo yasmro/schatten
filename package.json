@@ -172,7 +172,7 @@
     "@vitest/browser-playwright": "^5.1.0",
     "@vitest/ui": "^5.1.0",
     "fast-check": "^4.10.2",
-    "jsdom": "30",
+    "jsdom": "31",
     "lefthook": "^2.1.4",
     "lightningcss": "1.32.0",
     "lucide-react": "^1.7.0",

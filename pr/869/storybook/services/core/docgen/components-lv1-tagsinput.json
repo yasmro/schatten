@@ -1,0 +1,501 @@
+{
+  "components": {
+    "components-lv1-tagsinput": {
+      "id": "components-lv1-tagsinput",
+      "path": "./src/components/lv1/TagsInput/TagsInput.stories.tsx",
+      "name": "TagsInput",
+      "description": "TagsInput — one field that holds a list of tags and an input. Press Enter or\ntype a delimiter (`,` by default) to turn the typed word into a `Tag`. Remove a\ntag with its × button, or with Backspace in an empty input. The value is a\n`string[]`.\n\nEvery tag's remove button is in the Tab order. After a tag is removed, focus\nreturns to the input. Enter with an empty input does not stop the form from\nsubmitting.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "TagsInput",
+        "exportName": "TagsInput",
+        "filePath": "src/components/lv1/TagsInput/TagsInput.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "The tags (controlled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "The initial tags (uncontrolled). A form reset returns to it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string[]) => void"
+            },
+            "description": "Called with the new tags when a tag is added or removed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "delimiters": {
+            "name": "delimiters",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Characters that turn the typed text into a tag as soon as they are typed.\nEnter always does. Pasted text is split on these, a newline and a tab.",
+            "defaultValue": {
+              "value": "[',']"
+            },
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "maxTags": {
+            "name": "maxTags",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of tags. A tag over the limit is not added (`onReject` with `'max'`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "allowDuplicates": {
+            "name": "allowDuplicates",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Allow the same tag twice.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "validate": {
+            "name": "validate",
+            "required": false,
+            "type": {
+              "name": "(tag: string) => boolean"
+            },
+            "description": "Return `false` to keep a tag out. It gets the trimmed text (`onReject` with `'invalid'`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "onReject": {
+            "name": "onReject",
+            "required": false,
+            "type": {
+              "name": "(tag: string, reason: TagsInputRejectReason) => void"
+            },
+            "description": "Called for each tag that is not added.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "addOnBlur": {
+            "name": "addOnBlur",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Turn the typed text into a tag when the input loses focus.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the field.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Displays the field in an error state. Inside a `<Field>`, either one turns it on.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "Partial<TagsInputLabels>"
+            },
+            "description": "Overrides for the English wording read out by assistive technology.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Name submitted with the form data. Each tag is sent as its own entry with\nthis name (`FormData.getAll(name)`). The typed text is not submitted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagsInputProps",
+              "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagsInputProps",
+                "fileName": "src/components/lv1/TagsInput/TagsInput.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "InputHTMLAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 306
+          }
+        ]
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The tags (controlled).",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The initial tags (uncontrolled). A form reset returns to it.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Called with the new tags when a tag is added or removed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string[]) => void"
+            }
+          }
+        },
+        "delimiters": {
+          "name": "delimiters",
+          "description": "Characters that turn the typed text into a tag as soon as they are typed.\nEnter always does. Pasted text is split on these, a newline and a tab.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[',']"
+            }
+          }
+        },
+        "maxTags": {
+          "name": "maxTags",
+          "description": "Maximum number of tags. A tag over the limit is not added (`onReject` with `'max'`).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "allowDuplicates": {
+          "name": "allowDuplicates",
+          "description": "Allow the same tag twice.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "validate": {
+          "name": "validate",
+          "description": "Return `false` to keep a tag out. It gets the trimmed text (`onReject` with `'invalid'`).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(tag: string) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(tag: string) => boolean"
+            }
+          }
+        },
+        "onReject": {
+          "name": "onReject",
+          "description": "Called for each tag that is not added.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(tag: string, reason: TagsInputRejectReason) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(tag: string, reason: TagsInputRejectReason) => void"
+            }
+          }
+        },
+        "addOnBlur": {
+          "name": "addOnBlur",
+          "description": "Turn the typed text into a tag when the input loses focus.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the field.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Displays the field in an error state. Inside a `<Field>`, either one turns it on.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Overrides for the English wording read out by assistive technology.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<TagsInputLabels>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<TagsInputLabels>"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "Name submitted with the form data. Each tag is sent as its own entry with\nthis name (`FormData.getAll(name)`). The typed text is not submitted.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

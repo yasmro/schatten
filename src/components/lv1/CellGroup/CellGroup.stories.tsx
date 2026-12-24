@@ -82,15 +82,15 @@ export const FreeContent: Story = {
   render: () => (
     <CellGroup style={{ width: 360 }}>
       {[
-        ['Hanken Grotesk', 'var(--font-sans)'],
-        ['EB Garamond', 'var(--font-serif)'],
-      ].map(([name, value]) => (
+        ['Hanken Grotesk', 'var(--font-sans)', 'Used for body copy and interface text.'],
+        ['EB Garamond', 'var(--font-serif)', 'Used for headings and long reading.'],
+      ].map(([name, value, use]) => (
         <CellGroupItem key={name}>
-          <Text as="p" variant="label" size="md">
+          <Text as="p" variant="label" size="md" style={{ fontFamily: value }}>
             {name}
           </Text>
           <Text as="p" size="sm" color="muted">
-            Used for body copy and interface text.
+            {use}
           </Text>
           <pre style={{ margin: '0.5rem 0 0', overflowX: 'auto', fontSize: '0.75rem' }}>
             <code>{`font-family: ${value};`}</code>
@@ -116,7 +116,7 @@ export const WithBadge: Story = {
           }
         />
         <CellGroupItem label="Interviews" value="3">
-          <Text as="p" size="sm" color="muted">
+          <Text as="p" size="sm">
             Two this week
           </Text>
         </CellGroupItem>

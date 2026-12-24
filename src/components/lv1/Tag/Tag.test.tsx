@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Check } from 'lucide-react'
 import { createRef } from 'react'
@@ -193,5 +193,21 @@ describe('Tag', () => {
       await userEvent.setup().click(button)
       expect(onRemove).not.toHaveBeenCalled()
     })
+  })
+})
+
+describe('Tag removeButtonProps', () => {
+  it('adds attributes to the remove button and keeps its class, name and click', () => {
+    const onRemove = vi.fn()
+    render(
+      <Tag onRemove={onRemove} removeButtonProps={{ tabIndex: -1, className: 'extra' }}>
+        Apple
+      </Tag>,
+    )
+    const button = screen.getByRole('button', { name: 'Remove Apple' })
+    expect(button).toHaveAttribute('tabindex', '-1')
+    expect(button).toHaveClass('st-tag__remove', 'extra')
+    fireEvent.click(button)
+    expect(onRemove).toHaveBeenCalledTimes(1)
   })
 })

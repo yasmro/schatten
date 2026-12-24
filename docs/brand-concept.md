@@ -286,6 +286,7 @@ Badge の丸は、押せる部品（Button）ではなく、状態を示す印�
 Tag は直角で、背景を塗らず、枠線だけで描く。値を持つ部品として、丸い Badge とは形で、
 白い Secondary Button とは塗りで離す
 （[decision log](decisions/2026-12-badge-round-tag-square.md)）。
+ただし TagsInput と MultiSelect の欄の中では、枠線を外して薄く塗る。欄の枠線と Tag の枠線が重なると煩わしいためである。
 
 ---
 

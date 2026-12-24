@@ -18,9 +18,9 @@
  * so `__list` is `display: contents`: its `<li>`s are flex items of the block.
  * The `<ul role="list">` keeps its list semantics in the accessibility tree.
  *
- * Each tag is a `Tag` (its own `.st-tag` CSS), an outlined box with square
- * corners inside this outlined box. The field's border stays the one `Input` uses
- * so that the two read as the same kind of control.
+ * Each tag is a `Tag` (its own `.st-tag` CSS), drawn here without its border and
+ * with a faint fill. The field's border stays the one `Input` uses so that the
+ * two read as the same kind of control.
  *
  * Raw CSS + `var(--color-*)`, per css-api.md.
  *
@@ -99,6 +99,35 @@
     line-height: 1.5rem;
   }
 
+  /* With tags, the space before the first one equals the space above it, so the
+   * tags do not fill the field edge to edge. The heights stay those of the sizes. */
+  .st-tags-input--sm:has(.st-tags-input__item) {
+    padding-block: 0.3125rem;
+    padding-inline-start: 0.3125rem;
+  }
+  .st-tags-input--md:has(.st-tags-input__item) {
+    padding-block: 0.375rem;
+    padding-inline-start: 0.375rem;
+  }
+  .st-tags-input--lg:has(.st-tags-input__item) {
+    padding-block: 0.5rem;
+    padding-inline-start: 0.5rem;
+  }
+  /* A chosen value reads like the text typed beside it: the field's size and the
+   * regular weight. The block padding keeps the tags 20 / 26 / 30px tall. */
+  .st-tags-input .st-tags-input__item > .st-tag {
+    font-size: inherit;
+    line-height: inherit;
+    font-weight: 400;
+  }
+  .st-tags-input--sm .st-tags-input__item > .st-tag {
+    padding-block: 0.0625rem;
+  }
+  .st-tags-input--md .st-tags-input__item > .st-tag,
+  .st-tags-input--lg .st-tags-input__item > .st-tag {
+    padding-block: 0.125rem;
+  }
+
   /* ===== tags ===== */
   .st-tags-input__list {
     display: contents;
@@ -110,6 +139,51 @@
     display: inline-flex;
     max-width: 100%;
     min-width: 0;
+  }
+
+  /* A Tag inside the field drops its border for a faint fill: with the field's
+   * border around it, a second line reads as noise. A standalone Tag keeps its
+   * outline. The fill is half of the warm paper tint the panel highlights with;
+   * a disabled tag takes its own cool ink instead, as disabled surfaces do.
+   * (0,3,0) beats `.st-tag[data-disabled="true"]` whatever order the two files
+   * load in. The border stays 1px, so the size does not change and forced colors
+   * draws it. */
+  .st-tags-input__list > .st-tags-input__item > .st-tag {
+    border-color: transparent;
+    background-color: color-mix(in srgb, var(--color-surface-hover) 50%, transparent);
+  }
+  .st-tags-input__list > .st-tags-input__item > .st-tag[data-disabled="true"] {
+    background-color: color-mix(in srgb, currentColor 8%, transparent);
+  }
+  /* On the warm read-only surface the half tint sinks, so take the full one. */
+  .st-tags-input:has(.st-tags-input__input:read-only)
+    .st-tags-input__list
+    > .st-tags-input__item
+    > .st-tag:not([data-disabled="true"]) {
+    background-color: var(--color-surface-hover);
+  }
+  /* The warm half tint sinks into the error surface, so take a shade of the ink:
+   * darker than the surface in light, lighter in dark. The tag keeps no tone. A
+   * read-only field shows its own surface, not the error one. */
+  .st-tags-input:has(.st-tags-input__input[aria-invalid="true"]:not(:read-only))
+    .st-tags-input__list
+    > .st-tags-input__item
+    > .st-tag:not([data-disabled="true"]) {
+    background-color: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+  }
+  /* The ✕ is quieter than the label until it is pointed at or focused. A disabled
+   * one keeps following the tag's disabled ink. */
+  .st-tags-input__list
+    > .st-tags-input__item
+    > .st-tag:not([data-disabled="true"])
+    > .st-tag__remove {
+    color: var(--color-foreground-muted);
+  }
+  .st-tags-input__list
+    > .st-tags-input__item
+    > .st-tag:not([data-disabled="true"])
+    > .st-tag__remove:is(:hover, :focus-visible) {
+    color: inherit;
   }
 
   /* ===== input ===== */

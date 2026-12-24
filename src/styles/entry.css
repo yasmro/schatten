@@ -97,6 +97,8 @@
 /* #270 sweep-5 — Tooltip (keyframes + class API) + Select class API */
 @import "../components/lv1/Tooltip/Tooltip.css";
 @import "../components/lv1/Select/Select.css";
+/* #837 — MultiSelect. Composes Tag; import after Tag.css (above). */
+@import "../components/lv1/MultiSelect/MultiSelect.css";
 /* #271 sweep-6 — Toast / Dialog class API. Must land after sweep-3
  * (Button) since both Toast and Dialog compose .st-btn internally. */
 @import "../components/lv1/Toast/Toast.css";

@@ -56,6 +56,92 @@ describe('TagsInput', () => {
     })
   })
 
+  describe('tags in the field', () => {
+    const tagStyle = (root: HTMLElement) =>
+      getComputedStyle(root.querySelector('.st-tag') as HTMLElement)
+
+    it('have a faint fill and no visible border', () => {
+      const style = tagStyle(field({ defaultValue: ['a'] }))
+      expect(style.borderTopColor).toBe('rgba(0, 0, 0, 0)')
+      expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    })
+
+    it('keep the fill and no border when disabled, in dark mode too', () => {
+      document.documentElement.classList.add('dark')
+      const style = tagStyle(field({ defaultValue: ['a'], disabled: true }))
+      expect(style.borderTopColor).toBe('rgba(0, 0, 0, 0)')
+      expect(style.backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
+    })
+  })
+
+  describe('tags on the error surface', () => {
+    function fill() {
+      const root = field({ defaultValue: ['a'], isError: true })
+      return getComputedStyle(root.querySelector('.st-tag') as HTMLElement).backgroundColor
+    }
+
+    it('take a shade of the ink in light mode', () => {
+      expect(fill()).toContain('0.08')
+    })
+
+    it('take a shade of the ink in dark mode', () => {
+      document.documentElement.classList.add('dark')
+      expect(fill()).toContain('0.08')
+    })
+  })
+
+  describe('spacing around the tags', () => {
+    /** Space above and before the first tag, inside the border. */
+    function gaps(size: 'sm' | 'md' | 'lg') {
+      const root = field({ size, defaultValue: ['a'] })
+      const box = root.getBoundingClientRect()
+      const tag = (root.querySelector('.st-tag') as HTMLElement).getBoundingClientRect()
+      return { top: tag.top - box.top - 1, start: tag.left - box.left - 1, height: box.height }
+    }
+
+    it('is even above and before the tag in sm', () => {
+      expect(gaps('sm')).toEqual({ top: 5, start: 5, height: 32 })
+    })
+
+    it('is even above and before the tag in md', () => {
+      expect(gaps('md')).toEqual({ top: 6, start: 6, height: 40 })
+    })
+
+    it('is even above and before the tag in lg', () => {
+      expect(gaps('lg')).toEqual({ top: 8, start: 8, height: 48 })
+    })
+
+    it('keeps a read-only tag distinct from the read-only surface', () => {
+      const root = field({ defaultValue: ['a'], readOnly: true })
+      const tag = root.querySelector('.st-tag') as HTMLElement
+      expect(getComputedStyle(tag).backgroundColor).toBe(tokenColor('--color-surface-hover'))
+    })
+  })
+
+  describe('text of the tags in the field', () => {
+    function measure(size: 'sm' | 'md' | 'lg') {
+      const root = field({ size, defaultValue: ['a'] })
+      const tag = root.querySelector('.st-tag') as HTMLElement
+      const input = root.querySelector('input') as HTMLInputElement
+      const [tagStyle, inputStyle] = [getComputedStyle(tag), getComputedStyle(input)]
+      expect(tagStyle.fontSize).toBe(inputStyle.fontSize)
+      expect(tagStyle.fontWeight).toBe(inputStyle.fontWeight)
+      return tag.getBoundingClientRect().height
+    }
+
+    it('matches the input in sm and stays 20px tall', () => {
+      expect(measure('sm')).toBe(20)
+    })
+
+    it('matches the input in md and stays 26px tall', () => {
+      expect(measure('md')).toBe(26)
+    })
+
+    it('matches the input in lg and stays 30px tall', () => {
+      expect(measure('lg')).toBe(30)
+    })
+  })
+
   describe('layout', () => {
     it('puts the input on the same line as the tags while they fit', () => {
       const root = field({ defaultValue: ['a', 'b'] })

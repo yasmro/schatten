@@ -329,6 +329,7 @@ export const VARIANT_OWNERS = {
   iconVariants: { level: 'lv1', component: 'Icon', parts: ['Icon'] },
   inputWrapperVariants: { level: 'lv1', component: 'Input', parts: ['Input'] },
   pageHeaderVariants: { level: 'lv2', component: 'PageHeader', parts: ['PageHeader'] },
+  multiSelectTriggerVariants: { level: 'lv1', component: 'MultiSelect', parts: ['MultiSelectTrigger'] },
   progressVariants: { level: 'lv1', component: 'Progress', parts: ['Progress'] },
   radioVariants: { level: 'lv1', component: 'Radio', parts: ['Radio'] },
   selectTriggerVariants: {

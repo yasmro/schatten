@@ -282,8 +282,13 @@ function isolateSection(slug: string): string {
 
 // Per-component files that style an lv1 they sit on, and so need that lv1's
 // file next to them. Field's badges are `.st-badge`s: a consumer of
-// `css/field` alone also imports `css/badge` (see Field.css, README).
-const REQUIRES_CSS: Readonly<Record<string, readonly string[]>> = { field: ['badge'] }
+// `css/field` alone also imports `css/badge` (see Field.css, README). MultiSelect
+// and TagsInput draw their values with `.st-tag`, so they need `css/tag`.
+const REQUIRES_CSS: Readonly<Record<string, readonly string[]>> = {
+  field: ['badge'],
+  multiselect: ['tag'],
+  tagsinput: ['tag'],
+}
 
 for (const { slug } of PER_COMPONENT) {
   for (const theme of themes) {

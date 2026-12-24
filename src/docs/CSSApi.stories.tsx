@@ -26,6 +26,7 @@ import '../components/lv1/Flex/Flex.css'
 import '../components/lv1/Grid/Grid.css'
 import '../components/lv1/Icon/Icon.css'
 import '../components/lv1/Input/Input.css'
+import '../components/lv1/MultiSelect/MultiSelect.css'
 import '../components/lv1/Popover/Popover.css'
 import '../components/lv1/Progress/Progress.css'
 import '../components/lv1/Radio/Radio.css'
@@ -235,7 +236,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 36 lv1 components)',
+  name: 'Reference (all 37 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -2297,6 +2298,181 @@ export const Reference: Story = {
 
 <!-- disabled -->
 <span class="st-tag st-tag--md" data-disabled="true">…<button … disabled>…</button></span>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="multiselect"
+          title="MultiSelect — .st-multi-select__*"
+          intro="A bordered field with tags and a role='combobox' input, plus a panel with a multiselectable listbox. Modifiers on __trigger: --sm | --md | --lg (required). Load css/tag with css/multiselect for the tags. It is static markup: opening the panel, selecting, removing, the announcements and the form values need your own JS (or the React layer)."
+          attributes={[
+            {
+              name: 'aria-invalid / disabled',
+              meaning: 'Set on the __input to draw the error or disabled field',
+              required: 'when invalid / disabled',
+            },
+            {
+              name: 'aria-selected',
+              meaning: 'Set "true" or "false" on every __item',
+              required: 'on every option',
+            },
+            {
+              name: 'data-highlighted / data-disabled',
+              meaning: 'The option the keyboard is on, and an unavailable option',
+              required: 'as the state changes',
+            },
+          ]}
+        >
+          <div className="cssapi-doc__stack" style={{ width: '22rem' }}>
+            <div
+              className="st-multi-select__trigger st-multi-select__trigger--md"
+              data-state="closed"
+            >
+              <div className="st-multi-select__control">
+                {/* biome-ignore lint/a11y/noRedundantRoles: display: contents plus list-style: none make Safari drop the list role */}
+                <ul role="list" className="st-multi-select__tags" aria-label="Fruits">
+                  <li className="st-multi-select__tag-item">
+                    <span className="st-tag st-tag--md">
+                      <span id="cssapi-ms-apple" className="st-tag__label">
+                        apple
+                      </span>
+                      <button
+                        type="button"
+                        id="cssapi-ms-apple-remove"
+                        className="st-tag__remove"
+                        tabIndex={-1}
+                        aria-label="Remove"
+                        aria-labelledby="cssapi-ms-apple-remove cssapi-ms-apple"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M18 6 6 18" />
+                          <path d="m6 6 12 12" />
+                        </svg>
+                      </button>
+                    </span>
+                  </li>
+                  <li className="st-multi-select__tag-item">
+                    <span className="st-tag st-tag--md">
+                      <span id="cssapi-ms-cherry" className="st-tag__label">
+                        cherry
+                      </span>
+                      <button
+                        type="button"
+                        id="cssapi-ms-cherry-remove"
+                        className="st-tag__remove"
+                        tabIndex={-1}
+                        aria-label="Remove"
+                        aria-labelledby="cssapi-ms-cherry-remove cssapi-ms-cherry"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M18 6 6 18" />
+                          <path d="m6 6 12 12" />
+                        </svg>
+                      </button>
+                    </span>
+                  </li>
+                </ul>
+                <input
+                  type="text"
+                  role="combobox"
+                  aria-expanded="false"
+                  className="st-multi-select__input"
+                  aria-label="Fruits"
+                  readOnly
+                />
+              </div>
+              <button type="button" className="st-multi-select__clear" aria-label="Clear">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m15 9-6 6" />
+                  <path d="m9 9 6 6" />
+                </svg>
+              </button>
+              <svg
+                className="st-multi-select__icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+              <div role="status" className="st-multi-select__status"></div>
+            </div>
+            <div
+              className="st-multi-select__content"
+              style={{ position: 'static', width: '22rem' }}
+            >
+              <div
+                role="listbox"
+                aria-multiselectable="true"
+                aria-label="Fruits (open panel)"
+                tabIndex={0}
+                className="st-multi-select__list"
+              >
+                <div
+                  role="option"
+                  aria-selected="true"
+                  tabIndex={-1}
+                  className="st-multi-select__item"
+                >
+                  <span className="st-multi-select__item-indicator">✓</span>
+                  <span>Apple</span>
+                </div>
+                <div
+                  role="option"
+                  aria-selected="false"
+                  tabIndex={-1}
+                  data-highlighted=""
+                  className="st-multi-select__item"
+                >
+                  <span className="st-multi-select__item-indicator" />
+                  <span>Banana</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <CodeBlock>{`<div class="st-multi-select__trigger st-multi-select__trigger--md">
+  <div class="st-multi-select__control">
+    <ul role="list" class="st-multi-select__tags" aria-label="Fruits">
+      <li class="st-multi-select__tag-item"><span class="st-tag st-tag--md">…</span></li>
+    </ul>
+    <input type="text" role="combobox" aria-expanded="false" class="st-multi-select__input" aria-label="Fruits" readonly />
+  </div>
+  <button type="button" class="st-multi-select__clear" aria-label="Clear">…</button>
+  <svg class="st-multi-select__icon" aria-hidden="true">…</svg>
+  <div role="status" class="st-multi-select__status"></div>
+</div>`}</CodeBlock>
         </Section>
 
         <Section

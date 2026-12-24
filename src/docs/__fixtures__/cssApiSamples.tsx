@@ -53,6 +53,8 @@ import {
   Grid,
   Icon,
   Input,
+  MultiSelect,
+  MultiSelectTrigger,
   Progress,
   Radio,
   RadioGroup,
@@ -475,6 +477,23 @@ export function ReactSamples() {
           />
           <TagsInput aria-label="Error" placeholder="Error" isError />
           <TagsInput aria-label="Disabled" disabled defaultValue={['pear']} />
+        </div>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="multiselect">
+        <span className="cssapi-fixture__sample-label">
+          MultiSelect — .st-multi-select__* (static markup; the panel and selecting need JS)
+        </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '22rem' }}>
+          <MultiSelect defaultValue={['apple', 'cherry']}>
+            <MultiSelectTrigger aria-label="Fruits" clearable />
+          </MultiSelect>
+          <MultiSelect>
+            <MultiSelectTrigger aria-label="Error" placeholder="Error" isError />
+          </MultiSelect>
+          <MultiSelect defaultValue={['pear']} disabled>
+            <MultiSelectTrigger aria-label="Disabled" />
+          </MultiSelect>
         </div>
       </section>
 

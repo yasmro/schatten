@@ -153,6 +153,11 @@ const EXEMPT: Record<string, string> = {
   '.st-input__text-left':
     'a11y — real text in a plain <span> with no aria-disabled ancestor, so WCAG 1.4.3 still applies; foreground-disabled measures 3.83:1 light / 3.52:1 dark (axe: serious). The sibling icons DO follow the block — they are non-text (1.4.11, 3:1)',
   '.st-input__text-right': 'a11y — see .st-input__text-left',
+  '.st-multi-select__clear':
+    'region — not rendered while the field is disabled, the only block state that changes color',
+  '.st-multi-select__content': 'region — the portal panel itself; not inside the field',
+  '.st-multi-select__empty': 'region — the no-results message inside the panel',
+  '.st-multi-select__label': 'region — a group label inside the panel, not part of any item',
   '.st-select__content': 'region — the portal panel itself; not inside the trigger',
   '.st-select__label': 'region — a group label inside the panel, not part of any item',
   '.st-tabs__content': 'region — the tab panel, rendered outside the trigger list',

@@ -35,6 +35,13 @@ import { Flex } from '../components/lv1/Flex'
 import { Grid } from '../components/lv1/Grid'
 import { Icon } from '../components/lv1/Icon'
 import { Input } from '../components/lv1/Input'
+import {
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectItem,
+  MultiSelectList,
+  MultiSelectTrigger,
+} from '../components/lv1/MultiSelect'
 import { Progress } from '../components/lv1/Progress'
 import { Radio, RadioGroup } from '../components/lv1/Radio'
 import {
@@ -582,19 +589,6 @@ export const Overview: Story = {
           </ComponentCard>
 
           <ComponentCard
-            name="TagsInput"
-            description="Text field that turns typed words into removable tags."
-            storyPath="components-lv1-tagsinput"
-          >
-            <TagsInput
-              aria-label="Keywords"
-              defaultValue={['Apple']}
-              placeholder="Add a keyword"
-              className="w-56"
-            />
-          </ComponentCard>
-
-          <ComponentCard
             name="Tabs"
             description="Switches between content panels."
             storyPath="components-lv1-tabs"
@@ -720,6 +714,36 @@ export const Overview: Story = {
                 </ComboboxList>
               </ComboboxContent>
             </Combobox>
+          </ComponentCard>
+
+          <ComponentCard
+            name="MultiSelect"
+            description="Picks several values from a list and shows them as tags."
+            storyPath="components-lv1-multiselect"
+          >
+            <MultiSelect defaultValue={['apple']}>
+              <MultiSelectTrigger aria-label="Fruits" className="w-40" />
+              <MultiSelectContent>
+                <MultiSelectList>
+                  <MultiSelectItem value="apple">Apple</MultiSelectItem>
+                  <MultiSelectItem value="banana">Banana</MultiSelectItem>
+                </MultiSelectList>
+              </MultiSelectContent>
+            </MultiSelect>
+          </ComponentCard>
+
+          <ComponentCard
+            name="TagsInput"
+            description="Text field that turns typed words into removable tags."
+            storyPath="components-lv1-tagsinput"
+          >
+            <TagsInput
+              aria-label="Keywords"
+              defaultValue={['Apple']}
+              placeholder="Add"
+              // The default input basis (8rem) would take a second line in a card.
+              className="w-40 [&_input]:basis-0"
+            />
           </ComponentCard>
 
           <ComponentCard

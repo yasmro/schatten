@@ -212,6 +212,7 @@ export const InForm: Story = {
   name: 'In Form',
   render: () => (
     <form
+      className="flex flex-col gap-3"
       onSubmit={(event) => {
         event.preventDefault()
         const data = new FormData(event.currentTarget)
@@ -225,10 +226,12 @@ export const InForm: Story = {
           <Panel />
         </MultiSelect>
       </Field>
-      <Button type="submit">Submit</Button>
-      <Button type="reset" variant="secondary">
-        Reset
-      </Button>
+      <div className="flex gap-2">
+        <Button type="submit">Submit</Button>
+        <Button type="reset" variant="secondary">
+          Reset
+        </Button>
+      </div>
       <output />
     </form>
   ),

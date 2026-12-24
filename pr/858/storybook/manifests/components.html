@@ -5227,15 +5227,15 @@ const LabelAndValue = () =&gt; (
 const FreeContent = () =&gt; (
   &lt;CellGroup style={{ width: 360 }}&gt;
     {[
-      [&#39;Hanken Grotesk&#39;, &#39;var(--font-sans)&#39;],
-      [&#39;EB Garamond&#39;, &#39;var(--font-serif)&#39;],
-    ].map(([name, value]) =&gt; (
+      [&#39;Hanken Grotesk&#39;, &#39;var(--font-sans)&#39;, &#39;Used for body copy and interface text.&#39;],
+      [&#39;EB Garamond&#39;, &#39;var(--font-serif)&#39;, &#39;Used for headings and long reading.&#39;],
+    ].map(([name, value, use]) =&gt; (
       &lt;CellGroupItem key={name}&gt;
-        &lt;Text as=&quot;p&quot; variant=&quot;label&quot; size=&quot;md&quot;&gt;
+        &lt;Text as=&quot;p&quot; variant=&quot;label&quot; size=&quot;md&quot; style={{ fontFamily: value }}&gt;
           {name}
         &lt;/Text&gt;
         &lt;Text as=&quot;p&quot; size=&quot;sm&quot; color=&quot;muted&quot;&gt;
-          Used for body copy and interface text.
+          {use}
         &lt;/Text&gt;
         &lt;pre style={{ margin: &#39;0.5rem 0 0&#39;, overflowX: &#39;auto&#39;, fontSize: &#39;0.75rem&#39; }}&gt;
           &lt;code&gt;{`font-family: ${value};`}&lt;/code&gt;
@@ -5277,7 +5277,7 @@ const WithBadge = () =&gt; (
         }
       /&gt;
       &lt;CellGroupItem label=&quot;Interviews&quot; value=&quot;3&quot;&gt;
-        &lt;Text as=&quot;p&quot; size=&quot;sm&quot; color=&quot;muted&quot;&gt;
+        &lt;Text as=&quot;p&quot; size=&quot;sm&quot;&gt;
           Two this week
         &lt;/Text&gt;
       &lt;/CellGroupItem&gt;

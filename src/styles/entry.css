@@ -131,6 +131,9 @@
  * authors only its own block rules, so layer placement is not order-sensitive.
  * First consumer of `--shadow-card` (#361). */
 @import "../components/lv1/Card/Card.css";
+
+/* #853 — CellGroup (`.st-cell-group__*`). Cells in a thin frame; no Radix. */
+@import "../components/lv1/CellGroup/CellGroup.css";
 /* #823 — Box / Flex / Grid (`.st-box` / `.st-flex` / `.st-grid` class API,
  * ADR-0011). Leaf layout primitives; each authors only its own block rules, so
  * layer placement is not order-sensitive. */

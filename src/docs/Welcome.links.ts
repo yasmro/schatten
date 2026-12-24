@@ -158,6 +158,7 @@ export const WELCOME_COMPONENT_SLUGS = [
   'components-lv1-callout',
   'components-lv1-avatar',
   'components-lv1-card',
+  'components-lv1-cellgroup',
   'components-lv1-icon',
   'components-lv1-separator',
   'components-lv1-sidebar',

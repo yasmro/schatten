@@ -362,7 +362,7 @@ hover and state changes use `feedback`. Each key maps to `--motion-<key>`. With
 
 Build UI from Schatten's components before writing new CSS.
 
-- **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Box`, `Breadcrumb`, `Button`, `Callout`, `Card`, `Checkbox`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Flex`, `Grid`, `Icon`, `Input`, `MultiSelect`, `Popover`, `Progress`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Tag`, `TagsInput`, `Text`, `Textarea`, `Toast`, `Tooltip`
+- **Primitives (lv1)** — React and `.st-*` classes: `Accordion`, `Avatar`, `Badge`, `Box`, `Breadcrumb`, `Button`, `Callout`, `Card`, `CellGroup`, `Checkbox`, `Combobox`, `DateCalendar`, `Dialog`, `DropdownMenu`, `Field`, `FieldSet`, `Flex`, `Grid`, `Icon`, `Input`, `MultiSelect`, `Popover`, `Progress`, `Radio`, `Select`, `Separator`, `Sidebar`, `Skeleton`, `Spinner`, `Switch`, `Table`, `Tabs`, `Tag`, `TagsInput`, `Text`, `Textarea`, `Toast`, `Tooltip`
 - **Composites (lv2)** — React only: `AvatarGroup`, `ConfirmDialog`, `DatePicker`, `EmptyState`, `PageHeader`
 
 **React**: `import '@yasmro/schatten/schatten.css'` once, then
@@ -405,6 +405,9 @@ only the `true` side, and `false` is the same as leaving them out.
 | `Callout` | `.st-callout` | `variant` | `neutral` (default), `success`, `error`, `warning`, `info` |
 | `Callout` | `.st-callout` | `appearance` | `subtle` (default), `solid` |
 | `Card` | `.st-card` | `variant` | `filled` (default), `plain` |
+| `CellGroup` | `.st-cell-group` | `direction` | `column` (default), `row` |
+| `CellGroup` | `.st-cell-group` | `variant` | `framed` (default), `unframed` |
+| `CellGroup` | `.st-cell-group` | `labelPosition` | `top` (default), `bottom` |
 | `Checkbox` | `.st-checkbox` | `size` | `sm`, `md` (default), `lg` |
 | `ComboboxTrigger` | `.st-combobox__trigger` | `size` | `sm`, `md` (default), `lg` |
 | `DropdownMenuItem` | `.st-dropdown-menu__item` | `variant` | `default` (default), `destructive` |

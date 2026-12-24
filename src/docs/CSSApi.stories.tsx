@@ -17,6 +17,7 @@ import '../components/lv1/Callout/Callout.css'
 import '../components/lv1/Card/Card.css'
 import '../components/lv1/Checkbox/Checkbox.css'
 import '../components/lv1/Combobox/Combobox.css'
+import '../components/lv1/CellGroup/CellGroup.css'
 import '../components/lv1/DateCalendar/DateCalendar.css'
 import '../components/lv1/Dialog/Dialog.css'
 import '../components/lv1/DropdownMenu/DropdownMenu.css'
@@ -236,7 +237,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 37 lv1 components)',
+  name: 'Reference (all 38 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -2106,6 +2107,40 @@ export const Reference: Story = {
   <div class="st-skeleton" style="height:1rem;width:200px" aria-hidden="true"></div>
   <div class="st-skeleton" style="height:3rem;width:3rem;border-radius:9999px" aria-hidden="true"></div>
 </div>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="cellgroup"
+          title="CellGroup — .st-cell-group"
+          intro="Cells of equal weight in one frame. Modifiers: --column | --row (row wraps), --framed | --unframed (outer border, or dividers only), --label-top | --label-bottom; write one of each. Parts: __item, __label, __value, __badge (top right), __content (free content that shares a cell with a pair or a badge). Put the label before the value in the markup; --label-bottom only changes what is shown. On a dl, wrap each pair in a div with __item; on a ul / ol, add role='list'."
+        >
+          <div className="cssapi-doc__stack">
+            <dl
+              className="st-cell-group st-cell-group--row st-cell-group--framed st-cell-group--label-top"
+              style={{ width: '24rem' }}
+            >
+              <div className="st-cell-group__item">
+                <dt className="st-cell-group__label">Applications</dt>
+                <dd className="st-cell-group__value">12</dd>
+                <dd className="st-cell-group__badge">
+                  <span className="st-badge st-badge--success st-badge--subtle st-badge--sm">
+                    Up
+                  </span>
+                </dd>
+              </div>
+              <div className="st-cell-group__item">
+                <dt className="st-cell-group__label">Offers</dt>
+                <dd className="st-cell-group__value">1</dd>
+              </div>
+            </dl>
+          </div>
+          <CodeBlock>{`<dl class="st-cell-group st-cell-group--row st-cell-group--framed st-cell-group--label-top">
+  <div class="st-cell-group__item">
+    <dt class="st-cell-group__label">Applications</dt>
+    <dd class="st-cell-group__value">12</dd>
+    <dd class="st-cell-group__badge"><span class="st-badge st-badge--success st-badge--subtle st-badge--sm">Up</span></dd>
+  </div>
+</dl>`}</CodeBlock>
         </Section>
 
         <Section

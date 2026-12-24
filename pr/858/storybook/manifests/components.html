@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/65 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">50/65 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/65 without API description</a><span class="filter-pill ok" aria-disabled="true">409 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/409 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/65 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">50/65 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/65 without API description</a><span class="filter-pill ok" aria-disabled="true">410 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/410 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -4961,7 +4961,7 @@ const OnSurface = () =&gt; (
       <div class="badges">
         <label for="c-11-components-lv1-cellgroup-props" class="badge ok as-toggle">4 prop types</label>
         <label for="c-11-components-lv1-cellgroup-info" class="badge info as-toggle">1 info</label>
-        <label for="c-11-components-lv1-cellgroup-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-11-components-lv1-cellgroup-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -5134,6 +5134,7 @@ const Parity = () =&gt; (
               
               <pre><code>import {
   Badge,
+  Button,
   Card,
   CardContent,
   CardHeader,
@@ -5164,6 +5165,7 @@ const Playground = () =&gt; &lt;CellGroup
               
               <pre><code>import {
   Badge,
+  Button,
   Card,
   CardContent,
   CardHeader,
@@ -5191,6 +5193,7 @@ const Numbers = () =&gt; (
               
               <pre><code>import {
   Badge,
+  Button,
   Card,
   CardContent,
   CardHeader,
@@ -5217,6 +5220,7 @@ const LabelAndValue = () =&gt; (
               
               <pre><code>import {
   Badge,
+  Button,
   Card,
   CardContent,
   CardHeader,
@@ -5257,6 +5261,7 @@ const FreeContent = () =&gt; (
               
               <pre><code>import {
   Badge,
+  Button,
   Card,
   CardContent,
   CardHeader,
@@ -5325,6 +5330,7 @@ const WithBadge = () =&gt; (
               <div class="hint">343px (three cells on a phone) and 240px (the row wraps).</div>
               <pre><code>import {
   Badge,
+  Button,
   Card,
   CardContent,
   CardHeader,
@@ -5385,6 +5391,7 @@ const Narrow = () =&gt; (
               <div class="hint">`unframed` inside a Card, so the two borders do not double up.</div>
               <pre><code>import {
   Badge,
+  Button,
   Card,
   CardContent,
   CardHeader,
@@ -5407,6 +5414,54 @@ const InsideCard = () =&gt; (
       &lt;/CellGroup&gt;
     &lt;/CardContent&gt;
   &lt;/Card&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Focus Ring</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Controls that touch the group&#39;s edges, for the focus ring interaction test.</div>
+              <pre><code>import {
+  Badge,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CellGroup,
+  CellGroupItem,
+  Text,
+} from &#39;@yasmro/schatten&#39;;
+
+const FocusRing = () =&gt; (
+  &lt;div style={{ display: &#39;grid&#39;, gap: 24, width: 360 }}&gt;
+    &lt;CellGroup variant=&quot;unframed&quot; direction=&quot;row&quot;&gt;
+      {[&#39;One&#39;, &#39;Two&#39;, &#39;Three&#39;, &#39;Four&#39;, &#39;Five&#39;].map((name) =&gt; (
+        &lt;CellGroupItem key={name}&gt;
+          &lt;Button variant=&quot;secondary&quot; style={{ width: &#39;100%&#39; }}&gt;
+            {name}
+          &lt;/Button&gt;
+        &lt;/CellGroupItem&gt;
+      ))}
+    &lt;/CellGroup&gt;
+    &lt;CellGroup variant=&quot;unframed&quot;&gt;
+      &lt;CellGroupItem&gt;
+        &lt;Button variant=&quot;secondary&quot; style={{ width: &#39;100%&#39; }}&gt;
+          Stacked
+        &lt;/Button&gt;
+      &lt;/CellGroupItem&gt;
+    &lt;/CellGroup&gt;
+    &lt;CellGroup direction=&quot;row&quot;&gt;
+      &lt;CellGroupItem&gt;
+        &lt;Button variant=&quot;secondary&quot; style={{ width: &#39;100%&#39; }}&gt;
+          Framed
+        &lt;/Button&gt;
+      &lt;/CellGroupItem&gt;
+    &lt;/CellGroup&gt;
+  &lt;/div&gt;
 );</code></pre>
               
             </div>

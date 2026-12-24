@@ -1,0 +1,81 @@
+{
+  "components": {
+    "components-lv1-accordion": {
+      "id": "components-lv1-accordion",
+      "name": "Accordion",
+      "path": "./src/components/lv1/Accordion/Accordion.stories.tsx",
+      "import": "import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@yasmro/schatten';",
+      "stories": {
+        "components-lv1-accordion--playground": {
+          "id": "components-lv1-accordion--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <Accordion\n  type=\"single\"\n  collapsible\n  disabled={false}\n  style={{ width: 400 }}\n>\n  <AccordionItem value=\"shipping\">\n    <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n    <AccordionContent>\n      Orders ship within two business days and arrive in three to five days.\n    </AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"returns\">\n    <AccordionTrigger>Can I return an item?</AccordionTrigger>\n    <AccordionContent>\n      You can return any unused item within 30 days for a full refund.\n    </AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"support\">\n    <AccordionTrigger>How do I contact support?</AccordionTrigger>\n    <AccordionContent>\n      Write to us from the Help page. We reply within one business day.\n    </AccordionContent>\n  </AccordionItem>\n</Accordion>;",
+          "template": [
+            "const Playground = () => <Accordion",
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n  type=\"single\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapsible",
+              "text": "\n  collapsible",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n  disabled={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "type",
+                "collapsible",
+                "disabled",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  style={{ width: 400 }}\n>\n  <AccordionItem value=\"shipping\">\n    <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n    <AccordionContent>\n      Orders ship within two business days and arrive in three to five days.\n    </AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"returns\">\n    <AccordionTrigger>Can I return an item?</AccordionTrigger>\n    <AccordionContent>\n      You can return any unused item within 30 days for a full refund.\n    </AccordionContent>\n  </AccordionItem>\n  <AccordionItem value=\"support\">\n    <AccordionTrigger>How do I contact support?</AccordionTrigger>\n    <AccordionContent>\n      Write to us from the Help page. We reply within one business day.\n    </AccordionContent>\n  </AccordionItem>\n</Accordion>;"
+          ]
+        },
+        "components-lv1-accordion--default": {
+          "id": "components-lv1-accordion--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Accordion type=\"single\" collapsible defaultValue=\"shipping\" style={{ width: 400 }}>\n    <AccordionItem value=\"shipping\">\n      <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n      <AccordionContent>\n        Orders ship within two business days and arrive in three to five days.\n      </AccordionContent>\n    </AccordionItem>\n    <AccordionItem value=\"returns\">\n      <AccordionTrigger>Can I return an item?</AccordionTrigger>\n      <AccordionContent>\n        You can return any unused item within 30 days for a full refund.\n      </AccordionContent>\n    </AccordionItem>\n    <AccordionItem value=\"support\">\n      <AccordionTrigger>How do I contact support?</AccordionTrigger>\n      <AccordionContent>\n        Write to us from the Help page. We reply within one business day.\n      </AccordionContent>\n    </AccordionItem>\n  </Accordion>\n);",
+          "template": [
+            "const Default = () => (\n  <Accordion type=\"single\" collapsible defaultValue=\"shipping\" style={{ width: 400 }}>\n    <AccordionItem value=\"shipping\">\n      <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n      <AccordionContent>\n        Orders ship within two business days and arrive in three to five days.\n      </AccordionContent>\n    </AccordionItem>\n    <AccordionItem value=\"returns\">\n      <AccordionTrigger>Can I return an item?</AccordionTrigger>\n      <AccordionContent>\n        You can return any unused item within 30 days for a full refund.\n      </AccordionContent>\n    </AccordionItem>\n    <AccordionItem value=\"support\">\n      <AccordionTrigger>How do I contact support?</AccordionTrigger>\n      <AccordionContent>\n        Write to us from the Help page. We reply within one business day.\n      </AccordionContent>\n    </AccordionItem>\n  </Accordion>\n);"
+          ],
+          "description": "`type=\"single\"` with `collapsible`: one item is open at a time, and the open\nitem closes when its trigger is pressed again."
+        },
+        "components-lv1-accordion--multiple": {
+          "id": "components-lv1-accordion--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => (\n  <Accordion type=\"multiple\" defaultValue={['shipping', 'support']} style={{ width: 400 }}>\n    <AccordionItem value=\"shipping\">\n      <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n      <AccordionContent>\n        Orders ship within two business days and arrive in three to five days.\n      </AccordionContent>\n    </AccordionItem>\n    <AccordionItem value=\"returns\">\n      <AccordionTrigger>Can I return an item?</AccordionTrigger>\n      <AccordionContent>\n        You can return any unused item within 30 days for a full refund.\n      </AccordionContent>\n    </AccordionItem>\n    <AccordionItem value=\"support\">\n      <AccordionTrigger>How do I contact support?</AccordionTrigger>\n      <AccordionContent>\n        Write to us from the Help page. We reply within one business day.\n      </AccordionContent>\n    </AccordionItem>\n  </Accordion>\n);",
+          "template": [
+            "const Multiple = () => (\n  <Accordion type=\"multiple\" defaultValue={['shipping', 'support']} style={{ width: 400 }}>\n    <AccordionItem value=\"shipping\">\n      <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n      <AccordionContent>\n        Orders ship within two business days and arrive in three to five days.\n      </AccordionContent>\n    </AccordionItem>\n    <AccordionItem value=\"returns\">\n      <AccordionTrigger>Can I return an item?</AccordionTrigger>\n      <AccordionContent>\n        You can return any unused item within 30 days for a full refund.\n      </AccordionContent>\n    </AccordionItem>\n    <AccordionItem value=\"support\">\n      <AccordionTrigger>How do I contact support?</AccordionTrigger>\n      <AccordionContent>\n        Write to us from the Help page. We reply within one business day.\n      </AccordionContent>\n    </AccordionItem>\n  </Accordion>\n);"
+          ],
+          "description": "`type=\"multiple\"`: items open and close independently, so several can be\nopen at once."
+        },
+        "components-lv1-accordion--disabled": {
+          "id": "components-lv1-accordion--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 32, width: 400 }}>\n    <Accordion type=\"single\" collapsible defaultValue=\"shipping\">\n      <AccordionItem value=\"shipping\">\n        <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n        <AccordionContent>Orders ship within two business days.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"returns\" disabled>\n        <AccordionTrigger>Can I return an item? (disabled item)</AccordionTrigger>\n        <AccordionContent>You can return any unused item within 30 days.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n    <Accordion type=\"single\" collapsible disabled defaultValue=\"shipping\">\n      <AccordionItem value=\"shipping\">\n        <AccordionTrigger>Disabled root, open item</AccordionTrigger>\n        <AccordionContent>\n          The content stays readable while the root is disabled.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"returns\">\n        <AccordionTrigger>Disabled root, closed item</AccordionTrigger>\n        <AccordionContent>Hidden.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  </div>\n);",
+          "template": [
+            "const Disabled = () => (\n  <div style={{ display: 'flex', flexDirection: 'column', gap: 32, width: 400 }}>\n    <Accordion type=\"single\" collapsible defaultValue=\"shipping\">\n      <AccordionItem value=\"shipping\">\n        <AccordionTrigger>How long does shipping take?</AccordionTrigger>\n        <AccordionContent>Orders ship within two business days.</AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"returns\" disabled>\n        <AccordionTrigger>Can I return an item? (disabled item)</AccordionTrigger>\n        <AccordionContent>You can return any unused item within 30 days.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n    <Accordion type=\"single\" collapsible disabled defaultValue=\"shipping\">\n      <AccordionItem value=\"shipping\">\n        <AccordionTrigger>Disabled root, open item</AccordionTrigger>\n        <AccordionContent>\n          The content stays readable while the root is disabled.\n        </AccordionContent>\n      </AccordionItem>\n      <AccordionItem value=\"returns\">\n        <AccordionTrigger>Disabled root, closed item</AccordionTrigger>\n        <AccordionContent>Hidden.</AccordionContent>\n      </AccordionItem>\n    </Accordion>\n  </div>\n);"
+          ],
+          "description": "`disabled` on one item disables that item only; `disabled` on the root\ndisables every item."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -76,6 +76,9 @@
 @import "../components/lv1/Separator/Separator.css";
 @import "../components/lv1/Text/Text.css";
 @import "../components/lv1/Icon/Icon.css";
+/* #835 — Tag (`.st-tag` class API). Authors only its own block rules and a bare
+ * remove button, so layer placement is not order-sensitive. */
+@import "../components/lv1/Tag/Tag.css";
 /* #267 sweep-2 — Spinner (animations) + Badge / Callout class API */
 @import "../components/lv1/Spinner/Spinner.css";
 @import "../components/lv1/Badge/Badge.css";
@@ -88,9 +91,14 @@
 @import "../components/lv1/Input/Input.css";
 @import "../components/lv1/Textarea/Textarea.css";
 @import "../components/lv1/Radio/Radio.css";
+/* #836 — TagsInput. Composes Tag and borrows Input's field look; import after
+ * Tag.css (above) so equal-specificity ties resolve in source order. */
+@import "../components/lv1/TagsInput/TagsInput.css";
 /* #270 sweep-5 — Tooltip (keyframes + class API) + Select class API */
 @import "../components/lv1/Tooltip/Tooltip.css";
 @import "../components/lv1/Select/Select.css";
+/* #837 — MultiSelect. Composes Tag; import after Tag.css (above). */
+@import "../components/lv1/MultiSelect/MultiSelect.css";
 /* #271 sweep-6 — Toast / Dialog class API. Must land after sweep-3
  * (Button) since both Toast and Dialog compose .st-btn internally. */
 @import "../components/lv1/Toast/Toast.css";
@@ -123,6 +131,9 @@
  * authors only its own block rules, so layer placement is not order-sensitive.
  * First consumer of `--shadow-card` (#361). */
 @import "../components/lv1/Card/Card.css";
+
+/* #853 — CellGroup (`.st-cell-group__*`). Cells in a thin frame; no Radix. */
+@import "../components/lv1/CellGroup/CellGroup.css";
 /* #823 — Box / Flex / Grid (`.st-box` / `.st-flex` / `.st-grid` class API,
  * ADR-0011). Leaf layout primitives; each authors only its own block rules, so
  * layer placement is not order-sensitive. */

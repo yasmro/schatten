@@ -20,12 +20,12 @@ open index.html         # macOS  (or: xdg-open / just double-click)
   the browser re-resolves every `var()` at the next paint.
 - **区分 A/B** — Text, Icon, Button, Badge, Callout, Spinner, Breadcrumb,
   Sidebar, Input, Textarea, Checkbox, Switch, Radio, Separator, Field, FieldSet,
-  Card, Skeleton, Table, Box, Flex, Grid, Progress. Fully functional from the class API + HTML/ARIA
+  Card, CellGroup, Skeleton, Table, Box, Flex, Grid, Progress, Tag. Fully functional from the class API + HTML/ARIA
   attributes. Input / Textarea interact browser-natively; Checkbox / Switch /
   Radio toggle via the few lines of state-flipping JS in the page script
   (`aria-checked` / `data-state` — the wiring the React layer does for you).
 - **区分 C/D** — Accordion, Avatar, Combobox, DateCalendar, Dialog,
-  DropdownMenu, Popover, Select, Tabs, Toast, Tooltip. Shown as **static class
+  DropdownMenu, MultiSelect, Popover, Select, Tabs, TagsInput, Toast, Tooltip. Shown as **static class
   rendering only**; their interactive behaviour needs the React layer (see the
   on-page note). There is deliberately no vanilla sample that fakes a C/D
   behaviour: it would imply support Schatten does not ship.

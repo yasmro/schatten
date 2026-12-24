@@ -311,6 +311,7 @@ export const VARIANT_OWNERS = {
   buttonVariants: { level: 'lv1', component: 'Button', parts: ['Button'] },
   calloutVariants: { level: 'lv1', component: 'Callout', parts: ['Callout'] },
   cardVariants: { level: 'lv1', component: 'Card', parts: ['Card'] },
+  cellGroupVariants: { level: 'lv1', component: 'CellGroup', parts: ['CellGroup'] },
   checkboxVariants: { level: 'lv1', component: 'Checkbox', parts: ['Checkbox'] },
   comboboxTriggerVariants: {
     level: 'lv1',
@@ -329,6 +330,7 @@ export const VARIANT_OWNERS = {
   iconVariants: { level: 'lv1', component: 'Icon', parts: ['Icon'] },
   inputWrapperVariants: { level: 'lv1', component: 'Input', parts: ['Input'] },
   pageHeaderVariants: { level: 'lv2', component: 'PageHeader', parts: ['PageHeader'] },
+  multiSelectTriggerVariants: { level: 'lv1', component: 'MultiSelect', parts: ['MultiSelectTrigger'] },
   progressVariants: { level: 'lv1', component: 'Progress', parts: ['Progress'] },
   radioVariants: { level: 'lv1', component: 'Radio', parts: ['Radio'] },
   selectTriggerVariants: {
@@ -341,6 +343,8 @@ export const VARIANT_OWNERS = {
   // The thumb takes the `size` of its Switch; there is no prop of its own.
   switchThumbVariants: null,
   tableVariants: { level: 'lv1', component: 'Table', parts: ['Table'] },
+  tagVariants: { level: 'lv1', component: 'Tag', parts: ['Tag'] },
+  tagsInputVariants: { level: 'lv1', component: 'TagsInput', parts: ['TagsInput'] },
   textVariants: { level: 'lv1', component: 'Text', parts: ['Text'] },
   textareaVariants: { level: 'lv1', component: 'Textarea', parts: ['Textarea'] },
   toastVariants: { level: 'lv1', component: 'Toast', parts: ['toast'] },

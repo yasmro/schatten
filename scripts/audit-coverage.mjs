@@ -81,9 +81,11 @@ export const PARITY_EXEMPT = new Set([
   'DateCalendar',
   'Dialog',
   'DropdownMenu',
+  'MultiSelect',
   'Popover',
   'Select',
   'Tabs',
+  'TagsInput',
   'Toast',
   'Tooltip',
 ])
@@ -180,11 +182,14 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
   EmptyState: 'heading',
   FieldSet: 'group',
   Input: 'textbox',
+  MultiSelect: 'combobox',
   PageHeader: 'heading',
   Progress: 'progressbar',
   Radio: 'radio',
   Sidebar: 'navigation',
   Switch: 'switch',
+  Tag: 'button',
+  TagsInput: 'textbox',
   Text: 'heading',
   Textarea: 'textbox',
 })
@@ -204,8 +209,8 @@ export const ROLE_NAME_CONTRACT = /** @type {const} */ ({
 //   - live region named by content, not an accessible name: `Spinner`
 //     (`role="status"`; see ROLE_NAME_CONTRACT note), `Toast` (Sonner live region)
 //   - role-less by default (consumer supplies the role): `Callout`
-//   - no accessible-name-bearing role on the root: `Avatar` `Box` `Card` `Flex`
-//     `Grid` `Icon` `Separator` `Skeleton` `Field` `Table`
+//   - no accessible-name-bearing role on the root: `Avatar` `Box` `Card`
+//     `CellGroup` `Flex` `Grid` `Icon` `Separator` `Skeleton` `Field` `Table`
 //   - compound/portal wrapper whose *own* role is not the primary test surface
 //     (named via a part / Field / options instead): `Accordion` `DropdownMenu` `Popover`
 //     `Select` (combobox named via Field/placeholder; asserted on options) `Tabs`
@@ -221,6 +226,7 @@ export const ROLE_NAME_EXEMPT = new Set([
   'Breadcrumb',
   'Callout',
   'Card',
+  'CellGroup',
   'DropdownMenu',
   'Field',
   'Flex',

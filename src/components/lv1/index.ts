@@ -41,6 +41,7 @@ export {
   type CardProps,
   CardTitle,
 } from './Card'
+export { CellGroup, CellGroupItem, type CellGroupItemProps, type CellGroupProps } from './CellGroup'
 export { Checkbox, type CheckboxProps } from './Checkbox'
 export {
   Combobox,
@@ -123,6 +124,27 @@ export { Grid, type GridProps } from './Grid'
 export { Icon, type IconProps } from './Icon'
 export { Input, type InputProps } from './Input'
 export {
+  MultiSelect,
+  MultiSelectContent,
+  type MultiSelectContentProps,
+  MultiSelectEmpty,
+  type MultiSelectEmptyProps,
+  MultiSelectGroup,
+  type MultiSelectGroupProps,
+  MultiSelectItem,
+  type MultiSelectItemProps,
+  MultiSelectLabel,
+  type MultiSelectLabelProps,
+  type MultiSelectLabels,
+  MultiSelectList,
+  type MultiSelectListProps,
+  type MultiSelectProps,
+  MultiSelectSeparator,
+  type MultiSelectSeparatorProps,
+  MultiSelectTrigger,
+  type MultiSelectTriggerProps,
+} from './MultiSelect'
+export {
   Popover,
   PopoverAnchor,
   type PopoverAnchorProps,
@@ -191,6 +213,13 @@ export {
   TabsTrigger,
   type TabsTriggerProps,
 } from './Tabs'
+export { Tag, type TagProps } from './Tag'
+export {
+  TagsInput,
+  type TagsInputLabels,
+  type TagsInputProps,
+  type TagsInputRejectReason,
+} from './TagsInput'
 export { Text, type TextProps } from './Text'
 export { Textarea, type TextareaProps } from './Textarea'
 export {

@@ -372,6 +372,7 @@ export const RequiredInForm: Story = {
     const [submitted, setSubmitted] = useState(0)
     return (
       <form
+        className="flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault()
           setSubmitted((count) => count + 1)
@@ -388,7 +389,9 @@ export const RequiredInForm: Story = {
             </SelectContent>
           </Select>
         </Field>
-        <Button type="submit">Submit</Button>
+        <div className="flex gap-2">
+          <Button type="submit">Submit</Button>
+        </div>
         <p role="status" aria-label="Submit count">
           submitted: {submitted}
         </p>

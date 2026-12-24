@@ -65,6 +65,7 @@ size**, exactly the chain the React layer emits.
 | `Button` | ✅ | ✅ |
 | `Callout` | ✅ | ✅ |
 | `Card` | ✅ | ✅ |
+| `CellGroup` | ✅ | ✅ |
 | `Checkbox` | ✅ | ✅ |
 | `Combobox` | ✅ | ⚠️ |
 | `DateCalendar` | ✅ | ⚠️ |
@@ -76,6 +77,7 @@ size**, exactly the chain the React layer emits.
 | `Grid` | ✅ | ✅ |
 | `Icon` | ✅ | ✅ |
 | `Input` | ✅ | ✅ |
+| `MultiSelect` | ✅ | ⚠️ |
 | `Popover` | ✅ | ⚠️ |
 | `Progress` | ✅ | ✅ |
 | `Radio` | ✅ | ✅ |
@@ -87,6 +89,8 @@ size**, exactly the chain the React layer emits.
 | `Switch` | ✅ | ✅ |
 | `Table` | ✅ | ✅ |
 | `Tabs` | ✅ | ⚠️ |
+| `Tag` | ✅ | ✅ |
+| `TagsInput` | ✅ | ⚠️ |
 | `Text` | ✅ | ✅ |
 | `Textarea` | ✅ | ✅ |
 | `Toast` | ✅ | ⚠️ |
@@ -914,14 +918,17 @@ import '@yasmro/schatten/css/button'
 Available components (one subpath per lv1, plus each lv2 that ships CSS of its own):
 <!-- generated:lv1-components:start -->
 `accordion` · `avatar` · `avatargroup` · `badge` · `box` ·
-`breadcrumb` · `button` · `callout` · `card` · `checkbox` ·
-`combobox` · `datecalendar` · `datepicker` · `dialog` ·
+`breadcrumb` · `button` · `callout` · `card` · `cellgroup` ·
+`checkbox` · `combobox` · `datecalendar` · `datepicker` · `dialog` ·
 `dropdownmenu` · `emptystate` · `field` · `fieldset` · `flex` ·
-`grid` · `icon` · `input` · `pageheader` · `popover` · `progress` ·
-`radio` · `select` · `separator` · `sidebar` · `skeleton` ·
-`spinner` · `switch` · `table` · `tabs` · `text` · `textarea` ·
-`toast` · `tooltip`.
+`grid` · `icon` · `input` · `multiselect` · `pageheader` · `popover` ·
+`progress` · `radio` · `select` · `separator` · `sidebar` ·
+`skeleton` · `spinner` · `switch` · `table` · `tabs` · `tag` ·
+`tagsinput` · `text` · `textarea` · `toast` · `tooltip`.
 <!-- generated:lv1-components:end -->
+
+`multiselect` and `tagsinput` draw their values with `Tag`, so import
+`css/tag` with them.
 
 Import `@yasmro/schatten/reset.css` once, before the component files. The
 per-component files carry no reset, so without it the browser's own styles
@@ -1163,7 +1170,7 @@ disabled.
 ### Per-component CSS budgets
 
 Every lv1 component's CSS subpath is size-limit-budgeted at **1.5 KB
-brotli**, with a **20 KB** aggregate cap across all 18 components. The
+brotli**, with a **25 KB** aggregate cap across all components. The
 full list lives in [`.size-limit.json`](.size-limit.json), with
 matching entries in the API contract
 ([api-stability.md](.claude/rules/api-stability.md#manifest-as-the-authoritative-api-listing)).
@@ -1249,6 +1256,12 @@ versions they were taken under) are recorded in each example's
 Primitive components live under `src/components/lv1/`:
 
 Badge · Button · Callout · Checkbox · Dialog · DropdownMenu · Field · FieldSet · Icon · Input · Popover · Radio · Select · Separator · Skeleton · Spinner · Switch · Tabs · Text · Textarea · Toast · Tooltip
+
+**Badge or Tag?** A `Badge` marks a state the system reports ("Active", "Failed").
+A `Tag` is a value the user added and can remove (a filter, a recipient), and can
+carry a remove button. If the user can take it away, use `Tag`; if it describes
+the state of a thing, use `Badge`. Do not put a remove button on a `Badge`, and do
+not give a `Tag` a state colour.
 
 Run `pnpm dev` to browse live examples and prop documentation in Storybook
 (see [Development](#development)).

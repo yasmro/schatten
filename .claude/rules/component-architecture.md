@@ -82,9 +82,9 @@ consumer composes) and **flat** (one component the consumer uses directly).
 
 Used by: `Select`, `Tooltip`, `Popover`, `DropdownMenu`, `Tabs`, `Accordion`,
 `Radio` (`RadioGroup` + `Radio`) — each over a multi-part Radix primitive —
-`Combobox`, whose part names mirror `Select` over a Radix Popover and a
+`Combobox` and `MultiSelect`, whose part names mirror `Select` over a Radix Popover and a
 self-built listbox, and
-`Breadcrumb` / `Card` / `Table` / `Sidebar`, which mirror a multi-part **native** structure
+`Breadcrumb` / `Card` / `CellGroup` / `Table` / `Sidebar`, which mirror a multi-part **native** structure
 (`<nav>` / `<ol>` / `<li>`; `<table>` / `<thead>` / `<tr>` / `<td>`; a card's
 header / content / footer regions) instead of a Radix one. `Dialog` is **not** compound — see the
 carved exception below.
@@ -112,7 +112,16 @@ className on `TooltipContent`, etc.
 ```
 
 Used by: `Button`, `Input`, `Badge`, `Callout`, `Spinner`, `Text`, `Textarea`,
-`Field`, `FieldSet`, `Checkbox`, `Switch`, `DateCalendar`, `DateRangeCalendar`.
+`Field`, `FieldSet`, `Checkbox`, `Switch`, `Tag`, `TagsInput`, `DateCalendar`, `DateRangeCalendar`.
+
+**Tag or Badge.** Both are flat and look alike, so the line is by meaning, not
+by looks. `Badge` marks a state the system reports ("Active", "Failed") and has a
+tone. `Tag` is a value the user added and can remove (a filter, a recipient) and
+has no tone. The deciding question: *can the user take it away?* Yes → `Tag`.
+It describes the state of a thing → `Badge`. Counter-examples: a remove button on
+a `Badge`, and a `success` / `error` colour on a `Tag`. Compose a `Tag` next to a
+`Badge` instead. `Badge` is a pill with a fill; `Tag` has square corners and only a border, which keeps the two apart side by side (inside the field of `TagsInput` / `MultiSelect` it has a faint fill and no border)
+(Storybook: `Components/lv1/Tag` → "Versus Badge").
 
 **When to ship as flat:** when the component is one styled tag with variants
 and has at most one content injection point (its `children`). If consumers
@@ -567,6 +576,9 @@ fallback — that policy only holds if the contract below holds.
      (`role="combobox"` on the trigger button, like the Radix Select
      trigger, plus a self-built `role="listbox"` / `role="option"` /
      `role="group"` / `role="status"` inside the Radix Popover panel),
+     [MultiSelect](../../src/components/lv1/MultiSelect/MultiSelect.tsx)
+     (the same self-built listbox, with `role="combobox"` on its text input and a
+     `role="status"` in the field),
      [Spinner](../../src/components/lv1/Spinner/Spinner.tsx)
      (`role="status"`),
      [Separator](../../src/components/lv1/Separator/Separator.tsx)

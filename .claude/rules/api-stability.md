@@ -551,8 +551,10 @@ size-limit budget enforced by the CI `size` job. The budgets live in
 [`.size-limit.json`](../../.size-limit.json):
 
 - Every lv1 component: **≤ 1.5 KB brotli**.
-- Aggregate across all 18 lv1 components: **≤ 20 KB brotli**.
+- Aggregate across all lv1 components: **≤ 25 KB brotli**.
 - The integrated `dist/schatten.css`: **≤ 50 KB brotli**.
+
+Two budgets track what a consumer pays for, and two are loose ceilings. The per-component `css/<slug>` budget (1.5 KB) and the `Button only, tree-shaken` budget (12 KB) are the ones a consumer feels, so they stay tight. `components/lv1 (all)` (80 KB) and the `css/*` aggregate (25 KB) measure reading the whole barrel at once, which few consumers do, so they are raised when a new component needs it (#836 / #837).
 
 The manifest and the size-limit budgets are **two complementary
 contracts** on the same CSS surface:

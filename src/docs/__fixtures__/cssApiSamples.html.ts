@@ -642,6 +642,25 @@ export const vanillaHtml = `
   </div>
 </section>
 
+<section class="cssapi-fixture__sample" data-component="cellgroup">
+  <span class="cssapi-fixture__sample-label">CellGroup — .st-cell-group</span>
+  <dl class="st-cell-group st-cell-group--row st-cell-group--framed st-cell-group--label-top" style="width: 24rem;">
+    <div class="st-cell-group__item">
+      <dt class="st-cell-group__label">Applications</dt>
+      <dd class="st-cell-group__value">12</dd>
+      <dd class="st-cell-group__badge"><span class="st-badge st-badge--success st-badge--subtle st-badge--sm">Up</span></dd>
+    </div>
+    <div class="st-cell-group__item">
+      <dt class="st-cell-group__label">Offers</dt>
+      <dd class="st-cell-group__value">1</dd>
+    </div>
+  </dl>
+  <div class="st-cell-group st-cell-group--column st-cell-group--framed st-cell-group--label-top" style="width: 24rem; margin-top: 1rem;">
+    <div class="st-cell-group__item">Free content</div>
+    <div class="st-cell-group__item">More free content</div>
+  </div>
+</section>
+
 <section class="cssapi-fixture__sample" data-component="box">
   <span class="cssapi-fixture__sample-label">Box — .st-box</span>
   <div class="st-box st-box--p-4 st-box--py-2" style="border: 1px solid var(--color-border); color: var(--color-foreground-muted); font-size: 0.75rem; width: 16rem;">Padded 16px, 8px top and bottom</div>
@@ -684,6 +703,119 @@ export const vanillaHtml = `
     <progress class="st-progress st-progress--md" value="60" max="100" aria-label="Medium, 60%"></progress>
     <progress class="st-progress st-progress--lg" value="100" max="100" aria-label="Large, 100%"></progress>
     <progress class="st-progress st-progress--md" max="100" aria-label="Indeterminate"></progress>
+  </div>
+</section>
+
+<section class="cssapi-fixture__sample" data-component="tag">
+  <span class="cssapi-fixture__sample-label">Tag — .st-tag</span>
+  <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span class="st-tag st-tag--sm"><span class="st-tag__label">sm</span></span>
+      <span class="st-tag st-tag--md"><span class="st-tag__label">md</span></span>
+      <span class="st-tag st-tag--lg"><span class="st-tag__label">lg</span></span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <span class="st-tag st-tag--md">
+        <span id="fixture-tag-apple" class="st-tag__label">Apple</span>
+        <button type="button" id="fixture-tag-apple-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="fixture-tag-apple-remove fixture-tag-apple">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </span>
+      <span class="st-tag st-tag--md" data-disabled="true">
+        <span id="fixture-tag-pear" class="st-tag__label">Pear</span>
+        <button type="button" id="fixture-tag-pear-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="fixture-tag-pear-remove fixture-tag-pear" disabled>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </span>
+    </div>
+  </div>
+</section>
+
+<section class="cssapi-fixture__sample" data-component="tagsinput">
+  <span class="cssapi-fixture__sample-label">TagsInput — .st-tags-input (static markup; adding and removing tags need JS)</span>
+  <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 22rem;">
+    <div class="st-tags-input st-tags-input--md">
+      <ul role="list" class="st-tags-input__list" aria-label="Keywords">
+        <li class="st-tags-input__item">
+          <span class="st-tag st-tag--md">
+            <span id="fixture-ti-design" class="st-tag__label">design</span>
+            <button type="button" id="fixture-ti-design-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="fixture-ti-design-remove fixture-ti-design"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+          </span>
+        </li>
+        <li class="st-tags-input__item">
+          <span class="st-tag st-tag--md">
+            <span id="fixture-ti-a11y" class="st-tag__label">a11y</span>
+            <button type="button" id="fixture-ti-a11y-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="fixture-ti-a11y-remove fixture-ti-a11y"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+          </span>
+        </li>
+      </ul>
+      <input type="text" class="st-tags-input__input" aria-label="Keywords" placeholder="Add a keyword" />
+      <div role="status" class="st-tags-input__status"></div>
+    </div>
+    <div class="st-tags-input st-tags-input--md">
+      <input type="text" class="st-tags-input__input" aria-label="Error" aria-invalid="true" placeholder="Error" />
+    </div>
+    <div class="st-tags-input st-tags-input--md">
+      <ul role="list" class="st-tags-input__list" aria-label="Disabled keywords">
+        <li class="st-tags-input__item">
+          <span class="st-tag st-tag--md" data-disabled="true">
+            <span id="fixture-ti-off-pear" class="st-tag__label">pear</span>
+            <button type="button" id="fixture-ti-off-pear-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="fixture-ti-off-pear-remove fixture-ti-off-pear" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+          </span>
+        </li>
+      </ul>
+      <input type="text" class="st-tags-input__input" aria-label="Disabled" disabled />
+    </div>
+  </div>
+</section>
+
+<section class="cssapi-fixture__sample" data-component="multiselect">
+  <span class="cssapi-fixture__sample-label">MultiSelect — .st-multi-select__* (static markup; the panel and selecting need JS)</span>
+  <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 22rem;">
+    <div class="st-multi-select__trigger st-multi-select__trigger--md" data-state="closed">
+      <div class="st-multi-select__control">
+        <ul role="list" class="st-multi-select__tags" aria-label="Fruits">
+          <li class="st-multi-select__tag-item">
+            <span class="st-tag st-tag--md">
+              <span id="fixture-ms-apple" class="st-tag__label">apple</span>
+              <button type="button" id="fixture-ms-apple-remove" class="st-tag__remove" tabindex="-1" aria-label="Remove" aria-labelledby="fixture-ms-apple-remove fixture-ms-apple"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            </span>
+          </li>
+          <li class="st-multi-select__tag-item">
+            <span class="st-tag st-tag--md">
+              <span id="fixture-ms-cherry" class="st-tag__label">cherry</span>
+              <button type="button" id="fixture-ms-cherry-remove" class="st-tag__remove" tabindex="-1" aria-label="Remove" aria-labelledby="fixture-ms-cherry-remove fixture-ms-cherry"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            </span>
+          </li>
+        </ul>
+        <input type="text" role="combobox" aria-expanded="false" class="st-multi-select__input" aria-label="Fruits" readonly />
+      </div>
+      <button type="button" class="st-multi-select__clear" aria-label="Clear"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></button>
+      <svg class="st-multi-select__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <div role="status" class="st-multi-select__status"></div>
+    </div>
+    <div class="st-multi-select__trigger st-multi-select__trigger--md" data-state="closed">
+      <div class="st-multi-select__control">
+        <input type="text" role="combobox" aria-expanded="false" class="st-multi-select__input" aria-label="Error" readonly placeholder="Error" aria-invalid="true" />
+      </div>
+      <svg class="st-multi-select__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <div role="status" class="st-multi-select__status"></div>
+    </div>
+    <div class="st-multi-select__trigger st-multi-select__trigger--md" data-state="closed">
+      <div class="st-multi-select__control">
+        <ul role="list" class="st-multi-select__tags" aria-label="Disabled">
+          <li class="st-multi-select__tag-item">
+            <span class="st-tag st-tag--md" data-disabled="true">
+              <span id="fixture-ms-d-pear" class="st-tag__label">pear</span>
+              <button type="button" id="fixture-ms-d-pear-remove" class="st-tag__remove" tabindex="-1" aria-label="Remove" aria-labelledby="fixture-ms-d-pear-remove fixture-ms-d-pear" disabled><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            </span>
+          </li>
+        </ul>
+        <input type="text" role="combobox" aria-expanded="false" class="st-multi-select__input" aria-label="Disabled" readonly disabled />
+      </div>
+      <svg class="st-multi-select__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <div role="status" class="st-multi-select__status"></div>
+    </div>
   </div>
 </section>
 

@@ -462,6 +462,25 @@
             </div>
           </div>
 
+          <div class="demo-sample" data-component="cellgroup">
+            <span class="demo-sample__label">CellGroup — .st-cell-group</span>
+            <dl class="st-cell-group st-cell-group--row st-cell-group--framed st-cell-group--label-top" style="width: 24rem;">
+              <div class="st-cell-group__item">
+                <dt class="st-cell-group__label">Applications</dt>
+                <dd class="st-cell-group__value">12</dd>
+                <dd class="st-cell-group__badge"><span class="st-badge st-badge--success st-badge--subtle st-badge--sm">Up</span></dd>
+              </div>
+              <div class="st-cell-group__item">
+                <dt class="st-cell-group__label">Offers</dt>
+                <dd class="st-cell-group__value">1</dd>
+              </div>
+            </dl>
+            <div class="st-cell-group st-cell-group--column st-cell-group--framed st-cell-group--label-top" style="width: 24rem; margin-top: 1rem;">
+              <div class="st-cell-group__item">Free content</div>
+              <div class="st-cell-group__item">More free content</div>
+            </div>
+          </div>
+
           <div class="demo-sample" data-component="box">
             <span class="demo-sample__label">Box — .st-box</span>
             <div class="st-box st-box--p-4 st-box--py-2" style="border: 1px solid var(--color-border); color: var(--color-foreground-muted); font-size: 0.75rem; width: 16rem;">Padded 16px, 8px top and bottom</div>
@@ -496,6 +515,59 @@
             <div style="display: flex; flex-direction: column; gap: 0.75rem; width: 16rem;">
               <progress class="st-progress st-progress--md" value="60" max="100" aria-label="Upload, 60%"></progress>
               <progress class="st-progress st-progress--md" max="100" aria-label="Loading"></progress>
+            </div>
+          </div>
+
+          <div class="demo-sample" data-component="tag">
+            <span class="demo-sample__label">Tag — .st-tag</span>
+            <div class="demo-row">
+              <span class="st-tag st-tag--md"><span class="st-tag__label">Design</span></span>
+              <span class="st-tag st-tag--md">
+                <span id="demo-tag-apple" class="st-tag__label">Apple</span>
+                <button type="button" id="demo-tag-apple-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="demo-tag-apple-remove demo-tag-apple"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+              </span>
+              <span class="st-tag st-tag--md" data-disabled="true">
+                <span id="demo-tag-pear" class="st-tag__label">Pear</span>
+                <button type="button" id="demo-tag-pear-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="demo-tag-pear-remove demo-tag-pear" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+              </span>
+            </div>
+          </div>
+
+          <div class="demo-sample" data-component="multiselect">
+            <span class="demo-sample__label">MultiSelect — .st-multi-select__* (markup only; selecting needs your own JS)</span>
+            <div style="width: 22rem">
+    <div class="st-multi-select__trigger st-multi-select__trigger--md" data-state="closed">
+      <div class="st-multi-select__control">
+        <ul role="list" class="st-multi-select__tags" aria-label="Fruits">
+          <li class="st-multi-select__tag-item">
+            <span class="st-tag st-tag--md">
+              <span id="demo-ms-apple" class="st-tag__label">apple</span>
+              <button type="button" id="demo-ms-apple-remove" class="st-tag__remove" tabindex="-1" aria-label="Remove" aria-labelledby="demo-ms-apple-remove demo-ms-apple"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+            </span>
+          </li>
+        </ul>
+        <input type="text" role="combobox" aria-expanded="false" class="st-multi-select__input" aria-label="Fruits" readonly />
+      </div>
+      <button type="button" class="st-multi-select__clear" aria-label="Clear"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg></button>
+      <svg class="st-multi-select__icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      <div role="status" class="st-multi-select__status"></div>
+    </div>
+            </div>
+          </div>
+
+          <div class="demo-sample" data-component="tagsinput">
+            <span class="demo-sample__label">TagsInput — .st-tags-input (markup only; adding tags needs your own JS)</span>
+            <div class="st-tags-input st-tags-input--md" style="width: 22rem">
+              <ul role="list" class="st-tags-input__list" aria-label="Keywords">
+                <li class="st-tags-input__item">
+          <span class="st-tag st-tag--md">
+            <span id="demo-ti-design" class="st-tag__label">design</span>
+            <button type="button" id="demo-ti-design-remove" class="st-tag__remove" aria-label="Remove" aria-labelledby="demo-ti-design-remove demo-ti-design"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+          </span>
+        </li>
+              </ul>
+              <input type="text" class="st-tags-input__input" aria-label="Keywords" placeholder="Add a keyword" />
+              <div role="status" class="st-tags-input__status"></div>
             </div>
           </div>
 

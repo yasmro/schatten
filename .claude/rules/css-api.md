@@ -200,6 +200,7 @@ directly:
 | State | Attribute | Selector example |
 |---|---|---|
 | Disabled | `:disabled` (HTML) | `.st-btn:disabled` |
+| Disabled (non-form block) | `[data-disabled="true"]` on the block, plus `:disabled` on its button | `.st-tag[data-disabled="true"]` |
 | Indeterminate progress | `:indeterminate` (HTML, a `<progress>` with no `value`) | `.st-progress:indeterminate` |
 | Read-only | `:read-only` (HTML) | `.st-input:read-only` |
 | Error / invalid | `[aria-invalid="true"]` | `.st-input[aria-invalid="true"]` |
@@ -666,6 +667,7 @@ fails otherwise, so a new lv1 cannot land without a row.
 | Button | A | Complete. |
 | Callout | A | Complete. |
 | Card | A | Complete. |
+| CellGroup | A | Complete. On `ul` / `ol`, add `role="list"` yourself. |
 | Checkbox | B | Native `<input type="checkbox">`; the consumer wires `aria-*` and the checked-state hooks. |
 | Combobox | D | Static shell only. Search, listbox and keyboard need JS. |
 | DateCalendar | D | Static grid only. Navigation and selection need JS. |
@@ -677,6 +679,7 @@ fails otherwise, so a new lv1 cannot land without a row.
 | Grid | A | Complete. On `ul` / `ol`, add `role="list"` yourself. |
 | Icon | A | Complete. |
 | Input | B | Native `<input>`. Set `aria-invalid` for the error look. |
+| MultiSelect | D | Static field and panel. Opening, selecting, removing, the announcements and the form values need JS. |
 | Popover | D | Static panel only. Portal, positioning and open / close need JS. |
 | Progress | A | Native `<progress>`. Write `value` and `max` (leave `value` out for indeterminate) and name it with `aria-label`, `aria-labelledby` or `<label for>`. |
 | Radio | B | Native `<input type="radio">`; the consumer wires the group and `aria-*`. |
@@ -687,6 +690,8 @@ fails otherwise, so a new lv1 cannot land without a row.
 | Spinner | A | Complete. Animates with CSS only. |
 | Switch | B | Native `<button role="switch">`; the consumer flips `aria-checked` and `data-state`. |
 | Table | A | Complete. |
+| TagsInput | D | Static field only. Adding a tag on Enter or a delimiter, removing it, the announcements and the form values need JS. |
+| Tag | A | Complete. Write the remove button and its name (`aria-label="Remove"` + `aria-labelledby` on the button and the label) yourself. |
 | Tabs | D | Static tabs and panel. Panel switching needs JS. |
 | Text | A | Complete. |
 | Textarea | B | Native `<textarea>`. Set `aria-invalid` for the error look. |
@@ -710,7 +715,7 @@ The record of what was measured in Vanilla HTML, Astro, Vue and over the
 jsdelivr CDN is
 [docs/verification/framework-agnostic.md](../../docs/verification/framework-agnostic.md).
 It was measured at 25 lv1, so it does not cover every row above: Accordion,
-Box, Breadcrumb, Combobox, DateCalendar, Flex, Grid, Progress and Sidebar came later, and the Astro and Vue
+Box, Breadcrumb, Combobox, DateCalendar, Flex, Grid, MultiSelect, Progress, Sidebar, Tag and TagsInput came later, and the Astro and Vue
 runs checked the build output, not individual rows. The table is not a
 measurement of every row.
 The vanilla sample for classes A and B is

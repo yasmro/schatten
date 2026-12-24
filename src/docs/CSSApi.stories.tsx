@@ -17,6 +17,7 @@ import '../components/lv1/Callout/Callout.css'
 import '../components/lv1/Card/Card.css'
 import '../components/lv1/Checkbox/Checkbox.css'
 import '../components/lv1/Combobox/Combobox.css'
+import '../components/lv1/CellGroup/CellGroup.css'
 import '../components/lv1/DateCalendar/DateCalendar.css'
 import '../components/lv1/Dialog/Dialog.css'
 import '../components/lv1/DropdownMenu/DropdownMenu.css'
@@ -26,6 +27,7 @@ import '../components/lv1/Flex/Flex.css'
 import '../components/lv1/Grid/Grid.css'
 import '../components/lv1/Icon/Icon.css'
 import '../components/lv1/Input/Input.css'
+import '../components/lv1/MultiSelect/MultiSelect.css'
 import '../components/lv1/Popover/Popover.css'
 import '../components/lv1/Progress/Progress.css'
 import '../components/lv1/Radio/Radio.css'
@@ -36,6 +38,8 @@ import '../components/lv1/Skeleton/Skeleton.css'
 import '../components/lv1/Spinner/Spinner.css'
 import '../components/lv1/Switch/Switch.css'
 import '../components/lv1/Table/Table.css'
+import '../components/lv1/Tag/Tag.css'
+import '../components/lv1/TagsInput/TagsInput.css'
 import '../components/lv1/Tabs/Tabs.css'
 import '../components/lv1/Text/Text.css'
 import '../components/lv1/Textarea/Textarea.css'
@@ -233,7 +237,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 34 lv1 components)',
+  name: 'Reference (all 38 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -2106,6 +2110,40 @@ export const Reference: Story = {
         </Section>
 
         <Section
+          id="cellgroup"
+          title="CellGroup — .st-cell-group"
+          intro="Cells of equal weight in one frame. Modifiers: --column | --row (row wraps), --framed | --unframed (outer border, or dividers only), --label-top | --label-bottom; write one of each. Parts: __item, __label, __value, __badge (top right), __content (free content that shares a cell with a pair or a badge). Put the label before the value in the markup; --label-bottom only changes what is shown. On a dl, wrap each pair in a div with __item; on a ul / ol, add role='list'."
+        >
+          <div className="cssapi-doc__stack">
+            <dl
+              className="st-cell-group st-cell-group--row st-cell-group--framed st-cell-group--label-top"
+              style={{ width: '24rem' }}
+            >
+              <div className="st-cell-group__item">
+                <dt className="st-cell-group__label">Applications</dt>
+                <dd className="st-cell-group__value">12</dd>
+                <dd className="st-cell-group__badge">
+                  <span className="st-badge st-badge--success st-badge--subtle st-badge--sm">
+                    Up
+                  </span>
+                </dd>
+              </div>
+              <div className="st-cell-group__item">
+                <dt className="st-cell-group__label">Offers</dt>
+                <dd className="st-cell-group__value">1</dd>
+              </div>
+            </dl>
+          </div>
+          <CodeBlock>{`<dl class="st-cell-group st-cell-group--row st-cell-group--framed st-cell-group--label-top">
+  <div class="st-cell-group__item">
+    <dt class="st-cell-group__label">Applications</dt>
+    <dd class="st-cell-group__value">12</dd>
+    <dd class="st-cell-group__badge"><span class="st-badge st-badge--success st-badge--subtle st-badge--sm">Up</span></dd>
+  </div>
+</dl>`}</CodeBlock>
+        </Section>
+
+        <Section
           id="box"
           title="Box — .st-box"
           intro="Padding container. Padding is author configuration and goes through modifier classes: --p-<step> (all sides), --px-<step> (left / right), --py-<step> (top / bottom). The step is a --spacing-<step> token: 0 | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16. A Box has no role of its own; the element you choose decides it."
@@ -2193,6 +2231,374 @@ export const Reference: Story = {
 <!-- named by a visible label -->
 <label for="setup">Setup</label>
 <progress id="setup" class="st-progress st-progress--md" value="3" max="5" aria-valuetext="3 of 5 steps"></progress>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="tag"
+          title="Tag — .st-tag"
+          intro="Label for a value the user can add and remove. Modifiers: --sm | --md | --lg (the size modifier is required). Elements: __label (the text) and __remove (a bare remove button, written only when the tag is removable). It is neutral only: for a status use Badge. Disabled is [data-disabled='true'] on the block plus the native disabled attribute on the button. The button's hit area is widened to 24 × 24px with a pseudo-element, so keep 8px between tags."
+          attributes={[
+            {
+              name: 'aria-label="Remove" + aria-labelledby',
+              meaning:
+                'Name the remove button "Remove" + the label: aria-label="Remove" and aria-labelledby="<button id> <label id>". The React layer writes this for you',
+              required: 'on the remove button',
+            },
+            {
+              name: 'data-disabled',
+              meaning: 'Set to "true" on the block to dim the tag. Also set disabled on the button',
+              required: 'when disabled',
+            },
+          ]}
+        >
+          <div className="cssapi-doc__stack">
+            <div className="cssapi-doc__row cssapi-doc__row--tight">
+              <span className="st-tag st-tag--sm">
+                <span className="st-tag__label">sm</span>
+              </span>
+              <span className="st-tag st-tag--md">
+                <span className="st-tag__label">md</span>
+              </span>
+              <span className="st-tag st-tag--lg">
+                <span className="st-tag__label">lg</span>
+              </span>
+            </div>
+            <div className="cssapi-doc__row cssapi-doc__row--tight">
+              <span className="st-tag st-tag--md">
+                <span id="cssapi-tag-apple" className="st-tag__label">
+                  Apple
+                </span>
+                <button
+                  type="button"
+                  id="cssapi-tag-apple-remove"
+                  className="st-tag__remove"
+                  aria-label="Remove"
+                  aria-labelledby="cssapi-tag-apple-remove cssapi-tag-apple"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </span>
+              <span className="st-tag st-tag--md" data-disabled="true">
+                <span id="cssapi-tag-pear" className="st-tag__label">
+                  Pear
+                </span>
+                <button
+                  type="button"
+                  id="cssapi-tag-pear-remove"
+                  className="st-tag__remove"
+                  aria-label="Remove"
+                  aria-labelledby="cssapi-tag-pear-remove cssapi-tag-pear"
+                  disabled
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M18 6 6 18" />
+                    <path d="m6 6 12 12" />
+                  </svg>
+                </button>
+              </span>
+            </div>
+          </div>
+          <CodeBlock>{`<!-- display-only -->
+<span class="st-tag st-tag--md"><span class="st-tag__label">Design</span></span>
+
+<!-- removable: the button is named "Remove Apple" -->
+<span class="st-tag st-tag--md">
+  <span id="tag-apple" class="st-tag__label">Apple</span>
+  <button type="button" id="tag-apple-remove" class="st-tag__remove"
+    aria-label="Remove" aria-labelledby="tag-apple-remove tag-apple">
+    <svg aria-hidden="true">…</svg>
+  </button>
+</span>
+
+<!-- disabled -->
+<span class="st-tag st-tag--md" data-disabled="true">…<button … disabled>…</button></span>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="multiselect"
+          title="MultiSelect — .st-multi-select__*"
+          intro="A bordered field with tags and a role='combobox' input, plus a panel with a multiselectable listbox. Modifiers on __trigger: --sm | --md | --lg (required). Load css/tag with css/multiselect for the tags. It is static markup: opening the panel, selecting, removing, the announcements and the form values need your own JS (or the React layer)."
+          attributes={[
+            {
+              name: 'aria-invalid / disabled',
+              meaning: 'Set on the __input to draw the error or disabled field',
+              required: 'when invalid / disabled',
+            },
+            {
+              name: 'aria-selected',
+              meaning: 'Set "true" or "false" on every __item',
+              required: 'on every option',
+            },
+            {
+              name: 'data-highlighted / data-disabled',
+              meaning: 'The option the keyboard is on, and an unavailable option',
+              required: 'as the state changes',
+            },
+          ]}
+        >
+          <div className="cssapi-doc__stack" style={{ width: '22rem' }}>
+            <div
+              className="st-multi-select__trigger st-multi-select__trigger--md"
+              data-state="closed"
+            >
+              <div className="st-multi-select__control">
+                {/* biome-ignore lint/a11y/noRedundantRoles: display: contents plus list-style: none make Safari drop the list role */}
+                <ul role="list" className="st-multi-select__tags" aria-label="Fruits">
+                  <li className="st-multi-select__tag-item">
+                    <span className="st-tag st-tag--md">
+                      <span id="cssapi-ms-apple" className="st-tag__label">
+                        apple
+                      </span>
+                      <button
+                        type="button"
+                        id="cssapi-ms-apple-remove"
+                        className="st-tag__remove"
+                        tabIndex={-1}
+                        aria-label="Remove"
+                        aria-labelledby="cssapi-ms-apple-remove cssapi-ms-apple"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M18 6 6 18" />
+                          <path d="m6 6 12 12" />
+                        </svg>
+                      </button>
+                    </span>
+                  </li>
+                  <li className="st-multi-select__tag-item">
+                    <span className="st-tag st-tag--md">
+                      <span id="cssapi-ms-cherry" className="st-tag__label">
+                        cherry
+                      </span>
+                      <button
+                        type="button"
+                        id="cssapi-ms-cherry-remove"
+                        className="st-tag__remove"
+                        tabIndex={-1}
+                        aria-label="Remove"
+                        aria-labelledby="cssapi-ms-cherry-remove cssapi-ms-cherry"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M18 6 6 18" />
+                          <path d="m6 6 12 12" />
+                        </svg>
+                      </button>
+                    </span>
+                  </li>
+                </ul>
+                <input
+                  type="text"
+                  role="combobox"
+                  aria-expanded="false"
+                  className="st-multi-select__input"
+                  aria-label="Fruits"
+                  readOnly
+                />
+              </div>
+              <button type="button" className="st-multi-select__clear" aria-label="Clear">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path d="m15 9-6 6" />
+                  <path d="m9 9 6 6" />
+                </svg>
+              </button>
+              <svg
+                className="st-multi-select__icon"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+              <div role="status" className="st-multi-select__status"></div>
+            </div>
+            <div
+              className="st-multi-select__content"
+              style={{ position: 'static', width: '22rem' }}
+            >
+              <div
+                role="listbox"
+                aria-multiselectable="true"
+                aria-label="Fruits (open panel)"
+                tabIndex={0}
+                className="st-multi-select__list"
+              >
+                <div
+                  role="option"
+                  aria-selected="true"
+                  tabIndex={-1}
+                  className="st-multi-select__item"
+                >
+                  <span className="st-multi-select__item-indicator">✓</span>
+                  <span>Apple</span>
+                </div>
+                <div
+                  role="option"
+                  aria-selected="false"
+                  tabIndex={-1}
+                  data-highlighted=""
+                  className="st-multi-select__item"
+                >
+                  <span className="st-multi-select__item-indicator" />
+                  <span>Banana</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <CodeBlock>{`<div class="st-multi-select__trigger st-multi-select__trigger--md">
+  <div class="st-multi-select__control">
+    <ul role="list" class="st-multi-select__tags" aria-label="Fruits">
+      <li class="st-multi-select__tag-item"><span class="st-tag st-tag--md">…</span></li>
+    </ul>
+    <input type="text" role="combobox" aria-expanded="false" class="st-multi-select__input" aria-label="Fruits" readonly />
+  </div>
+  <button type="button" class="st-multi-select__clear" aria-label="Clear">…</button>
+  <svg class="st-multi-select__icon" aria-hidden="true">…</svg>
+  <div role="status" class="st-multi-select__status"></div>
+</div>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="tagsinput"
+          title="TagsInput — .st-tags-input"
+          intro="One bordered field that holds tags and a text input. Modifiers: --sm | --md | --lg (the size modifier is required). Elements: __list (the <ul role='list'> of tags, display: contents), __item (one <li> holding a .st-tag), __input (the text input), __status (a visually hidden role='status' region) and __native-input (an empty hidden input that blocks submission with required). It is static markup: adding a tag on Enter or a delimiter, removing it, the announcements and the form values need your own JS (or the React layer). Error, read-only and disabled are read off the inner input."
+          attributes={[
+            {
+              name: 'aria-invalid',
+              meaning: 'Set to "true" on the __input to draw the error border and ring',
+              required: 'when invalid',
+            },
+            {
+              name: 'readonly / disabled',
+              meaning: 'Set on the __input to draw the read-only or disabled field',
+              required: 'when read-only / disabled',
+            },
+            {
+              name: 'aria-labelledby / aria-label',
+              meaning:
+                'Name the <ul role="list"> of tags and the input. A <div> cannot be named, so the field itself carries no name',
+              required: 'on the list and the input',
+            },
+          ]}
+        >
+          <div className="cssapi-doc__stack" style={{ width: '22rem' }}>
+            <div className="st-tags-input st-tags-input--md">
+              {/* biome-ignore lint/a11y/noRedundantRoles: display: contents plus list-style: none make Safari drop the list role */}
+              <ul role="list" className="st-tags-input__list" aria-label="Keywords">
+                <li className="st-tags-input__item">
+                  <span className="st-tag st-tag--md">
+                    <span id="cssapi-ti-design" className="st-tag__label">
+                      design
+                    </span>
+                    <button
+                      type="button"
+                      id="cssapi-ti-design-remove"
+                      className="st-tag__remove"
+                      aria-label="Remove"
+                      aria-labelledby="cssapi-ti-design-remove cssapi-ti-design"
+                    >
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                      </svg>
+                    </button>
+                  </span>
+                </li>
+              </ul>
+              <input
+                type="text"
+                className="st-tags-input__input"
+                aria-label="Keywords"
+                placeholder="Add a keyword"
+              />
+              <div role="status" className="st-tags-input__status" />
+            </div>
+            <div className="st-tags-input st-tags-input--md">
+              <input
+                type="text"
+                className="st-tags-input__input"
+                aria-label="Error"
+                aria-invalid="true"
+                placeholder="Error"
+              />
+            </div>
+          </div>
+          <CodeBlock>{`<div class="st-tags-input st-tags-input--md">
+  <ul role="list" class="st-tags-input__list" aria-label="Keywords">
+    <li class="st-tags-input__item">
+      <span class="st-tag st-tag--md">
+        <span id="ti-design" class="st-tag__label">design</span>
+        <button type="button" id="ti-design-remove" class="st-tag__remove"
+          aria-label="Remove" aria-labelledby="ti-design-remove ti-design">
+          <svg aria-hidden="true">…</svg>
+        </button>
+      </span>
+    </li>
+  </ul>
+  <input type="text" class="st-tags-input__input" aria-label="Keywords" />
+  <div role="status" class="st-tags-input__status"></div>
+</div>`}</CodeBlock>
         </Section>
 
         <Section

@@ -4,10 +4,10 @@ import type { KeyboardEvent, RefObject } from 'react'
  * Keyboard handling for a hand-built `role="listbox"` whose highlighted option
  * is exposed through `aria-activedescendant`.
  *
- * The handler is not tied to a text input: Combobox attaches it to its search
- * field, and a future MultiSelect, which has no input, would attach it to the
- * listbox itself. It stays next to Combobox until that second consumer exists
- * (component-architecture.md §6 — `lib/` needs a real second consumer).
+ * The handler is not tied to a particular element: Combobox attaches it to its
+ * search field, and MultiSelect (#837) attaches it to its input, so focus stays
+ * in the input while the highlight moves through the options. It lives in
+ * `lib/` because the two lv1s share it (component-architecture.md §6).
  */
 
 export const OPTION_SELECTOR = '[role="option"]'

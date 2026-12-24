@@ -45,6 +45,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  CellGroup,
+  CellGroupItem,
   Checkbox,
   DateCalendar,
   Field,
@@ -53,6 +55,8 @@ import {
   Grid,
   Icon,
   Input,
+  MultiSelect,
+  MultiSelectTrigger,
   Progress,
   Radio,
   RadioGroup,
@@ -75,6 +79,8 @@ import {
   TabsContent,
   TabsList,
   TabsTrigger,
+  Tag,
+  TagsInput,
   Text,
   Textarea,
 } from '../../components/lv1'
@@ -392,6 +398,26 @@ export function ReactSamples() {
         </Card>
       </section>
 
+      <section className="cssapi-fixture__sample" data-component="cellgroup">
+        <span className="cssapi-fixture__sample-label">CellGroup — .st-cell-group</span>
+        <CellGroup direction="row" as="dl" style={{ width: '24rem' }}>
+          <CellGroupItem
+            label="Applications"
+            value="12"
+            badge={
+              <Badge variant="success" size="sm">
+                Up
+              </Badge>
+            }
+          />
+          <CellGroupItem label="Offers" value="1" />
+        </CellGroup>
+        <CellGroup style={{ width: '24rem', marginTop: '1rem' }}>
+          <CellGroupItem>Free content</CellGroupItem>
+          <CellGroupItem>More free content</CellGroupItem>
+        </CellGroup>
+      </section>
+
       <section className="cssapi-fixture__sample" data-component="box">
         <span className="cssapi-fixture__sample-label">Box — .st-box</span>
         <Box
@@ -441,6 +467,55 @@ export function ReactSamples() {
           <Progress size="md" value={60} aria-label="Medium, 60%" />
           <Progress size="lg" value={100} aria-label="Large, 100%" />
           <Progress size="md" aria-label="Indeterminate" />
+        </div>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="tag">
+        <span className="cssapi-fixture__sample-label">Tag — .st-tag</span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <Tag size="sm">sm</Tag>
+            <Tag size="md">md</Tag>
+            <Tag size="lg">lg</Tag>
+          </div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+            <Tag onRemove={() => {}}>Apple</Tag>
+            <Tag disabled onRemove={() => {}}>
+              Pear
+            </Tag>
+          </div>
+        </div>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="tagsinput">
+        <span className="cssapi-fixture__sample-label">
+          TagsInput — .st-tags-input (static markup; adding and removing tags need JS)
+        </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '22rem' }}>
+          <TagsInput
+            aria-label="Keywords"
+            placeholder="Add a keyword"
+            defaultValue={['design', 'a11y']}
+          />
+          <TagsInput aria-label="Error" placeholder="Error" isError />
+          <TagsInput aria-label="Disabled" disabled defaultValue={['pear']} />
+        </div>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="multiselect">
+        <span className="cssapi-fixture__sample-label">
+          MultiSelect — .st-multi-select__* (static markup; the panel and selecting need JS)
+        </span>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', width: '22rem' }}>
+          <MultiSelect defaultValue={['apple', 'cherry']}>
+            <MultiSelectTrigger aria-label="Fruits" clearable />
+          </MultiSelect>
+          <MultiSelect>
+            <MultiSelectTrigger aria-label="Error" placeholder="Error" isError />
+          </MultiSelect>
+          <MultiSelect defaultValue={['pear']} disabled>
+            <MultiSelectTrigger aria-label="Disabled" />
+          </MultiSelect>
         </div>
       </section>
 

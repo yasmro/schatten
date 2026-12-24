@@ -2,7 +2,7 @@
   {
     "name": "components/lv1 (all)",
     "path": "dist/components/lv1/index.js",
-    "limit": "64 KB"
+    "limit": "80 KB"
   },
   {
     "name": "components/lv1 (Button only, tree-shaken)",
@@ -40,7 +40,7 @@
   {
     "name": "css/* (per-component aggregate)",
     "path": "dist/css/*.css",
-    "limit": "20 KB",
+    "limit": "25 KB",
     "rolldown": false
   },
   {
@@ -61,6 +61,12 @@
   { "name": "css/button", "path": "dist/css/button.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/callout", "path": "dist/css/callout.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/card", "path": "dist/css/card.css", "limit": "1.5 KB", "rolldown": false },
+  {
+    "name": "css/cellgroup",
+    "path": "dist/css/cellgroup.css",
+    "limit": "1.5 KB",
+    "rolldown": false
+  },
   { "name": "css/checkbox", "path": "dist/css/checkbox.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/combobox", "path": "dist/css/combobox.css", "limit": "1.5 KB", "rolldown": false },
   {
@@ -106,6 +112,12 @@
   { "name": "css/fieldset", "path": "dist/css/fieldset.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/icon", "path": "dist/css/icon.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/input", "path": "dist/css/input.css", "limit": "1.5 KB", "rolldown": false },
+  {
+    "name": "css/multiselect",
+    "path": "dist/css/multiselect.css",
+    "limit": "1.5 KB",
+    "rolldown": false
+  },
   { "name": "css/popover", "path": "dist/css/popover.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/progress", "path": "dist/css/progress.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/radio", "path": "dist/css/radio.css", "limit": "1.5 KB", "rolldown": false },
@@ -121,6 +133,13 @@
   { "name": "css/spinner", "path": "dist/css/spinner.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/switch", "path": "dist/css/switch.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/table", "path": "dist/css/table.css", "limit": "1.5 KB", "rolldown": false },
+  { "name": "css/tag", "path": "dist/css/tag.css", "limit": "1.5 KB", "rolldown": false },
+  {
+    "name": "css/tagsinput",
+    "path": "dist/css/tagsinput.css",
+    "limit": "1.5 KB",
+    "rolldown": false
+  },
   { "name": "css/tabs", "path": "dist/css/tabs.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/text", "path": "dist/css/text.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/textarea", "path": "dist/css/textarea.css", "limit": "1.5 KB", "rolldown": false },

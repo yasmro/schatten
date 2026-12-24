@@ -1,0 +1,118 @@
+{
+  "components": {
+    "components-lv1-cellgroup": {
+      "id": "components-lv1-cellgroup",
+      "name": "CellGroup",
+      "path": "./src/components/lv1/CellGroup/CellGroup.stories.tsx",
+      "stories": {
+        "components-lv1-cellgroup--parity": {
+          "id": "components-lv1-cellgroup--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Badge, CellGroup, CellGroupItem } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>\n    <div style={{ display: 'grid', gap: '1.5rem', width: 320 }}>\n      <p className=\"text-xs text-foreground-muted\">React</p>\n      <CellGroup direction=\"row\" as=\"dl\">\n        <CellGroupItem\n          label=\"Visitors\"\n          value=\"530\"\n          badge={\n            <Badge variant=\"success\" size=\"sm\">\n              Up\n            </Badge>\n          }\n        />\n        <CellGroupItem label=\"Likes\" value=\"159\" />\n      </CellGroup>\n      <CellGroup direction=\"row\" variant=\"unframed\" labelPosition=\"bottom\" as=\"dl\">\n        <CellGroupItem label=\"Visitors\" value=\"530\" />\n        <CellGroupItem label=\"Likes\" value=\"159\" />\n      </CellGroup>\n      <CellGroup>\n        <CellGroupItem\n          badge={\n            <Badge variant=\"success\" size=\"sm\">\n              Up\n            </Badge>\n          }\n        >\n          Free content beside a badge\n        </CellGroupItem>\n        <CellGroupItem label=\"Total\" value=\"12\">\n          Content after the pair\n        </CellGroupItem>\n      </CellGroup>\n    </div>\n    <div style={{ display: 'grid', gap: '1.5rem', width: 320 }}>\n      <p className=\"text-xs text-foreground-muted\">Vanilla HTML</p>\n      <dl className=\"st-cell-group st-cell-group--row st-cell-group--framed st-cell-group--label-top\">\n        <div className=\"st-cell-group__item\">\n          <dt className=\"st-cell-group__label\">Visitors</dt>\n          <dd className=\"st-cell-group__value\">530</dd>\n          <dd className=\"st-cell-group__badge\">\n            <span className={BADGE}>Up</span>\n          </dd>\n        </div>\n        <div className=\"st-cell-group__item\">\n          <dt className=\"st-cell-group__label\">Likes</dt>\n          <dd className=\"st-cell-group__value\">159</dd>\n        </div>\n      </dl>\n      <dl className=\"st-cell-group st-cell-group--row st-cell-group--unframed st-cell-group--label-bottom\">\n        <div className=\"st-cell-group__item\">\n          <dt className=\"st-cell-group__label\">Visitors</dt>\n          <dd className=\"st-cell-group__value\">530</dd>\n        </div>\n        <div className=\"st-cell-group__item\">\n          <dt className=\"st-cell-group__label\">Likes</dt>\n          <dd className=\"st-cell-group__value\">159</dd>\n        </div>\n      </dl>\n      <div className=\"st-cell-group st-cell-group--column st-cell-group--framed st-cell-group--label-top\">\n        <div className=\"st-cell-group__item\">\n          <div className=\"st-cell-group__content\">Free content beside a badge</div>\n          <div className=\"st-cell-group__badge\">\n            <span className={BADGE}>Up</span>\n          </div>\n        </div>\n        <div className=\"st-cell-group__item\">\n          <div className=\"st-cell-group__label\">Total</div>\n          <div className=\"st-cell-group__value\">12</div>\n          <div className=\"st-cell-group__content\">Content after the pair</div>\n        </div>\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Badge, CellGroup, CellGroupItem } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>\n    <div style={{ display: 'grid', gap: '1.5rem', width: 320 }}>\n      <p className=\"text-xs text-foreground-muted\">React</p>\n      <CellGroup direction=\"row\" as=\"dl\">\n        <CellGroupItem\n          label=\"Visitors\"\n          value=\"530\"\n          badge={\n            <Badge variant=\"success\" size=\"sm\">\n              Up\n            </Badge>\n          }\n        />\n        <CellGroupItem label=\"Likes\" value=\"159\" />\n      </CellGroup>\n      <CellGroup direction=\"row\" variant=\"unframed\" labelPosition=\"bottom\" as=\"dl\">\n        <CellGroupItem label=\"Visitors\" value=\"530\" />\n        <CellGroupItem label=\"Likes\" value=\"159\" />\n      </CellGroup>\n      <CellGroup>\n        <CellGroupItem\n          badge={\n            <Badge variant=\"success\" size=\"sm\">\n              Up\n            </Badge>\n          }\n        >\n          Free content beside a badge\n        </CellGroupItem>\n        <CellGroupItem label=\"Total\" value=\"12\">\n          Content after the pair\n        </CellGroupItem>\n      </CellGroup>\n    </div>\n    <div style={{ display: 'grid', gap: '1.5rem', width: 320 }}>\n      <p className=\"text-xs text-foreground-muted\">Vanilla HTML</p>\n      <dl className=\"st-cell-group st-cell-group--row st-cell-group--framed st-cell-group--label-top\">\n        <div className=\"st-cell-group__item\">\n          <dt className=\"st-cell-group__label\">Visitors</dt>\n          <dd className=\"st-cell-group__value\">530</dd>\n          <dd className=\"st-cell-group__badge\">\n            <span className={BADGE}>Up</span>\n          </dd>\n        </div>\n        <div className=\"st-cell-group__item\">\n          <dt className=\"st-cell-group__label\">Likes</dt>\n          <dd className=\"st-cell-group__value\">159</dd>\n        </div>\n      </dl>\n      <dl className=\"st-cell-group st-cell-group--row st-cell-group--unframed st-cell-group--label-bottom\">\n        <div className=\"st-cell-group__item\">\n          <dt className=\"st-cell-group__label\">Visitors</dt>\n          <dd className=\"st-cell-group__value\">530</dd>\n        </div>\n        <div className=\"st-cell-group__item\">\n          <dt className=\"st-cell-group__label\">Likes</dt>\n          <dd className=\"st-cell-group__value\">159</dd>\n        </div>\n      </dl>\n      <div className=\"st-cell-group st-cell-group--column st-cell-group--framed st-cell-group--label-top\">\n        <div className=\"st-cell-group__item\">\n          <div className=\"st-cell-group__content\">Free content beside a badge</div>\n          <div className=\"st-cell-group__badge\">\n            <span className={BADGE}>Up</span>\n          </div>\n        </div>\n        <div className=\"st-cell-group__item\">\n          <div className=\"st-cell-group__label\">Total</div>\n          <div className=\"st-cell-group__value\">12</div>\n          <div className=\"st-cell-group__content\">Content after the pair</div>\n        </div>\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-cellgroup--playground": {
+          "id": "components-lv1-cellgroup--playground",
+          "name": "Playground",
+          "snippet": "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst Playground = () => <CellGroup\n  direction=\"row\"\n  variant=\"framed\"\n  labelPosition=\"top\"\n  as=\"dl\"\n  style={{ width: 360, maxWidth: 'calc(100vw - 2rem)' }}\n>\n  <CellGroupItem label=\"Followers\" value=\"530\" />\n  <CellGroupItem label=\"Following\" value=\"159\" />\n</CellGroup>;",
+          "template": [
+            "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst Playground = () => <CellGroup",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": "\n  direction=\"row\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"framed\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "labelPosition",
+              "text": "\n  labelPosition=\"top\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "as",
+              "text": "\n  as=\"dl\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "direction",
+                "variant",
+                "labelPosition",
+                "as",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  style={{ width: 360, maxWidth: 'calc(100vw - 2rem)' }}\n>\n  <CellGroupItem label=\"Followers\" value=\"530\" />\n  <CellGroupItem label=\"Following\" value=\"159\" />\n</CellGroup>;"
+          ]
+        },
+        "components-lv1-cellgroup--numbers": {
+          "id": "components-lv1-cellgroup--numbers",
+          "name": "Numbers",
+          "snippet": "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst Numbers = () => (\n  <CellGroup direction=\"row\" labelPosition=\"bottom\" as=\"dl\" style={{ width: 360 }}>\n    <CellGroupItem label=\"Visitors\" value=\"530\" />\n    <CellGroupItem label=\"Likes\" value=\"159\" />\n    <CellGroupItem label=\"Reviews\" value={0} />\n  </CellGroup>\n);",
+          "template": [
+            "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst Numbers = () => (\n  <CellGroup direction=\"row\" labelPosition=\"bottom\" as=\"dl\" style={{ width: 360 }}>\n    <CellGroupItem label=\"Visitors\" value=\"530\" />\n    <CellGroupItem label=\"Likes\" value=\"159\" />\n    <CellGroupItem label=\"Reviews\" value={0} />\n  </CellGroup>\n);"
+          ]
+        },
+        "components-lv1-cellgroup--label-and-value": {
+          "id": "components-lv1-cellgroup--label-and-value",
+          "name": "Label And Value",
+          "snippet": "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst LabelAndValue = () => (\n  <CellGroup direction=\"row\" as=\"dl\" style={{ width: 420 }}>\n    <CellGroupItem label=\"Side jobs\" value=\"Open to offers\" />\n    <CellGroupItem label=\"Job change\" value=\"Open to offers\" />\n  </CellGroup>\n);",
+          "template": [
+            "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst LabelAndValue = () => (\n  <CellGroup direction=\"row\" as=\"dl\" style={{ width: 420 }}>\n    <CellGroupItem label=\"Side jobs\" value=\"Open to offers\" />\n    <CellGroupItem label=\"Job change\" value=\"Open to offers\" />\n  </CellGroup>\n);"
+          ]
+        },
+        "components-lv1-cellgroup--free-content": {
+          "id": "components-lv1-cellgroup--free-content",
+          "name": "Free Content",
+          "snippet": "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst FreeContent = () => (\n  <CellGroup style={{ width: 360 }}>\n    {[\n      ['Hanken Grotesk', 'var(--font-sans)'],\n      ['EB Garamond', 'var(--font-serif)'],\n    ].map(([name, value]) => (\n      <CellGroupItem key={name}>\n        <Text as=\"p\" variant=\"label\" size=\"md\">\n          {name}\n        </Text>\n        <Text as=\"p\" size=\"sm\" color=\"muted\">\n          Used for body copy and interface text.\n        </Text>\n        <pre style={{ margin: '0.5rem 0 0', overflowX: 'auto', fontSize: '0.75rem' }}>\n          <code>{`font-family: ${value};`}</code>\n        </pre>\n      </CellGroupItem>\n    ))}\n  </CellGroup>\n);",
+          "template": [
+            "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst FreeContent = () => (\n  <CellGroup style={{ width: 360 }}>\n    {[\n      ['Hanken Grotesk', 'var(--font-sans)'],\n      ['EB Garamond', 'var(--font-serif)'],\n    ].map(([name, value]) => (\n      <CellGroupItem key={name}>\n        <Text as=\"p\" variant=\"label\" size=\"md\">\n          {name}\n        </Text>\n        <Text as=\"p\" size=\"sm\" color=\"muted\">\n          Used for body copy and interface text.\n        </Text>\n        <pre style={{ margin: '0.5rem 0 0', overflowX: 'auto', fontSize: '0.75rem' }}>\n          <code>{`font-family: ${value};`}</code>\n        </pre>\n      </CellGroupItem>\n    ))}\n  </CellGroup>\n);"
+          ]
+        },
+        "components-lv1-cellgroup--with-badge": {
+          "id": "components-lv1-cellgroup--with-badge",
+          "name": "With Badge",
+          "snippet": "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst WithBadge = () => (\n  <div style={{ display: 'grid', gap: '1rem', width: 420 }}>\n    <CellGroup direction=\"row\" as=\"dl\">\n      <CellGroupItem\n        label=\"Applications\"\n        value=\"12\"\n        badge={\n          <Badge variant=\"success\" size=\"sm\">\n            Up\n          </Badge>\n        }\n      />\n      <CellGroupItem label=\"Interviews\" value=\"3\">\n        <Text as=\"p\" size=\"sm\" color=\"muted\">\n          Two this week\n        </Text>\n      </CellGroupItem>\n    </CellGroup>\n    <CellGroup direction=\"row\" labelPosition=\"bottom\" as=\"dl\">\n      <CellGroupItem\n        label=\"Applications\"\n        value=\"12\"\n        badge={\n          <Badge variant=\"success\" size=\"sm\">\n            Up\n          </Badge>\n        }\n      />\n      <CellGroupItem label=\"Offers\" value=\"1\" />\n    </CellGroup>\n    <CellGroup>\n      <CellGroupItem\n        badge={\n          <Badge variant=\"info\" size=\"sm\">\n            New\n          </Badge>\n        }\n      >\n        <Text as=\"p\" variant=\"label\" size=\"md\">\n          M PLUS 1 Code\n        </Text>\n        <Text as=\"p\" size=\"sm\" color=\"muted\">\n          The Japanese face of the monospace stack.\n        </Text>\n      </CellGroupItem>\n    </CellGroup>\n  </div>\n);",
+          "template": [
+            "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst WithBadge = () => (\n  <div style={{ display: 'grid', gap: '1rem', width: 420 }}>\n    <CellGroup direction=\"row\" as=\"dl\">\n      <CellGroupItem\n        label=\"Applications\"\n        value=\"12\"\n        badge={\n          <Badge variant=\"success\" size=\"sm\">\n            Up\n          </Badge>\n        }\n      />\n      <CellGroupItem label=\"Interviews\" value=\"3\">\n        <Text as=\"p\" size=\"sm\" color=\"muted\">\n          Two this week\n        </Text>\n      </CellGroupItem>\n    </CellGroup>\n    <CellGroup direction=\"row\" labelPosition=\"bottom\" as=\"dl\">\n      <CellGroupItem\n        label=\"Applications\"\n        value=\"12\"\n        badge={\n          <Badge variant=\"success\" size=\"sm\">\n            Up\n          </Badge>\n        }\n      />\n      <CellGroupItem label=\"Offers\" value=\"1\" />\n    </CellGroup>\n    <CellGroup>\n      <CellGroupItem\n        badge={\n          <Badge variant=\"info\" size=\"sm\">\n            New\n          </Badge>\n        }\n      >\n        <Text as=\"p\" variant=\"label\" size=\"md\">\n          M PLUS 1 Code\n        </Text>\n        <Text as=\"p\" size=\"sm\" color=\"muted\">\n          The Japanese face of the monospace stack.\n        </Text>\n      </CellGroupItem>\n    </CellGroup>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-cellgroup--narrow": {
+          "id": "components-lv1-cellgroup--narrow",
+          "name": "Narrow",
+          "snippet": "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst Narrow = () => (\n  <div style={{ display: 'grid', gap: '1rem' }}>\n    {[343, 240].map((width) => (\n      <CellGroup key={width} direction=\"row\" labelPosition=\"bottom\" as=\"dl\" style={{ width }}>\n        <CellGroupItem label=\"Visitors\" value=\"530\" />\n        <CellGroupItem label=\"Likes\" value=\"159\" />\n        <CellGroupItem label=\"Reviews\" value={0} />\n      </CellGroup>\n    ))}\n    <CellGroup direction=\"row\" as=\"dl\" style={{ width: 343 }}>\n      <CellGroupItem\n        label=\"Apply\"\n        value=\"12\"\n        badge={\n          <Badge variant=\"success\" size=\"sm\">\n            Up\n          </Badge>\n        }\n      />\n      <CellGroupItem\n        label=\"Jobs open this week\"\n        value=\"48\"\n        badge={\n          <Badge variant=\"success\" size=\"sm\">\n            Up\n          </Badge>\n        }\n      />\n      <CellGroupItem\n        label=\"Hired\"\n        value=\"2\"\n        badge={\n          <Badge variant=\"neutral\" size=\"sm\">\n            Much higher than last week\n          </Badge>\n        }\n      />\n    </CellGroup>\n  </div>\n);",
+          "template": [
+            "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst Narrow = () => (\n  <div style={{ display: 'grid', gap: '1rem' }}>\n    {[343, 240].map((width) => (\n      <CellGroup key={width} direction=\"row\" labelPosition=\"bottom\" as=\"dl\" style={{ width }}>\n        <CellGroupItem label=\"Visitors\" value=\"530\" />\n        <CellGroupItem label=\"Likes\" value=\"159\" />\n        <CellGroupItem label=\"Reviews\" value={0} />\n      </CellGroup>\n    ))}\n    <CellGroup direction=\"row\" as=\"dl\" style={{ width: 343 }}>\n      <CellGroupItem\n        label=\"Apply\"\n        value=\"12\"\n        badge={\n          <Badge variant=\"success\" size=\"sm\">\n            Up\n          </Badge>\n        }\n      />\n      <CellGroupItem\n        label=\"Jobs open this week\"\n        value=\"48\"\n        badge={\n          <Badge variant=\"success\" size=\"sm\">\n            Up\n          </Badge>\n        }\n      />\n      <CellGroupItem\n        label=\"Hired\"\n        value=\"2\"\n        badge={\n          <Badge variant=\"neutral\" size=\"sm\">\n            Much higher than last week\n          </Badge>\n        }\n      />\n    </CellGroup>\n  </div>\n);"
+          ],
+          "description": "343px (three cells on a phone) and 240px (the row wraps)."
+        },
+        "components-lv1-cellgroup--inside-card": {
+          "id": "components-lv1-cellgroup--inside-card",
+          "name": "Inside Card",
+          "snippet": "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst InsideCard = () => (\n  <Card style={{ width: 360 }}>\n    <CardHeader>\n      <CardTitle>Profile activity</CardTitle>\n    </CardHeader>\n    <CardContent>\n      <CellGroup variant=\"unframed\" direction=\"row\" labelPosition=\"bottom\" as=\"dl\">\n        <CellGroupItem label=\"Visitors\" value=\"530\" />\n        <CellGroupItem label=\"Likes\" value=\"159\" />\n        <CellGroupItem label=\"Reviews\" value={0} />\n      </CellGroup>\n    </CardContent>\n  </Card>\n);",
+          "template": [
+            "import {\n  Badge,\n  Card,\n  CardContent,\n  CardHeader,\n  CardTitle,\n  CellGroup,\n  CellGroupItem,\n  Text,\n} from '@yasmro/schatten';\n\nconst InsideCard = () => (\n  <Card style={{ width: 360 }}>\n    <CardHeader>\n      <CardTitle>Profile activity</CardTitle>\n    </CardHeader>\n    <CardContent>\n      <CellGroup variant=\"unframed\" direction=\"row\" labelPosition=\"bottom\" as=\"dl\">\n        <CellGroupItem label=\"Visitors\" value=\"530\" />\n        <CellGroupItem label=\"Likes\" value=\"159\" />\n        <CellGroupItem label=\"Reviews\" value={0} />\n      </CellGroup>\n    </CardContent>\n  </Card>\n);"
+          ],
+          "description": "`unframed` inside a Card, so the two borders do not double up."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -91,6 +91,25 @@
               }
             ]
           },
+          "removeButtonProps": {
+            "name": "removeButtonProps",
+            "required": false,
+            "type": {
+              "name": "Omit<Omit<DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, \"ref\">, \"id\" | ... 5 more ... | \"type\">"
+            },
+            "description": "Attributes for the remove button, such as `tabIndex`, `className` or event\nhandlers. Its type, name, `disabled` and click stay with `Tag` (`onRemove`,\n`removeLabel`, `disabled`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TagProps",
+              "fileName": "src/components/lv1/Tag/Tag.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TagProps",
+                "fileName": "src/components/lv1/Tag/Tag.tsx"
+              }
+            ]
+          },
           "disabled": {
             "name": "disabled",
             "required": false,
@@ -173,6 +192,20 @@
             },
             "defaultValue": {
               "summary": "\"Remove\" + the tag label, e.g. \"Remove Apple\""
+            }
+          }
+        },
+        "removeButtonProps": {
+          "name": "removeButtonProps",
+          "description": "Attributes for the remove button, such as `tabIndex`, `className` or event\nhandlers. Its type, name, `disabled` and click stay with `Tag` (`onRemove`,\n`removeLabel`, `disabled`).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Omit<Omit<DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, \"ref\">, \"id\" | ... 5 more ... | \"type\">"
+          },
+          "table": {
+            "type": {
+              "summary": "Omit<Omit<DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, \"ref\">, \"id\" | ... 5 more ... | \"type\">"
             }
           }
         },

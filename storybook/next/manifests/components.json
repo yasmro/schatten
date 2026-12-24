@@ -203,6 +203,16 @@
         "$ref": "../services/core/story-docs/components-lv1-input.json#/components/components-lv1-input"
       }
     },
+    "components-lv1-multiselect": {
+      "id": "components-lv1-multiselect",
+      "name": "MultiSelectTrigger",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-multiselect.json#/components/components-lv1-multiselect"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-multiselect.json#/components/components-lv1-multiselect"
+      }
+    },
     "components-lv1-popover": {
       "id": "components-lv1-popover",
       "name": "PopoverContent",

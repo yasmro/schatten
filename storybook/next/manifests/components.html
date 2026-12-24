@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/63 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">48/63 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/63 without API description</a><span class="filter-pill ok" aria-disabled="true">393 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/393 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">18/64 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">49/64 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">3/64 without API description</a><span class="filter-pill ok" aria-disabled="true">401 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/401 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -7079,6 +7079,7 @@ only for the interaction spec.</div>
   const [submitted, setSubmitted] = useState(0)
   return (
     &lt;form
+      className=&quot;flex flex-col gap-3&quot;
       onSubmit={(event) =&gt; {
         event.preventDefault()
         setSubmitted((count) =&gt; count + 1)
@@ -7092,7 +7093,9 @@ only for the interaction spec.</div>
           &lt;Panel /&gt;
         &lt;/Combobox&gt;
       &lt;/Field&gt;
-      &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
+      &lt;div className=&quot;flex gap-2&quot;&gt;
+        &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
+      &lt;/div&gt;
       &lt;p role=&quot;status&quot; aria-label=&quot;Submit count&quot;&gt;
         submitted: {submitted}
       &lt;/p&gt;
@@ -15168,6 +15171,305 @@ export const SemanticTokens: Story = {
   </div>
 </article>
 <article
+  id="components-lv1-multiselect"
+  class="card 
+  no-error
+  has-info
+  no-story-error
+  no-story-warning
+  
+  no-doc-error"
+  role="listitem"
+  aria-label="MultiSelectTrigger">
+  <div class="head">
+    <div class="title">
+      <h2><span class="status-dot dot-ok"></span> MultiSelectTrigger</h2>
+      <div class="badges">
+        <label for="c-34-components-lv1-multiselect-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-34-components-lv1-multiselect-info" class="badge info as-toggle">1 info</label>
+        <label for="c-34-components-lv1-multiselect-stories" class="badge ok as-toggle">8 stories</label>
+        
+        
+      </div>
+    </div>
+    <div class="meta" title="./src/components/lv1/MultiSelect/MultiSelect.stories.tsx">components-lv1-multiselect · ./src/components/lv1/MultiSelect/MultiSelect.stories.tsx</div>
+    
+    
+    
+  </div>
+
+  <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
+  
+  <input id="c-34-components-lv1-multiselect-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-34-components-lv1-multiselect-stories" class="tg tg-stories" type="checkbox" hidden />
+  
+  
+  <input id="c-34-components-lv1-multiselect-props" class="tg tg-props" type="checkbox" hidden />
+
+  <div class="panels">
+    
+    
+        <div class="panel panel-info">
+          
+    <div class="note info">
+      <div class="note-title">Info</div>
+      <div class="note-body">No description found. Write a jsdoc comment such as /** Component description */.</div>
+    </div>
+        </div>
+    
+        <div class="panel panel-props">
+          <div class="note ok">
+            <div class="row">
+              <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
+              <span class="badge ok">6 prop types</span>
+            </div>
+            <pre><code>Component: src/components/lv1/MultiSelect/MultiSelect.tsx::MultiSelectTrigger</code></pre>
+            <pre><code>Props:</code></pre>
+            <pre><code>/**
+ * Show a button that removes every value.
+ */
+clearable?: boolean = false
+
+/**
+ * Displays the field in an error state. Inside a `&lt;Field&gt;`, either the
+ * field&#39;s error or this prop turns it on.
+ */
+isError?: boolean = false
+
+/**
+ * Overrides for the English wording read out by assistive technology.
+ */
+labels?: Partial&lt;MultiSelectLabels&gt;
+
+/**
+ * Shown while nothing is selected.
+ */
+placeholder?: string
+
+/**
+ * Type in the field to narrow the options.
+ */
+searchable?: boolean = false
+
+/**
+ * Size of the field.
+ */
+size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;</code></pre>
+          </div>
+        </div>
+    
+        <div class="panel panel-stories">
+          
+          
+          
+          <div class="note ok">
+                <div class="row">
+                  <span class="ex-name">Imports</span>
+                </div>
+                <pre><code>import {
+  Button,
+  Dialog,
+  Field,
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectEmpty,
+  MultiSelectGroup,
+  MultiSelectItem,
+  MultiSelectLabel,
+  MultiSelectList,
+  MultiSelectTrigger,
+} from '@yasmro/schatten';</code></pre>
+              </div>
+          
+          
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Playground</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const Playground = () =&gt; &lt;MultiSelect&gt;
+  &lt;MultiSelectTrigger
+    size=&quot;md&quot;
+    isError={false}
+    placeholder=&quot;Select fruits&quot;
+    searchable
+    clearable
+    aria-label=&quot;Fruits&quot;
+  /&gt;
+  &lt;Panel /&gt;
+&lt;/MultiSelect&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Sizes</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">All size options.</div>
+              <pre><code>const Sizes = () =&gt; (
+  &lt;div className=&quot;flex flex-col gap-4&quot;&gt;
+    {([&#39;sm&#39;, &#39;md&#39;, &#39;lg&#39;] as const).map((size) =&gt; (
+      &lt;MultiSelect key={size} defaultValue={[&#39;apple&#39;, &#39;cherry&#39;]}&gt;
+        &lt;MultiSelectTrigger size={size} clearable aria-label={`${size} multi select`} /&gt;
+        &lt;Panel /&gt;
+      &lt;/MultiSelect&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">States</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Empty, error and disabled, through `Field`.</div>
+              <pre><code>const States = () =&gt; (
+  &lt;div className=&quot;flex flex-col gap-4&quot;&gt;
+    &lt;Field label=&quot;Empty&quot;&gt;
+      &lt;MultiSelect&gt;
+        &lt;MultiSelectTrigger placeholder=&quot;Select fruits&quot; /&gt;
+        &lt;Panel /&gt;
+      &lt;/MultiSelect&gt;
+    &lt;/Field&gt;
+    &lt;Field label=&quot;Error&quot; error=&quot;Pick at least one fruit.&quot;&gt;
+      &lt;MultiSelect defaultValue={[&#39;apple&#39;]}&gt;
+        &lt;MultiSelectTrigger /&gt;
+        &lt;Panel /&gt;
+      &lt;/MultiSelect&gt;
+    &lt;/Field&gt;
+    &lt;Field label=&quot;Disabled&quot; disabled&gt;
+      &lt;MultiSelect defaultValue={[&#39;apple&#39;, &#39;banana&#39;]}&gt;
+        &lt;MultiSelectTrigger clearable /&gt;
+        &lt;Panel /&gt;
+      &lt;/MultiSelect&gt;
+    &lt;/Field&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Wrapping</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">The field grows with its tags.</div>
+              <pre><code>const Wrapping = () =&gt; (
+  &lt;div className=&quot;flex flex-col gap-4&quot;&gt;
+    {([&#39;sm&#39;, &#39;md&#39;] as const).map((size) =&gt; (
+      &lt;MultiSelect key={size} defaultValue={FRUITS.map((fruit) =&gt; fruit.toLowerCase())}&gt;
+        &lt;MultiSelectTrigger size={size} clearable aria-label={`${size} wrapping`} /&gt;
+        &lt;Panel /&gt;
+      &lt;/MultiSelect&gt;
+    ))}
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Open Content</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Open panel with labelled groups, selected options and a disabled one. The labels and the
+spacing already divide the groups, so there is no `MultiSelectSeparator` between them.</div>
+              <pre><code>const OpenContent = () =&gt; (
+  &lt;MultiSelect defaultOpen defaultValue={[&#39;apple&#39;, &#39;cherry&#39;]}&gt;
+    &lt;MultiSelectTrigger aria-label=&quot;Fruits&quot; /&gt;
+    &lt;MultiSelectContent&gt;
+      &lt;MultiSelectList&gt;
+        &lt;MultiSelectGroup&gt;
+          &lt;MultiSelectLabel&gt;Pome&lt;/MultiSelectLabel&gt;
+          &lt;MultiSelectItem value=&quot;apple&quot;&gt;Apple&lt;/MultiSelectItem&gt;
+          &lt;MultiSelectItem value=&quot;pear&quot; disabled&gt;
+            Pear
+          &lt;/MultiSelectItem&gt;
+        &lt;/MultiSelectGroup&gt;
+        &lt;MultiSelectGroup&gt;
+          &lt;MultiSelectLabel&gt;Stone&lt;/MultiSelectLabel&gt;
+          &lt;MultiSelectItem value=&quot;cherry&quot;&gt;Cherry&lt;/MultiSelectItem&gt;
+          &lt;MultiSelectItem value=&quot;peach&quot;&gt;Peach&lt;/MultiSelectItem&gt;
+        &lt;/MultiSelectGroup&gt;
+      &lt;/MultiSelectList&gt;
+      &lt;MultiSelectEmpty&gt;No results&lt;/MultiSelectEmpty&gt;
+    &lt;/MultiSelectContent&gt;
+  &lt;/MultiSelect&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Searchable</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Search, a limit and the clear button, inside a `Field`.</div>
+              <pre><code>const Searchable = () =&gt; (
+  &lt;Field label=&quot;Fruits&quot; description=&quot;Pick up to three.&quot;&gt;
+    &lt;MultiSelect max={3}&gt;
+      &lt;MultiSelectTrigger placeholder=&quot;Select fruits&quot; searchable clearable /&gt;
+      &lt;Panel /&gt;
+    &lt;/MultiSelect&gt;
+  &lt;/Field&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Form</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">A `required` field in a form. Only for the interaction spec.</div>
+              <pre><code>const InForm = () =&gt; (
+  &lt;form
+    className=&quot;flex flex-col gap-3&quot;
+    onSubmit={(event) =&gt; {
+      event.preventDefault()
+      const data = new FormData(event.currentTarget)
+      const output = event.currentTarget.querySelector(&#39;output&#39;)
+      if (output) output.textContent = `sent: ${data.getAll(&#39;fruits&#39;).join(&#39;,&#39;)}`
+    }}
+  &gt;
+    &lt;Field label=&quot;Fruits&quot;&gt;
+      &lt;MultiSelect name=&quot;fruits&quot; required&gt;
+        &lt;MultiSelectTrigger placeholder=&quot;Select fruits&quot; /&gt;
+        &lt;Panel /&gt;
+      &lt;/MultiSelect&gt;
+    &lt;/Field&gt;
+    &lt;div className=&quot;flex gap-2&quot;&gt;
+      &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
+      &lt;Button type=&quot;reset&quot; variant=&quot;secondary&quot;&gt;
+        Reset
+      &lt;/Button&gt;
+    &lt;/div&gt;
+    &lt;output /&gt;
+  &lt;/form&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">In Dialog</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Inside a `Dialog`. Opened by the button, so the docs page does not stack a modal.</div>
+              <pre><code>const InDialog = () =&gt; &lt;DialogDemo /&gt;;</code></pre>
+              
+            </div>
+        </div>
+    
+    
+  </div>
+</article>
+<article
   id="css-api-overview"
   class="card 
   has-error
@@ -15182,9 +15484,9 @@ export const SemanticTokens: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Overview</h2>
       <div class="badges">
-        <label for="c-34-css-api-overview-err" class="badge err as-toggle">API error</label>
-        <label for="c-34-css-api-overview-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-34-css-api-overview-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-35-css-api-overview-err" class="badge err as-toggle">API error</label>
+        <label for="c-35-css-api-overview-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-35-css-api-overview-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -15196,9 +15498,9 @@ export const SemanticTokens: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-34-css-api-overview-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-34-css-api-overview-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-34-css-api-overview-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-35-css-api-overview-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-35-css-api-overview-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-35-css-api-overview-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -15346,7 +15648,7 @@ export const ParityComparison: Story = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Reference (all 36 lv1 components)</span>
+                <span class="ex-name">Reference (all 37 lv1 components)</span>
                 <span class="badge ok">story ok</span>
               </div>
               
@@ -17410,6 +17712,181 @@ const Reference = () =&gt; (
       &lt;/Section&gt;
 
       &lt;Section
+        id=&quot;multiselect&quot;
+        title=&quot;MultiSelect — .st-multi-select__*&quot;
+        intro=&quot;A bordered field with tags and a role=&#39;combobox&#39; input, plus a panel with a multiselectable listbox. Modifiers on __trigger: --sm | --md | --lg (required). Load css/tag with css/multiselect for the tags. It is static markup: opening the panel, selecting, removing, the announcements and the form values need your own JS (or the React layer).&quot;
+        attributes={[
+          {
+            name: &#39;aria-invalid / disabled&#39;,
+            meaning: &#39;Set on the __input to draw the error or disabled field&#39;,
+            required: &#39;when invalid / disabled&#39;,
+          },
+          {
+            name: &#39;aria-selected&#39;,
+            meaning: &#39;Set &quot;true&quot; or &quot;false&quot; on every __item&#39;,
+            required: &#39;on every option&#39;,
+          },
+          {
+            name: &#39;data-highlighted / data-disabled&#39;,
+            meaning: &#39;The option the keyboard is on, and an unavailable option&#39;,
+            required: &#39;as the state changes&#39;,
+          },
+        ]}
+      &gt;
+        &lt;div className=&quot;cssapi-doc__stack&quot; style={{ width: &#39;22rem&#39; }}&gt;
+          &lt;div
+            className=&quot;st-multi-select__trigger st-multi-select__trigger--md&quot;
+            data-state=&quot;closed&quot;
+          &gt;
+            &lt;div className=&quot;st-multi-select__control&quot;&gt;
+              {/* biome-ignore lint/a11y/noRedundantRoles: display: contents plus list-style: none make Safari drop the list role */}
+              &lt;ul role=&quot;list&quot; className=&quot;st-multi-select__tags&quot; aria-label=&quot;Fruits&quot;&gt;
+                &lt;li className=&quot;st-multi-select__tag-item&quot;&gt;
+                  &lt;span className=&quot;st-tag st-tag--md&quot;&gt;
+                    &lt;span id=&quot;cssapi-ms-apple&quot; className=&quot;st-tag__label&quot;&gt;
+                      apple
+                    &lt;/span&gt;
+                    &lt;button
+                      type=&quot;button&quot;
+                      id=&quot;cssapi-ms-apple-remove&quot;
+                      className=&quot;st-tag__remove&quot;
+                      tabIndex={-1}
+                      aria-label=&quot;Remove&quot;
+                      aria-labelledby=&quot;cssapi-ms-apple-remove cssapi-ms-apple&quot;
+                    &gt;
+                      &lt;svg
+                        xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                        viewBox=&quot;0 0 24 24&quot;
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        strokeWidth=&quot;2&quot;
+                        strokeLinecap=&quot;round&quot;
+                        strokeLinejoin=&quot;round&quot;
+                        aria-hidden=&quot;true&quot;
+                      &gt;
+                        &lt;path d=&quot;M18 6 6 18&quot; /&gt;
+                        &lt;path d=&quot;m6 6 12 12&quot; /&gt;
+                      &lt;/svg&gt;
+                    &lt;/button&gt;
+                  &lt;/span&gt;
+                &lt;/li&gt;
+                &lt;li className=&quot;st-multi-select__tag-item&quot;&gt;
+                  &lt;span className=&quot;st-tag st-tag--md&quot;&gt;
+                    &lt;span id=&quot;cssapi-ms-cherry&quot; className=&quot;st-tag__label&quot;&gt;
+                      cherry
+                    &lt;/span&gt;
+                    &lt;button
+                      type=&quot;button&quot;
+                      id=&quot;cssapi-ms-cherry-remove&quot;
+                      className=&quot;st-tag__remove&quot;
+                      tabIndex={-1}
+                      aria-label=&quot;Remove&quot;
+                      aria-labelledby=&quot;cssapi-ms-cherry-remove cssapi-ms-cherry&quot;
+                    &gt;
+                      &lt;svg
+                        xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                        viewBox=&quot;0 0 24 24&quot;
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        strokeWidth=&quot;2&quot;
+                        strokeLinecap=&quot;round&quot;
+                        strokeLinejoin=&quot;round&quot;
+                        aria-hidden=&quot;true&quot;
+                      &gt;
+                        &lt;path d=&quot;M18 6 6 18&quot; /&gt;
+                        &lt;path d=&quot;m6 6 12 12&quot; /&gt;
+                      &lt;/svg&gt;
+                    &lt;/button&gt;
+                  &lt;/span&gt;
+                &lt;/li&gt;
+              &lt;/ul&gt;
+              &lt;input
+                type=&quot;text&quot;
+                role=&quot;combobox&quot;
+                aria-expanded=&quot;false&quot;
+                className=&quot;st-multi-select__input&quot;
+                aria-label=&quot;Fruits&quot;
+                readOnly
+              /&gt;
+            &lt;/div&gt;
+            &lt;button type=&quot;button&quot; className=&quot;st-multi-select__clear&quot; aria-label=&quot;Clear&quot;&gt;
+              &lt;svg
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                fill=&quot;none&quot;
+                stroke=&quot;currentColor&quot;
+                strokeWidth=&quot;2&quot;
+                strokeLinecap=&quot;round&quot;
+                strokeLinejoin=&quot;round&quot;
+                aria-hidden=&quot;true&quot;
+              &gt;
+                &lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot; /&gt;
+                &lt;path d=&quot;m15 9-6 6&quot; /&gt;
+                &lt;path d=&quot;m9 9 6 6&quot; /&gt;
+              &lt;/svg&gt;
+            &lt;/button&gt;
+            &lt;svg
+              className=&quot;st-multi-select__icon&quot;
+              xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              strokeWidth=&quot;2&quot;
+              strokeLinecap=&quot;round&quot;
+              strokeLinejoin=&quot;round&quot;
+              aria-hidden=&quot;true&quot;
+            &gt;
+              &lt;path d=&quot;m6 9 6 6 6-6&quot; /&gt;
+            &lt;/svg&gt;
+            &lt;div role=&quot;status&quot; className=&quot;st-multi-select__status&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div
+            className=&quot;st-multi-select__content&quot;
+            style={{ position: &#39;static&#39;, width: &#39;22rem&#39; }}
+          &gt;
+            &lt;div
+              role=&quot;listbox&quot;
+              aria-multiselectable=&quot;true&quot;
+              aria-label=&quot;Fruits (open panel)&quot;
+              tabIndex={0}
+              className=&quot;st-multi-select__list&quot;
+            &gt;
+              &lt;div
+                role=&quot;option&quot;
+                aria-selected=&quot;true&quot;
+                tabIndex={-1}
+                className=&quot;st-multi-select__item&quot;
+              &gt;
+                &lt;span className=&quot;st-multi-select__item-indicator&quot;&gt;✓&lt;/span&gt;
+                &lt;span&gt;Apple&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;div
+                role=&quot;option&quot;
+                aria-selected=&quot;false&quot;
+                tabIndex={-1}
+                data-highlighted=&quot;&quot;
+                className=&quot;st-multi-select__item&quot;
+              &gt;
+                &lt;span className=&quot;st-multi-select__item-indicator&quot; /&gt;
+                &lt;span&gt;Banana&lt;/span&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;CodeBlock&gt;{`&lt;div class=&quot;st-multi-select__trigger st-multi-select__trigger--md&quot;&gt;
+  &lt;div class=&quot;st-multi-select__control&quot;&gt;
+    &lt;ul role=&quot;list&quot; class=&quot;st-multi-select__tags&quot; aria-label=&quot;Fruits&quot;&gt;
+      &lt;li class=&quot;st-multi-select__tag-item&quot;&gt;&lt;span class=&quot;st-tag st-tag--md&quot;&gt;…&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;input type=&quot;text&quot; role=&quot;combobox&quot; aria-expanded=&quot;false&quot; class=&quot;st-multi-select__input&quot; aria-label=&quot;Fruits&quot; readonly /&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;st-multi-select__clear&quot; aria-label=&quot;Clear&quot;&gt;…&lt;/button&gt;
+  &lt;svg class=&quot;st-multi-select__icon&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;div role=&quot;status&quot; class=&quot;st-multi-select__status&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;`}&lt;/CodeBlock&gt;
+      &lt;/Section&gt;
+
+      &lt;Section
         id=&quot;tagsinput&quot;
         title=&quot;TagsInput — .st-tags-input&quot;
         intro=&quot;One bordered field that holds tags and a text input. Modifiers: --sm | --md | --lg (the size modifier is required). Elements: __list (the &lt;ul role=&#39;list&#39;&gt; of tags, display: contents), __item (one &lt;li&gt; holding a .st-tag), __input (the text input), __status (a visually hidden role=&#39;status&#39; region) and __native-input (an empty hidden input that blocks submission with required). It is static markup: adding a tag on Enter or a delimiter, removing it, the announcements and the form values need your own JS (or the React layer). Error, read-only and disabled are read off the inner input.&quot;
@@ -18061,9 +18538,9 @@ const ParityComparison = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PageHeader</h2>
       <div class="badges">
-        <label for="c-35-components-lv2-pageheader-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-36-components-lv2-pageheader-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-35-components-lv2-pageheader-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-36-components-lv2-pageheader-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -18086,10 +18563,10 @@ directly.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-35-components-lv2-pageheader-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-36-components-lv2-pageheader-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-35-components-lv2-pageheader-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-36-components-lv2-pageheader-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18276,9 +18753,9 @@ story at 375px.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> PopoverContent</h2>
       <div class="badges">
-        <label for="c-36-components-lv1-popover-props" class="badge ok as-toggle">7 prop types</label>
-        <label for="c-36-components-lv1-popover-info" class="badge info as-toggle">1 info</label>
-        <label for="c-36-components-lv1-popover-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-37-components-lv1-popover-props" class="badge ok as-toggle">7 prop types</label>
+        <label for="c-37-components-lv1-popover-info" class="badge info as-toggle">1 info</label>
+        <label for="c-37-components-lv1-popover-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -18291,11 +18768,11 @@ story at 375px.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-36-components-lv1-popover-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-36-components-lv1-popover-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-37-components-lv1-popover-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-37-components-lv1-popover-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-36-components-lv1-popover-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-37-components-lv1-popover-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18571,9 +19048,9 @@ roster); the anchor wiring is pinned by the unit test.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Progress</h2>
       <div class="badges">
-        <label for="c-37-components-lv1-progress-props" class="badge ok as-toggle">3 prop types</label>
-        <label for="c-37-components-lv1-progress-info" class="badge info as-toggle">1 info</label>
-        <label for="c-37-components-lv1-progress-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-38-components-lv1-progress-props" class="badge ok as-toggle">3 prop types</label>
+        <label for="c-38-components-lv1-progress-info" class="badge info as-toggle">1 info</label>
+        <label for="c-38-components-lv1-progress-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -18612,11 +19089,11 @@ instead of sliding.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-37-components-lv1-progress-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-37-components-lv1-progress-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-38-components-lv1-progress-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-38-components-lv1-progress-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-37-components-lv1-progress-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-38-components-lv1-progress-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -18840,9 +19317,9 @@ const WithLabel = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Radio</h2>
       <div class="badges">
-        <label for="c-38-components-lv1-radio-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-38-components-lv1-radio-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-38-components-lv1-radio-stories" class="badge ok as-toggle">8 stories</label>
+        <label for="c-39-components-lv1-radio-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-39-components-lv1-radio-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-39-components-lv1-radio-stories" class="badge ok as-toggle">8 stories</label>
         
         
       </div>
@@ -18855,11 +19332,11 @@ const WithLabel = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-38-components-lv1-radio-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-38-components-lv1-radio-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-39-components-lv1-radio-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-39-components-lv1-radio-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-38-components-lv1-radio-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-39-components-lv1-radio-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -19238,9 +19715,9 @@ const DisabledWithError = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Radius</h2>
       <div class="badges">
-        <label for="c-39-tokens-radius-err" class="badge err as-toggle">API error</label>
-        <label for="c-39-tokens-radius-info" class="badge info as-toggle">1 info</label>
-        <label for="c-39-tokens-radius-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-40-tokens-radius-err" class="badge err as-toggle">API error</label>
+        <label for="c-40-tokens-radius-info" class="badge info as-toggle">1 info</label>
+        <label for="c-40-tokens-radius-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -19252,9 +19729,9 @@ const DisabledWithError = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-39-tokens-radius-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-39-tokens-radius-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-39-tokens-radius-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-40-tokens-radius-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-40-tokens-radius-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-40-tokens-radius-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -19653,9 +20130,9 @@ export const RadiusUsage: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> SeasonalShowcase</h2>
       <div class="badges">
-        <label for="c-40-theming-seasonal-showcase-err" class="badge err as-toggle">API error</label>
-        <label for="c-40-theming-seasonal-showcase-info" class="badge info as-toggle">1 info</label>
-        <label for="c-40-theming-seasonal-showcase-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-41-theming-seasonal-showcase-err" class="badge err as-toggle">API error</label>
+        <label for="c-41-theming-seasonal-showcase-info" class="badge info as-toggle">1 info</label>
+        <label for="c-41-theming-seasonal-showcase-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -19667,9 +20144,9 @@ export const RadiusUsage: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-40-theming-seasonal-showcase-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-40-theming-seasonal-showcase-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-40-theming-seasonal-showcase-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-41-theming-seasonal-showcase-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-41-theming-seasonal-showcase-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-41-theming-seasonal-showcase-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -20435,9 +20912,9 @@ applySeasonTheme()
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> SelectTrigger</h2>
       <div class="badges">
-        <label for="c-41-components-lv1-select-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-41-components-lv1-select-info" class="badge info as-toggle">1 info</label>
-        <label for="c-41-components-lv1-select-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-42-components-lv1-select-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-42-components-lv1-select-info" class="badge info as-toggle">1 info</label>
+        <label for="c-42-components-lv1-select-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -20450,11 +20927,11 @@ applySeasonTheme()
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-41-components-lv1-select-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-41-components-lv1-select-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-42-components-lv1-select-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-42-components-lv1-select-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-41-components-lv1-select-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-42-components-lv1-select-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -20853,6 +21330,7 @@ roster: the page is only for the interaction spec.</div>
   const [submitted, setSubmitted] = useState(0)
   return (
     &lt;form
+      className=&quot;flex flex-col gap-3&quot;
       onSubmit={(event) =&gt; {
         event.preventDefault()
         setSubmitted((count) =&gt; count + 1)
@@ -20869,7 +21347,9 @@ roster: the page is only for the interaction spec.</div>
           &lt;/SelectContent&gt;
         &lt;/Select&gt;
       &lt;/Field&gt;
-      &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
+      &lt;div className=&quot;flex gap-2&quot;&gt;
+        &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
+      &lt;/div&gt;
       &lt;p role=&quot;status&quot; aria-label=&quot;Submit count&quot;&gt;
         submitted: {submitted}
       &lt;/p&gt;
@@ -20898,9 +21378,9 @@ roster: the page is only for the interaction spec.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Separator</h2>
       <div class="badges">
-        <label for="c-42-components-lv1-separator-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-42-components-lv1-separator-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-42-components-lv1-separator-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-43-components-lv1-separator-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-43-components-lv1-separator-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-43-components-lv1-separator-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -20913,11 +21393,11 @@ roster: the page is only for the interaction spec.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-42-components-lv1-separator-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-42-components-lv1-separator-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-43-components-lv1-separator-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-43-components-lv1-separator-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-42-components-lv1-separator-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-43-components-lv1-separator-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -21107,8 +21587,8 @@ const Vertical = () =&gt; (
       <h2><span class="status-dot dot-ok"></span> Sidebar</h2>
       <div class="badges">
         <span class="badge">no API description</span>
-        <label for="c-43-components-lv1-sidebar-info" class="badge info as-toggle">1 info</label>
-        <label for="c-43-components-lv1-sidebar-stories" class="badge ok as-toggle">11 stories</label>
+        <label for="c-44-components-lv1-sidebar-info" class="badge info as-toggle">1 info</label>
+        <label for="c-44-components-lv1-sidebar-stories" class="badge ok as-toggle">11 stories</label>
         
         
       </div>
@@ -21148,8 +21628,8 @@ Place it in your own column (or drawer) and size that.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-43-components-lv1-sidebar-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-43-components-lv1-sidebar-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-44-components-lv1-sidebar-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-44-components-lv1-sidebar-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -21620,8 +22100,8 @@ const CurrentWithTrailing = () =&gt; (
       <h2><span class="status-dot dot-ok"></span> Skeleton</h2>
       <div class="badges">
         <span class="badge">no API description</span>
-        <label for="c-44-components-lv1-skeleton-info" class="badge info as-toggle">1 info</label>
-        <label for="c-44-components-lv1-skeleton-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-45-components-lv1-skeleton-info" class="badge info as-toggle">1 info</label>
+        <label for="c-45-components-lv1-skeleton-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -21646,8 +22126,8 @@ The shimmer animation is disabled automatically under
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-44-components-lv1-skeleton-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-44-components-lv1-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-45-components-lv1-skeleton-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-45-components-lv1-skeleton-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -21802,9 +22282,9 @@ const Card = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Spacing</h2>
       <div class="badges">
-        <label for="c-45-tokens-spacing-err" class="badge err as-toggle">API error</label>
-        <label for="c-45-tokens-spacing-info" class="badge info as-toggle">1 info</label>
-        <label for="c-45-tokens-spacing-stories" class="badge ok as-toggle">4 stories</label>
+        <label for="c-46-tokens-spacing-err" class="badge err as-toggle">API error</label>
+        <label for="c-46-tokens-spacing-info" class="badge info as-toggle">1 info</label>
+        <label for="c-46-tokens-spacing-stories" class="badge ok as-toggle">4 stories</label>
         
         
       </div>
@@ -21816,9 +22296,9 @@ const Card = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-45-tokens-spacing-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-45-tokens-spacing-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-45-tokens-spacing-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-46-tokens-spacing-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-46-tokens-spacing-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-46-tokens-spacing-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -22325,9 +22805,9 @@ export const HalfSteps: Story = {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Spinner</h2>
       <div class="badges">
-        <label for="c-46-components-lv1-spinner-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-46-components-lv1-spinner-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-46-components-lv1-spinner-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-47-components-lv1-spinner-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-47-components-lv1-spinner-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-47-components-lv1-spinner-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -22340,11 +22820,11 @@ export const HalfSteps: Story = {
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-46-components-lv1-spinner-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-46-components-lv1-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-47-components-lv1-spinner-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-47-components-lv1-spinner-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-46-components-lv1-spinner-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-47-components-lv1-spinner-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -22533,9 +23013,9 @@ const OnDarkBackground = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Switch</h2>
       <div class="badges">
-        <label for="c-47-components-lv1-switch-props" class="badge ok as-toggle">8 prop types</label>
-        <label for="c-47-components-lv1-switch-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-47-components-lv1-switch-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-48-components-lv1-switch-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-48-components-lv1-switch-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-48-components-lv1-switch-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -22548,11 +23028,11 @@ const OnDarkBackground = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-47-components-lv1-switch-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-47-components-lv1-switch-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-48-components-lv1-switch-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-48-components-lv1-switch-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-47-components-lv1-switch-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-48-components-lv1-switch-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -22873,9 +23353,9 @@ const AllStates = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Table</h2>
       <div class="badges">
-        <label for="c-48-components-lv1-table-props" class="badge ok as-toggle">4 prop types</label>
-        <label for="c-48-components-lv1-table-info" class="badge info as-toggle">1 info</label>
-        <label for="c-48-components-lv1-table-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-49-components-lv1-table-props" class="badge ok as-toggle">4 prop types</label>
+        <label for="c-49-components-lv1-table-info" class="badge info as-toggle">1 info</label>
+        <label for="c-49-components-lv1-table-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -22928,11 +23408,11 @@ interactive on its own — if you make rows clickable, put a real control
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-48-components-lv1-table-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-48-components-lv1-table-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-49-components-lv1-table-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-49-components-lv1-table-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-48-components-lv1-table-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-49-components-lv1-table-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -23221,9 +23701,9 @@ const SelectedRow = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tabs</h2>
       <div class="badges">
-        <label for="c-49-components-lv1-tabs-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-49-components-lv1-tabs-info" class="badge info as-toggle">1 info</label>
-        <label for="c-49-components-lv1-tabs-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-50-components-lv1-tabs-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-50-components-lv1-tabs-info" class="badge info as-toggle">1 info</label>
+        <label for="c-50-components-lv1-tabs-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -23236,11 +23716,11 @@ const SelectedRow = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-49-components-lv1-tabs-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-49-components-lv1-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-50-components-lv1-tabs-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-50-components-lv1-tabs-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-49-components-lv1-tabs-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-50-components-lv1-tabs-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -23474,9 +23954,9 @@ selected tab as the list scrolls.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Tag</h2>
       <div class="badges">
-        <label for="c-50-components-lv1-tag-props" class="badge ok as-toggle">5 prop types</label>
-        <label for="c-50-components-lv1-tag-info" class="badge info as-toggle">1 info</label>
-        <label for="c-50-components-lv1-tag-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-51-components-lv1-tag-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-51-components-lv1-tag-info" class="badge info as-toggle">1 info</label>
+        <label for="c-51-components-lv1-tag-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -23509,11 +23989,11 @@ action. Use `Button` for an action; the only thing a `Tag` does is remove itself
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-50-components-lv1-tag-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-50-components-lv1-tag-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-51-components-lv1-tag-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-51-components-lv1-tag-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-50-components-lv1-tag-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-51-components-lv1-tag-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -23530,7 +24010,7 @@ action. Use `Button` for an action; the only thing a `Tag` does is remove itself
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">5 prop types</span>
+              <span class="badge ok">6 prop types</span>
             </div>
             <pre><code>Component: src/components/lv1/Tag/Tag.tsx::Tag</code></pre>
             <pre><code>Props:</code></pre>
@@ -23555,6 +24035,13 @@ icon?: LucideIcon
  * decides where focus goes.
  */
 onRemove?: (event: MouseEvent&lt;HTMLButtonElement, MouseEvent&gt;) =&gt; void
+
+/**
+ * Attributes for the remove button, such as `tabIndex`, `className` or event
+ * handlers. Its type, name, `disabled` and click stay with `Tag` (`onRemove`,
+ * `removeLabel`, `disabled`).
+ */
+removeButtonProps?: Omit&lt;Omit&lt;DetailedHTMLProps&lt;ButtonHTMLAttributes&lt;HTMLButtonElement&gt;, HTMLButtonElement&gt;, &quot;ref&quot;&gt;, &quot;id&quot; | ... 5 more ... | &quot;type&quot;&gt;
 
 /**
  * Accessible name of the remove button. Replaces the whole name.
@@ -23861,9 +24348,9 @@ const OnSurfaces = () =&gt; {
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TagsInput</h2>
       <div class="badges">
-        <label for="c-51-components-lv1-tagsinput-props" class="badge ok as-toggle">13 prop types</label>
+        <label for="c-52-components-lv1-tagsinput-props" class="badge ok as-toggle">13 prop types</label>
         
-        <label for="c-51-components-lv1-tagsinput-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-52-components-lv1-tagsinput-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -23884,10 +24371,10 @@ submitting.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-51-components-lv1-tagsinput-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-52-components-lv1-tagsinput-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-51-components-lv1-tagsinput-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-52-components-lv1-tagsinput-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -24163,9 +24650,9 @@ value?: string[]</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Testing</h2>
       <div class="badges">
-        <label for="c-52-patterns-testing-err" class="badge err as-toggle">API error</label>
-        <label for="c-52-patterns-testing-info" class="badge info as-toggle">1 info</label>
-        <label for="c-52-patterns-testing-stories" class="badge ok as-toggle">7 stories</label>
+        <label for="c-53-patterns-testing-err" class="badge err as-toggle">API error</label>
+        <label for="c-53-patterns-testing-info" class="badge info as-toggle">1 info</label>
+        <label for="c-53-patterns-testing-stories" class="badge ok as-toggle">7 stories</label>
         
         
       </div>
@@ -24177,9 +24664,9 @@ value?: string[]</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-52-patterns-testing-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-52-patterns-testing-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-52-patterns-testing-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-53-patterns-testing-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-53-patterns-testing-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-53-patterns-testing-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -24782,9 +25269,9 @@ outside the component subtree. Put the testid on the Content, scope from page.</
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Text</h2>
       <div class="badges">
-        <label for="c-53-components-lv1-text-props" class="badge ok as-toggle">8 prop types</label>
-        <label for="c-53-components-lv1-text-info" class="badge info as-toggle">1 info</label>
-        <label for="c-53-components-lv1-text-stories" class="badge ok as-toggle">12 stories</label>
+        <label for="c-54-components-lv1-text-props" class="badge ok as-toggle">8 prop types</label>
+        <label for="c-54-components-lv1-text-info" class="badge info as-toggle">1 info</label>
+        <label for="c-54-components-lv1-text-stories" class="badge ok as-toggle">12 stories</label>
         
         
       </div>
@@ -24826,11 +25313,11 @@ to an arbitrary element (e.g. a framework `&lt;Link&gt;`), use
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-53-components-lv1-text-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-53-components-lv1-text-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-54-components-lv1-text-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-54-components-lv1-text-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-53-components-lv1-text-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-54-components-lv1-text-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25285,9 +25772,9 @@ const Truncated = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Textarea</h2>
       <div class="badges">
-        <label for="c-54-components-lv1-textarea-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-54-components-lv1-textarea-info" class="badge info as-toggle">2 infos</label>
-        <label for="c-54-components-lv1-textarea-stories" class="badge ok as-toggle">9 stories</label>
+        <label for="c-55-components-lv1-textarea-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-55-components-lv1-textarea-info" class="badge info as-toggle">2 infos</label>
+        <label for="c-55-components-lv1-textarea-stories" class="badge ok as-toggle">9 stories</label>
         
         
       </div>
@@ -25300,11 +25787,11 @@ const Truncated = () =&gt; (
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-54-components-lv1-textarea-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-54-components-lv1-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-55-components-lv1-textarea-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-55-components-lv1-textarea-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-54-components-lv1-textarea-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-55-components-lv1-textarea-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -25581,9 +26068,9 @@ const ReadOnlyWithError = () =&gt; (
     <div class="title">
       <h2><span class="status-dot dot-err"></span> ThemeAudit</h2>
       <div class="badges">
-        <label for="c-55-theming-theme-audit-err" class="badge err as-toggle">API error</label>
-        <label for="c-55-theming-theme-audit-info" class="badge info as-toggle">1 info</label>
-        <label for="c-55-theming-theme-audit-stories" class="badge ok as-toggle">3 stories</label>
+        <label for="c-56-theming-theme-audit-err" class="badge err as-toggle">API error</label>
+        <label for="c-56-theming-theme-audit-info" class="badge info as-toggle">1 info</label>
+        <label for="c-56-theming-theme-audit-stories" class="badge ok as-toggle">3 stories</label>
         
         
       </div>
@@ -25595,9 +26082,9 @@ const ReadOnlyWithError = () =&gt; (
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-55-theming-theme-audit-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-55-theming-theme-audit-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-55-theming-theme-audit-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-56-theming-theme-audit-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-56-theming-theme-audit-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-56-theming-theme-audit-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -26052,9 +26539,9 @@ between the light and dark columns; `--color-info` stays pinned to blue.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ThemeInitScript</h2>
       <div class="badges">
-        <label for="c-56-theming-themeinitscript-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-57-theming-themeinitscript-props" class="badge ok as-toggle">2 prop types</label>
         
-        <label for="c-56-theming-themeinitscript-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-57-theming-themeinitscript-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -26077,10 +26564,10 @@ instead of rendering this component.</div>
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-56-theming-themeinitscript-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-57-theming-themeinitscript-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-56-theming-themeinitscript-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-57-theming-themeinitscript-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -26157,9 +26644,9 @@ storageKey?: string = &#39;schatten-theme&#39;</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> ThemeProvider</h2>
       <div class="badges">
-        <label for="c-57-theming-themeprovider-props" class="badge ok as-toggle">5 prop types</label>
+        <label for="c-58-theming-themeprovider-props" class="badge ok as-toggle">5 prop types</label>
         
-        <label for="c-57-theming-themeprovider-stories" class="badge ok as-toggle">5 stories</label>
+        <label for="c-58-theming-themeprovider-stories" class="badge ok as-toggle">5 stories</label>
         
         
       </div>
@@ -26193,10 +26680,10 @@ export default function RootLayout({ children }) {
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-57-theming-themeprovider-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-58-theming-themeprovider-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-57-theming-themeprovider-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-58-theming-themeprovider-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -26356,9 +26843,9 @@ with the new tokens with no React reconciliation.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> Toaster</h2>
       <div class="badges">
-        <label for="c-58-components-lv1-toast-props" class="badge ok as-toggle">6 prop types</label>
+        <label for="c-59-components-lv1-toast-props" class="badge ok as-toggle">6 prop types</label>
         
-        <label for="c-58-components-lv1-toast-stories" class="badge ok as-toggle">10 stories</label>
+        <label for="c-59-components-lv1-toast-stories" class="badge ok as-toggle">10 stories</label>
         
         
       </div>
@@ -26384,10 +26871,10 @@ each toast&#39;s body is rendered by Schatten via `toast.custom()` (see Toast.ts
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
   
-  <input id="c-58-components-lv1-toast-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-59-components-lv1-toast-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-58-components-lv1-toast-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-59-components-lv1-toast-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -26752,9 +27239,9 @@ switch. Turn the bar off with `&lt;Toaster showTimer={false}&gt;`.</div>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> TooltipContent</h2>
       <div class="badges">
-        <label for="c-59-components-lv1-tooltip-props" class="badge ok as-toggle">2 prop types</label>
-        <label for="c-59-components-lv1-tooltip-info" class="badge info as-toggle">1 info</label>
-        <label for="c-59-components-lv1-tooltip-stories" class="badge ok as-toggle">6 stories</label>
+        <label for="c-60-components-lv1-tooltip-props" class="badge ok as-toggle">2 prop types</label>
+        <label for="c-60-components-lv1-tooltip-info" class="badge info as-toggle">1 info</label>
+        <label for="c-60-components-lv1-tooltip-stories" class="badge ok as-toggle">6 stories</label>
         
         
       </div>
@@ -26767,11 +27254,11 @@ switch. Turn the bar off with `&lt;Toaster showTimer={false}&gt;`.</div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
   
-  <input id="c-59-components-lv1-tooltip-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-59-components-lv1-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-60-components-lv1-tooltip-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-60-components-lv1-tooltip-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
-  <input id="c-59-components-lv1-tooltip-props" class="tg tg-props" type="checkbox" hidden />
+  <input id="c-60-components-lv1-tooltip-props" class="tg tg-props" type="checkbox" hidden />
 
   <div class="panels">
     
@@ -26992,9 +27479,9 @@ hover / focus behavior interactively.</div>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Typography</h2>
       <div class="badges">
-        <label for="c-60-tokens-typography-err" class="badge err as-toggle">API error</label>
-        <label for="c-60-tokens-typography-info" class="badge info as-toggle">1 info</label>
-        <label for="c-60-tokens-typography-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-61-tokens-typography-err" class="badge err as-toggle">API error</label>
+        <label for="c-61-tokens-typography-info" class="badge info as-toggle">1 info</label>
+        <label for="c-61-tokens-typography-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -27006,9 +27493,9 @@ hover / focus behavior interactively.</div>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-60-tokens-typography-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-60-tokens-typography-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-60-tokens-typography-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-61-tokens-typography-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-61-tokens-typography-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-61-tokens-typography-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -27610,9 +28097,9 @@ export const Typography: Story = {
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Welcome</h2>
       <div class="badges">
-        <label for="c-61-welcome-err" class="badge err as-toggle">API error</label>
-        <label for="c-61-welcome-info" class="badge info as-toggle">1 info</label>
-        <label for="c-61-welcome-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-62-welcome-err" class="badge err as-toggle">API error</label>
+        <label for="c-62-welcome-info" class="badge info as-toggle">1 info</label>
+        <label for="c-62-welcome-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -27624,9 +28111,9 @@ export const Typography: Story = {
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-61-welcome-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-61-welcome-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-61-welcome-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-62-welcome-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-62-welcome-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-62-welcome-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -27638,8 +28125,8 @@ export const Typography: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Welcome.stories.tsx: (73:0)
-&gt; 73 | const meta: Meta = {
+src/docs/Welcome.stories.tsx: (80:0)
+&gt; 80 | const meta: Meta = {
      | ^
 
 ./src/docs/Welcome.stories.tsx:
@@ -27680,6 +28167,13 @@ import { Flex } from &#39;../components/lv1/Flex&#39;
 import { Grid } from &#39;../components/lv1/Grid&#39;
 import { Icon } from &#39;../components/lv1/Icon&#39;
 import { Input } from &#39;../components/lv1/Input&#39;
+import {
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectItem,
+  MultiSelectList,
+  MultiSelectTrigger,
+} from &#39;../components/lv1/MultiSelect&#39;
 import { Progress } from &#39;../components/lv1/Progress&#39;
 import { Radio, RadioGroup } from &#39;../components/lv1/Radio&#39;
 import {
@@ -28227,19 +28721,6 @@ export const Overview: Story = {
           &lt;/ComponentCard&gt;
 
           &lt;ComponentCard
-            name=&quot;TagsInput&quot;
-            description=&quot;Text field that turns typed words into removable tags.&quot;
-            storyPath=&quot;components-lv1-tagsinput&quot;
-          &gt;
-            &lt;TagsInput
-              aria-label=&quot;Keywords&quot;
-              defaultValue={[&#39;Apple&#39;]}
-              placeholder=&quot;Add a keyword&quot;
-              className=&quot;w-56&quot;
-            /&gt;
-          &lt;/ComponentCard&gt;
-
-          &lt;ComponentCard
             name=&quot;Tabs&quot;
             description=&quot;Switches between content panels.&quot;
             storyPath=&quot;components-lv1-tabs&quot;
@@ -28365,6 +28846,36 @@ export const Overview: Story = {
                 &lt;/ComboboxList&gt;
               &lt;/ComboboxContent&gt;
             &lt;/Combobox&gt;
+          &lt;/ComponentCard&gt;
+
+          &lt;ComponentCard
+            name=&quot;MultiSelect&quot;
+            description=&quot;Picks several values from a list and shows them as tags.&quot;
+            storyPath=&quot;components-lv1-multiselect&quot;
+          &gt;
+            &lt;MultiSelect defaultValue={[&#39;apple&#39;]}&gt;
+              &lt;MultiSelectTrigger aria-label=&quot;Fruits&quot; className=&quot;w-40&quot; /&gt;
+              &lt;MultiSelectContent&gt;
+                &lt;MultiSelectList&gt;
+                  &lt;MultiSelectItem value=&quot;apple&quot;&gt;Apple&lt;/MultiSelectItem&gt;
+                  &lt;MultiSelectItem value=&quot;banana&quot;&gt;Banana&lt;/MultiSelectItem&gt;
+                &lt;/MultiSelectList&gt;
+              &lt;/MultiSelectContent&gt;
+            &lt;/MultiSelect&gt;
+          &lt;/ComponentCard&gt;
+
+          &lt;ComponentCard
+            name=&quot;TagsInput&quot;
+            description=&quot;Text field that turns typed words into removable tags.&quot;
+            storyPath=&quot;components-lv1-tagsinput&quot;
+          &gt;
+            &lt;TagsInput
+              aria-label=&quot;Keywords&quot;
+              defaultValue={[&#39;Apple&#39;]}
+              placeholder=&quot;Add&quot;
+              // The default input basis (8rem) would take a second line in a card.
+              className=&quot;w-40 [&amp;_input]:basis-0&quot;
+            /&gt;
           &lt;/ComponentCard&gt;
 
           &lt;ComponentCard
@@ -28540,6 +29051,11 @@ export const Overview: Story = {
   Grid,
   Icon,
   Input,
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectItem,
+  MultiSelectList,
+  MultiSelectTrigger,
   PageHeader,
   Progress,
   Radio,
@@ -28946,19 +29462,6 @@ import { CircleCheck } from 'lucide-react';</code></pre>
         &lt;/ComponentCard&gt;
 
         &lt;ComponentCard
-          name=&quot;TagsInput&quot;
-          description=&quot;Text field that turns typed words into removable tags.&quot;
-          storyPath=&quot;components-lv1-tagsinput&quot;
-        &gt;
-          &lt;TagsInput
-            aria-label=&quot;Keywords&quot;
-            defaultValue={[&#39;Apple&#39;]}
-            placeholder=&quot;Add a keyword&quot;
-            className=&quot;w-56&quot;
-          /&gt;
-        &lt;/ComponentCard&gt;
-
-        &lt;ComponentCard
           name=&quot;Tabs&quot;
           description=&quot;Switches between content panels.&quot;
           storyPath=&quot;components-lv1-tabs&quot;
@@ -29084,6 +29587,36 @@ import { CircleCheck } from 'lucide-react';</code></pre>
               &lt;/ComboboxList&gt;
             &lt;/ComboboxContent&gt;
           &lt;/Combobox&gt;
+        &lt;/ComponentCard&gt;
+
+        &lt;ComponentCard
+          name=&quot;MultiSelect&quot;
+          description=&quot;Picks several values from a list and shows them as tags.&quot;
+          storyPath=&quot;components-lv1-multiselect&quot;
+        &gt;
+          &lt;MultiSelect defaultValue={[&#39;apple&#39;]}&gt;
+            &lt;MultiSelectTrigger aria-label=&quot;Fruits&quot; className=&quot;w-40&quot; /&gt;
+            &lt;MultiSelectContent&gt;
+              &lt;MultiSelectList&gt;
+                &lt;MultiSelectItem value=&quot;apple&quot;&gt;Apple&lt;/MultiSelectItem&gt;
+                &lt;MultiSelectItem value=&quot;banana&quot;&gt;Banana&lt;/MultiSelectItem&gt;
+              &lt;/MultiSelectList&gt;
+            &lt;/MultiSelectContent&gt;
+          &lt;/MultiSelect&gt;
+        &lt;/ComponentCard&gt;
+
+        &lt;ComponentCard
+          name=&quot;TagsInput&quot;
+          description=&quot;Text field that turns typed words into removable tags.&quot;
+          storyPath=&quot;components-lv1-tagsinput&quot;
+        &gt;
+          &lt;TagsInput
+            aria-label=&quot;Keywords&quot;
+            defaultValue={[&#39;Apple&#39;]}
+            placeholder=&quot;Add&quot;
+            // The default input basis (8rem) would take a second line in a card.
+            className=&quot;w-40 [&amp;_input]:basis-0&quot;
+          /&gt;
         &lt;/ComponentCard&gt;
 
         &lt;ComponentCard
@@ -29223,9 +29756,9 @@ import { CircleCheck } from 'lucide-react';</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-err"></span> Z-Index</h2>
       <div class="badges">
-        <label for="c-62-tokens-z-index-err" class="badge err as-toggle">API error</label>
-        <label for="c-62-tokens-z-index-info" class="badge info as-toggle">1 info</label>
-        <label for="c-62-tokens-z-index-stories" class="badge ok as-toggle">1 story</label>
+        <label for="c-63-tokens-z-index-err" class="badge err as-toggle">API error</label>
+        <label for="c-63-tokens-z-index-info" class="badge info as-toggle">1 info</label>
+        <label for="c-63-tokens-z-index-stories" class="badge ok as-toggle">1 story</label>
         
         
       </div>
@@ -29237,9 +29770,9 @@ import { CircleCheck } from 'lucide-react';</code></pre>
   </div>
 
   <!-- ⬇️ Hidden toggles must be siblings BEFORE .panels -->
-  <input id="c-62-tokens-z-index-err" class="tg tg-err" type="checkbox" hidden />
-  <input id="c-62-tokens-z-index-info" class="tg tg-info" type="checkbox" hidden />
-  <input id="c-62-tokens-z-index-stories" class="tg tg-stories" type="checkbox" hidden />
+  <input id="c-63-tokens-z-index-err" class="tg tg-err" type="checkbox" hidden />
+  <input id="c-63-tokens-z-index-info" class="tg tg-info" type="checkbox" hidden />
+  <input id="c-63-tokens-z-index-stories" class="tg tg-stories" type="checkbox" hidden />
   
   
   
@@ -34849,7 +35382,7 @@ export const ParityComparison: Story = {
           
             <div class="note ok">
               <div class="row">
-                <span class="ex-name">Reference (all 36 lv1 components)</span>
+                <span class="ex-name">Reference (all 37 lv1 components)</span>
                 <span class="badge ok">story ok</span>
               </div>
               
@@ -36910,6 +37443,181 @@ const Reference = () =&gt; (
 
 &lt;!-- disabled --&gt;
 &lt;span class=&quot;st-tag st-tag--md&quot; data-disabled=&quot;true&quot;&gt;…&lt;button … disabled&gt;…&lt;/button&gt;&lt;/span&gt;`}&lt;/CodeBlock&gt;
+      &lt;/Section&gt;
+
+      &lt;Section
+        id=&quot;multiselect&quot;
+        title=&quot;MultiSelect — .st-multi-select__*&quot;
+        intro=&quot;A bordered field with tags and a role=&#39;combobox&#39; input, plus a panel with a multiselectable listbox. Modifiers on __trigger: --sm | --md | --lg (required). Load css/tag with css/multiselect for the tags. It is static markup: opening the panel, selecting, removing, the announcements and the form values need your own JS (or the React layer).&quot;
+        attributes={[
+          {
+            name: &#39;aria-invalid / disabled&#39;,
+            meaning: &#39;Set on the __input to draw the error or disabled field&#39;,
+            required: &#39;when invalid / disabled&#39;,
+          },
+          {
+            name: &#39;aria-selected&#39;,
+            meaning: &#39;Set &quot;true&quot; or &quot;false&quot; on every __item&#39;,
+            required: &#39;on every option&#39;,
+          },
+          {
+            name: &#39;data-highlighted / data-disabled&#39;,
+            meaning: &#39;The option the keyboard is on, and an unavailable option&#39;,
+            required: &#39;as the state changes&#39;,
+          },
+        ]}
+      &gt;
+        &lt;div className=&quot;cssapi-doc__stack&quot; style={{ width: &#39;22rem&#39; }}&gt;
+          &lt;div
+            className=&quot;st-multi-select__trigger st-multi-select__trigger--md&quot;
+            data-state=&quot;closed&quot;
+          &gt;
+            &lt;div className=&quot;st-multi-select__control&quot;&gt;
+              {/* biome-ignore lint/a11y/noRedundantRoles: display: contents plus list-style: none make Safari drop the list role */}
+              &lt;ul role=&quot;list&quot; className=&quot;st-multi-select__tags&quot; aria-label=&quot;Fruits&quot;&gt;
+                &lt;li className=&quot;st-multi-select__tag-item&quot;&gt;
+                  &lt;span className=&quot;st-tag st-tag--md&quot;&gt;
+                    &lt;span id=&quot;cssapi-ms-apple&quot; className=&quot;st-tag__label&quot;&gt;
+                      apple
+                    &lt;/span&gt;
+                    &lt;button
+                      type=&quot;button&quot;
+                      id=&quot;cssapi-ms-apple-remove&quot;
+                      className=&quot;st-tag__remove&quot;
+                      tabIndex={-1}
+                      aria-label=&quot;Remove&quot;
+                      aria-labelledby=&quot;cssapi-ms-apple-remove cssapi-ms-apple&quot;
+                    &gt;
+                      &lt;svg
+                        xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                        viewBox=&quot;0 0 24 24&quot;
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        strokeWidth=&quot;2&quot;
+                        strokeLinecap=&quot;round&quot;
+                        strokeLinejoin=&quot;round&quot;
+                        aria-hidden=&quot;true&quot;
+                      &gt;
+                        &lt;path d=&quot;M18 6 6 18&quot; /&gt;
+                        &lt;path d=&quot;m6 6 12 12&quot; /&gt;
+                      &lt;/svg&gt;
+                    &lt;/button&gt;
+                  &lt;/span&gt;
+                &lt;/li&gt;
+                &lt;li className=&quot;st-multi-select__tag-item&quot;&gt;
+                  &lt;span className=&quot;st-tag st-tag--md&quot;&gt;
+                    &lt;span id=&quot;cssapi-ms-cherry&quot; className=&quot;st-tag__label&quot;&gt;
+                      cherry
+                    &lt;/span&gt;
+                    &lt;button
+                      type=&quot;button&quot;
+                      id=&quot;cssapi-ms-cherry-remove&quot;
+                      className=&quot;st-tag__remove&quot;
+                      tabIndex={-1}
+                      aria-label=&quot;Remove&quot;
+                      aria-labelledby=&quot;cssapi-ms-cherry-remove cssapi-ms-cherry&quot;
+                    &gt;
+                      &lt;svg
+                        xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                        viewBox=&quot;0 0 24 24&quot;
+                        fill=&quot;none&quot;
+                        stroke=&quot;currentColor&quot;
+                        strokeWidth=&quot;2&quot;
+                        strokeLinecap=&quot;round&quot;
+                        strokeLinejoin=&quot;round&quot;
+                        aria-hidden=&quot;true&quot;
+                      &gt;
+                        &lt;path d=&quot;M18 6 6 18&quot; /&gt;
+                        &lt;path d=&quot;m6 6 12 12&quot; /&gt;
+                      &lt;/svg&gt;
+                    &lt;/button&gt;
+                  &lt;/span&gt;
+                &lt;/li&gt;
+              &lt;/ul&gt;
+              &lt;input
+                type=&quot;text&quot;
+                role=&quot;combobox&quot;
+                aria-expanded=&quot;false&quot;
+                className=&quot;st-multi-select__input&quot;
+                aria-label=&quot;Fruits&quot;
+                readOnly
+              /&gt;
+            &lt;/div&gt;
+            &lt;button type=&quot;button&quot; className=&quot;st-multi-select__clear&quot; aria-label=&quot;Clear&quot;&gt;
+              &lt;svg
+                xmlns=&quot;http://www.w3.org/2000/svg&quot;
+                viewBox=&quot;0 0 24 24&quot;
+                fill=&quot;none&quot;
+                stroke=&quot;currentColor&quot;
+                strokeWidth=&quot;2&quot;
+                strokeLinecap=&quot;round&quot;
+                strokeLinejoin=&quot;round&quot;
+                aria-hidden=&quot;true&quot;
+              &gt;
+                &lt;circle cx=&quot;12&quot; cy=&quot;12&quot; r=&quot;10&quot; /&gt;
+                &lt;path d=&quot;m15 9-6 6&quot; /&gt;
+                &lt;path d=&quot;m9 9 6 6&quot; /&gt;
+              &lt;/svg&gt;
+            &lt;/button&gt;
+            &lt;svg
+              className=&quot;st-multi-select__icon&quot;
+              xmlns=&quot;http://www.w3.org/2000/svg&quot;
+              viewBox=&quot;0 0 24 24&quot;
+              fill=&quot;none&quot;
+              stroke=&quot;currentColor&quot;
+              strokeWidth=&quot;2&quot;
+              strokeLinecap=&quot;round&quot;
+              strokeLinejoin=&quot;round&quot;
+              aria-hidden=&quot;true&quot;
+            &gt;
+              &lt;path d=&quot;m6 9 6 6 6-6&quot; /&gt;
+            &lt;/svg&gt;
+            &lt;div role=&quot;status&quot; className=&quot;st-multi-select__status&quot;&gt;&lt;/div&gt;
+          &lt;/div&gt;
+          &lt;div
+            className=&quot;st-multi-select__content&quot;
+            style={{ position: &#39;static&#39;, width: &#39;22rem&#39; }}
+          &gt;
+            &lt;div
+              role=&quot;listbox&quot;
+              aria-multiselectable=&quot;true&quot;
+              aria-label=&quot;Fruits (open panel)&quot;
+              tabIndex={0}
+              className=&quot;st-multi-select__list&quot;
+            &gt;
+              &lt;div
+                role=&quot;option&quot;
+                aria-selected=&quot;true&quot;
+                tabIndex={-1}
+                className=&quot;st-multi-select__item&quot;
+              &gt;
+                &lt;span className=&quot;st-multi-select__item-indicator&quot;&gt;✓&lt;/span&gt;
+                &lt;span&gt;Apple&lt;/span&gt;
+              &lt;/div&gt;
+              &lt;div
+                role=&quot;option&quot;
+                aria-selected=&quot;false&quot;
+                tabIndex={-1}
+                data-highlighted=&quot;&quot;
+                className=&quot;st-multi-select__item&quot;
+              &gt;
+                &lt;span className=&quot;st-multi-select__item-indicator&quot; /&gt;
+                &lt;span&gt;Banana&lt;/span&gt;
+              &lt;/div&gt;
+            &lt;/div&gt;
+          &lt;/div&gt;
+        &lt;/div&gt;
+        &lt;CodeBlock&gt;{`&lt;div class=&quot;st-multi-select__trigger st-multi-select__trigger--md&quot;&gt;
+  &lt;div class=&quot;st-multi-select__control&quot;&gt;
+    &lt;ul role=&quot;list&quot; class=&quot;st-multi-select__tags&quot; aria-label=&quot;Fruits&quot;&gt;
+      &lt;li class=&quot;st-multi-select__tag-item&quot;&gt;&lt;span class=&quot;st-tag st-tag--md&quot;&gt;…&lt;/span&gt;&lt;/li&gt;
+    &lt;/ul&gt;
+    &lt;input type=&quot;text&quot; role=&quot;combobox&quot; aria-expanded=&quot;false&quot; class=&quot;st-multi-select__input&quot; aria-label=&quot;Fruits&quot; readonly /&gt;
+  &lt;/div&gt;
+  &lt;button type=&quot;button&quot; class=&quot;st-multi-select__clear&quot; aria-label=&quot;Clear&quot;&gt;…&lt;/button&gt;
+  &lt;svg class=&quot;st-multi-select__icon&quot; aria-hidden=&quot;true&quot;&gt;…&lt;/svg&gt;
+  &lt;div role=&quot;status&quot; class=&quot;st-multi-select__status&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;`}&lt;/CodeBlock&gt;
       &lt;/Section&gt;
 
       &lt;Section
@@ -41020,8 +41728,8 @@ export const Typography: Story = {
     <div class="note err">
       <div class="note-title">API error</div>
       <div class="note-body"><pre><code>We could not detect the component from your story file. Specify meta.component.
-src/docs/Welcome.stories.tsx: (73:0)
-&gt; 73 | const meta: Meta = {
+src/docs/Welcome.stories.tsx: (80:0)
+&gt; 80 | const meta: Meta = {
      | ^
 
 ./src/docs/Welcome.stories.tsx:
@@ -41062,6 +41770,13 @@ import { Flex } from &#39;../components/lv1/Flex&#39;
 import { Grid } from &#39;../components/lv1/Grid&#39;
 import { Icon } from &#39;../components/lv1/Icon&#39;
 import { Input } from &#39;../components/lv1/Input&#39;
+import {
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectItem,
+  MultiSelectList,
+  MultiSelectTrigger,
+} from &#39;../components/lv1/MultiSelect&#39;
 import { Progress } from &#39;../components/lv1/Progress&#39;
 import { Radio, RadioGroup } from &#39;../components/lv1/Radio&#39;
 import {
@@ -41609,19 +42324,6 @@ export const Overview: Story = {
           &lt;/ComponentCard&gt;
 
           &lt;ComponentCard
-            name=&quot;TagsInput&quot;
-            description=&quot;Text field that turns typed words into removable tags.&quot;
-            storyPath=&quot;components-lv1-tagsinput&quot;
-          &gt;
-            &lt;TagsInput
-              aria-label=&quot;Keywords&quot;
-              defaultValue={[&#39;Apple&#39;]}
-              placeholder=&quot;Add a keyword&quot;
-              className=&quot;w-56&quot;
-            /&gt;
-          &lt;/ComponentCard&gt;
-
-          &lt;ComponentCard
             name=&quot;Tabs&quot;
             description=&quot;Switches between content panels.&quot;
             storyPath=&quot;components-lv1-tabs&quot;
@@ -41747,6 +42449,36 @@ export const Overview: Story = {
                 &lt;/ComboboxList&gt;
               &lt;/ComboboxContent&gt;
             &lt;/Combobox&gt;
+          &lt;/ComponentCard&gt;
+
+          &lt;ComponentCard
+            name=&quot;MultiSelect&quot;
+            description=&quot;Picks several values from a list and shows them as tags.&quot;
+            storyPath=&quot;components-lv1-multiselect&quot;
+          &gt;
+            &lt;MultiSelect defaultValue={[&#39;apple&#39;]}&gt;
+              &lt;MultiSelectTrigger aria-label=&quot;Fruits&quot; className=&quot;w-40&quot; /&gt;
+              &lt;MultiSelectContent&gt;
+                &lt;MultiSelectList&gt;
+                  &lt;MultiSelectItem value=&quot;apple&quot;&gt;Apple&lt;/MultiSelectItem&gt;
+                  &lt;MultiSelectItem value=&quot;banana&quot;&gt;Banana&lt;/MultiSelectItem&gt;
+                &lt;/MultiSelectList&gt;
+              &lt;/MultiSelectContent&gt;
+            &lt;/MultiSelect&gt;
+          &lt;/ComponentCard&gt;
+
+          &lt;ComponentCard
+            name=&quot;TagsInput&quot;
+            description=&quot;Text field that turns typed words into removable tags.&quot;
+            storyPath=&quot;components-lv1-tagsinput&quot;
+          &gt;
+            &lt;TagsInput
+              aria-label=&quot;Keywords&quot;
+              defaultValue={[&#39;Apple&#39;]}
+              placeholder=&quot;Add&quot;
+              // The default input basis (8rem) would take a second line in a card.
+              className=&quot;w-40 [&amp;_input]:basis-0&quot;
+            /&gt;
           &lt;/ComponentCard&gt;
 
           &lt;ComponentCard
@@ -41922,6 +42654,11 @@ export const Overview: Story = {
   Grid,
   Icon,
   Input,
+  MultiSelect,
+  MultiSelectContent,
+  MultiSelectItem,
+  MultiSelectList,
+  MultiSelectTrigger,
   PageHeader,
   Progress,
   Radio,
@@ -42328,19 +43065,6 @@ import { CircleCheck } from 'lucide-react';</code></pre>
         &lt;/ComponentCard&gt;
 
         &lt;ComponentCard
-          name=&quot;TagsInput&quot;
-          description=&quot;Text field that turns typed words into removable tags.&quot;
-          storyPath=&quot;components-lv1-tagsinput&quot;
-        &gt;
-          &lt;TagsInput
-            aria-label=&quot;Keywords&quot;
-            defaultValue={[&#39;Apple&#39;]}
-            placeholder=&quot;Add a keyword&quot;
-            className=&quot;w-56&quot;
-          /&gt;
-        &lt;/ComponentCard&gt;
-
-        &lt;ComponentCard
           name=&quot;Tabs&quot;
           description=&quot;Switches between content panels.&quot;
           storyPath=&quot;components-lv1-tabs&quot;
@@ -42466,6 +43190,36 @@ import { CircleCheck } from 'lucide-react';</code></pre>
               &lt;/ComboboxList&gt;
             &lt;/ComboboxContent&gt;
           &lt;/Combobox&gt;
+        &lt;/ComponentCard&gt;
+
+        &lt;ComponentCard
+          name=&quot;MultiSelect&quot;
+          description=&quot;Picks several values from a list and shows them as tags.&quot;
+          storyPath=&quot;components-lv1-multiselect&quot;
+        &gt;
+          &lt;MultiSelect defaultValue={[&#39;apple&#39;]}&gt;
+            &lt;MultiSelectTrigger aria-label=&quot;Fruits&quot; className=&quot;w-40&quot; /&gt;
+            &lt;MultiSelectContent&gt;
+              &lt;MultiSelectList&gt;
+                &lt;MultiSelectItem value=&quot;apple&quot;&gt;Apple&lt;/MultiSelectItem&gt;
+                &lt;MultiSelectItem value=&quot;banana&quot;&gt;Banana&lt;/MultiSelectItem&gt;
+              &lt;/MultiSelectList&gt;
+            &lt;/MultiSelectContent&gt;
+          &lt;/MultiSelect&gt;
+        &lt;/ComponentCard&gt;
+
+        &lt;ComponentCard
+          name=&quot;TagsInput&quot;
+          description=&quot;Text field that turns typed words into removable tags.&quot;
+          storyPath=&quot;components-lv1-tagsinput&quot;
+        &gt;
+          &lt;TagsInput
+            aria-label=&quot;Keywords&quot;
+            defaultValue={[&#39;Apple&#39;]}
+            placeholder=&quot;Add&quot;
+            // The default input basis (8rem) would take a second line in a card.
+            className=&quot;w-40 [&amp;_input]:basis-0&quot;
+          /&gt;
         &lt;/ComponentCard&gt;
 
         &lt;ComponentCard

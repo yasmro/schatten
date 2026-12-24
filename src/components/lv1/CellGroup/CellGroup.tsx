@@ -67,6 +67,11 @@ export interface CellGroupProps extends HTMLAttributes<HTMLElement> {
  * **Overflow.** The group clips what reaches past its edge. Render a popup
  * opened from an item through a portal, as the Schatten popovers do. A focus
  * ring of a control inside a cell stays whole.
+ *
+ * **Cell layout.** The line above a cell is placed from the top of its content.
+ * Changing a cell's own padding, or centring its content vertically, moves the
+ * line off the cell boundary; arrange the content in a wrapper element inside
+ * the cell instead.
  */
 export const CellGroup = forwardRef<HTMLElement, CellGroupProps>(
   ({ className, direction, variant, labelPosition, as = 'div', ...props }, ref) => {

@@ -71,7 +71,8 @@
    * cell padding, so it meets the content. It is positioned against the group and
    * takes only its height from the cell: a cell padding and 1px above the
    * content. Cells that share a line draw it on the same pixels, so a wrapped row
-   * shows one line. The first row's line falls outside the group. */
+   * shows one line. The first row's line falls outside the group. Changing a
+   * cell's own padding or vertical alignment moves its line with the content. */
   .st-cell-group__item::before {
     content: "";
     position: absolute;
@@ -189,7 +190,6 @@
    * line. `contain: layout` keeps what hangs past the edges from scrolling the
    * parent. */
   .st-cell-group--unframed.st-cell-group--row {
-    position: relative;
     overflow: visible;
     clip-path: inset(1px calc(var(--spacing-4, 1rem) / -2));
     contain: layout;

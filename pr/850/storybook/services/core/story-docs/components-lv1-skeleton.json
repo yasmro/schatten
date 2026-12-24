@@ -1,0 +1,69 @@
+{
+  "components": {
+    "components-lv1-skeleton": {
+      "id": "components-lv1-skeleton",
+      "name": "Skeleton",
+      "path": "./src/components/lv1/Skeleton/Skeleton.stories.tsx",
+      "stories": {
+        "components-lv1-skeleton--parity": {
+          "id": "components-lv1-skeleton--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Skeleton } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">React</p>\n      <div className=\"w-[240px] space-y-2\">\n        <Skeleton className=\"h-4 w-full\" />\n        <Skeleton className=\"h-4 w-3/4\" />\n      </div>\n      <div className=\"flex items-center gap-4\">\n        <Skeleton className=\"h-12 w-12 rounded-full\" />\n        <Skeleton className=\"h-6 w-20 rounded-full\" />\n        <Skeleton className=\"h-16 w-24\" />\n      </div>\n    </div>\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"w-[240px] space-y-2\">\n        <div className=\"st-skeleton h-4 w-full\" aria-hidden=\"true\" />\n        <div className=\"st-skeleton h-4 w-3/4\" aria-hidden=\"true\" />\n      </div>\n      <div className=\"flex items-center gap-4\">\n        <div className=\"st-skeleton h-12 w-12 rounded-full\" aria-hidden=\"true\" />\n        <div className=\"st-skeleton h-6 w-20 rounded-full\" aria-hidden=\"true\" />\n        <div className=\"st-skeleton h-16 w-24\" aria-hidden=\"true\" />\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Skeleton } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">React</p>\n      <div className=\"w-[240px] space-y-2\">\n        <Skeleton className=\"h-4 w-full\" />\n        <Skeleton className=\"h-4 w-3/4\" />\n      </div>\n      <div className=\"flex items-center gap-4\">\n        <Skeleton className=\"h-12 w-12 rounded-full\" />\n        <Skeleton className=\"h-6 w-20 rounded-full\" />\n        <Skeleton className=\"h-16 w-24\" />\n      </div>\n    </div>\n    <div className=\"space-y-6\">\n      <p className=\"mb-2 text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"w-[240px] space-y-2\">\n        <div className=\"st-skeleton h-4 w-full\" aria-hidden=\"true\" />\n        <div className=\"st-skeleton h-4 w-3/4\" aria-hidden=\"true\" />\n      </div>\n      <div className=\"flex items-center gap-4\">\n        <div className=\"st-skeleton h-12 w-12 rounded-full\" aria-hidden=\"true\" />\n        <div className=\"st-skeleton h-6 w-20 rounded-full\" aria-hidden=\"true\" />\n        <div className=\"st-skeleton h-16 w-24\" aria-hidden=\"true\" />\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-skeleton--playground": {
+          "id": "components-lv1-skeleton--playground",
+          "name": "Playground",
+          "snippet": "import { Skeleton } from '@yasmro/schatten';\n\nconst Playground = () => <Skeleton className=\"h-4 w-[200px]\" />;",
+          "template": [
+            "import { Skeleton } from '@yasmro/schatten';\n\nconst Playground = () => <Skeleton",
+            {
+              "kind": "attr",
+              "arg": "className",
+              "text": " className=\"h-4 w-[200px]\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-lv1-skeleton--text": {
+          "id": "components-lv1-skeleton--text",
+          "name": "Text",
+          "snippet": "import { Skeleton } from '@yasmro/schatten';\n\nconst Text = () => (\n  <div className=\"w-[300px] space-y-2\">\n    <Skeleton className=\"h-4 w-full\" />\n    <Skeleton className=\"h-4 w-full\" />\n    <Skeleton className=\"h-4 w-3/4\" />\n  </div>\n);",
+          "template": [
+            "import { Skeleton } from '@yasmro/schatten';\n\nconst Text = () => (\n  <div className=\"w-[300px] space-y-2\">\n    <Skeleton className=\"h-4 w-full\" />\n    <Skeleton className=\"h-4 w-full\" />\n    <Skeleton className=\"h-4 w-3/4\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-skeleton--shapes": {
+          "id": "components-lv1-skeleton--shapes",
+          "name": "Shapes",
+          "snippet": "import { Skeleton } from '@yasmro/schatten';\n\nconst Shapes = () => (\n  // Square block placeholders (default corners) at a few sizes — e.g. a\n  // thumbnail, a banner, a media tile. Rounding is opt-in via `rounded-*`.\n  <div className=\"flex items-center gap-6\">\n    <Skeleton className=\"h-16 w-16\" />\n    <Skeleton className=\"h-16 w-40\" />\n    <Skeleton className=\"h-24 w-32\" />\n  </div>\n);",
+          "template": [
+            "import { Skeleton } from '@yasmro/schatten';\n\nconst Shapes = () => (\n  // Square block placeholders (default corners) at a few sizes — e.g. a\n  // thumbnail, a banner, a media tile. Rounding is opt-in via `rounded-*`.\n  <div className=\"flex items-center gap-6\">\n    <Skeleton className=\"h-16 w-16\" />\n    <Skeleton className=\"h-16 w-40\" />\n    <Skeleton className=\"h-24 w-32\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-skeleton--card": {
+          "id": "components-lv1-skeleton--card",
+          "name": "Card",
+          "snippet": "import { Skeleton } from '@yasmro/schatten';\n\nconst Card = () => (\n  // The container owns the loading announcement; the skeletons are decorative.\n  <div role=\"status\" aria-busy=\"true\" className=\"flex w-[320px] items-center gap-4\">\n    <Skeleton className=\"h-12 w-12 rounded-full\" />\n    <div className=\"flex-1 space-y-2\">\n      <Skeleton className=\"h-4 w-full\" />\n      <Skeleton className=\"h-4 w-2/3\" />\n    </div>\n    <span className=\"sr-only\">Loading…</span>\n  </div>\n);",
+          "template": [
+            "import { Skeleton } from '@yasmro/schatten';\n\nconst Card = () => (\n  // The container owns the loading announcement; the skeletons are decorative.\n  <div role=\"status\" aria-busy=\"true\" className=\"flex w-[320px] items-center gap-4\">\n    <Skeleton className=\"h-12 w-12 rounded-full\" />\n    <div className=\"flex-1 space-y-2\">\n      <Skeleton className=\"h-4 w-full\" />\n      <Skeleton className=\"h-4 w-2/3\" />\n    </div>\n    <span className=\"sr-only\">Loading…</span>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

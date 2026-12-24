@@ -1,0 +1,300 @@
+{
+  "components": {
+    "components-lv1-checkbox": {
+      "id": "components-lv1-checkbox",
+      "path": "./src/components/lv1/Checkbox/Checkbox.stories.tsx",
+      "name": "Checkbox",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Checkbox",
+        "exportName": "Checkbox",
+        "filePath": "src/components/lv1/Checkbox/Checkbox.tsx",
+        "props": {
+          "checked": {
+            "name": "checked",
+            "required": false,
+            "type": {
+              "name": "boolean | \"indeterminate\" | undefined"
+            },
+            "description": "Controlled checked state. `'indeterminate'` renders the mixed (minus) mark;\n`true` renders the check mark.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "defaultChecked": {
+            "name": "defaultChecked",
+            "required": false,
+            "type": {
+              "name": "boolean | \"indeterminate\" | undefined"
+            },
+            "description": "Initial checked state (uncontrolled). The mark follows the current state,\nso `'indeterminate'` renders the minus mark until the user toggles it, and\nthen the check mark.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "onCheckedChange": {
+            "name": "onCheckedChange",
+            "required": false,
+            "type": {
+              "name": "(checked: boolean | \"indeterminate\") => void"
+            },
+            "description": "Fired when the checked state changes.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the control required for native form validation (blocks submission\nvia the hidden input). Inside `<Field required>`, the field's `required`\nadds `aria-required` only (announce-only) — see field-context-guideline.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Value submitted with the form data when checked.",
+            "defaultValue": {
+              "value": "'on'"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the checkbox.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Displays the checkbox in an error state with error border and ring.\nWhen used inside a `<Field>`, the field's error state takes precedence.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Label text displayed next to the checkbox. Automatically associates via `htmlFor`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/lv1/Checkbox/Checkbox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "checked": {
+          "name": "checked",
+          "description": "Controlled checked state. `'indeterminate'` renders the mixed (minus) mark;\n`true` renders the check mark.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"indeterminate\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"indeterminate\" | undefined"
+            }
+          }
+        },
+        "defaultChecked": {
+          "name": "defaultChecked",
+          "description": "Initial checked state (uncontrolled). The mark follows the current state,\nso `'indeterminate'` renders the minus mark until the user toggles it, and\nthen the check mark.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "boolean | \"indeterminate\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean | \"indeterminate\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onCheckedChange": {
+          "name": "onCheckedChange",
+          "description": "Fired when the checked state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(checked: boolean | \"indeterminate\") => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(checked: boolean | \"indeterminate\") => void"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "Marks the control required for native form validation (blocks submission\nvia the hidden input). Inside `<Field required>`, the field's `required`\nadds `aria-required` only (announce-only) — see field-context-guideline.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Value submitted with the form data when checked.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'on'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the checkbox.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Displays the checkbox in an error state with error border and ring.\nWhen used inside a `<Field>`, the field's error state takes precedence.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label text displayed next to the checkbox. Automatically associates via `htmlFor`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

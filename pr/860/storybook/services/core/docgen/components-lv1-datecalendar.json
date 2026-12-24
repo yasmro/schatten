@@ -1,0 +1,1513 @@
+{
+  "components": {
+    "components-lv1-datecalendar": {
+      "id": "components-lv1-datecalendar",
+      "path": "./src/components/lv1/DateCalendar/DateCalendar.stories.tsx",
+      "name": "DateCalendar as ComponentType<CalendarArgs>",
+      "description": "Always-visible month grid for picking a date (`DateCalendar`) or a range\n(`DateRangeCalendar`). Values are ISO `YYYY-MM-DD` strings, typed `DateValue`, so\na time zone can never shift a date by one day.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "DateCalendar",
+        "exportName": "DateCalendar",
+        "filePath": "src/components/lv1/DateCalendar/DateCalendar.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "\"\" | `${number}-${number}-${number}` | undefined"
+            },
+            "description": "The selected date as `YYYY-MM-DD` (controlled). Values are strings, not\n`Date` objects, so a time zone can never shift a date by one day. Pass `''`\nfor no selection.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateCalendarProps",
+              "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateCalendarProps",
+                "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "\"\" | `${number}-${number}-${number}` | undefined"
+            },
+            "description": "The initially selected date as `YYYY-MM-DD` (uncontrolled).",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateCalendarProps",
+              "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateCalendarProps",
+                "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: `${number}-${number}-${number}`) => void"
+            },
+            "description": "Fired with the selected date as `YYYY-MM-DD`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DateCalendarProps",
+              "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DateCalendarProps",
+                "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+              }
+            ]
+          },
+          "month": {
+            "name": "month",
+            "required": false,
+            "type": {
+              "name": "`${number}-${number}-${number}`"
+            },
+            "description": "The displayed month (controlled), as any `YYYY-MM-DD` date in that month.\nWith several months, this is the leftmost one.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "defaultMonth": {
+            "name": "defaultMonth",
+            "required": false,
+            "type": {
+              "name": "`${number}-${number}-${number}`"
+            },
+            "description": "The month displayed first (uncontrolled). Falls back to the selected date,\nthen `today`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "onMonthChange": {
+            "name": "onMonthChange",
+            "required": false,
+            "type": {
+              "name": "(month: `${number}-${number}-${number}`) => void"
+            },
+            "description": "Fired when the displayed month changes, with its first day (`YYYY-MM-01`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "`${number}-${number}-${number}`"
+            },
+            "description": "The earliest selectable date, as `YYYY-MM-DD`. The previous-month button\nstops at this month.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "`${number}-${number}-${number}`"
+            },
+            "description": "The latest selectable date, as `YYYY-MM-DD`. The next-month button stops at\nthis month.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "isDateDisabled": {
+            "name": "isDateDisabled",
+            "required": false,
+            "type": {
+              "name": "(date: `${number}-${number}-${number}`) => boolean"
+            },
+            "description": "Marks individual dates unavailable. They stay focusable so keyboard users\ncan pass through them, but cannot be selected.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "DateCalendarLocale | undefined"
+            },
+            "description": "BCP 47 language tag passed to `Intl.DateTimeFormat`. The listed values are\nsuggestions; any tag `Intl` supports works. Use `ja`, not `jp`, for\nJapanese. An unsupported tag warns in development and falls back to\n`'en-US'`. Dates are always Gregorian, even for `th-TH`.",
+            "defaultValue": {
+              "value": "'en-US'"
+            },
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "weekStartsOn": {
+            "name": "weekStartsOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                }
+              ]
+            },
+            "description": "The first column of the grid: `0` is Sunday, `1` is Monday, `6` is Saturday.\nNot derived from `locale`.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": false,
+            "type": {
+              "name": "`${number}-${number}-${number}`"
+            },
+            "description": "The date marked as today, as `YYYY-MM-DD`. Defaults to the local date when\nthe component mounts; it does not update if the date changes while mounted.\nWith SSR the default mark appears after hydration, because the server does\nnot know the user's time zone. Pass this prop (or `defaultMonth`) so the\nserver and the client agree on the first month.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "captionLayout": {
+            "name": "captionLayout",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"label\" | \"dropdown\"",
+              "value": [
+                {
+                  "value": "\"label\""
+                },
+                {
+                  "value": "\"dropdown\""
+                }
+              ]
+            },
+            "description": "How the month heading is presented.\n- `label` — text only; move with the previous / next buttons\n- `dropdown` — native month and year selects",
+            "defaultValue": {
+              "value": "'label'"
+            },
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "showWeekNumber": {
+            "name": "showWeekNumber",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows ISO-8601 week numbers in a leading column.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "DateCalendarLabels"
+            },
+            "description": "Overrides for the English default labels. Pass these together with\n`locale`, or a screen reader mixes two languages.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Displays the error state. When used inside a `<Field>`, the field's error\nstate takes precedence.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Keeps the calendar navigable but blocks selection.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "DateRangeCalendar": {
+          "name": "DateRangeCalendar",
+          "path": "./src/components/lv1/DateCalendar/DateCalendar.tsx",
+          "description": "Always-visible month grid for picking a date range. Use it directly, or\ninside a popover as part of `DateRangePicker`.\n\nThe range is exposed on each cell as `data-range-start` / `data-range-end` /\n`data-range-middle`, and read out through the day's accessible name.",
+          "import": "import { DateRangeCalendar } from '@yasmro/schatten';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "DateRangeCalendar",
+            "exportName": "DateRangeCalendar",
+            "filePath": "src/components/lv1/DateCalendar/DateCalendar.tsx",
+            "props": {
+              "value": {
+                "name": "value",
+                "required": false,
+                "type": {
+                  "name": "DateRange<`${number}-${number}-${number}`>"
+                },
+                "description": "The selected range (controlled). Pass `{}` for no selection.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DateRangeCalendarProps",
+                  "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DateRangeCalendarProps",
+                    "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                  }
+                ]
+              },
+              "defaultValue": {
+                "name": "defaultValue",
+                "required": false,
+                "type": {
+                  "name": "DateRange<`${number}-${number}-${number}`>"
+                },
+                "description": "The initially selected range (uncontrolled).",
+                "defaultValue": {
+                  "value": "{}"
+                },
+                "parent": {
+                  "name": "DateRangeCalendarProps",
+                  "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DateRangeCalendarProps",
+                    "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                  }
+                ]
+              },
+              "onValueChange": {
+                "name": "onValueChange",
+                "required": false,
+                "type": {
+                  "name": "(value: DateRange<`${number}-${number}-${number}`>) => void"
+                },
+                "description": "Fired after every pick: `{ from }` for the first click, `{ from, to }` for\nthe second. A click before `from` swaps the two, and a click on a finished\nrange starts a new one.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DateRangeCalendarProps",
+                  "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DateRangeCalendarProps",
+                    "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                  }
+                ]
+              },
+              "numberOfMonths": {
+                "name": "numberOfMonths",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "Number of months shown side by side.",
+                "defaultValue": {
+                  "value": "1"
+                },
+                "parent": {
+                  "name": "DateRangeCalendarProps",
+                  "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DateRangeCalendarProps",
+                    "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                  }
+                ]
+              },
+              "minDays": {
+                "name": "minDays",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "Shortest allowed range in days, counting both ends. Days that would make a\nshorter range cannot be picked as the end. Clicking the start again clears\nthe selection.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DateRangeCalendarProps",
+                  "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DateRangeCalendarProps",
+                    "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                  }
+                ]
+              },
+              "maxDays": {
+                "name": "maxDays",
+                "required": false,
+                "type": {
+                  "name": "number"
+                },
+                "description": "Longest allowed range in days, counting both ends.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "DateRangeCalendarProps",
+                  "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DateRangeCalendarProps",
+                    "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                  }
+                ]
+              },
+              "allowDisabledInRange": {
+                "name": "allowDisabledInRange",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Allows a range to span days marked by `isDateDisabled`. By default the end\ncannot be picked past the first such day.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "DateRangeCalendarProps",
+                  "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "DateRangeCalendarProps",
+                    "fileName": "src/components/lv1/DateCalendar/DateCalendar.tsx"
+                  }
+                ]
+              },
+              "month": {
+                "name": "month",
+                "required": false,
+                "type": {
+                  "name": "`${number}-${number}-${number}`"
+                },
+                "description": "The displayed month (controlled), as any `YYYY-MM-DD` date in that month.\nWith several months, this is the leftmost one.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "defaultMonth": {
+                "name": "defaultMonth",
+                "required": false,
+                "type": {
+                  "name": "`${number}-${number}-${number}`"
+                },
+                "description": "The month displayed first (uncontrolled). Falls back to the selected date,\nthen `today`.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "onMonthChange": {
+                "name": "onMonthChange",
+                "required": false,
+                "type": {
+                  "name": "(month: `${number}-${number}-${number}`) => void"
+                },
+                "description": "Fired when the displayed month changes, with its first day (`YYYY-MM-01`).",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "min": {
+                "name": "min",
+                "required": false,
+                "type": {
+                  "name": "`${number}-${number}-${number}`"
+                },
+                "description": "The earliest selectable date, as `YYYY-MM-DD`. The previous-month button\nstops at this month.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "max": {
+                "name": "max",
+                "required": false,
+                "type": {
+                  "name": "`${number}-${number}-${number}`"
+                },
+                "description": "The latest selectable date, as `YYYY-MM-DD`. The next-month button stops at\nthis month.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "isDateDisabled": {
+                "name": "isDateDisabled",
+                "required": false,
+                "type": {
+                  "name": "(date: `${number}-${number}-${number}`) => boolean"
+                },
+                "description": "Marks individual dates unavailable. They stay focusable so keyboard users\ncan pass through them, but cannot be selected.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "locale": {
+                "name": "locale",
+                "required": false,
+                "type": {
+                  "name": "DateCalendarLocale | undefined"
+                },
+                "description": "BCP 47 language tag passed to `Intl.DateTimeFormat`. The listed values are\nsuggestions; any tag `Intl` supports works. Use `ja`, not `jp`, for\nJapanese. An unsupported tag warns in development and falls back to\n`'en-US'`. Dates are always Gregorian, even for `th-TH`.",
+                "defaultValue": {
+                  "value": "'en-US'"
+                },
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "weekStartsOn": {
+                "name": "weekStartsOn",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+                  "value": [
+                    {
+                      "value": "0"
+                    },
+                    {
+                      "value": "1"
+                    },
+                    {
+                      "value": "2"
+                    },
+                    {
+                      "value": "3"
+                    },
+                    {
+                      "value": "4"
+                    },
+                    {
+                      "value": "5"
+                    },
+                    {
+                      "value": "6"
+                    }
+                  ]
+                },
+                "description": "The first column of the grid: `0` is Sunday, `1` is Monday, `6` is Saturday.\nNot derived from `locale`.",
+                "defaultValue": {
+                  "value": "0"
+                },
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "today": {
+                "name": "today",
+                "required": false,
+                "type": {
+                  "name": "`${number}-${number}-${number}`"
+                },
+                "description": "The date marked as today, as `YYYY-MM-DD`. Defaults to the local date when\nthe component mounts; it does not update if the date changes while mounted.\nWith SSR the default mark appears after hydration, because the server does\nnot know the user's time zone. Pass this prop (or `defaultMonth`) so the\nserver and the client agree on the first month.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "captionLayout": {
+                "name": "captionLayout",
+                "required": false,
+                "type": {
+                  "name": "enum",
+                  "raw": "\"label\" | \"dropdown\"",
+                  "value": [
+                    {
+                      "value": "\"label\""
+                    },
+                    {
+                      "value": "\"dropdown\""
+                    }
+                  ]
+                },
+                "description": "How the month heading is presented.\n- `label` — text only; move with the previous / next buttons\n- `dropdown` — native month and year selects",
+                "defaultValue": {
+                  "value": "'label'"
+                },
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "showWeekNumber": {
+                "name": "showWeekNumber",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Shows ISO-8601 week numbers in a leading column.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "labels": {
+                "name": "labels",
+                "required": false,
+                "type": {
+                  "name": "DateCalendarLabels"
+                },
+                "description": "Overrides for the English default labels. Pass these together with\n`locale`, or a screen reader mixes two languages.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "isError": {
+                "name": "isError",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Displays the error state. When used inside a `<Field>`, the field's error\nstate takes precedence.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "readOnly": {
+                "name": "readOnly",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Keeps the calendar navigable but blocks selection.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "value": {
+              "name": "value",
+              "description": "The selected range (controlled). Pass `{}` for no selection.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "DateRange<`${number}-${number}-${number}`>"
+              },
+              "table": {
+                "type": {
+                  "summary": "DateRange<`${number}-${number}-${number}`>"
+                }
+              }
+            },
+            "defaultValue": {
+              "name": "defaultValue",
+              "description": "The initially selected range (uncontrolled).",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "DateRange<`${number}-${number}-${number}`>"
+              },
+              "table": {
+                "type": {
+                  "summary": "DateRange<`${number}-${number}-${number}`>"
+                },
+                "defaultValue": {
+                  "summary": "{  }"
+                }
+              }
+            },
+            "onValueChange": {
+              "name": "onValueChange",
+              "description": "Fired after every pick: `{ from }` for the first click, `{ from, to }` for\nthe second. A click before `from` swaps the two, and a click on a finished\nrange starts a new one.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(value: DateRange<`${number}-${number}-${number}`>) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(value: DateRange<`${number}-${number}-${number}`>) => void"
+                }
+              }
+            },
+            "numberOfMonths": {
+              "name": "numberOfMonths",
+              "description": "Number of months shown side by side.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                },
+                "defaultValue": {
+                  "summary": "1"
+                }
+              }
+            },
+            "minDays": {
+              "name": "minDays",
+              "description": "Shortest allowed range in days, counting both ends. Days that would make a\nshorter range cannot be picked as the end. Clicking the start again clears\nthe selection.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                }
+              }
+            },
+            "maxDays": {
+              "name": "maxDays",
+              "description": "Longest allowed range in days, counting both ends.",
+              "type": {
+                "required": false,
+                "name": "number"
+              },
+              "table": {
+                "type": {
+                  "summary": "number"
+                }
+              }
+            },
+            "allowDisabledInRange": {
+              "name": "allowDisabledInRange",
+              "description": "Allows a range to span days marked by `isDateDisabled`. By default the end\ncannot be picked past the first such day.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "month": {
+              "name": "month",
+              "description": "The displayed month (controlled), as any `YYYY-MM-DD` date in that month.\nWith several months, this is the leftmost one.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "`${number}-${number}-${number}`"
+              },
+              "table": {
+                "type": {
+                  "summary": "`${number}-${number}-${number}`"
+                }
+              }
+            },
+            "defaultMonth": {
+              "name": "defaultMonth",
+              "description": "The month displayed first (uncontrolled). Falls back to the selected date,\nthen `today`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "`${number}-${number}-${number}`"
+              },
+              "table": {
+                "type": {
+                  "summary": "`${number}-${number}-${number}`"
+                }
+              }
+            },
+            "onMonthChange": {
+              "name": "onMonthChange",
+              "description": "Fired when the displayed month changes, with its first day (`YYYY-MM-01`).",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(month: `${number}-${number}-${number}`) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(month: `${number}-${number}-${number}`) => void"
+                }
+              }
+            },
+            "min": {
+              "name": "min",
+              "description": "The earliest selectable date, as `YYYY-MM-DD`. The previous-month button\nstops at this month.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "`${number}-${number}-${number}`"
+              },
+              "table": {
+                "type": {
+                  "summary": "`${number}-${number}-${number}`"
+                }
+              }
+            },
+            "max": {
+              "name": "max",
+              "description": "The latest selectable date, as `YYYY-MM-DD`. The next-month button stops at\nthis month.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "`${number}-${number}-${number}`"
+              },
+              "table": {
+                "type": {
+                  "summary": "`${number}-${number}-${number}`"
+                }
+              }
+            },
+            "isDateDisabled": {
+              "name": "isDateDisabled",
+              "description": "Marks individual dates unavailable. They stay focusable so keyboard users\ncan pass through them, but cannot be selected.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(date: `${number}-${number}-${number}`) => boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "(date: `${number}-${number}-${number}`) => boolean"
+                }
+              }
+            },
+            "locale": {
+              "name": "locale",
+              "description": "BCP 47 language tag passed to `Intl.DateTimeFormat`. The listed values are\nsuggestions; any tag `Intl` supports works. Use `ja`, not `jp`, for\nJapanese. An unsupported tag warns in development and falls back to\n`'en-US'`. Dates are always Gregorian, even for `th-TH`.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "DateCalendarLocale | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "DateCalendarLocale | undefined"
+                },
+                "defaultValue": {
+                  "summary": "'en-US'"
+                }
+              }
+            },
+            "weekStartsOn": {
+              "name": "weekStartsOn",
+              "description": "The first column of the grid: `0` is Sunday, `1` is Monday, `6` is Saturday.\nNot derived from `locale`.",
+              "type": {
+                "required": false,
+                "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+                "name": "enum",
+                "value": [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "0 | 1 | 2 | 3 | 4 | 5 | 6"
+                },
+                "defaultValue": {
+                  "summary": "0"
+                }
+              }
+            },
+            "today": {
+              "name": "today",
+              "description": "The date marked as today, as `YYYY-MM-DD`. Defaults to the local date when\nthe component mounts; it does not update if the date changes while mounted.\nWith SSR the default mark appears after hydration, because the server does\nnot know the user's time zone. Pass this prop (or `defaultMonth`) so the\nserver and the client agree on the first month.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "`${number}-${number}-${number}`"
+              },
+              "table": {
+                "type": {
+                  "summary": "`${number}-${number}-${number}`"
+                }
+              }
+            },
+            "captionLayout": {
+              "name": "captionLayout",
+              "description": "How the month heading is presented.\n- `label` — text only; move with the previous / next buttons\n- `dropdown` — native month and year selects",
+              "type": {
+                "required": false,
+                "raw": "\"label\" | \"dropdown\"",
+                "name": "enum",
+                "value": [
+                  "label",
+                  "dropdown"
+                ]
+              },
+              "table": {
+                "type": {
+                  "summary": "\"label\" | \"dropdown\""
+                },
+                "defaultValue": {
+                  "summary": "'label'"
+                }
+              }
+            },
+            "showWeekNumber": {
+              "name": "showWeekNumber",
+              "description": "Shows ISO-8601 week numbers in a leading column.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "labels": {
+              "name": "labels",
+              "description": "Overrides for the English default labels. Pass these together with\n`locale`, or a screen reader mixes two languages.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "DateCalendarLabels"
+              },
+              "table": {
+                "type": {
+                  "summary": "DateCalendarLabels"
+                }
+              }
+            },
+            "isError": {
+              "name": "isError",
+              "description": "Displays the error state. When used inside a `<Field>`, the field's error\nstate takes precedence.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "readOnly": {
+              "name": "readOnly",
+              "description": "Keeps the calendar navigable but blocks selection.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The selected date as `YYYY-MM-DD` (controlled). Values are strings, not\n`Date` objects, so a time zone can never shift a date by one day. Pass `''`\nfor no selection.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"\" | `${number}-${number}-${number}` | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"\" | `${number}-${number}-${number}` | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The initially selected date as `YYYY-MM-DD` (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"\" | `${number}-${number}-${number}` | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"\" | `${number}-${number}-${number}` | undefined"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "Fired with the selected date as `YYYY-MM-DD`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: `${number}-${number}-${number}`) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: `${number}-${number}-${number}`) => void"
+            }
+          }
+        },
+        "month": {
+          "name": "month",
+          "description": "The displayed month (controlled), as any `YYYY-MM-DD` date in that month.\nWith several months, this is the leftmost one.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}-${number}-${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}-${number}-${number}`"
+            }
+          }
+        },
+        "defaultMonth": {
+          "name": "defaultMonth",
+          "description": "The month displayed first (uncontrolled). Falls back to the selected date,\nthen `today`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}-${number}-${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}-${number}-${number}`"
+            }
+          }
+        },
+        "onMonthChange": {
+          "name": "onMonthChange",
+          "description": "Fired when the displayed month changes, with its first day (`YYYY-MM-01`).",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(month: `${number}-${number}-${number}`) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(month: `${number}-${number}-${number}`) => void"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The earliest selectable date, as `YYYY-MM-DD`. The previous-month button\nstops at this month.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}-${number}-${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}-${number}-${number}`"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The latest selectable date, as `YYYY-MM-DD`. The next-month button stops at\nthis month.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}-${number}-${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}-${number}-${number}`"
+            }
+          }
+        },
+        "isDateDisabled": {
+          "name": "isDateDisabled",
+          "description": "Marks individual dates unavailable. They stay focusable so keyboard users\ncan pass through them, but cannot be selected.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: `${number}-${number}-${number}`) => boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: `${number}-${number}-${number}`) => boolean"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "BCP 47 language tag passed to `Intl.DateTimeFormat`. The listed values are\nsuggestions; any tag `Intl` supports works. Use `ja`, not `jp`, for\nJapanese. An unsupported tag warns in development and falls back to\n`'en-US'`. Dates are always Gregorian, even for `th-TH`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateCalendarLocale | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "DateCalendarLocale | undefined"
+            },
+            "defaultValue": {
+              "summary": "'en-US'"
+            }
+          }
+        },
+        "weekStartsOn": {
+          "name": "weekStartsOn",
+          "description": "The first column of the grid: `0` is Sunday, `1` is Monday, `6` is Saturday.\nNot derived from `locale`.",
+          "type": {
+            "required": false,
+            "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1 | 2 | 3 | 4 | 5 | 6"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "The date marked as today, as `YYYY-MM-DD`. Defaults to the local date when\nthe component mounts; it does not update if the date changes while mounted.\nWith SSR the default mark appears after hydration, because the server does\nnot know the user's time zone. Pass this prop (or `defaultMonth`) so the\nserver and the client agree on the first month.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "`${number}-${number}-${number}`"
+          },
+          "table": {
+            "type": {
+              "summary": "`${number}-${number}-${number}`"
+            }
+          }
+        },
+        "captionLayout": {
+          "name": "captionLayout",
+          "description": "How the month heading is presented.\n- `label` — text only; move with the previous / next buttons\n- `dropdown` — native month and year selects",
+          "type": {
+            "required": false,
+            "raw": "\"label\" | \"dropdown\"",
+            "name": "enum",
+            "value": [
+              "label",
+              "dropdown"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"label\" | \"dropdown\""
+            },
+            "defaultValue": {
+              "summary": "'label'"
+            }
+          }
+        },
+        "showWeekNumber": {
+          "name": "showWeekNumber",
+          "description": "Shows ISO-8601 week numbers in a leading column.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Overrides for the English default labels. Pass these together with\n`locale`, or a screen reader mixes two languages.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "DateCalendarLabels"
+          },
+          "table": {
+            "type": {
+              "summary": "DateCalendarLabels"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Displays the error state. When used inside a `<Field>`, the field's error\nstate takes precedence.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "Keeps the calendar navigable but blocks selection.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

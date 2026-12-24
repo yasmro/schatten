@@ -88,6 +88,17 @@
         "$ref": "../services/core/story-docs/components-lv1-card.json#/components/components-lv1-card"
       }
     },
+    "components-lv1-cellgroup": {
+      "id": "components-lv1-cellgroup",
+      "name": "CellGroup",
+      "description": "CellGroup — cells of equal weight inside one thin frame, divided by hairlines.\nIt has no role of its own; `as` picks the element.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-cellgroup.json#/components/components-lv1-cellgroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-cellgroup.json#/components/components-lv1-cellgroup"
+      }
+    },
     "components-lv1-checkbox": {
       "id": "components-lv1-checkbox",
       "name": "Checkbox",

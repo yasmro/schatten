@@ -7079,6 +7079,7 @@ only for the interaction spec.</div>
   const [submitted, setSubmitted] = useState(0)
   return (
     &lt;form
+      className=&quot;flex flex-col gap-3&quot;
       onSubmit={(event) =&gt; {
         event.preventDefault()
         setSubmitted((count) =&gt; count + 1)
@@ -7092,7 +7093,9 @@ only for the interaction spec.</div>
           &lt;Panel /&gt;
         &lt;/Combobox&gt;
       &lt;/Field&gt;
-      &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
+      &lt;div className=&quot;flex gap-2&quot;&gt;
+        &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
+      &lt;/div&gt;
       &lt;p role=&quot;status&quot; aria-label=&quot;Submit count&quot;&gt;
         submitted: {submitted}
       &lt;/p&gt;
@@ -15426,6 +15429,7 @@ spacing already divide the groups, so there is no `MultiSelectSeparator` between
               <div class="hint">A `required` field in a form. Only for the interaction spec.</div>
               <pre><code>const InForm = () =&gt; (
   &lt;form
+    className=&quot;flex flex-col gap-3&quot;
     onSubmit={(event) =&gt; {
       event.preventDefault()
       const data = new FormData(event.currentTarget)
@@ -15439,10 +15443,12 @@ spacing already divide the groups, so there is no `MultiSelectSeparator` between
         &lt;Panel /&gt;
       &lt;/MultiSelect&gt;
     &lt;/Field&gt;
-    &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
-    &lt;Button type=&quot;reset&quot; variant=&quot;secondary&quot;&gt;
-      Reset
-    &lt;/Button&gt;
+    &lt;div className=&quot;flex gap-2&quot;&gt;
+      &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
+      &lt;Button type=&quot;reset&quot; variant=&quot;secondary&quot;&gt;
+        Reset
+      &lt;/Button&gt;
+    &lt;/div&gt;
     &lt;output /&gt;
   &lt;/form&gt;
 );</code></pre>
@@ -21324,6 +21330,7 @@ roster: the page is only for the interaction spec.</div>
   const [submitted, setSubmitted] = useState(0)
   return (
     &lt;form
+      className=&quot;flex flex-col gap-3&quot;
       onSubmit={(event) =&gt; {
         event.preventDefault()
         setSubmitted((count) =&gt; count + 1)
@@ -21340,7 +21347,9 @@ roster: the page is only for the interaction spec.</div>
           &lt;/SelectContent&gt;
         &lt;/Select&gt;
       &lt;/Field&gt;
-      &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
+      &lt;div className=&quot;flex gap-2&quot;&gt;
+        &lt;Button type=&quot;submit&quot;&gt;Submit&lt;/Button&gt;
+      &lt;/div&gt;
       &lt;p role=&quot;status&quot; aria-label=&quot;Submit count&quot;&gt;
         submitted: {submitted}
       &lt;/p&gt;

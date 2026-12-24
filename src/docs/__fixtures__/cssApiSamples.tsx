@@ -45,6 +45,8 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
+  CellGroup,
+  CellGroupItem,
   Checkbox,
   DateCalendar,
   Field,
@@ -394,6 +396,26 @@ export function ReactSamples() {
           <CardContent>Main content goes here.</CardContent>
           <CardFooter>Footer</CardFooter>
         </Card>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="cellgroup">
+        <span className="cssapi-fixture__sample-label">CellGroup — .st-cell-group</span>
+        <CellGroup direction="row" as="dl" style={{ width: '24rem' }}>
+          <CellGroupItem
+            label="Applications"
+            value="12"
+            badge={
+              <Badge variant="success" size="sm">
+                Up
+              </Badge>
+            }
+          />
+          <CellGroupItem label="Offers" value="1" />
+        </CellGroup>
+        <CellGroup style={{ width: '24rem', marginTop: '1rem' }}>
+          <CellGroupItem>Free content</CellGroupItem>
+          <CellGroupItem>More free content</CellGroupItem>
+        </CellGroup>
       </section>
 
       <section className="cssapi-fixture__sample" data-component="box">

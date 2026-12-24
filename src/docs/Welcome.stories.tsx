@@ -19,6 +19,7 @@ import {
 import { Button } from '../components/lv1/Button'
 import { Callout } from '../components/lv1/Callout'
 import { Card, CardDescription, CardHeader, CardTitle } from '../components/lv1/Card'
+import { CellGroup, CellGroupItem } from '../components/lv1/CellGroup'
 import { Checkbox } from '../components/lv1/Checkbox'
 import {
   Combobox,
@@ -457,6 +458,17 @@ export const Overview: Story = {
                 <CardDescription>Manage your alerts.</CardDescription>
               </CardHeader>
             </Card>
+          </ComponentCard>
+
+          <ComponentCard
+            name="CellGroup"
+            description="Cells of equal weight, divided by hairlines."
+            storyPath="components-lv1-cellgroup"
+          >
+            <CellGroup direction="row" labelPosition="bottom" className="w-44 text-xs">
+              <CellGroupItem label="Visitors" value="530" />
+              <CellGroupItem label="Likes" value="159" />
+            </CellGroup>
           </ComponentCard>
 
           <ComponentCard

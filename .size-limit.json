@@ -61,6 +61,12 @@
   { "name": "css/button", "path": "dist/css/button.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/callout", "path": "dist/css/callout.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/card", "path": "dist/css/card.css", "limit": "1.5 KB", "rolldown": false },
+  {
+    "name": "css/cellgroup",
+    "path": "dist/css/cellgroup.css",
+    "limit": "1.5 KB",
+    "rolldown": false
+  },
   { "name": "css/checkbox", "path": "dist/css/checkbox.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/combobox", "path": "dist/css/combobox.css", "limit": "1.5 KB", "rolldown": false },
   {

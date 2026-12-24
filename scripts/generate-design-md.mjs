@@ -311,6 +311,7 @@ export const VARIANT_OWNERS = {
   buttonVariants: { level: 'lv1', component: 'Button', parts: ['Button'] },
   calloutVariants: { level: 'lv1', component: 'Callout', parts: ['Callout'] },
   cardVariants: { level: 'lv1', component: 'Card', parts: ['Card'] },
+  cellGroupVariants: { level: 'lv1', component: 'CellGroup', parts: ['CellGroup'] },
   checkboxVariants: { level: 'lv1', component: 'Checkbox', parts: ['Checkbox'] },
   comboboxTriggerVariants: {
     level: 'lv1',

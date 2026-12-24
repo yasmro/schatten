@@ -41,6 +41,7 @@ export {
   type CardProps,
   CardTitle,
 } from './Card'
+export { CellGroup, CellGroupItem, type CellGroupItemProps, type CellGroupProps } from './CellGroup'
 export { Checkbox, type CheckboxProps } from './Checkbox'
 export {
   Combobox,

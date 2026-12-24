@@ -2118,6 +2118,294 @@
       }
     }
   },
+  "CellGroup": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "puts the badge at the top right, level with the label"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "keeps a short badge beside a short label in a 130px cell"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "wraps a long label and keeps the badge beside it"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "breaks a word that is wider than the room beside the badge"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "moves a badge that does not fit to a line of its own, right aligned"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "keeps a long badge off the text at 170px"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "puts the badge beside a long value under labelPosition bottom"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "keeps a long value and a badge apart in a narrow bottom cell"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "wraps an unbroken value instead of clipping it"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "shows the value above the label only under labelPosition bottom"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "keeps values level across cells with and without a sm or md badge"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "gives a free-content cell a badge column that the content does not enter"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "wraps a row at 240px and fills the last line"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "draws 1px dividers in the border color, clipped on the outer edge"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "has no outer border when unframed"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "styles a nested group by its own modifiers"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "",
+        "title": "renders children in a div with the default modifiers"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "",
+        "title": "applies direction, variant and labelPosition as modifiers"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "",
+        "title": "forwards className, data-* and ref on the group and the item"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "",
+        "title": "renders group, item, label and value elements for as=\"${expected.as}\""
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "",
+        "title": "keeps the list role and name when the consumer passes role=\\\"list\\\""
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "",
+        "title": "renders a div item outside a CellGroup"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "",
+        "title": "takes the elements of the nearest group when nested"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "item content",
+        "title": "shows a value of 0"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "item content",
+        "title": "puts free content straight into the item when there is no pair or badge"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "item content",
+        "title": "orders label, value, badge, then wrapped children in the DOM"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "item content",
+        "title": "wraps free content next to a badge in a div list cell, badge after it"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "item content",
+        "title": "leaves a dl cell's own dt and dd as direct children and adds a dd badge"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "item content",
+        "title": "renders no badge element for undefined, null, false or an empty string"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "item content",
+        "title": "renders a badge of 0"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "",
+        "title": "rejects label without value, and value without label, at the type level"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.test.tsx",
+        "group": "",
+        "title": "exposes cellGroupVariants for other elements"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.vrt.spec.ts",
+        "story": "numbers",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.vrt.spec.ts",
+        "story": "label-and-value",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.vrt.spec.ts",
+        "story": "free-content",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.vrt.spec.ts",
+        "story": "with-badge",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.vrt.spec.ts",
+        "story": "narrow",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.vrt.spec.ts",
+        "story": "inside-card",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": null,
+        "roleTest": null,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "na"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
   "Checkbox": {
     "level": "lv1",
     "unit": [

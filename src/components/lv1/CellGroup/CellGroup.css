@@ -25,7 +25,8 @@
  * **Unframed.** The cells at the edges have no padding there, so their content
  * meets the group's edges, and the line above runs from edge to edge. A control
  * or a badge there stays whole: a column clips nothing and draws no first line,
- * and a row clips with `clip-path`, half a space past every edge. *
+ * and a row clips with `clip-path`, half a space past every edge.
+ *
  * **A cell with a pair** is a wrapping row: the first line holds the label (or
  * the value under `--label-bottom`) and the badge, the rest take a full line
  * each, and `order` puts the value above the label without changing the DOM.

@@ -8738,6 +8738,41 @@
         "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
         "group": "",
         "title": "throws outside <MultiSelect>"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "writes the item text into the tags and the remove buttons"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "writes the item text while the panel is open by default"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "keeps the value for an item created inside another component"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "does not fail on a child that is not a React node"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "hydrates without a mismatch"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "follows an item text that changes later"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "keeps the text of a selected item that is removed, and reads one that is added"
       }
     ],
     "screenshots": [

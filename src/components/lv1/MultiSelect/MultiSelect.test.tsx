@@ -1,6 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { createRef, type RefAttributes } from 'react'
+import { createRef, Fragment, type ReactNode, type RefAttributes } from 'react'
+import { hydrateRoot } from 'react-dom/client'
+import { renderToString } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
 import { Field } from '../Field'
 import {
@@ -479,5 +481,143 @@ describe('MultiSelect', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     expect(() => render(<MultiSelectTrigger />)).toThrow(/inside <MultiSelect>/)
     vi.restoreAllMocks()
+  })
+})
+
+function Countries({ children, ...props }: MultiSelectProps & { children?: ReactNode }) {
+  return (
+    <MultiSelect {...props}>
+      <MultiSelectTrigger aria-label="Countries" />
+      <MultiSelectContent>
+        <MultiSelectList>{children}</MultiSelectList>
+      </MultiSelectContent>
+    </MultiSelect>
+  )
+}
+
+function WrappedItem({ code, name }: { code: string; name: string }) {
+  return <MultiSelectItem value={code}>{name}</MultiSelectItem>
+}
+
+/** A component that takes a `children` React cannot render, as `<Trans>` does. */
+const Trans = (_: { children: unknown }) => null
+
+describe('MultiSelect server rendering', () => {
+  /** The server markup, parsed so it can be queried. */
+  const serverRender = (node: ReactNode) => {
+    const container = document.createElement('div')
+    container.innerHTML = renderToString(node)
+    return container
+  }
+  const tagTexts = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll('.st-tag__label')).map((label) => label.textContent)
+  const removeNames = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll('.st-tag__remove')).map((button) =>
+      button.getAttribute('aria-label'),
+    )
+
+  const everyShape = (
+    <Countries defaultValue={['jp', 'fr', 'de', 'it', 'br']}>
+      <MultiSelectItem value="jp">Japan</MultiSelectItem>
+      <MultiSelectItem value="fr" textValue="France">
+        <svg aria-hidden="true" />
+      </MultiSelectItem>
+      <MultiSelectGroup>
+        <MultiSelectItem value="de">
+          <b>Germany</b>
+        </MultiSelectItem>
+      </MultiSelectGroup>
+      <Fragment key="rest">
+        <MultiSelectItem value="it">Italy</MultiSelectItem>
+        {[['br', 'Brazil']].map(([code, name]) => (
+          <MultiSelectItem key={code} value={code as string}>
+            {name}
+          </MultiSelectItem>
+        ))}
+      </Fragment>
+    </Countries>
+  )
+  const everyName = ['Japan', 'France', 'Germany', 'Italy', 'Brazil']
+
+  it('writes the item text into the tags and the remove buttons', () => {
+    const container = serverRender(everyShape)
+    expect(tagTexts(container)).toEqual(everyName)
+    expect(removeNames(container)).toEqual(everyName.map((name) => `Remove ${name}`))
+  })
+
+  it('writes the item text while the panel is open by default', () => {
+    const container = serverRender(
+      <Countries defaultValue={['jp']} defaultOpen>
+        <MultiSelectItem value="jp">Japan</MultiSelectItem>
+      </Countries>,
+    )
+    expect(tagTexts(container)).toEqual(['Japan'])
+  })
+
+  it('keeps the value for an item created inside another component', () => {
+    const container = serverRender(
+      <Countries defaultValue={['us']}>
+        <WrappedItem code="us" name="USA" />
+      </Countries>,
+    )
+    expect(tagTexts(container)).toEqual(['us'])
+  })
+
+  it('does not fail on a child that is not a React node', () => {
+    const container = serverRender(
+      <Countries defaultValue={['jp']}>
+        <Trans>{{ name: 'Japan' }}</Trans>
+        <MultiSelectItem value="jp">Japan</MultiSelectItem>
+      </Countries>,
+    )
+    expect(tagTexts(container)).toEqual(['Japan'])
+  })
+
+  it('hydrates without a mismatch', async () => {
+    const container = document.createElement('div')
+    container.innerHTML = renderToString(everyShape)
+    document.body.appendChild(container)
+    const onRecoverableError = vi.fn()
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    let root: ReturnType<typeof hydrateRoot> | undefined
+    await act(async () => {
+      root = hydrateRoot(container, everyShape, { onRecoverableError })
+    })
+
+    expect(onRecoverableError).not.toHaveBeenCalled()
+    expect(consoleError).not.toHaveBeenCalled()
+    expect(tagTexts(container)).toEqual(everyName)
+
+    act(() => root?.unmount())
+    consoleError.mockRestore()
+    container.remove()
+  })
+
+  it('follows an item text that changes later', () => {
+    const view = (name: string) => (
+      <Countries defaultValue={['jp']}>
+        <MultiSelectItem value="jp">{name}</MultiSelectItem>
+      </Countries>
+    )
+    const { rerender } = render(view('Japan'))
+    rerender(view('日本'))
+    expect(tags()).toEqual(['日本'])
+  })
+
+  it('keeps the text of a selected item that is removed, and reads one that is added', () => {
+    const view = (names: Array<[string, string]>) => (
+      <Countries value={['jp', 'fr']}>
+        {names.map(([code, name]) => (
+          <MultiSelectItem key={code} value={code}>
+            {name}
+          </MultiSelectItem>
+        ))}
+      </Countries>
+    )
+    const { rerender } = render(view([['jp', 'Japan']]))
+    expect(tags()).toEqual(['Japan', 'fr'])
+    rerender(view([['fr', 'France']]))
+    expect(tags()).toEqual(['Japan', 'France'])
   })
 })

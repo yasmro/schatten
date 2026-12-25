@@ -4,6 +4,7 @@ import {
   type ComponentPropsWithoutRef,
   createContext,
   forwardRef,
+  isValidElement,
   type KeyboardEvent,
   type MouseEvent,
   type ReactNode,
@@ -121,6 +122,30 @@ function useMultiSelectContext(part: string) {
   return context
 }
 
+/**
+ * The text of the `MultiSelectItem`s written in the tree, by value. Items report
+ * their labels from an effect, which does not run on the server, and the trigger
+ * renders before them. This gives the tags their text until then.
+ *
+ * Only elements passed as `children` are seen, not the ones another component
+ * renders. `Children.forEach` is not used: it throws on a child that is not a
+ * React node, which a component may take as its `children`.
+ */
+function collectItemTexts(node: unknown, texts = new Map<string, string>()) {
+  if (Array.isArray(node)) {
+    for (const child of node) collectItemTexts(child, texts)
+  } else if (isValidElement<{ children?: unknown }>(node)) {
+    if (node.type === MultiSelectItem) {
+      const { value, textValue, children } = node.props as MultiSelectItemProps
+      // The first item with a value keeps it, as in `useOptionLabels`.
+      if (!texts.has(value)) texts.set(value, textValue ?? textOf(children))
+    } else {
+      collectItemTexts(node.props.children, texts)
+    }
+  }
+  return texts
+}
+
 /* ----- Root ----- */
 
 export interface MultiSelectProps {
@@ -211,6 +236,12 @@ export interface MultiSelectProps {
  *
  * Inside a `<Field>`, the Field's `disabled` / `isError` / description are
  * added to the control's own (component-architecture.md §5).
+ *
+ * Server rendering: the tags take their text from the `MultiSelectItem`s written
+ * inside `MultiSelect`. Two kinds of item show their `value` until hydration,
+ * `textValue` included: one that your own component creates, and one written in
+ * a React Server Component (its element type is not `MultiSelectItem` here).
+ * Write the items in a Client Component to get their text on the server.
  */
 const MultiSelect = ({
   value: valueProp,
@@ -247,7 +278,10 @@ const MultiSelect = ({
   const maxMessageRef = useRef(DEFAULT_LABELS)
   const listId = useId()
 
-  const { labelOf, registerLabel } = useOptionLabels('MultiSelect', value)
+  const { labelOf: registeredLabelOf, registerLabel } = useOptionLabels('MultiSelect', value)
+  const itemTexts = useMemo(() => collectItemTexts(children), [children])
+  // A registered label wins: it follows the item as rendered, and outlives it.
+  const labelOf = (item: string) => registeredLabelOf(item) || itemTexts.get(item)
 
   const onSearchChangeRef = useRef(onSearchChange)
   onSearchChangeRef.current = onSearchChange
@@ -644,7 +678,9 @@ const MultiSelectContent = forwardRef<HTMLDivElement, MultiSelectContentProps>(
     return (
       <>
         {/* Rendered while closed so the items can report their labels to the
-            tags. Nothing inside draws: the parts check InPanelContext. */}
+            tags. Nothing inside draws: the parts check InPanelContext. They
+            report from an effect, so on the server nothing is reported and
+            the tags use `collectItemTexts`. */}
         {!open && <div hidden>{children}</div>}
         <PopoverPrimitive.Portal container={container}>
           <PopoverPrimitive.Content
@@ -718,7 +754,8 @@ MultiSelectListbox.displayName = 'MultiSelectListbox'
 /** The scrolling `role="listbox"` that holds the items. */
 const MultiSelectList = forwardRef<HTMLDivElement, MultiSelectListProps>(
   ({ children, ...props }, ref) => {
-    // The label pass also runs on the server, where useLayoutEffect warns.
+    // The hidden label pass mounts no listbox: it has nothing to highlight, and
+    // it renders on the server too, where useLayoutEffect can warn.
     if (!useContext(InPanelContext)) return <>{children}</>
     return (
       <MultiSelectListbox ref={ref} {...props}>
@@ -808,6 +845,8 @@ export interface MultiSelectItemProps extends ComponentPropsWithoutRef<'div'> {
   /**
    * Text used for matching and for the tag. Defaults to the item's text
    * content — pass it when the children render no text, such as an icon only.
+   * In server rendering it reaches the tag only for the items described under
+   * "Server rendering" on `MultiSelect`.
    */
   textValue?: string
 }

@@ -12477,6 +12477,21 @@
         "title": "keeps the list a list although its box is display: contents"
       },
       {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "refused words",
+        "title": "stay in the input after a real paste, joined by the delimiter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "refused words",
+        "title": "are not reported on every key after a typed delimiter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "refused words",
+        "title": "can be edited in the middle without the caret moving"
+      },
+      {
         "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
         "group": "",
         "title": "renders a textbox named by aria-label"
@@ -12555,6 +12570,101 @@
         "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
         "group": "rejecting tags",
         "title": "refuses a tag that validate rejects"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps a duplicate on Enter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps a word over maxTags on Enter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps a word that validate rejects on Enter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps the word and the typed delimiter, so the next word is not glued to it"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "reports again only when another delimiter or Enter is typed"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "adds each retained word on its own on Enter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "treats `react,` as a refusal of react on %s"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "empties the input when only a delimiter is left, so it behaves as empty"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps every refused word of a paste, joined by the first delimiter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "does not report again while a pasted remainder is edited"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "appends refused words of a paste after the typed text"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "does not double the delimiter when the typed text ends with one"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "leaves the typed text alone when a paste has nothing refused"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "replaces whitespace-only text with the refused words"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps refused pasted lines when there are no delimiters"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps the text on blur, and survives a second blur"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps the composed text once when an IME commit is refused"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "does not report again when an IME composes after a retained word"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "splits on a delimiter of several characters once it is complete"
       },
       {
         "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",

@@ -1,5 +1,6 @@
 import { render } from '@testing-library/react'
-import { afterEach, describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+import { userEvent } from 'vitest/browser'
 import { TagsInput } from './TagsInput'
 
 // jsdom loads no stylesheet, so computed colours and the layout of wrapping tags
@@ -162,6 +163,52 @@ describe('TagsInput', () => {
       const list = root.querySelector('ul') as HTMLElement
       expect(getComputedStyle(list).display).toBe('contents')
       expect(list.getAttribute('role')).toBe('list')
+    })
+  })
+
+  describe('refused words', () => {
+    function setup() {
+      const onReject = vi.fn()
+      const { container } = render(
+        <>
+          <textarea aria-label="Source" />
+          <TagsInput aria-label="Keywords" defaultValue={['react', 'vue']} onReject={onReject} />
+        </>,
+      )
+      const source = container.querySelector('textarea') as HTMLTextAreaElement
+      const input = container.querySelector('input') as HTMLInputElement
+      const tags = () => [...container.querySelectorAll('.st-tag')].map((tag) => tag.textContent)
+      return { source, input, tags, onReject }
+    }
+
+    it('stay in the input after a real paste, joined by the delimiter', async () => {
+      const { source, input, tags, onReject } = setup()
+      await userEvent.type(source, 'react,vue,solid')
+      await userEvent.tripleClick(source)
+      await userEvent.copy()
+      await userEvent.click(input)
+      await userEvent.paste()
+      await expect.poll(() => input.value).toBe('react,vue')
+      expect(tags()).toEqual(['react', 'vue', 'solid'])
+      expect(onReject).toHaveBeenCalledTimes(2)
+    })
+
+    it('are not reported on every key after a typed delimiter', async () => {
+      const { input, tags, onReject } = setup()
+      await userEvent.type(input, 'react,solid')
+      expect(input.value).toBe('react,solid')
+      expect(tags()).toEqual(['react', 'vue'])
+      expect(onReject).toHaveBeenCalledTimes(1)
+    })
+
+    it('can be edited in the middle without the caret moving', async () => {
+      const { input, onReject } = setup()
+      await userEvent.type(input, 'react,solid')
+      input.setSelectionRange(2, 2)
+      await userEvent.keyboard('XY')
+      expect(input.value).toBe('reXYact,solid')
+      expect(input.selectionStart).toBe(4)
+      expect(onReject).toHaveBeenCalledTimes(1)
     })
   })
 })

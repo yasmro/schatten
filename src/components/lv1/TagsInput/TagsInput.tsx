@@ -58,9 +58,34 @@ function escapeRegExp(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 }
 
+function separatorPattern(separators: string[]): string {
+  return separators.map(escapeRegExp).join('|')
+}
+
 function splitOn(text: string, separators: string[]): string[] {
   if (separators.length === 0) return [text]
-  return text.split(new RegExp(separators.map(escapeRegExp).join('|')))
+  return text.split(new RegExp(separatorPattern(separators)))
+}
+
+/**
+ * Whether the edit from `before` to `after` put a separator there. A refused word
+ * stays in the input with its separator, so looking at `after` alone would try
+ * (and report) it again on every keystroke.
+ */
+function insertsSeparator(before: string, after: string, separators: string[]): boolean {
+  if (separators.length === 0) return false
+  let start = 0
+  while (start < before.length && before[start] === after[start]) start++
+  let beforeEnd = before.length
+  let end = after.length
+  while (beforeEnd > start && end > start && before[beforeEnd - 1] === after[end - 1]) {
+    beforeEnd--
+    end--
+  }
+  // A separator of several characters counts once the edit completes it.
+  return [...after.matchAll(new RegExp(separatorPattern(separators), 'g'))].some(
+    (match) => match.index < end && match.index + match[0].length > start,
+  )
 }
 
 export interface TagsInputProps
@@ -78,6 +103,8 @@ export interface TagsInputProps
   /**
    * Characters that turn the typed text into a tag as soon as they are typed.
    * Enter always does. Pasted text is split on these, a newline and a tab.
+   * The first one joins the refused words that stay in the input. With an empty
+   * array, `, ` joins them.
    * @default [',']
    */
   delimiters?: string[]
@@ -90,7 +117,11 @@ export interface TagsInputProps
   allowDuplicates?: boolean
   /** Return `false` to keep a tag out. It gets the trimmed text (`onReject` with `'invalid'`). */
   validate?: (tag: string) => boolean
-  /** Called for each tag that is not added. */
+  /**
+   * Called for each tag that is not added. The refused text stays in the input,
+   * and is tried (and reported) again on Enter, on blur and when another
+   * delimiter is typed — not on every keystroke.
+   */
   onReject?: (tag: string, reason: TagsInputRejectReason) => void
   /**
    * Turn the typed text into a tag when the input loses focus.
@@ -121,6 +152,10 @@ export interface TagsInputProps
  * press Enter (or a delimiter, `,` by default) to turn it into a `Tag`; remove a
  * tag with its × button, or with Backspace in an empty input. The value is a
  * `string[]`.
+ *
+ * A word that is not added (a duplicate, over `maxTags`, refused by `validate`)
+ * stays in the input. Several refused words of a paste are joined by the first
+ * delimiter, after any text already typed.
  *
  * Accessibility contract (component-architecture.md §8):
  * - The input stays a native `textbox`. Inside a `<Field>` its name comes from
@@ -201,6 +236,8 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
     const [message, setMessage] = useState('')
     const inputRef = useRef<HTMLInputElement>(null)
     const composingRef = useRef(false)
+    /** The text before the IME composition: what it adds is the edit to look at. */
+    const beforeCompositionRef = useRef('')
     const announceTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
 
     useEffect(() => () => clearTimeout(announceTimer.current), [])
@@ -230,7 +267,10 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
       onValueChange?.(next)
     }
 
-    /** Adds what it can of `candidates`, reports the rest, and announces once. */
+    /**
+     * Adds what it can of `candidates`, reports the rest, and announces once.
+     * Returns the refused words, which the caller leaves in the input.
+     */
     const add = (candidates: string[]) => {
       let next = tags
       const added: string[] = []
@@ -257,6 +297,15 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
       const first = rejections[0]
       if (first) sentences.push(labels.rejected(first[0], first[1]))
       if (sentences.length > 0) announce(sentences.join('. '))
+      return rejections.map(([tag]) => tag)
+    }
+
+    // With no delimiter only a paste can refuse several words at once.
+    const joiner = delimiters[0] ?? ', '
+
+    /** Adds every word of the typed text (Enter, blur) and keeps the refused ones. */
+    const commit = () => {
+      setText(add(splitOn(text, delimiters)).join(joiner))
     }
 
     const removeAt = (index: number) => {
@@ -269,15 +318,18 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
     }
 
     /** Commits every part before the last delimiter and keeps the rest as text. */
-    const takeDelimited = (value: string) => {
+    const takeDelimited = (before: string, value: string) => {
       if (disabled || readOnly) return
       const parts = splitOn(value, delimiters)
-      if (parts.length === 1) {
-        setText(value)
+      if (!insertsSeparator(before, value, delimiters)) {
+        // Deleting a refused word can leave its delimiter alone: that is an empty input.
+        setText(parts.length > 1 && parts.every((part) => part.trim() === '') ? '' : value)
         return
       }
-      add(parts.slice(0, -1))
-      setText(parts[parts.length - 1] as string)
+      const rest = parts.pop() as string
+      const rejected = add(parts)
+      // The typed delimiter stays after a refused word, so the next one is not glued to it.
+      setText(rejected.length > 0 ? [...rejected, rest].join(joiner) : rest)
     }
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
@@ -286,13 +338,13 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
         setText(event.target.value)
         return
       }
-      takeDelimited(event.target.value)
+      takeDelimited(text, event.target.value)
     }
 
     const handleCompositionEnd = (event: CompositionEvent<HTMLInputElement>) => {
       composingRef.current = false
       onCompositionEnd?.(event)
-      takeDelimited(event.currentTarget.value)
+      takeDelimited(beforeCompositionRef.current, event.currentTarget.value)
     }
 
     const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -303,8 +355,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
         // An empty input leaves Enter alone, so it still submits the form.
         if (text.trim() === '') return
         event.preventDefault()
-        add([text])
-        setText('')
+        commit()
         return
       }
       if (
@@ -321,8 +372,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
     const handleBlur = (event: FocusEvent<HTMLInputElement>) => {
       onBlur?.(event)
       if (addOnBlur && !disabled && !readOnly && text.trim() !== '') {
-        add([text])
-        setText('')
+        commit()
       }
     }
 
@@ -337,7 +387,12 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
       ])
       if (parts.length < 2) return
       event.preventDefault()
-      add(parts)
+      const rejected = add(parts)
+      if (rejected.length === 0) return
+      // They follow what was already typed, set apart by one delimiter.
+      const typed = text.trim() === '' ? '' : text
+      const separated = typed === '' || splitOn(typed, delimiters).at(-1)?.trim() === ''
+      setText(`${typed}${separated ? '' : joiner}${rejected.join(joiner)}`)
     }
 
     const handleRootClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -401,6 +456,7 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
           onPaste={handlePaste}
           onCompositionStart={(event) => {
             composingRef.current = true
+            beforeCompositionRef.current = text
             onCompositionStart?.(event)
           }}
           onCompositionEnd={handleCompositionEnd}

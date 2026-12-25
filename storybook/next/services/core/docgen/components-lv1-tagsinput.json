@@ -4,7 +4,7 @@
       "id": "components-lv1-tagsinput",
       "path": "./src/components/lv1/TagsInput/TagsInput.stories.tsx",
       "name": "TagsInput",
-      "description": "TagsInput — one field that holds a list of tags and an input. Press Enter or\ntype a delimiter (`,` by default) to turn the typed word into a `Tag`. Remove a\ntag with its × button, or with Backspace in an empty input. The value is a\n`string[]`.\n\nEvery tag's remove button is in the Tab order. After a tag is removed, focus\nreturns to the input. Enter with an empty input does not stop the form from\nsubmitting.",
+      "description": "TagsInput — one field that holds a list of tags and an input. Press Enter or\ntype a delimiter (`,` by default) to turn the typed word into a `Tag`. Remove a\ntag with its × button, or with Backspace in an empty input. The value is a\n`string[]`.\n\nEvery tag's remove button is in the Tab order. After a tag is removed, focus\nreturns to the input. Enter with an empty input does not stop the form from\nsubmitting.\n\nA word that is not added (a duplicate, over `maxTags`, refused by `validate`)\nstays in the input.",
       "jsDocTags": {},
       "reactComponentMeta": {
         "displayName": "TagsInput",
@@ -83,7 +83,7 @@
                 "name": "string"
               }
             },
-            "description": "Characters that turn the typed text into a tag as soon as they are typed.\nEnter always does. Pasted text is split on these, a newline and a tab.",
+            "description": "Characters that turn the typed text into a tag as soon as they are typed.\nEnter always does. Pasted text is split on these, a newline and a tab.\nThe first one joins the refused words that stay in the input. With an empty\narray, `, ` joins them.",
             "defaultValue": {
               "value": "[',']"
             },
@@ -163,7 +163,7 @@
             "type": {
               "name": "(tag: string, reason: TagsInputRejectReason) => void"
             },
-            "description": "Called for each tag that is not added.",
+            "description": "Called for each tag that is not added. The refused text stays in the input,\nand is tried (and reported) again on Enter, on blur and when another\ndelimiter is typed — not on every keystroke.",
             "defaultValue": null,
             "parent": {
               "name": "TagsInputProps",
@@ -330,7 +330,7 @@
         },
         "delimiters": {
           "name": "delimiters",
-          "description": "Characters that turn the typed text into a tag as soon as they are typed.\nEnter always does. Pasted text is split on these, a newline and a tab.",
+          "description": "Characters that turn the typed text into a tag as soon as they are typed.\nEnter always does. Pasted text is split on these, a newline and a tab.\nThe first one joins the refused words that stay in the input. With an empty\narray, `, ` joins them.",
           "type": {
             "required": false,
             "raw": "string[]",
@@ -393,7 +393,7 @@
         },
         "onReject": {
           "name": "onReject",
-          "description": "Called for each tag that is not added.",
+          "description": "Called for each tag that is not added. The refused text stays in the input,\nand is tried (and reported) again on Enter, on blur and when another\ndelimiter is typed — not on every keystroke.",
           "type": {
             "required": false,
             "name": "function",

@@ -24924,7 +24924,10 @@ tag with its × button, or with Backspace in an empty input. The value is a
 
 Every tag&#39;s remove button is in the Tab order. After a tag is removed, focus
 returns to the input. Enter with an empty input does not stop the form from
-submitting.</div>
+submitting.
+
+A word that is not added (a duplicate, over `maxTags`, refused by `validate`)
+stays in the input.</div>
     
   </div>
 
@@ -24966,6 +24969,8 @@ defaultValue?: string[]
 /**
  * Characters that turn the typed text into a tag as soon as they are typed.
  * Enter always does. Pasted text is split on these, a newline and a tab.
+ * The first one joins the refused words that stay in the input. With an empty
+ * array, `, ` joins them.
  */
 delimiters?: string[] = [&#39;,&#39;]
 
@@ -24991,7 +24996,9 @@ maxTags?: number
 name?: string
 
 /**
- * Called for each tag that is not added.
+ * Called for each tag that is not added. The refused text stays in the input,
+ * and is tried (and reported) again on Enter, on blur and when another
+ * delimiter is typed — not on every keystroke.
  */
 onReject?: (tag: string, reason: TagsInputRejectReason) =&gt; void
 
@@ -25134,7 +25141,8 @@ value?: string[]</code></pre>
                 <span class="badge ok">story ok</span>
               </div>
               
-              <div class="hint">Controlled, with `maxTags`, `validate` and `onReject`. Try a duplicate, a 12-letter word, or a fourth tag.</div>
+              <div class="hint">Controlled, with `maxTags`, `validate` and `onReject`. Try a duplicate, a 12-letter word, or a fourth
+tag: the refused word stays in the input.</div>
               <pre><code>const Validation = () =&gt; {
   const [value, setValue] = useState&lt;string[]&gt;([&#39;design&#39;])
   const [note, setNote] = useState(&#39;&#39;)

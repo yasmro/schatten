@@ -227,7 +227,7 @@ describe('CellGroup (computed layout)', () => {
     }
   })
 
-  it('keeps the row divider clear of the top and bottom of the cell', () => {
+  it('keeps the row divider as tall as the content, framed or unframed', () => {
     for (const variant of ['framed', 'unframed'] as const) {
       const { container } = render(
         <CellGroup direction="row" variant={variant} style={{ width: 240 }}>
@@ -237,11 +237,11 @@ describe('CellGroup (computed layout)', () => {
         </CellGroup>,
       )
       for (const item of container.querySelectorAll('.st-cell-group__item')) {
-        // The divider is the cell's own border, so the cell stands off instead.
+        // The divider is the cell's own border, so the cell adds no block padding.
         const style = getComputedStyle(item)
         expect(style.borderLeftWidth).toBe('1px')
-        expect(style.marginTop).toBe('16px')
-        expect(style.marginBottom).toBe('16px')
+        expect(style.marginTop).toBe(variant === 'framed' ? '16px' : '0px')
+        expect(style.marginBottom).toBe(variant === 'framed' ? '16px' : '0px')
         expect(style.paddingTop).toBe('0px')
         expect(style.paddingBottom).toBe('0px')
       }
@@ -362,29 +362,110 @@ describe('CellGroup (computed layout)', () => {
     const items = [...container.querySelectorAll('.st-cell-group__item')]
     const group = items[0].parentElement as HTMLElement
     const edge = group.getBoundingClientRect()
-    // The clip reaches 8px past the start and end edges, and stops 1px inside
-    // the top edge so a subpixel of the first row line cannot show.
-    expect(getComputedStyle(group).clipPath).toBe('inset(1px -8px)')
+    // The clip reaches 8px past every edge, for a focus ring or a badge.
+    expect(getComputedStyle(group).clipPath).toBe('inset(-8px)')
     for (const first of [items[0], items[2]]) {
       expect(first.getBoundingClientRect().left).toBe(edge.left - 17)
     }
-    // A row line is the 1px just above its cells: outside the group on the
-    // first row, on the row boundary after that.
+    // A row line is 17px above its cells: past the clip on the first row, in
+    // the middle of the row gap after that.
     const lineTop = (item: Element) =>
       item.getBoundingClientRect().top + parseFloat(getComputedStyle(item, '::before').marginTop)
-    expect(lineTop(items[0])).toBeCloseTo(edge.top - 1, 0)
-    expect(lineTop(items[2])).toBeGreaterThan(edge.top + 1)
+    expect(lineTop(items[0]) + 1).toBeLessThanOrEqual(edge.top - 8)
+    const above = items[0].getBoundingClientRect().bottom
+    const below = items[2].getBoundingClientRect().top
+    expect(below - above).toBeCloseTo(33, 0)
+    expect(lineTop(items[2]) - above).toBeCloseTo(below - lineTop(items[2]) - 1, 0)
   })
 
-  it('clips an unframed column on the block axis only', () => {
+  it('leaves no space above or below an unframed group', () => {
+    for (const direction of ['row', 'column'] as const) {
+      // Three cells, a row that wraps to one cell per line, and a single cell.
+      for (const [width, count] of [
+        [360, 3],
+        [100, 3],
+        [240, 1],
+      ]) {
+        const { container } = render(
+          <div style={{ width }}>
+            <CellGroup variant="unframed" direction={direction}>
+              {Array.from({ length: count }, (_, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list of identical cells
+                <CellGroupItem key={i} label="Likes" value={i} />
+              ))}
+            </CellGroup>
+          </div>,
+        )
+        const group = part(container, 'item').parentElement as HTMLElement
+        const edge = group.getBoundingClientRect()
+        const labels = [...group.querySelectorAll('.st-cell-group__label')]
+        const values = [...group.querySelectorAll('.st-cell-group__value')]
+        expect(labels[0].getBoundingClientRect().top).toBeCloseTo(edge.top, 0)
+        expect((values.at(-1) as Element).getBoundingClientRect().bottom).toBeCloseTo(
+          edge.bottom,
+          0,
+        )
+        // Between two lines of cells, the space is as before.
+        for (let i = 1; i < labels.length; i++) {
+          const gap =
+            labels[i].getBoundingClientRect().top - values[i - 1].getBoundingClientRect().bottom
+          if (gap > 0) expect(gap).toBeGreaterThanOrEqual(32)
+        }
+        cleanup()
+      }
+    }
+  })
+
+  it('draws no line above the first cell of an unframed column', () => {
     const { container } = render(
       <CellGroup variant="unframed">
         <CellGroupItem>a</CellGroupItem>
+        <CellGroupItem>b</CellGroupItem>
       </CellGroup>,
     )
-    const group = getComputedStyle(part(container, 'item').parentElement as Element)
-    expect(group.overflowX).toBe('visible')
-    expect(group.overflowY).toBe('clip')
+    const [first, second] = [...container.querySelectorAll('.st-cell-group__item')]
+    expect(getComputedStyle(first, '::before').display).toBe('none')
+    expect(getComputedStyle(second, '::before').display).not.toBe('none')
+    // Nothing clips a focus ring or a badge at the edges.
+    const group = getComputedStyle(first.parentElement as Element)
+    expect(group.overflow).toBe('visible')
+    expect(group.clipPath).toBe('none')
+  })
+
+  it('does not scroll an unpadded parent when a badge is taller than its cell', () => {
+    const tall = (
+      <Badge variant="success" size="lg">
+        New
+      </Badge>
+    )
+    for (const direction of ['row', 'column'] as const) {
+      for (const children of ['a', undefined]) {
+        const { container } = render(
+          <div style={{ width: 240, overflow: 'auto' }}>
+            <CellGroup variant="unframed" direction={direction}>
+              <CellGroupItem badge={tall}>{children}</CellGroupItem>
+            </CellGroup>
+          </div>,
+        )
+        const parent = container.firstElementChild as HTMLElement
+        expect(parent.scrollHeight).toBe(parent.clientHeight)
+        expect(parent.scrollWidth).toBe(parent.clientWidth)
+        cleanup()
+      }
+    }
+  })
+
+  it('lets the parent scroll to content wider than an unframed column', () => {
+    const { container } = render(
+      <div style={{ width: 120, overflow: 'auto' }}>
+        <CellGroup variant="unframed">
+          <CellGroupItem>
+            <div style={{ width: 300 }}>wide</div>
+          </CellGroupItem>
+        </CellGroup>
+      </div>,
+    )
+    expect((container.firstElementChild as HTMLElement).scrollWidth).toBe(300)
   })
 
   it('keeps a column cell the full width of the group', () => {

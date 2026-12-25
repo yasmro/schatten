@@ -2194,7 +2194,7 @@
       {
         "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
         "group": "",
-        "title": "keeps the row divider clear of the top and bottom of the cell"
+        "title": "keeps the row divider as tall as the content, framed or unframed"
       },
       {
         "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
@@ -2224,7 +2224,22 @@
       {
         "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
         "group": "",
-        "title": "clips an unframed column on the block axis only"
+        "title": "leaves no space above or below an unframed group"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "draws no line above the first cell of an unframed column"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "does not scroll an unpadded parent when a badge is taller than its cell"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "lets the parent scroll to content wider than an unframed column"
       },
       {
         "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",

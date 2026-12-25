@@ -1,0 +1,38 @@
+{
+  "components": {
+    "theming-themeinitscript": {
+      "id": "theming-themeinitscript",
+      "name": "ThemeInitScript",
+      "path": "./src/providers/ThemeProvider/ThemeInitScript.stories.tsx",
+      "import": "import { Text, ThemeInitScript } from '@yasmro/schatten';",
+      "stories": {
+        "theming-themeinitscript--playground": {
+          "id": "theming-themeinitscript--playground",
+          "name": "Playground",
+          "snippet": "const Playground = (args) => <div className=\"flex flex-col gap-2 max-w-[640px]\">\n  <Text variant=\"label\">Emitted snippet</Text>\n  <pre className=\"text-xs whitespace-pre-wrap break-all p-3 rounded border border-border bg-surface\">\n    {buildThemeInitScript(args.storageKey ?? 'schatten-theme')}\n  </pre>\n  {/* The actual component output is an invisible <script>. */}\n  <ThemeInitScript storageKey=\"schatten-theme\" />\n</div>;",
+          "template": [
+            "const Playground = (args) => <div className=\"flex flex-col gap-2 max-w-[640px]\">\n  <Text variant=\"label\">Emitted snippet</Text>\n  <pre className=\"text-xs whitespace-pre-wrap break-all p-3 rounded border border-border bg-surface\">\n    {buildThemeInitScript(args.storageKey ?? 'schatten-theme')}\n  </pre>\n  {/* The actual component output is an invisible <script>. */}\n  <ThemeInitScript",
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": " storageKey=\"schatten-theme\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "storageKey"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

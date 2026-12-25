@@ -163,9 +163,185 @@ describe('TagsInput', () => {
       render(
         <TagsInput aria-label="Keywords" validate={(tag) => tag.length <= 3} onReject={onReject} />,
       )
-      await user.type(screen.getByRole('textbox'), 'long{Enter}ok{Enter}')
+      await user.type(screen.getByRole('textbox'), 'long{Enter}')
+      await user.clear(screen.getByRole('textbox'))
+      await user.type(screen.getByRole('textbox'), 'ok{Enter}')
       expect(tagLabels()).toEqual(['ok'])
       expect(onReject).toHaveBeenCalledWith('long', 'invalid')
+    })
+  })
+
+  describe('keeping refused words in the input', () => {
+    const input = () => screen.getByRole('textbox')
+
+    function renderWithReject(props: Partial<Parameters<typeof TagsInput>[0]> = {}) {
+      const onReject = vi.fn()
+      render(
+        <TagsInput
+          aria-label="Keywords"
+          defaultValue={['react', 'vue']}
+          onReject={onReject}
+          {...props}
+        />,
+      )
+      return { onReject, user: userEvent.setup() }
+    }
+
+    it('keeps a duplicate on Enter', async () => {
+      const { user } = renderWithReject()
+      await user.type(input(), 'react{Enter}')
+      expect(input()).toHaveValue('react')
+    })
+
+    it('keeps a word over maxTags on Enter', async () => {
+      const { user } = renderWithReject({ maxTags: 2 })
+      await user.type(input(), 'solid{Enter}')
+      expect(input()).toHaveValue('solid')
+    })
+
+    it('keeps a word that validate rejects on Enter', async () => {
+      const { user } = renderWithReject({ validate: (tag) => tag.length <= 3 })
+      await user.type(input(), 'solid{Enter}')
+      expect(input()).toHaveValue('solid')
+    })
+
+    it('keeps the word and the typed delimiter, so the next word is not glued to it', async () => {
+      const { user, onReject } = renderWithReject()
+      await user.type(input(), 'react,solid')
+      expect(input()).toHaveValue('react,solid')
+      expect(onReject).toHaveBeenCalledTimes(1)
+    })
+
+    it('reports again only when another delimiter or Enter is typed', async () => {
+      const { user, onReject } = renderWithReject()
+      await user.type(input(), 'react,solid,')
+      expect(tagLabels()).toEqual(['react', 'vue', 'solid'])
+      expect(input()).toHaveValue('react,')
+      expect(onReject).toHaveBeenCalledTimes(2)
+      await user.type(input(), '{Backspace}s')
+      expect(input()).toHaveValue('reacts')
+      expect(onReject).toHaveBeenCalledTimes(2)
+    })
+
+    it('adds each retained word on its own on Enter', async () => {
+      const { user } = renderWithReject()
+      await user.type(input(), 'react,solid{Enter}')
+      expect(tagLabels()).toEqual(['react', 'vue', 'solid'])
+      expect(input()).toHaveValue('react')
+    })
+
+    it.each(['Enter', 'blur'])('treats `react,` as a refusal of react on %s', async (how) => {
+      const { user, onReject } = renderWithReject()
+      await user.type(input(), 'react,')
+      if (how === 'Enter') await user.keyboard('{Enter}{Enter}')
+      else await user.tab()
+      expect(tagLabels()).toEqual(['react', 'vue'])
+      expect(input()).toHaveValue('react')
+      expect(onReject).toHaveBeenLastCalledWith('react', 'duplicate')
+    })
+
+    it('empties the input when only a delimiter is left, so it behaves as empty', async () => {
+      const { user } = renderWithReject()
+      await user.type(input(), 'react,')
+      ;(input() as HTMLInputElement).setSelectionRange(0, 5)
+      await user.keyboard('{Backspace}')
+      expect(input()).toHaveValue('')
+      expect(fireEvent.keyDown(input(), { key: 'Enter' })).toBe(true)
+      await user.keyboard('{Backspace}')
+      expect(tagLabels()).toEqual(['react'])
+    })
+
+    it('keeps every refused word of a paste, joined by the first delimiter', async () => {
+      const { user, onReject } = renderWithReject({ delimiters: [';', ','] })
+      await user.click(input())
+      await user.paste('react,vue,solid')
+      expect(tagLabels()).toEqual(['react', 'vue', 'solid'])
+      expect(input()).toHaveValue('react;vue')
+      expect(onReject).toHaveBeenCalledTimes(2)
+    })
+
+    it('does not report again while a pasted remainder is edited', async () => {
+      const { user, onReject } = renderWithReject()
+      await user.click(input())
+      await user.paste('react,vue')
+      await user.type(input(), 'x{Backspace}{Backspace}')
+      expect(input()).toHaveValue('react,vu')
+      expect(onReject).toHaveBeenCalledTimes(2)
+    })
+
+    it('appends refused words of a paste after the typed text', async () => {
+      const { user } = renderWithReject()
+      await user.type(input(), 'sol')
+      await user.paste('react,svelte')
+      expect(tagLabels()).toEqual(['react', 'vue', 'svelte'])
+      expect(input()).toHaveValue('sol,react')
+    })
+
+    it('does not double the delimiter when the typed text ends with one', async () => {
+      const { user } = renderWithReject()
+      await user.type(input(), 'react,')
+      await user.paste('vue,svelte')
+      expect(input()).toHaveValue('react,vue')
+    })
+
+    it('leaves the typed text alone when a paste has nothing refused', async () => {
+      const { user } = renderWithReject()
+      await user.type(input(), 'sol')
+      await user.paste('a,b')
+      expect(input()).toHaveValue('sol')
+    })
+
+    it('replaces whitespace-only text with the refused words', async () => {
+      const { user } = renderWithReject()
+      await user.type(input(), '  ')
+      await user.paste('react,svelte')
+      expect(input()).toHaveValue('react')
+    })
+
+    it('keeps refused pasted lines when there are no delimiters', async () => {
+      const { user } = renderWithReject({ delimiters: [] })
+      await user.click(input())
+      await user.paste('react\nvue\nsolid')
+      expect(tagLabels()).toEqual(['react', 'vue', 'solid'])
+      expect(input()).toHaveValue('react, vue')
+    })
+
+    it('keeps the text on blur, and survives a second blur', async () => {
+      const { user, onReject } = renderWithReject()
+      await user.type(input(), 'react')
+      input().blur()
+      await waitFor(() => expect(input()).toHaveValue('react'))
+      await user.click(input())
+      await user.tab()
+      expect(input()).toHaveValue('react')
+      expect(tagLabels()).toEqual(['react', 'vue'])
+      expect(onReject).toHaveBeenCalledTimes(2)
+    })
+
+    it('keeps the composed text once when an IME commit is refused', () => {
+      const { onReject } = renderWithReject()
+      fireEvent.compositionStart(input())
+      fireEvent.change(input(), { target: { value: 'react,' } })
+      fireEvent.compositionEnd(input())
+      expect(input()).toHaveValue('react,')
+      expect(onReject).toHaveBeenCalledTimes(1)
+    })
+
+    it('does not report again when an IME composes after a retained word', async () => {
+      const { user, onReject } = renderWithReject()
+      await user.type(input(), 'react,')
+      fireEvent.compositionStart(input())
+      fireEvent.change(input(), { target: { value: 'react,にほん' } })
+      fireEvent.compositionEnd(input())
+      expect(input()).toHaveValue('react,にほん')
+      expect(onReject).toHaveBeenCalledTimes(1)
+    })
+
+    it('splits on a delimiter of several characters once it is complete', async () => {
+      const { user } = renderWithReject({ delimiters: ['::'] })
+      await user.type(input(), 'react::solid::')
+      expect(tagLabels()).toEqual(['react', 'vue', 'solid'])
+      expect(input()).toHaveValue('react::')
     })
   })
 

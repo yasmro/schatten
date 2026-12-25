@@ -1,0 +1,107 @@
+{
+  "components": {
+    "components-lv1-separator": {
+      "id": "components-lv1-separator",
+      "path": "./src/components/lv1/Separator/Separator.stories.tsx",
+      "name": "Separator",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Separator",
+        "exportName": "Separator",
+        "filePath": "src/components/lv1/Separator/Separator.tsx",
+        "props": {
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "Orientation of the separator.",
+            "defaultValue": {
+              "value": "'horizontal'"
+            },
+            "parent": {
+              "name": "SeparatorProps",
+              "fileName": "src/components/lv1/Separator/Separator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SeparatorProps",
+                "fileName": "src/components/lv1/Separator/Separator.tsx"
+              }
+            ]
+          },
+          "decorative": {
+            "name": "decorative",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "When true, the separator is purely visual and hidden from assistive technologies.\nWhen false, it is exposed as a semantic divider with `role=\"separator\"`.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SeparatorProps",
+              "fileName": "src/components/lv1/Separator/Separator.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SeparatorProps",
+                "fileName": "src/components/lv1/Separator/Separator.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "orientation": {
+          "name": "orientation",
+          "description": "Orientation of the separator.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "'horizontal'"
+            }
+          }
+        },
+        "decorative": {
+          "name": "decorative",
+          "description": "When true, the separator is purely visual and hidden from assistive technologies.\nWhen false, it is exposed as a semantic divider with `role=\"separator\"`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        }
+      }
+    }
+  }
+}

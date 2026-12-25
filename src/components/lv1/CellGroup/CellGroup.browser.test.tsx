@@ -432,20 +432,40 @@ describe('CellGroup (computed layout)', () => {
     expect(group.clipPath).toBe('none')
   })
 
-  it('does not scroll an unpadded parent when a badge hangs past the group', () => {
+  it('does not scroll an unpadded parent when a badge is taller than its cell', () => {
+    const tall = (
+      <Badge variant="success" size="lg">
+        New
+      </Badge>
+    )
     for (const direction of ['row', 'column'] as const) {
-      const { container } = render(
-        <div style={{ width: 240, overflow: 'auto' }}>
-          <CellGroup variant="unframed" direction={direction}>
-            <CellGroupItem badge={badge('New', 'md')}>a</CellGroupItem>
-          </CellGroup>
-        </div>,
-      )
-      const parent = container.firstElementChild as HTMLElement
-      expect(parent.scrollHeight).toBe(parent.clientHeight)
-      expect(parent.scrollWidth).toBe(parent.clientWidth)
-      cleanup()
+      for (const children of ['a', undefined]) {
+        const { container } = render(
+          <div style={{ width: 240, overflow: 'auto' }}>
+            <CellGroup variant="unframed" direction={direction}>
+              <CellGroupItem badge={tall}>{children}</CellGroupItem>
+            </CellGroup>
+          </div>,
+        )
+        const parent = container.firstElementChild as HTMLElement
+        expect(parent.scrollHeight).toBe(parent.clientHeight)
+        expect(parent.scrollWidth).toBe(parent.clientWidth)
+        cleanup()
+      }
     }
+  })
+
+  it('lets the parent scroll to content wider than an unframed column', () => {
+    const { container } = render(
+      <div style={{ width: 120, overflow: 'auto' }}>
+        <CellGroup variant="unframed">
+          <CellGroupItem>
+            <div style={{ width: 300 }}>wide</div>
+          </CellGroupItem>
+        </CellGroup>
+      </div>,
+    )
+    expect((container.firstElementChild as HTMLElement).scrollWidth).toBe(300)
   })
 
   it('keeps a column cell the full width of the group', () => {

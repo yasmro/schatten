@@ -178,17 +178,14 @@
   .st-cell-group.st-cell-group--unframed > .st-cell-group__item::before {
     inset-inline: 0;
   }
-  /* `contain: layout` keeps what hangs past the edges from scrolling the
-   * parent. */
-  .st-cell-group.st-cell-group--unframed {
-    overflow: visible;
-    contain: layout;
-  }
   /* A row keeps the space between cells in the gaps, as it cannot tell which
    * cells are on its first and last lines. The clip reaches half a space past
    * every edge, so a focus ring or a badge there stays whole. The first row's
-   * line and the start dividers fall outside it. */
+   * line and the start dividers fall outside it. `contain: layout` keeps what
+   * hangs past the edges from scrolling the parent. */
   .st-cell-group--unframed.st-cell-group--row {
+    overflow: visible;
+    contain: layout;
     clip-path: inset(calc(var(--spacing-4, 1rem) / -2));
     gap: calc(2 * var(--spacing-4, 1rem) + 1px);
   }
@@ -201,7 +198,11 @@
     padding-inline: var(--spacing-4, 1rem) 0;
   }
   /* A column draws no line past its cells but the first one's, which is not
-   * drawn, so nothing is clipped. */
+   * drawn, so nothing is clipped. No `contain` here: wide content in a cell
+   * must stay scrollable. */
+  .st-cell-group--unframed.st-cell-group--column {
+    overflow: visible;
+  }
   .st-cell-group--unframed.st-cell-group--column > .st-cell-group__item:first-child {
     padding-block-start: 0;
   }
@@ -210,5 +211,12 @@
   }
   .st-cell-group--unframed.st-cell-group--column > .st-cell-group__item:last-child {
     padding-block-end: 0;
+  }
+  /* Free content ends with its last line, so a taller badge beside it must not
+   * hang below the group and scroll the parent. */
+  .st-cell-group--unframed.st-cell-group--column
+    > .st-cell-group__item:last-child:not(:has(> .st-cell-group__label))
+    > .st-cell-group__badge {
+    margin-block-end: 0;
   }
 }

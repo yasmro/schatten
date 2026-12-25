@@ -2234,7 +2234,12 @@
       {
         "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
         "group": "",
-        "title": "does not scroll an unpadded parent when a badge hangs past the group"
+        "title": "does not scroll an unpadded parent when a badge is taller than its cell"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "lets the parent scroll to content wider than an unframed column"
       },
       {
         "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",

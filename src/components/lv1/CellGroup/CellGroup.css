@@ -184,17 +184,6 @@
     overflow: visible;
     contain: layout;
   }
-  /* A column draws no line past its cells but the first one's, which is not
-   * drawn, so nothing is clipped. */
-  .st-cell-group--unframed.st-cell-group--column > .st-cell-group__item:first-child {
-    padding-block-start: 0;
-  }
-  .st-cell-group--unframed.st-cell-group--column > .st-cell-group__item:first-child::before {
-    display: none;
-  }
-  .st-cell-group--unframed.st-cell-group--column > .st-cell-group__item:last-child {
-    padding-block-end: 0;
-  }
   /* A row keeps the space between cells in the gaps, as it cannot tell which
    * cells are on its first and last lines. The clip reaches half a space past
    * every edge, so a focus ring or a badge there stays whole. The first row's
@@ -210,5 +199,16 @@
     margin-block: 0;
     margin-inline-start: calc(-1 * var(--spacing-4, 1rem) - 1px);
     padding-inline: var(--spacing-4, 1rem) 0;
+  }
+  /* A column draws no line past its cells but the first one's, which is not
+   * drawn, so nothing is clipped. */
+  .st-cell-group--unframed.st-cell-group--column > .st-cell-group__item:first-child {
+    padding-block-start: 0;
+  }
+  .st-cell-group--unframed.st-cell-group--column > .st-cell-group__item:first-child::before {
+    display: none;
+  }
+  .st-cell-group--unframed.st-cell-group--column > .st-cell-group__item:last-child {
+    padding-block-end: 0;
   }
 }

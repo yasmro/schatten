@@ -320,13 +320,12 @@ export const TagsInput = forwardRef<HTMLInputElement, TagsInputProps>(
     /** Commits every part before the last delimiter and keeps the rest as text. */
     const takeDelimited = (before: string, value: string) => {
       if (disabled || readOnly) return
+      const parts = splitOn(value, delimiters)
       if (!insertsSeparator(before, value, delimiters)) {
         // Deleting a refused word can leave its delimiter alone: that is an empty input.
-        const parts = splitOn(value, delimiters)
         setText(parts.length > 1 && parts.every((part) => part.trim() === '') ? '' : value)
         return
       }
-      const parts = splitOn(value, delimiters)
       const rest = parts.pop() as string
       const rejected = add(parts)
       // The typed delimiter stays after a refused word, so the next one is not glued to it.

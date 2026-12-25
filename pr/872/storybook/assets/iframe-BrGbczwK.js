@@ -1,1 +1,0 @@
-import{t as e}from"./iframe-BMNIJTa3.js";e();

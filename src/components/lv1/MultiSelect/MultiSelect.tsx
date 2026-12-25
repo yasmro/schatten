@@ -241,7 +241,8 @@ export interface MultiSelectProps {
  * inside `MultiSelect`. Two kinds of item show their `value` until hydration,
  * `textValue` included: one that your own component creates, and one written in
  * a React Server Component (its element type is not `MultiSelectItem` here).
- * Write the items in a Client Component to get their text on the server.
+ * To get their text on the server, write `MultiSelect` and its items together in
+ * one Client Component.
  */
 const MultiSelect = ({
   value: valueProp,

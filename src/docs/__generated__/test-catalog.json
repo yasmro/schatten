@@ -2876,6 +2876,11 @@
       {
         "file": "src/components/lv1/Code/Code.browser.test.tsx",
         "group": "",
+        "title": "draws the fill and border from the text colour, with ligatures off"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
         "title": "keeps the line height of body Text at every size"
       },
       {

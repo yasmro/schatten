@@ -1,4 +1,4 @@
-import { render } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import '../../../docs/__fixtures__/brandFonts.css'
 import { Text, type TextProps } from '../Text'
@@ -51,6 +51,22 @@ describe('Code', () => {
   it('is measured with the brand mono face', async () => {
     const faces = await document.fonts.load('16px "Fira Code"')
     expect(faces.length).toBeGreaterThan(0)
+  })
+
+  // The 3% fill and 12% border are too faint for a screenshot comparison to
+  // notice when they are gone, so their computed values are pinned here.
+  it('draws the fill and border from the text colour, with ligatures off', () => {
+    const { unmount } = render(
+      <div style={{ color: 'rgb(255, 0, 0)' }}>
+        <Code>x</Code>
+      </div>,
+    )
+    const style = getComputedStyle(screen.getByRole('code'))
+    expect(style.backgroundColor).toBe('color(srgb 1 0 0 / 0.03)')
+    expect(style.borderTopColor).toBe('color(srgb 1 0 0 / 0.12)')
+    expect(style.borderTopWidth).toBe('1px')
+    expect(style.fontVariantLigatures).toBe('none')
+    unmount()
   })
 
   it('keeps the line height of body Text at every size', async () => {

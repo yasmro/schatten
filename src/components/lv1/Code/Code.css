@@ -10,12 +10,14 @@
  * from a surface token. A fixed surface colour cannot follow inherited text: on
  * a solid surface the text became unreadable (about 1.1:1).
  *
- * Contrast exceptions (#865, accepted by the owner). Measured in light and dark
- * with no Special and all eight seasons. These two pairs are at 4.5:1 or above
- * without `Code` and fall just below it inside one:
- *   - the text of a light solid `warning` surface: 4.59 → 4.37
- *   - `success` text on the dark hover surface:    4.64 → 4.41
- * Any fill darkens these pairs, and the spec asks for a fill.
+ * Contrast exceptions (#865). Measured in light and dark with no Special and
+ * all eight seasons. These three pairs are at 4.5:1 or above without `Code` and
+ * fall just below it inside one:
+ *   - the text of a light solid `warning` surface:     4.59 → 4.37
+ *   - `success` text on the dark hover surface:        4.64 → 4.41
+ *   - `vermillion` text on the light read-only surface: 4.69 → 4.46
+ * Any fill darkens these pairs, and the spec asks for a fill. The figures move
+ * by a few hundredths with how the pixel is rounded.
  *
  * `line-height: 1` keeps the surrounding line at its own height (the mono face
  * has different metrics and grew the line by up to 2px without it). Ligatures

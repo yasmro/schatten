@@ -2203,7 +2203,8 @@ showPauseButton?: boolean = true
  * How the season&#39;s four colours are laid out.
  * - `soft` — the base colour at the top and colour towards the bottom. Text
  *   in `--color-foreground` and `--color-foreground-muted` keeps AA contrast
- *   in the top 40%.
+ *   in the top 40%, as long as the season&#39;s own colours are used
+ *   (`--st-backdrop-base` and `--st-backdrop-stop-*` not overridden).
  * - `vivid` — dark to light over the whole region. No text contrast is
  *   guaranteed, so put text on a Card or another opaque panel.
  */

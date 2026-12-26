@@ -30,7 +30,7 @@
                 }
               ]
             },
-            "description": "How the season's four colours are laid out.\n- `soft` — the base colour at the top and colour towards the bottom. Text\n  in `--color-foreground` and `--color-foreground-muted` keeps AA contrast\n  in the top 40%.\n- `vivid` — dark to light over the whole region. No text contrast is\n  guaranteed, so put text on a Card or another opaque panel.",
+            "description": "How the season's four colours are laid out.\n- `soft` — the base colour at the top and colour towards the bottom. Text\n  in `--color-foreground` and `--color-foreground-muted` keeps AA contrast\n  in the top 40%, as long as the season's own colours are used\n  (`--st-backdrop-base` and `--st-backdrop-stop-*` not overridden).\n- `vivid` — dark to light over the whole region. No text contrast is\n  guaranteed, so put text on a Card or another opaque panel.",
             "defaultValue": {
               "value": "'soft'"
             },
@@ -183,7 +183,7 @@
       "argTypes": {
         "variant": {
           "name": "variant",
-          "description": "How the season's four colours are laid out.\n- `soft` — the base colour at the top and colour towards the bottom. Text\n  in `--color-foreground` and `--color-foreground-muted` keeps AA contrast\n  in the top 40%.\n- `vivid` — dark to light over the whole region. No text contrast is\n  guaranteed, so put text on a Card or another opaque panel.",
+          "description": "How the season's four colours are laid out.\n- `soft` — the base colour at the top and colour towards the bottom. Text\n  in `--color-foreground` and `--color-foreground-muted` keeps AA contrast\n  in the top 40%, as long as the season's own colours are used\n  (`--st-backdrop-base` and `--st-backdrop-stop-*` not overridden).\n- `vivid` — dark to light over the whole region. No text contrast is\n  guaranteed, so put text on a Card or another opaque panel.",
           "type": {
             "required": false,
             "raw": "\"soft\" | \"vivid\"",

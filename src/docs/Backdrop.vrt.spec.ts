@@ -1,11 +1,22 @@
-import { expect, test } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+import { expect, type Page, test } from '@playwright/test'
 
 const STORY_ID_PREFIX = 'tokens-backdrop'
 
 // 'tokens-and-usage' — a docs page of prose, a table and code that draws no
 // backdrop, so a screenshot would pin nothing (vrt-spec-guideline.md §docs /
 // token stories). Its values are pinned by Backdrop.drift.test.ts.
-const stories = ['mesh', 'grain-and-second-hue', 'deep', 'vivid'] as const
+// 'motion-playing' — moving frames, no stable picture; its frames are pinned by
+// the paused 'motion-soft' and 'motion-vivid'.
+const stories = [
+  'mesh',
+  'grain-and-second-hue',
+  'deep',
+  'vivid',
+  'soft',
+  'motion-soft',
+  'motion-vivid',
+] as const
 
 const themes = ['light', 'dark'] as const
 
@@ -13,9 +24,21 @@ function storyUrl(storyId: string, theme: string) {
   return `/iframe.html?id=${STORY_ID_PREFIX}--${storyId}&globals=theme:${theme}&viewMode=story`
 }
 
+/**
+ * A WebGL canvas is created only once its region is on screen, so a motion
+ * story needs a viewport that holds every region, and each must have drawn.
+ */
+async function waitForFrames(page: Page) {
+  await page.waitForFunction(() => {
+    const canvases = [...document.querySelectorAll('canvas[data-state]')]
+    return canvases.length > 0 && canvases.every((c) => c.getAttribute('data-state') !== 'pending')
+  })
+}
+
 for (const story of stories) {
   for (const theme of themes) {
     test(`Backdrop / ${story} / ${theme}`, async ({ page }) => {
+      if (story.startsWith('motion')) await page.setViewportSize({ width: 1280, height: 1400 })
       await page.goto(storyUrl(story, theme))
       await page.waitForLoadState('networkidle')
 
@@ -28,6 +51,8 @@ for (const story of stories) {
         },
         { timeout: 10_000 },
       )
+
+      if (story.startsWith('motion')) await waitForFrames(page)
 
       // The mesh and the grain are a few levels of color off the base: at the
       // default per-pixel threshold (0.2) the shot still passes with both gone.
@@ -172,4 +197,77 @@ test('Backdrop / vivid drops the layers under forced colors', async ({ page }) =
     }
   })
   expect(state).toEqual({ image: 'none', grain: 'none' })
+})
+
+for (const story of ['motion-soft', 'motion-vivid'] as const) {
+  for (const theme of themes) {
+    test(`Backdrop / ${story} / ${theme} / a11y`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 1400 })
+      await page.goto(storyUrl(story, theme))
+      await waitForFrames(page)
+
+      const results = await new AxeBuilder({ page })
+        .include('#storybook-root')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze()
+
+      expect(results.violations).toEqual([])
+    })
+  }
+}
+
+test('Backdrop / pause button stops and starts the motion on real click and keyboard', async ({
+  page,
+}) => {
+  await page.goto(storyUrl('motion-playing', 'light'))
+  await waitForFrames(page)
+  const soft = page.locator('.st-backdrop--soft').first()
+  const frame = () => soft.locator('canvas').screenshot()
+
+  const moving = await frame()
+  await page.waitForTimeout(700)
+  expect(await frame()).not.toEqual(moving)
+
+  await soft.getByRole('button', { name: 'Pause background animation' }).click()
+  const play = soft.getByRole('button', { name: 'Play background animation' })
+  await expect(play).toBeFocused()
+  await page.mouse.move(0, 0)
+  await page.waitForTimeout(100)
+  const stopped = await frame()
+  await page.waitForTimeout(700)
+  expect(await frame()).toEqual(stopped)
+
+  await page.keyboard.press('Enter')
+  await expect(soft.getByRole('button', { name: 'Pause background animation' })).toBeVisible()
+  await page.waitForTimeout(700)
+  expect(await frame()).not.toEqual(stopped)
+})
+
+test('Backdrop / reduced motion draws a still frame with no button', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto(storyUrl('motion-playing', 'light'))
+  await waitForFrames(page)
+  const canvas = page.locator('canvas[data-state]').first()
+  await expect(canvas).toHaveAttribute('data-state', 'still')
+  await expect(page.getByRole('button')).toHaveCount(0)
+  const first = await canvas.screenshot()
+  await page.waitForTimeout(700)
+  expect(await canvas.screenshot()).toEqual(first)
+})
+
+test('Backdrop / forced colors hides the canvas and the button, and they come back', async ({
+  page,
+}) => {
+  await page.goto(storyUrl('motion-playing', 'light'))
+  await waitForFrames(page)
+  const canvas = page.locator('canvas[data-state]').first()
+  await expect(page.getByRole('button').first()).toBeVisible()
+
+  await page.emulateMedia({ forcedColors: 'active' })
+  await expect(canvas).toBeHidden()
+  await expect(page.getByRole('button')).toHaveCount(0)
+
+  await page.emulateMedia({ forcedColors: 'none' })
+  await expect(canvas).toBeVisible()
+  await expect(page.getByRole('button').first()).toBeVisible()
 })

@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest'
  * `.st-backdrop--vivid` — four color stops, dark to light, that follow the
  * seasonal Special. No text contrast is guaranteed on it, so what this test
  * pins is the shape: every season declares four stops, the stops get lighter
- * in order, and the season list matches the Specials the theme ships.
+ * in order, and the season list matches the Specials the theme ships. The soft
+ * variant (#878) reads the same four stops.
  * Whether the colors reach the element is checked in a real browser
  * (`Backdrop.vrt.spec.ts`).
  */

@@ -2194,7 +2194,7 @@
       {
         "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
         "group": "",
-        "title": "keeps the row divider clear of the top and bottom of the cell"
+        "title": "keeps the row divider as tall as the content, framed or unframed"
       },
       {
         "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
@@ -2224,7 +2224,22 @@
       {
         "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
         "group": "",
-        "title": "clips an unframed column on the block axis only"
+        "title": "leaves no space above or below an unframed group"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "draws no line above the first cell of an unframed column"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "does not scroll an unpadded parent when a badge is taller than its cell"
+      },
+      {
+        "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
+        "group": "",
+        "title": "lets the parent scroll to content wider than an unframed column"
       },
       {
         "file": "src/components/lv1/CellGroup/CellGroup.browser.test.tsx",
@@ -2842,6 +2857,177 @@
       "interaction": {
         "required": false,
         "status": "prepared"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
+  "Code": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
+        "title": "is measured with the brand mono face"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
+        "title": "draws the fill and border from the text colour, with ligatures off"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
+        "title": "keeps the line height of body Text at every size"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
+        "title": "keeps the line height of label Text at every size"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
+        "title": "keeps the line height of heading Text at every size"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "renders its children in a <code> element"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "exposes the native code role"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "adds the class API class and keeps a custom className"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "forwards data-testid and other attributes to the element"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "forwards ref to the <code> element"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "gives the same class string from codeVariants()"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Code/Code.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/Code/Code.vrt.spec.ts",
+        "story": "in-text",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Code/Code.vrt.spec.ts",
+        "story": "text-colors",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Code/Code.vrt.spec.ts",
+        "story": "headings",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Code/Code.vrt.spec.ts",
+        "story": "surfaces",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Code/Code.vrt.spec.ts",
+        "story": "narrow",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": null,
+        "roleTest": null,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "na"
       },
       "parity": {
         "required": true,
@@ -8738,6 +8924,41 @@
         "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
         "group": "",
         "title": "throws outside <MultiSelect>"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "writes the item text into the tags and the remove buttons"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "writes the item text while the panel is open by default"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "keeps the value for an item created inside another component"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "does not fail on a child that is not a React node"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "hydrates without a mismatch"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "follows an item text that changes later"
+      },
+      {
+        "file": "src/components/lv1/MultiSelect/MultiSelect.test.tsx",
+        "group": "",
+        "title": "keeps the text of a selected item that is removed, and reads one that is added"
       }
     ],
     "screenshots": [
@@ -12442,6 +12663,21 @@
         "title": "keeps the list a list although its box is display: contents"
       },
       {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "refused words",
+        "title": "stay in the input after a real paste, joined by the delimiter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "refused words",
+        "title": "are not reported on every key after a typed delimiter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.browser.test.tsx",
+        "group": "refused words",
+        "title": "can be edited in the middle without the caret moving"
+      },
+      {
         "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
         "group": "",
         "title": "renders a textbox named by aria-label"
@@ -12520,6 +12756,101 @@
         "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
         "group": "rejecting tags",
         "title": "refuses a tag that validate rejects"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps a duplicate on Enter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps a word over maxTags on Enter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps a word that validate rejects on Enter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps the word and the typed delimiter, so the next word is not glued to it"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "reports again only when another delimiter or Enter is typed"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "adds each retained word on its own on Enter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "treats `react,` as a refusal of react on %s"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "empties the input when only a delimiter is left, so it behaves as empty"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps every refused word of a paste, joined by the first delimiter"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "does not report again while a pasted remainder is edited"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "appends refused words of a paste after the typed text"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "does not double the delimiter when the typed text ends with one"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "leaves the typed text alone when a paste has nothing refused"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "replaces whitespace-only text with the refused words"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps refused pasted lines when there are no delimiters"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps the text on blur, and survives a second blur"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "keeps the composed text once when an IME commit is refused"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "does not report again when an IME composes after a retained word"
+      },
+      {
+        "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",
+        "group": "keeping refused words in the input",
+        "title": "splits on a delimiter of several characters once it is complete"
       },
       {
         "file": "src/components/lv1/TagsInput/TagsInput.test.tsx",

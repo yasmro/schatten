@@ -15,3 +15,17 @@ onlyBuiltDependencies:
 # is the expected shape until a new member lands (e.g. #258).
 packages:
   - "."
+
+# Forced versions for transitive dependencies with a security advisory. Each
+# entry says why it is here and when it can be removed.
+overrides:
+  # postcss < 8.5.10 has a security advisory. Remove once no dependency asks
+  # for an older one (`pnpm why postcss` shows only >= 8.5.10 without this).
+  'postcss@<8.5.10': '>=8.5.10'
+  # glob 13.0.5-14.0.5 (`ignore` patterns skip the brace expansion limit), and
+  # with it the minimatch < 11.0.8 that glob 13 depends on. Both come from
+  # @joshwooding/vite-plugin-react-docgen-typescript 0.7, which Storybook's
+  # `reactDocgen: 'react-docgen-typescript'` uses. Remove once
+  # @storybook/react-vite accepts 0.9 or later of that plugin (it uses
+  # tinyglobby instead of glob); as of 11.1.0 its peer range is ^0.7.0.
+  'glob@>=13.0.5 <14.0.6': '^14.0.9'

@@ -32,15 +32,7 @@ export type WeekDay = (typeof WEEK_DAY)[keyof typeof WEEK_DAY]
  * not the supported set — any tag `Intl` supports works.
  */
 export type DateCalendarLocale =
-  | 'en-US'
-  | 'en-GB'
-  | 'ja-JP'
-  | 'ko-KR'
-  | 'zh-CN'
-  | 'de-DE'
-  | 'fr-FR'
-  | 'ar-SA'
-  | (string & {})
+  'en-US' | 'en-GB' | 'ja-JP' | 'ko-KR' | 'zh-CN' | 'de-DE' | 'fr-FR' | 'ar-SA' | (string & {})
 
 /** Fallback for an unsupported `locale`, and the default for the prop. */
 export const DEFAULT_LOCALE = 'en-US'

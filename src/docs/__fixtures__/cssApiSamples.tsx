@@ -48,6 +48,7 @@ import {
   CellGroup,
   CellGroupItem,
   Checkbox,
+  Code,
   DateCalendar,
   Field,
   FieldSet,
@@ -268,6 +269,13 @@ export function ReactSamples() {
         <Text variant="body" size="sm" color="muted">
           No comparable React render — Select dropdown portals to body. The vanilla column shows the
           closed trigger only.
+        </Text>
+      </section>
+
+      <section className="cssapi-fixture__sample" data-component="code">
+        <span className="cssapi-fixture__sample-label">Code — .st-code</span>
+        <Text>
+          <Code>Provider</Code> で、<Code>data-theme</Code> を切り替える。
         </Text>
       </section>
 

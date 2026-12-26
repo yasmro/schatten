@@ -155,6 +155,9 @@
  * shared by DateRangeCalendar; authors only its own block rules, so layer
  * placement is not order-sensitive. */
 @import "../components/lv1/DateCalendar/DateCalendar.css";
+/* #865 — Code (`.st-code`). An inline word in running text. */
+@import "../components/lv1/Code/Code.css";
+
 /* Combobox (`.st-combobox*` class API). Radix Popover plus a self-implemented
  * listbox; authors only its own block rules, so layer placement is not
  * order-sensitive. */

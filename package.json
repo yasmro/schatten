@@ -1,6 +1,6 @@
 {
   "name": "@yasmro/schatten",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "packageManager": "pnpm@10.33.0+sha512.10568bb4a6afb58c9eb3630da90cc9516417abebd3fabbe6739f0ae795728da1491e9db5a544c76ad8eb7570f5c4bb3d6c637b2cb41bfdcdb47fa823c8649319",
   "description": "Design system with CSS variants and React components",
   "type": "module",
@@ -145,8 +145,8 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.11.3",
-    "@biomejs/biome": "2.6.9",
-    "@changesets/changelog-github": "^1.0.1",
+    "@biomejs/biome": "2.6.11",
+    "@changesets/changelog-github": "^2.0.1",
     "@changesets/cli": "^3.0.3",
     "@fontsource/eb-garamond": "5.3.1",
     "@fontsource/fira-code": "5.3.1",
@@ -157,12 +157,12 @@
     "@google/design.md": "^0.5.0",
     "@playwright/test": "1.65.1",
     "@size-limit/preset-small-lib": "^14.3.0",
-    "@storybook/addon-a11y": "11.0.5",
-    "@storybook/addon-docs": "11.0.5",
-    "@storybook/react-vite": "11.0.5",
+    "@storybook/addon-a11y": "11.0.7",
+    "@storybook/addon-docs": "11.0.7",
+    "@storybook/react-vite": "11.0.7",
     "@tailwindcss/vite": "^4.2.2",
     "@tanstack/react-table": "^9.3.1",
-    "@testing-library/jest-dom": "^7.0.1",
+    "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.1.0",
     "@testing-library/user-event": "^14.6.1",
     "@types/node": "^26.1.1",
@@ -172,22 +172,22 @@
     "@vitest/browser-playwright": "^5.1.0",
     "@vitest/ui": "^5.1.0",
     "fast-check": "^4.10.2",
-    "jsdom": "30",
+    "jsdom": "31",
     "lefthook": "^2.1.4",
-    "lightningcss": "1.32.0",
+    "lightningcss": "1.33.0",
     "lucide-react": "^1.7.0",
-    "pixelmatch": "7.1.1",
+    "pixelmatch": "7.2.0",
     "pngjs": "^7.0.0",
     "postcss": "^8.5.10",
     "publint": "^0.3.21",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "size-limit": "^14.3.0",
-    "storybook": "11.0.5",
+    "storybook": "11.0.7",
     "tailwindcss": "^4.2.2",
     "tsup": "^9.0.0",
     "typescript": "^5.8.3",
-    "vite": "8.3.8",
+    "vite": "8.4.4",
     "vitest": "^5.1.0"
   },
   "dependencies": {
@@ -207,11 +207,6 @@
     "class-variance-authority": "0.7.1",
     "clsx": "^2.1.1",
     "sonner": "2.0.8"
-  },
-  "pnpm": {
-    "overrides": {
-      "postcss@<8.5.10": ">=8.5.10"
-    }
   },
   "license": "MIT",
   "repository": {

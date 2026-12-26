@@ -14,6 +14,9 @@ import { TagsInput } from './TagsInput'
  * Every tag's remove button is in the Tab order. After a tag is removed, focus
  * returns to the input. Enter with an empty input does not stop the form from
  * submitting.
+ *
+ * A word that is not added (a duplicate, over `maxTags`, refused by `validate`)
+ * stays in the input.
  */
 const meta: Meta<typeof TagsInput> = {
   title: 'Components/lv1/TagsInput',
@@ -47,12 +50,13 @@ const meta: Meta<typeof TagsInput> = {
     },
     delimiters: {
       description:
-        'Characters that turn the typed text into a tag as soon as they are typed. Enter always does. Pasted text is split on these, a newline and a tab.',
+        'Characters that turn the typed text into a tag as soon as they are typed. Enter always does. Pasted text is split on these, a newline and a tab. The first one joins the refused words that stay in the input.',
       control: 'object',
       table: { type: { summary: 'string[]' }, defaultValue: { summary: "[',']" } },
     },
     maxTags: {
-      description: 'Maximum number of tags. A tag over the limit is not added.',
+      description:
+        'Maximum number of tags. A tag over the limit is not added and stays in the input.',
       control: 'number',
       table: { type: { summary: 'number' } },
     },
@@ -67,7 +71,8 @@ const meta: Meta<typeof TagsInput> = {
       table: { type: { summary: '(tag: string) => boolean' } },
     },
     onReject: {
-      description: 'Called for each tag that is not added, with the reason.',
+      description:
+        'Called for each tag that is not added, with the reason. The refused text stays in the input.',
       control: false,
       table: {
         type: { summary: "(tag: string, reason: 'duplicate' | 'max' | 'invalid') => void" },
@@ -207,7 +212,10 @@ export const InField: Story = {
   ),
 }
 
-/** Controlled, with `maxTags`, `validate` and `onReject`. Try a duplicate, a 12-letter word, or a fourth tag. */
+/**
+ * Controlled, with `maxTags`, `validate` and `onReject`. Try a duplicate, a 12-letter word, or a fourth
+ * tag: the refused word stays in the input.
+ */
 export const Validation: Story = {
   name: 'Validation',
   render: () => {

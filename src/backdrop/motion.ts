@@ -157,6 +157,8 @@ export function startMotion(
   // in this event.
   const onTransition = (event: TransitionEvent) => {
     if (event.target !== canvas || !event.propertyName.startsWith('--schatten-')) return
+    // Private properties: `onTransitionEnd` of the page has no use for them.
+    event.stopPropagation()
     if (readColors()) redraw()
   }
   const onLost = (event: Event) => {

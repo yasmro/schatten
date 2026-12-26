@@ -118,6 +118,75 @@ describe('Backdrop', () => {
     await vi.waitFor(() => expect(drawnPixel(canvas, 0.5, 0.99).join()).toBe(vivid))
   })
 
+  async function followsDarkUnder(css: string, restoreAfter?: number) {
+    const { canvas } = await mount({ paused: true })
+    const top = () => drawnPixel(canvas, 0.5, 0.02)[0]
+    expect(top()).toBeGreaterThan(200)
+    const style = document.createElement('style')
+    style.textContent = css
+    document.head.append(style)
+    try {
+      getComputedStyle(canvas).opacity
+      document.documentElement.classList.add('dark')
+      getComputedStyle(document.body).opacity
+      if (restoreAfter !== undefined) setTimeout(() => style.remove(), restoreAfter)
+      await vi.waitFor(() => expect(top()).toBeLessThan(60))
+    } finally {
+      style.remove()
+    }
+  }
+
+  it('follows the theme when the page turns every transition off', async () => {
+    await followsDarkUnder('*, *::before, *::after { transition: none !important; }')
+  })
+
+  it('follows the theme when transitions are off for the moment of the switch', async () => {
+    // What `disableTransitionOnChange` of next-themes does.
+    await followsDarkUnder('*, *::before, *::after { transition: none !important; }', 1)
+  })
+
+  it('follows the theme under an unlayered transition on every element', async () => {
+    await followsDarkUnder('* { transition: color 0.2s, background-color 0.2s; }')
+  })
+
+  it('keeps its own colour events away from handlers of the page', async () => {
+    const heard: string[] = []
+    const { canvas } = await mount({
+      paused: true,
+      onTransitionEnd: (event) => heard.push(event.propertyName),
+    })
+    const top = () => drawnPixel(canvas, 0.5, 0.02)[0]
+    document.documentElement.classList.add('dark')
+    await vi.waitFor(() => expect(top()).toBeLessThan(60))
+    await sleep(100)
+    expect(heard.filter((name) => name.startsWith('--schatten-'))).toEqual([])
+  })
+
+  it('shows no canvas box when the stylesheet is missing', async () => {
+    const sheets = [...document.styleSheets]
+    for (const sheet of sheets) sheet.disabled = true
+    try {
+      const { container } = render(<Backdrop />)
+      const canvas = container.querySelector('canvas') as HTMLCanvasElement
+      await sleep(200)
+      const { width, height } = canvas.getBoundingClientRect()
+      expect([width, height]).toEqual([0, 0])
+    } finally {
+      for (const sheet of sheets) sheet.disabled = false
+    }
+  })
+
+  it('does not take a child with its own data-state for the pause button', async () => {
+    const { container } = render(
+      <Backdrop showPauseButton={false}>
+        <div data-state="playing">A track</div>
+      </Backdrop>,
+    )
+    const child = container.querySelector('div[data-state="playing"]') as HTMLElement
+    expect(getComputedStyle(child).position).toBe('static')
+    expect(getComputedStyle(child).backgroundColor).toBe('rgba(0, 0, 0, 0)')
+  })
+
   it('follows a switch to dark mode on the soft variant', async () => {
     const { canvas } = await mount({ paused: true })
     const top = () => drawnPixel(canvas, 0.5, 0.02)[0]

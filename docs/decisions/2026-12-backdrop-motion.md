@@ -34,6 +34,10 @@
 9. `prefers-reduced-motion: reduce` では、固定の時刻の1枚だけを描き、ボタンを出さない。
 10. 画面の外では描画を止める。
 
+### 色の変化の受け取り
+
+13. 色の変化は、内部変数の遷移の終わり（`transitionend`）で受ける。内部変数の `transition` には `!important` を付ける。利用者の CSS の `* { transition: … }` や、テーマ切り替えの間だけ足す `transition: none !important` で、通知が止まらないようにするためである。CSS の `!important` 同士では、レイヤー内の宣言がレイヤー外の宣言に勝つ。2026-12-26 に Chromium の browser test で確かめた。`components` より前に宣言されたレイヤーの `!important` と、要素に直接書いた `!important` には負ける。このイベントは内部の通知なので、canvas で伝播を止める。
+
 ### 文字のコントラスト
 
 11. `soft` の色のかかり方は `smoothstep(0.2, 0.63, h)` とする。`h` は下端を0、上端を1とする高さである。上から40%の範囲で、`--color-foreground` と `--color-foreground-muted` が AA（4.5:1）を満たすことを保証する。範囲は、季節8種と季節なし × ライトとダーク × 全時刻である。
@@ -74,3 +78,4 @@ ADR-0003 の二層とは、次の分担で両立する。見た目は CSS のク
 | Date | Reviewer | Notes |
 |---|---|---|
 | 2026-12-26 | Yu Ohno (owner) | #878 の3点を決定。WebGL で描く、停止ボタンを内蔵する、soft の色を下へ寄せて上から40%を保証する |
+| 2026-12-26 | #881 のレビュー | 決定 13 を足した |

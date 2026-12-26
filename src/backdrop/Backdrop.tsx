@@ -13,7 +13,8 @@ export interface BackdropProps extends HTMLAttributes<HTMLDivElement> {
    * How the season's four colours are laid out.
    * - `soft` — the base colour at the top and colour towards the bottom. Text
    *   in `--color-foreground` and `--color-foreground-muted` keeps AA contrast
-   *   in the top 40%.
+   *   in the top 40%, as long as the season's own colours are used
+   *   (`--st-backdrop-base` and `--st-backdrop-stop-*` not overridden).
    * - `vivid` — dark to light over the whole region. No text contrast is
    *   guaranteed, so put text on a Card or another opaque panel.
    * @default 'soft'
@@ -125,8 +126,9 @@ export const Backdrop = forwardRef<HTMLDivElement, BackdropProps>(function Backd
       ref={mergedRef}
       className={cn('st-backdrop', `st-backdrop--${variant}`, className)}
     >
+      {/* 0 × 0 so that a page without the stylesheet gets no black box. */}
       {/* biome-ignore lint/a11y/noAriaHiddenOnFocusable: a canvas without tabindex is not focusable. */}
-      <canvas ref={canvasRef} aria-hidden="true" data-state="pending" />
+      <canvas ref={canvasRef} width={0} height={0} aria-hidden="true" data-state="pending" />
       {children}
       {showPauseButton && state.live && !state.reducedMotion && (
         <div data-state={paused ? 'paused' : 'playing'}>

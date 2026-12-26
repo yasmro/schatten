@@ -183,7 +183,8 @@ on an opaque panel. It ships in `schatten.css` only. See
 [`Tokens/Backdrop` in Storybook](https://yasmro.github.io/schatten/storybook/?path=/story/tokens-backdrop--mesh)
 for examples, its `--st-backdrop-*` properties and the contrast guarantee. `st-backdrop--vivid` gives a stronger dark-to-light variant whose colors follow the seasonal theme; text on it is not covered by the guarantee.
 `st-backdrop--soft` uses the same four colors towards the bottom and keeps
-`--color-foreground` and `--color-foreground-muted` text AA in the top 40%.
+`--color-foreground` and `--color-foreground-muted` text AA in the top 40%, as
+long as the season's own colors are used.
 
 In React, `Backdrop` moves the folds of `--soft` or `--vivid` with WebGL:
 

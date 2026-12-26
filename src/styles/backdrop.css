@@ -415,7 +415,13 @@
 
   /* ===== motion: the canvas and the pause button of `<Backdrop>` =====
    * Selected by their `data-state` values, so no class is published. The
-   * canvas is the first child and sits below the grain (z-index -1). */
+   * canvas is the first child and sits below the grain (z-index -1).
+   *
+   * The script learns of a colour change from the end of these transitions, so
+   * they are `!important`: a theme switcher that turns every transition off, or
+   * an unlayered `* { transition: … }` of the page, would otherwise leave the
+   * canvas in the old colours. Between `!important` declarations the layered one
+   * wins. */
   .st-backdrop > canvas:is([data-state="pending"], [data-state="ready"], [data-state="still"]) {
     position: absolute;
     inset: 0;
@@ -431,7 +437,8 @@
       --schatten-backdrop-live-1 1ms,
       --schatten-backdrop-live-2 1ms,
       --schatten-backdrop-live-3 1ms,
-      --schatten-backdrop-live-4 1ms;
+      /* biome-ignore lint/complexity/noImportantStyles: a page's `transition` must not turn the notification off. */
+      --schatten-backdrop-live-4 1ms !important;
   }
   .st-backdrop--soft > canvas[data-state] {
     --schatten-backdrop-live-1: var(--schatten-backdrop-k1);
@@ -456,14 +463,15 @@
       --schatten-backdrop-live-1 1ms,
       --schatten-backdrop-live-2 1ms,
       --schatten-backdrop-live-3 1ms,
-      --schatten-backdrop-live-4 1ms;
+      /* biome-ignore lint/complexity/noImportantStyles: a page's `transition` must not turn the notification off. */
+      --schatten-backdrop-live-4 1ms !important;
   }
 
   /* The button keeps its own opaque surface, so it and its focus ring read on
    * any backdrop. The padding is the width of the ring. */
   .st-backdrop
     > canvas[data-state]
-    ~ div:is([data-state="playing"], [data-state="paused"]):last-child {
+    ~ div:is([data-state="playing"], [data-state="paused"]):has(> .st-btn):last-child {
     position: absolute;
     inset-block-end: var(--spacing-3, 0.75rem);
     inset-inline-end: var(--spacing-3, 0.75rem);
@@ -479,7 +487,8 @@
         --schatten-backdrop-live-1 1ms,
         --schatten-backdrop-live-2 1ms,
         --schatten-backdrop-live-3 1ms,
-        --schatten-backdrop-live-4 1ms;
+        /* biome-ignore lint/complexity/noImportantStyles: a page's `transition` must not turn the notification off. */
+        --schatten-backdrop-live-4 1ms !important;
     }
   }
 
@@ -492,7 +501,7 @@
     .st-backdrop > canvas[data-state],
     .st-backdrop
       > canvas[data-state]
-      ~ div:is([data-state="playing"], [data-state="paused"]):last-child,
+      ~ div:is([data-state="playing"], [data-state="paused"]):has(> .st-btn):last-child,
     .st-backdrop::before {
       display: none;
     }
@@ -507,7 +516,7 @@
     .st-backdrop > canvas[data-state],
     .st-backdrop
       > canvas[data-state]
-      ~ div:is([data-state="playing"], [data-state="paused"]):last-child,
+      ~ div:is([data-state="playing"], [data-state="paused"]):has(> .st-btn):last-child,
     .st-backdrop::before {
       display: none;
     }

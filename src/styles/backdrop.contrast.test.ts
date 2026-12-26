@@ -444,6 +444,14 @@ describe('.st-backdrop--soft — text contrast in the top 40% (AA 4.5:1)', () =>
 
   const seasons: Array<string | null> = [null, ...SPECIALS]
 
+  it('gives system dark the same soft colours as the .dark class', () => {
+    const system = declarations(
+      blockBody(backdropCss, ':where(:root:not(.light)) .st-backdrop--soft {'),
+    )
+    expect(system.size).toBe(softDark.size)
+    expect(system).toEqual(softDark)
+  })
+
   for (const mode of ['light', 'dark'] as const) {
     for (const special of seasons) {
       it(`keeps foreground and muted text at AA — ${mode} / ${special ?? 'no season'}`, () => {

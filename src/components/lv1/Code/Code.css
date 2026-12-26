@@ -1,0 +1,45 @@
+/*
+ * Code — `.st-code` class API.
+ *
+ * - Block: `.st-code` (no modifiers, no sub-elements, no state)
+ *
+ * An inline word inside running text. It does not style the `<code>` element on
+ * its own: only the class does, so a consumer's page does not change on upgrade.
+ *
+ * Colour: the fill (3%) and the border (12%) are mixed from `currentColor`, not
+ * from a surface token. A fixed surface colour cannot follow inherited text: on
+ * a solid surface the text became unreadable (about 1.1:1).
+ *
+ * Contrast exceptions (#865). Measured in light and dark with no Special and
+ * all eight seasons. These three pairs are at 4.5:1 or above without `Code` and
+ * fall just below it inside one:
+ *   - the text of a light solid `warning` surface:     4.59 → 4.37
+ *   - `success` text on the dark hover surface:        4.64 → 4.41
+ *   - `vermillion` text on the light read-only surface: 4.69 → 4.46
+ * Any fill darkens these pairs, and the spec asks for a fill. The figures move
+ * by a few hundredths with how the pixel is rounded.
+ *
+ * `line-height: 1` keeps the surrounding line at its own height (the mono face
+ * has different metrics and grew the line by up to 2px without it). Ligatures
+ * are off so `!=` and `=>` keep one glyph per character. `break-word` wraps a
+ * long word without shrinking table columns the way `anywhere` does.
+ *
+ * Raw CSS + `var(--color-*)`, per css-api.md.
+ *
+ * See: .claude/rules/css-api.md, #865.
+ */
+@layer components {
+  .st-code {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 0.9375em;
+    font-variant-ligatures: none;
+    line-height: 1;
+    padding-inline: 0.3em;
+    border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+    border-radius: var(--radius-sm, 0.125rem);
+    background-color: color-mix(in srgb, currentColor 3%, transparent);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    overflow-wrap: break-word;
+  }
+}

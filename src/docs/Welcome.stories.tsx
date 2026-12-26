@@ -21,6 +21,7 @@ import { Callout } from '../components/lv1/Callout'
 import { Card, CardDescription, CardHeader, CardTitle } from '../components/lv1/Card'
 import { CellGroup, CellGroupItem } from '../components/lv1/CellGroup'
 import { Checkbox } from '../components/lv1/Checkbox'
+import { Code } from '../components/lv1/Code'
 import {
   Combobox,
   ComboboxContent,
@@ -469,6 +470,16 @@ export const Overview: Story = {
               <CellGroupItem label="Visitors" value="530" />
               <CellGroupItem label="Likes" value="159" />
             </CellGroup>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Code"
+            description="Sets an inline word in a monospace face."
+            storyPath="components-lv1-code"
+          >
+            <Text size="sm">
+              <Code>ref</Code> と <Code>className</Code>
+            </Text>
           </ComponentCard>
 
           <ComponentCard

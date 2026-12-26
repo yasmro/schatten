@@ -1,5 +1,21 @@
 # @yasmro/schatten
 
+## 1.9.0
+
+### Minor Changes
+
+- [#874](https://github.com/yasmro/schatten/pull/874) [`a1ff96b`](https://github.com/yasmro/schatten/commit/a1ff96b845825b1586c506a2b66d5008fc99acbe) Thanks [@yasmro](https://github.com/yasmro)! - feat(Code): 本文中の等幅の語に、薄い背景と枠を付ける `Code` を追加した。文字の色は周りの文章に合わせ、大きさは周りの 0.9375 倍になる。
+  
+  CSS API: `.st-code` クラスと `@yasmro/schatten/css/code` を追加し、`codeVariants()` を `@yasmro/schatten/variants` から公開した。`code` 要素には自動で適用しないため、既存の画面の見た目は変わらない。
+
+### Patch Changes
+
+- [#872](https://github.com/yasmro/schatten/pull/872) [`9d1856b`](https://github.com/yasmro/schatten/commit/9d1856b0d4555274eb1da13062b217ee33c71679) Thanks [@yasmro](https://github.com/yasmro)! - CSS API: `CellGroup` の `variant="unframed"` で、グループの上下の端の余白を 0 にした。区画と区画の間の余白は変わらず、見出しの直下に置くと内容が上下の端にそろう。以前の余白が必要な場合は、グループを包む要素に `--spacing-4` の余白を付ける。
+
+- [#870](https://github.com/yasmro/schatten/pull/870) [`48376b0`](https://github.com/yasmro/schatten/commit/48376b0b7b5f6cb554019e5383c03f9e26092f35) Thanks [@yasmro](https://github.com/yasmro)! - fix(MultiSelect): サーバー描画で、タグと削除ボタンの名前に `value` ではなく項目の文字を出すようにした。`MultiSelectItem` を独自コンポーネントの中で作る場合と、React Server Component に書く場合は、ハイドレーションが終わるまで今までどおり `value` が出る。
+
+- [#871](https://github.com/yasmro/schatten/pull/871) [`b1047e0`](https://github.com/yasmro/schatten/commit/b1047e0c41af577f5b402722906c1b50afb2886c) Thanks [@yasmro](https://github.com/yasmro)! - fix(TagsInput): 重複・`maxTags`・`validate` で追加を拒否した言葉を、入力欄に残すようにした。貼り付けで複数を拒否した場合は、`delimiters` の先頭でつないで、入力途中の文字の後ろに残す。
+
 ## 1.8.0
 
 ### Minor Changes

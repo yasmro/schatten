@@ -1,0 +1,219 @@
+{
+  "components": {
+    "components-lv2-avatargroup": {
+      "id": "components-lv2-avatargroup",
+      "path": "./src/components/lv2/AvatarGroup/AvatarGroup.stories.tsx",
+      "name": "AvatarGroup",
+      "description": "A row of overlapping `Avatar`s with a \"+N\" chip for the members beyond `max`.\n\nGive the group a name with `aria-label` or `aria-labelledby` (\"Project\nmembers\"): the root is `role=\"group\"`. Each avatar is an image named by the\nmember's `name`; the chip is named by `overflowLabel`. The names of the\nfolded members are not read out, only their count. Nothing in it takes focus,\nso a screen that needs a link or a Tooltip per member should not use it.\n\nThe 2px ring between avatars is a `box-shadow` outside the box, so it also shows\naround the first avatar: inside a parent with `overflow: hidden`, leave a margin.\n\nlv2 — React only. Without React, compose the `.st-avatar` classes directly.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "AvatarGroup",
+        "exportName": "AvatarGroup",
+        "filePath": "src/components/lv2/AvatarGroup/AvatarGroup.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "AvatarGroupItem[]",
+              "element": {
+                "name": "AvatarGroupItem"
+              }
+            },
+            "description": "The members, in display order. An empty array renders nothing.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarGroupProps",
+              "fileName": "src/components/lv2/AvatarGroup/AvatarGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarGroupProps",
+                "fileName": "src/components/lv2/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The most avatars to show. The \"+N\" chip is not counted. Omit it to show everyone.\nThe row does not wrap, so on a narrow screen pass `max`: 12 `lg` avatars are 444px wide.\nA value that is not a whole number of 1 or more warns outside production and is ignored.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AvatarGroupProps",
+              "fileName": "src/components/lv2/AvatarGroup/AvatarGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarGroupProps",
+                "fileName": "src/components/lv2/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of every avatar in the group, the \"+N\" chip included.\n- `sm` — 32px\n- `md` — 40px\n- `lg` — 48px",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "AvatarGroupProps",
+              "fileName": "src/components/lv2/AvatarGroup/AvatarGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarGroupProps",
+                "fileName": "src/components/lv2/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          },
+          "overflowLabel": {
+            "name": "overflowLabel",
+            "required": false,
+            "type": {
+              "name": "(count: number) => string"
+            },
+            "description": "Accessible name of the \"+N\" chip, from the number of members it stands for.",
+            "defaultValue": {
+              "value": "(count: number) => `${count} more`"
+            },
+            "parent": {
+              "name": "AvatarGroupProps",
+              "fileName": "src/components/lv2/AvatarGroup/AvatarGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarGroupProps",
+                "fileName": "src/components/lv2/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          },
+          "formatCount": {
+            "name": "formatCount",
+            "required": false,
+            "type": {
+              "name": "(count: number) => string"
+            },
+            "description": "Text of the \"+N\" chip. The default shows `99+` from 100 up, because `+1,024`\ndoes not fit the circle at `sm`. The exact number is still in `overflowLabel`.",
+            "defaultValue": {
+              "value": "(count: number) => (count > 99 ? '99+' : `+${count}`)"
+            },
+            "parent": {
+              "name": "AvatarGroupProps",
+              "fileName": "src/components/lv2/AvatarGroup/AvatarGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarGroupProps",
+                "fileName": "src/components/lv2/AvatarGroup/AvatarGroup.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 279
+          }
+        ]
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "The members, in display order. An empty array renders nothing.",
+          "type": {
+            "required": true,
+            "raw": "AvatarGroupItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "AvatarGroupItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "AvatarGroupItem[]"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The most avatars to show. The \"+N\" chip is not counted. Omit it to show everyone.\nThe row does not wrap, so on a narrow screen pass `max`: 12 `lg` avatars are 444px wide.\nA value that is not a whole number of 1 or more warns outside production and is ignored.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of every avatar in the group, the \"+N\" chip included.\n- `sm` — 32px\n- `md` — 40px\n- `lg` — 48px",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "overflowLabel": {
+          "name": "overflowLabel",
+          "description": "Accessible name of the \"+N\" chip, from the number of members it stands for.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(count: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(count: number) => string"
+            },
+            "defaultValue": {
+              "summary": "(count: number) => `${count} more`"
+            }
+          }
+        },
+        "formatCount": {
+          "name": "formatCount",
+          "description": "Text of the \"+N\" chip. The default shows `99+` from 100 up, because `+1,024`\ndoes not fit the circle at `sm`. The exact number is still in `overflowLabel`.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(count: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(count: number) => string"
+            },
+            "defaultValue": {
+              "summary": "(count: number) => (count > 99 ? '99+' : `+${count}`)"
+            }
+          }
+        }
+      }
+    }
+  }
+}

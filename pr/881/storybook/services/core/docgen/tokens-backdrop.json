@@ -1,0 +1,297 @@
+{
+  "components": {
+    "tokens-backdrop": {
+      "id": "tokens-backdrop",
+      "path": "./src/docs/Backdrop.stories.tsx",
+      "name": "Backdrop",
+      "description": "A decorative background whose gradient folds and moves like cloth, drawn with\nWebGL over the CSS background `st-backdrop--soft` or `--vivid`. Where WebGL\nis missing, in server output, and under forced colors, more contrast, reduced\ntransparency and print, only the CSS background shows. Colours follow\n`data-theme` and `--st-backdrop-stop-1` to `-4`. Needs `schatten.css`.\n\nThis is not the dimming layer behind a Dialog.",
+      "jsDocTags": {
+        "example": [
+          "<Backdrop className=\"hero\">\n  <h1>Write it down, calmly</h1>\n</Backdrop>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Backdrop",
+        "exportName": "Backdrop",
+        "filePath": "src/backdrop/index.ts",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"soft\" | \"vivid\"",
+              "value": [
+                {
+                  "value": "\"soft\""
+                },
+                {
+                  "value": "\"vivid\""
+                }
+              ]
+            },
+            "description": "How the season's four colours are laid out.\n- `soft` — the base colour at the top and colour towards the bottom. Text\n  in `--color-foreground` and `--color-foreground-muted` keeps AA contrast\n  in the top 40%.\n- `vivid` — dark to light over the whole region. No text contrast is\n  guaranteed, so put text on a Card or another opaque panel.",
+            "defaultValue": {
+              "value": "'soft'"
+            },
+            "parent": {
+              "name": "BackdropProps",
+              "fileName": "src/backdrop/Backdrop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackdropProps",
+                "fileName": "src/backdrop/Backdrop.tsx"
+              }
+            ]
+          },
+          "duration": {
+            "name": "duration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Seconds for one loop of the motion. Values under 6 are treated as 6.",
+            "defaultValue": {
+              "value": "20"
+            },
+            "parent": {
+              "name": "BackdropProps",
+              "fileName": "src/backdrop/Backdrop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackdropProps",
+                "fileName": "src/backdrop/Backdrop.tsx"
+              }
+            ]
+          },
+          "paused": {
+            "name": "paused",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Stops the motion (controlled). `prefers-reduced-motion` always stops it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackdropProps",
+              "fileName": "src/backdrop/Backdrop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackdropProps",
+                "fileName": "src/backdrop/Backdrop.tsx"
+              }
+            ]
+          },
+          "defaultPaused": {
+            "name": "defaultPaused",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the motion starts stopped (uncontrolled).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BackdropProps",
+              "fileName": "src/backdrop/Backdrop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackdropProps",
+                "fileName": "src/backdrop/Backdrop.tsx"
+              }
+            ]
+          },
+          "onPausedChange": {
+            "name": "onPausedChange",
+            "required": false,
+            "type": {
+              "name": "(paused: boolean) => void"
+            },
+            "description": "Called when the pause button is pressed, with the next value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackdropProps",
+              "fileName": "src/backdrop/Backdrop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackdropProps",
+                "fileName": "src/backdrop/Backdrop.tsx"
+              }
+            ]
+          },
+          "showPauseButton": {
+            "name": "showPauseButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows the button that stops and starts the motion. Moving content needs a\nway to stop it (WCAG 2.2.2): with `false`, provide one yourself.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "BackdropProps",
+              "fileName": "src/backdrop/Backdrop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackdropProps",
+                "fileName": "src/backdrop/Backdrop.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "{ pause?: string | undefined; play?: string | undefined; }"
+            },
+            "description": "Accessible names of the button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackdropProps",
+              "fileName": "src/backdrop/Backdrop.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackdropProps",
+                "fileName": "src/backdrop/Backdrop.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "How the season's four colours are laid out.\n- `soft` — the base colour at the top and colour towards the bottom. Text\n  in `--color-foreground` and `--color-foreground-muted` keeps AA contrast\n  in the top 40%.\n- `vivid` — dark to light over the whole region. No text contrast is\n  guaranteed, so put text on a Card or another opaque panel.",
+          "type": {
+            "required": false,
+            "raw": "\"soft\" | \"vivid\"",
+            "name": "enum",
+            "value": [
+              "soft",
+              "vivid"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"soft\" | \"vivid\""
+            },
+            "defaultValue": {
+              "summary": "'soft'"
+            }
+          }
+        },
+        "duration": {
+          "name": "duration",
+          "description": "Seconds for one loop of the motion. Values under 6 are treated as 6.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "20"
+            }
+          }
+        },
+        "paused": {
+          "name": "paused",
+          "description": "Stops the motion (controlled). `prefers-reduced-motion` always stops it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultPaused": {
+          "name": "defaultPaused",
+          "description": "Whether the motion starts stopped (uncontrolled).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onPausedChange": {
+          "name": "onPausedChange",
+          "description": "Called when the pause button is pressed, with the next value.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(paused: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(paused: boolean) => void"
+            }
+          }
+        },
+        "showPauseButton": {
+          "name": "showPauseButton",
+          "description": "Shows the button that stops and starts the motion. Moving content needs a\nway to stop it (WCAG 2.2.2): with `false`, provide one yourself.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Accessible names of the button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ pause?: string | undefined; play?: string | undefined; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ pause?: string | undefined; play?: string | undefined; }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

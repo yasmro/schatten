@@ -2865,6 +2865,177 @@
       }
     }
   },
+  "Code": {
+    "level": "lv1",
+    "unit": [
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
+        "title": "is measured with the brand mono face"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
+        "title": "draws the fill and border from the text colour, with ligatures off"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
+        "title": "keeps the line height of body Text at every size"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
+        "title": "keeps the line height of label Text at every size"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
+        "title": "keeps the line height of heading Text at every size"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "renders its children in a <code> element"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "exposes the native code role"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "adds the class API class and keeps a custom className"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "forwards data-testid and other attributes to the element"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "forwards ref to the <code> element"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.test.tsx",
+        "group": "",
+        "title": "gives the same class string from codeVariants()"
+      }
+    ],
+    "screenshots": [
+      {
+        "file": "src/components/lv1/Code/Code.parity.vrt.spec.ts",
+        "story": "parity",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": []
+      },
+      {
+        "file": "src/components/lv1/Code/Code.vrt.spec.ts",
+        "story": "in-text",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Code/Code.vrt.spec.ts",
+        "story": "text-colors",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Code/Code.vrt.spec.ts",
+        "story": "headings",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Code/Code.vrt.spec.ts",
+        "story": "surfaces",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/Code/Code.vrt.spec.ts",
+        "story": "narrow",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      }
+    ],
+    "interactions": [],
+    "aspects": {
+      "behaviour": {
+        "required": [
+          {
+            "case": "ref reaches the DOM node",
+            "ok": true
+          },
+          {
+            "case": "data-testid passes through",
+            "ok": true
+          }
+        ],
+        "status": "prepared"
+      },
+      "a11y": {
+        "role": null,
+        "roleTest": null,
+        "exceptions": [],
+        "status": "prepared"
+      },
+      "visual": {
+        "notInRoster": [
+          {
+            "story": "playground",
+            "skip": "by rule"
+          }
+        ],
+        "status": "prepared"
+      },
+      "interaction": {
+        "required": false,
+        "status": "na"
+      },
+      "parity": {
+        "required": true,
+        "present": true,
+        "status": "prepared"
+      }
+    }
+  },
   "Combobox": {
     "level": "lv1",
     "unit": [

@@ -15,6 +15,7 @@ import '../components/lv1/Breadcrumb/Breadcrumb.css'
 import '../components/lv1/Button/Button.css'
 import '../components/lv1/Callout/Callout.css'
 import '../components/lv1/Card/Card.css'
+import '../components/lv1/Code/Code.css'
 import '../components/lv1/Checkbox/Checkbox.css'
 import '../components/lv1/Combobox/Combobox.css'
 import '../components/lv1/CellGroup/CellGroup.css'
@@ -237,7 +238,7 @@ const CodeBlock = ({ children }: { children: string }) => (
 )
 
 export const Reference: Story = {
-  name: 'Reference (all 38 lv1 components)',
+  name: 'Reference (all 39 lv1 components)',
   parameters: {
     // The reference renders every documented treatment, including the solid
     // fills whose white-foreground small text is the documented intentional
@@ -2693,6 +2694,21 @@ export const Reference: Story = {
     <li class="st-breadcrumb__item"><span class="st-breadcrumb__page" aria-current="page">Settings</span></li>
   </ol>
 </nav>`}</CodeBlock>
+        </Section>
+
+        <Section
+          id="code"
+          title="Code — .st-code"
+          intro="An inline word in a monospace face. No JS and no modifiers: the colour, fill and border follow the surrounding text. The class is needed — a plain <code> element is not styled."
+          attributes={[]}
+        >
+          <p className="st-text st-text--body st-text--sans st-text--md st-text--default">
+            <code className="st-code">Provider</code> で、
+            <code className="st-code">data-theme</code> を切り替える。
+          </p>
+          <CodeBlock>{`<p class="st-text st-text--body st-text--md">
+  <code class="st-code">Provider</code> で、アプリケーションの最上位を囲む。
+</p>`}</CodeBlock>
         </Section>
 
         <Section

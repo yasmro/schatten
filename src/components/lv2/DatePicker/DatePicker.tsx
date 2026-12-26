@@ -1,4 +1,5 @@
 import {
+  type ChangeEvent,
   type ComponentPropsWithoutRef,
   forwardRef,
   type MouseEvent,
@@ -51,6 +52,32 @@ const invalidMessageOf = (isTimed: boolean) =>
  * typed, so the time beside it survives until the date is whole again.
  */
 const withDate = (date: string, time: string) => (date && time ? `${date} ${time}` : date)
+
+/** The bounds of a picker, and how it reads what is typed against them. */
+function usePickerParser(
+  min: string | undefined,
+  max: string | undefined,
+  granularity: DateGranularity,
+  isDateDisabled: PickerCommonProps['isDateDisabled'],
+) {
+  const bounds = useValueBounds(min, max, granularity)
+  const constraints: DateConstraints = {
+    min: bounds.dateMin,
+    max: bounds.dateMax,
+    isDateDisabled,
+  }
+  const parse = (text: string) =>
+    granularity === 'minute'
+      ? parseDateTime(text, constraints, bounds.accept)
+      : parseDate(text, constraints)
+  return { bounds, constraints, parse }
+}
+
+const dash = (
+  <Text as="span" size="sm" color="muted" aria-hidden="true">
+    –
+  </Text>
+)
 
 /** An invalid or missing value counts as unset, as it does in DateCalendar. */
 const toValue = (value: string | undefined, granularity: DateGranularity) =>
@@ -289,14 +316,7 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
     )
     const value = toValue(rawValue, granularity)
 
-    const bounds = useValueBounds(min, max, granularity)
-    const constraints: DateConstraints = {
-      min: bounds.dateMin,
-      max: bounds.dateMax,
-      isDateDisabled,
-    }
-    const parse = (text: string) =>
-      isTimed ? parseDateTime(text, constraints, bounds.accept) : parseDate(text, constraints)
+    const { bounds, constraints, parse } = usePickerParser(min, max, granularity, isDateDisabled)
     const input = useDateInput(
       toText(value),
       parse,
@@ -588,14 +608,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
     const from = toText(toValue(range.from, granularity))
     const to = toText(toValue(range.to, granularity))
 
-    const bounds = useValueBounds(min, max, granularity)
-    const constraints: DateConstraints = {
-      min: bounds.dateMin,
-      max: bounds.dateMax,
-      isDateDisabled,
-    }
-    const parse = (text: string) =>
-      isTimed ? parseDateTime(text, constraints, bounds.accept) : parseDate(text, constraints)
+    const { bounds, constraints, parse } = usePickerParser(min, max, granularity, isDateDisabled)
     const parseEndAfter = (text: string, startText: string) => {
       const parsed = parse(text)
       return startText && parsed < startText ? '' : parsed
@@ -693,6 +706,22 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
       if (isDateValue(date)) setShownMonth(addMonths(date, -1))
     }
 
+    // What differs between the two inputs.
+    const endProps = (
+      input: ReturnType<typeof useDateInput>,
+      keptTime: ReturnType<typeof useKeptTime>,
+      inputLabel: string,
+    ) => ({
+      'aria-label': inputLabel,
+      'aria-invalid': isError || input.isInvalid || undefined,
+      value: input.text,
+      onChange: (event: ChangeEvent<HTMLInputElement>) => {
+        input.edit(event.target.value)
+        keptTime.clear()
+        setOpen(false)
+      },
+    })
+
     const sharedInputProps = {
       size,
       autoComplete: 'off',
@@ -735,9 +764,7 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
                   onEnter={() => onOpenChange(false)}
                   timeRef={startTimeRef}
                 />
-                <Text as="span" size="sm" color="muted" aria-hidden="true">
-                  –
-                </Text>
+                {dash}
                 <PickerFields
                   dateLabel={labels?.endDate ?? 'End date'}
                   timeLabel={labels?.endTime ?? 'End time'}
@@ -780,31 +807,13 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
           <Input
             {...sharedInputProps}
             ref={mergeRefs(startInputRef, start.inputRef)}
-            aria-label={labels?.startDate ?? 'Start date'}
-            aria-invalid={isError || start.isInvalid || undefined}
-            value={start.text}
-            onChange={(event) => {
-              start.edit(event.target.value)
-              keptStartTime.clear()
-              setOpen(false)
-            }}
+            {...endProps(start, keptStartTime, labels?.startDate ?? 'Start date')}
           />
-          {isTimed ? null : (
-            <Text as="span" size="sm" color="muted" aria-hidden="true">
-              –
-            </Text>
-          )}
+          {isTimed ? null : dash}
           <Input
             {...sharedInputProps}
             ref={mergeRefs(endInputRef, end.inputRef)}
-            aria-label={labels?.endDate ?? 'End date'}
-            aria-invalid={isError || end.isInvalid || undefined}
-            value={end.text}
-            onChange={(event) => {
-              end.edit(event.target.value)
-              keptEndTime.clear()
-              setOpen(false)
-            }}
+            {...endProps(end, keptEndTime, labels?.endDate ?? 'End date')}
           />
         </FieldContext.Provider>
         {startName ? (

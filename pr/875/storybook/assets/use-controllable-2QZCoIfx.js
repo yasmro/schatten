@@ -1,1 +1,0 @@
-import{n as e}from"./rolldown-runtime-Dxh6kD9_.js";import{N as t}from"./iframe-nMlukCpf.js";function n(e,t,n){let[i,a]=r.useState(t),o=e===void 0?i:e;return[o,r.useCallback(t=>{Object.is(t,o)||(e===void 0&&a(t),n?.(t))},[e,n,o])]}var r;function i(){return(i=e((()=>{r=t()})))()}export{n,i as t};

@@ -2189,7 +2189,9 @@ labels?: { pause?: string | undefined; play?: string | undefined; }
 onPausedChange?: (paused: boolean) =&gt; void
 
 /**
- * Stops the motion (controlled). `prefers-reduced-motion` always stops it.
+ * Stops the motion (controlled). The button cannot change it by itself: update
+ * it in `onPausedChange`, or use `defaultPaused` to only set where it starts.
+ * `prefers-reduced-motion` always stops the motion.
  */
 paused?: boolean
 
@@ -2402,8 +2404,13 @@ variant?: &quot;soft&quot; | &quot;vivid&quot; = &#39;soft&#39;</code></pre>
 
     &lt;div className=&quot;mt-8 grid grid-cols-3 gap-4&quot;&gt;
       {VIVID_SCENES.map((scene) =&gt; (
-        &lt;figure key={scene.name} className=&quot;m-0&quot; data-theme={scene.theme}&gt;
-          &lt;div className=&quot;st-backdrop st-backdrop--vivid rounded-2xl aspect-[3/4]&quot; /&gt;
+        &lt;figure
+          key={scene.name}
+          className=&quot;m-0&quot;
+          data-theme={scene.theme}
+          style={scene.theme ? undefined : NO_SEASON}
+        &gt;
+          &lt;div className=&quot;st-backdrop st-backdrop--vivid aspect-[3/4]&quot; /&gt;
           &lt;figcaption className=&quot;mt-2 text-xs text-foreground-muted&quot;&gt;
             &lt;span className=&quot;block font-semibold text-foreground&quot;&gt;{scene.name}&lt;/span&gt;
             &lt;code&gt;{scene.theme ?? &#39;no Special&#39;}&lt;/code&gt;
@@ -2441,8 +2448,13 @@ variant?: &quot;soft&quot; | &quot;vivid&quot; = &#39;soft&#39;</code></pre>
     &lt;/Lead&gt;
     &lt;div className=&quot;mt-8 grid grid-cols-3 gap-4&quot;&gt;
       {VIVID_SCENES.map((scene) =&gt; (
-        &lt;figure key={scene.name} className=&quot;m-0&quot; data-theme={scene.theme}&gt;
-          &lt;div className=&quot;st-backdrop st-backdrop--soft rounded-2xl aspect-[3/4] p-4&quot;&gt;
+        &lt;figure
+          key={scene.name}
+          className=&quot;m-0&quot;
+          data-theme={scene.theme}
+          style={scene.theme ? undefined : NO_SEASON}
+        &gt;
+          &lt;div className=&quot;st-backdrop st-backdrop--soft aspect-[3/4] p-4&quot;&gt;
             &lt;p className=&quot;m-0 text-sm font-semibold text-foreground&quot;&gt;{scene.name}&lt;/p&gt;
             &lt;p className=&quot;m-0 text-xs text-foreground-muted&quot;&gt;Muted text&lt;/p&gt;
           &lt;/div&gt;
@@ -2510,10 +2522,10 @@ variant?: &quot;soft&quot; | &quot;vivid&quot; = &#39;soft&#39;</code></pre>
       still frame and no button.
     &lt;/Lead&gt;
     &lt;div className=&quot;grid gap-6&quot;&gt;
-      &lt;Backdrop className=&quot;rounded-2xl p-8 min-h-80&quot;&gt;
+      &lt;Backdrop className=&quot;p-8 min-h-80&quot;&gt;
         &lt;RegionText /&gt;
       &lt;/Backdrop&gt;
-      &lt;Backdrop variant=&quot;vivid&quot; duration={32} className=&quot;rounded-2xl p-8 min-h-80&quot;&gt;
+      &lt;Backdrop variant=&quot;vivid&quot; duration={32} className=&quot;p-8 min-h-80&quot;&gt;
         &lt;Card className=&quot;max-w-sm&quot;&gt;
           &lt;CardContent&gt;
             &lt;p className=&quot;m-0 text-base text-foreground&quot;&gt;Text sits on a Card.&lt;/p&gt;
@@ -2521,6 +2533,15 @@ variant?: &quot;soft&quot; | &quot;vivid&quot; = &#39;soft&#39;</code></pre>
         &lt;/Card&gt;
       &lt;/Backdrop&gt;
     &lt;/div&gt;
+    &lt;SectionTitle&gt;Props&lt;/SectionTitle&gt;
+    &lt;DocsTable
+      caption=&quot;Props of the Backdrop component, besides those of a div&quot;
+      headers={[&#39;Prop&#39;, &#39;Default&#39;, &#39;Meaning&#39;]}
+      rows={MOTION_PROPS.map(([name, value, meaning]) =&gt; ({
+        key: name,
+        cells: [&lt;code key=&quot;n&quot;&gt;{name}&lt;/code&gt;, &lt;code key=&quot;d&quot;&gt;{value}&lt;/code&gt;, meaning],
+      }))}
+    /&gt;
     &lt;SectionTitle&gt;Code&lt;/SectionTitle&gt;
     &lt;CodeBlock&gt;{`import { Backdrop } from &#39;@yasmro/schatten/backdrop&#39;
 import &#39;@yasmro/schatten/schatten.css&#39;

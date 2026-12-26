@@ -72,7 +72,7 @@
             "type": {
               "name": "boolean"
             },
-            "description": "Stops the motion (controlled). `prefers-reduced-motion` always stops it.",
+            "description": "Stops the motion (controlled). The button cannot change it by itself: update\nit in `onPausedChange`, or use `defaultPaused` to only set where it starts.\n`prefers-reduced-motion` always stops the motion.",
             "defaultValue": null,
             "parent": {
               "name": "BackdropProps",
@@ -220,7 +220,7 @@
         },
         "paused": {
           "name": "paused",
-          "description": "Stops the motion (controlled). `prefers-reduced-motion` always stops it.",
+          "description": "Stops the motion (controlled). The button cannot change it by itself: update\nit in `onPausedChange`, or use `defaultPaused` to only set where it starts.\n`prefers-reduced-motion` always stops the motion.",
           "type": {
             "required": false,
             "name": "boolean"

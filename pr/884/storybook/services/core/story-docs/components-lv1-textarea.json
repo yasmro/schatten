@@ -1,0 +1,115 @@
+{
+  "components": {
+    "components-lv1-textarea": {
+      "id": "components-lv1-textarea",
+      "name": "Textarea",
+      "path": "./src/components/lv1/Textarea/Textarea.stories.tsx",
+      "stories": {
+        "components-lv1-textarea--parity": {
+          "id": "components-lv1-textarea--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Textarea } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <div className=\"flex flex-col gap-3 w-72\">\n        <Textarea aria-label=\"ta-sm\" size=\"sm\" placeholder=\"Small\" rows={2} />\n        <Textarea aria-label=\"ta-md\" size=\"md\" placeholder=\"Medium\" rows={3} />\n        <Textarea aria-label=\"ta-lg\" size=\"lg\" placeholder=\"Large\" rows={3} />\n        <Textarea aria-label=\"ta-error\" isError placeholder=\"Error\" rows={2} />\n        <Textarea aria-label=\"ta-disabled\" disabled defaultValue=\"Disabled\" rows={2} />\n        <Textarea aria-label=\"ta-readonly\" readOnly defaultValue=\"Read-only\" rows={2} />\n        <Textarea\n          aria-label=\"ta-readonly-error\"\n          readOnly\n          isError\n          defaultValue=\"Read-only + error\"\n          rows={2}\n        />\n      </div>\n    </div>\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"flex flex-col gap-3 w-72\">\n        <VanillaTextarea size=\"sm\" placeholder=\"Small\" rows={2} />\n        <VanillaTextarea size=\"md\" placeholder=\"Medium\" rows={3} />\n        <VanillaTextarea size=\"lg\" placeholder=\"Large\" rows={3} />\n        <VanillaTextarea size=\"md\" isError placeholder=\"Error\" rows={2} />\n        <VanillaTextarea size=\"md\" disabled defaultValue=\"Disabled\" rows={2} />\n        <VanillaTextarea size=\"md\" readOnly defaultValue=\"Read-only\" rows={2} />\n        <VanillaTextarea size=\"md\" readOnly isError defaultValue=\"Read-only + error\" rows={2} />\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Textarea } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <div className=\"flex flex-col gap-3 w-72\">\n        <Textarea aria-label=\"ta-sm\" size=\"sm\" placeholder=\"Small\" rows={2} />\n        <Textarea aria-label=\"ta-md\" size=\"md\" placeholder=\"Medium\" rows={3} />\n        <Textarea aria-label=\"ta-lg\" size=\"lg\" placeholder=\"Large\" rows={3} />\n        <Textarea aria-label=\"ta-error\" isError placeholder=\"Error\" rows={2} />\n        <Textarea aria-label=\"ta-disabled\" disabled defaultValue=\"Disabled\" rows={2} />\n        <Textarea aria-label=\"ta-readonly\" readOnly defaultValue=\"Read-only\" rows={2} />\n        <Textarea\n          aria-label=\"ta-readonly-error\"\n          readOnly\n          isError\n          defaultValue=\"Read-only + error\"\n          rows={2}\n        />\n      </div>\n    </div>\n    <div className=\"space-y-4\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"flex flex-col gap-3 w-72\">\n        <VanillaTextarea size=\"sm\" placeholder=\"Small\" rows={2} />\n        <VanillaTextarea size=\"md\" placeholder=\"Medium\" rows={3} />\n        <VanillaTextarea size=\"lg\" placeholder=\"Large\" rows={3} />\n        <VanillaTextarea size=\"md\" isError placeholder=\"Error\" rows={2} />\n        <VanillaTextarea size=\"md\" disabled defaultValue=\"Disabled\" rows={2} />\n        <VanillaTextarea size=\"md\" readOnly defaultValue=\"Read-only\" rows={2} />\n        <VanillaTextarea size=\"md\" readOnly isError defaultValue=\"Read-only + error\" rows={2} />\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-textarea--playground": {
+          "id": "components-lv1-textarea--playground",
+          "name": "Playground",
+          "snippet": "import { Textarea } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Textarea placeholder=\"Enter text...\" size=\"md\" rows={4} />\n);",
+          "template": [
+            "import { Textarea } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Textarea",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": " placeholder=\"Enter text...\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": " rows={4}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "size",
+                "rows"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-lv1-textarea--sizes": {
+          "id": "components-lv1-textarea--sizes",
+          "name": "Sizes",
+          "snippet": "import { Textarea } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea size=\"sm\" placeholder=\"Small\" rows={3} />\n    <Textarea size=\"md\" placeholder=\"Medium\" rows={3} />\n    <Textarea size=\"lg\" placeholder=\"Large\" rows={3} />\n  </div>\n);",
+          "template": [
+            "import { Textarea } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea size=\"sm\" placeholder=\"Small\" rows={3} />\n    <Textarea size=\"md\" placeholder=\"Medium\" rows={3} />\n    <Textarea size=\"lg\" placeholder=\"Large\" rows={3} />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-textarea--error-state": {
+          "id": "components-lv1-textarea--error-state",
+          "name": "Error",
+          "snippet": "import { Textarea } from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea isError placeholder=\"Error state\" rows={3} />\n    {/* Value-only textareas have no accessible name — these stories carry\n     * aria-label so the axe `label` rule passes without changing a pixel\n     * (#345). */}\n    <Textarea isError defaultValue=\"Invalid input\" rows={3} aria-label=\"Invalid input\" />\n  </div>\n);",
+          "template": [
+            "import { Textarea } from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea isError placeholder=\"Error state\" rows={3} />\n    {/* Value-only textareas have no accessible name — these stories carry\n     * aria-label so the axe `label` rule passes without changing a pixel\n     * (#345). */}\n    <Textarea isError defaultValue=\"Invalid input\" rows={3} aria-label=\"Invalid input\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-textarea--disabled": {
+          "id": "components-lv1-textarea--disabled",
+          "name": "Disabled",
+          "snippet": "import { Textarea } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea disabled placeholder=\"Disabled\" rows={3} />\n    <Textarea\n      disabled\n      defaultValue=\"Disabled with value\"\n      rows={3}\n      aria-label=\"Disabled with value\"\n    />\n  </div>\n);",
+          "template": [
+            "import { Textarea } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea disabled placeholder=\"Disabled\" rows={3} />\n    <Textarea\n      disabled\n      defaultValue=\"Disabled with value\"\n      rows={3}\n      aria-label=\"Disabled with value\"\n    />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-textarea--disabled-with-error": {
+          "id": "components-lv1-textarea--disabled-with-error",
+          "name": "Disabled with error",
+          "snippet": "import { Textarea } from '@yasmro/schatten';\n\nconst DisabledWithError = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea disabled isError placeholder=\"Disabled + error\" rows={3} />\n    <Textarea\n      disabled\n      isError\n      defaultValue=\"Disabled + error\"\n      rows={3}\n      aria-label=\"Disabled with error\"\n    />\n  </div>\n);",
+          "template": [
+            "import { Textarea } from '@yasmro/schatten';\n\nconst DisabledWithError = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea disabled isError placeholder=\"Disabled + error\" rows={3} />\n    <Textarea\n      disabled\n      isError\n      defaultValue=\"Disabled + error\"\n      rows={3}\n      aria-label=\"Disabled with error\"\n    />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-textarea--read-only": {
+          "id": "components-lv1-textarea--read-only",
+          "name": "ReadOnly",
+          "snippet": "import { Textarea } from '@yasmro/schatten';\n\nconst ReadOnly = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea readOnly defaultValue=\"Read-only value.\" rows={3} aria-label=\"Read-only value\" />\n    <Textarea\n      readOnly\n      defaultValue={'Multi-line read-only content.\\nSelectable, but not editable.'}\n      rows={4}\n      aria-label=\"Multi-line read-only content\"\n    />\n  </div>\n);",
+          "template": [
+            "import { Textarea } from '@yasmro/schatten';\n\nconst ReadOnly = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea readOnly defaultValue=\"Read-only value.\" rows={3} aria-label=\"Read-only value\" />\n    <Textarea\n      readOnly\n      defaultValue={'Multi-line read-only content.\\nSelectable, but not editable.'}\n      rows={4}\n      aria-label=\"Multi-line read-only content\"\n    />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-textarea--disabled-vs-read-only": {
+          "id": "components-lv1-textarea--disabled-vs-read-only",
+          "name": "Disabled vs ReadOnly",
+          "snippet": "import { Textarea } from '@yasmro/schatten';\n\nconst DisabledVsReadOnly = () => (\n  <div className=\"flex flex-col gap-3 w-80\">\n    <div className=\"text-xs text-foreground-muted\">Default</div>\n    <Textarea defaultValue=\"Editable content.\" rows={2} aria-label=\"Editable content\" />\n    <div className=\"text-xs text-foreground-muted mt-2\">ReadOnly (informational)</div>\n    <Textarea\n      readOnly\n      defaultValue=\"Read-only content.\"\n      rows={2}\n      aria-label=\"Read-only content\"\n    />\n    <div className=\"text-xs text-foreground-muted mt-2\">Disabled (cannot interact)</div>\n    <Textarea disabled defaultValue=\"Disabled content.\" rows={2} aria-label=\"Disabled content\" />\n  </div>\n);",
+          "template": [
+            "import { Textarea } from '@yasmro/schatten';\n\nconst DisabledVsReadOnly = () => (\n  <div className=\"flex flex-col gap-3 w-80\">\n    <div className=\"text-xs text-foreground-muted\">Default</div>\n    <Textarea defaultValue=\"Editable content.\" rows={2} aria-label=\"Editable content\" />\n    <div className=\"text-xs text-foreground-muted mt-2\">ReadOnly (informational)</div>\n    <Textarea\n      readOnly\n      defaultValue=\"Read-only content.\"\n      rows={2}\n      aria-label=\"Read-only content\"\n    />\n    <div className=\"text-xs text-foreground-muted mt-2\">Disabled (cannot interact)</div>\n    <Textarea disabled defaultValue=\"Disabled content.\" rows={2} aria-label=\"Disabled content\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-textarea--read-only-with-error": {
+          "id": "components-lv1-textarea--read-only-with-error",
+          "name": "ReadOnly with error",
+          "snippet": "import { Textarea } from '@yasmro/schatten';\n\nconst ReadOnlyWithError = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea\n      readOnly\n      isError\n      defaultValue=\"ReadOnly + error\"\n      rows={3}\n      aria-label=\"ReadOnly with error\"\n    />\n  </div>\n);",
+          "template": [
+            "import { Textarea } from '@yasmro/schatten';\n\nconst ReadOnlyWithError = () => (\n  <div className=\"flex flex-col gap-4 w-80\">\n    <Textarea\n      readOnly\n      isError\n      defaultValue=\"ReadOnly + error\"\n      rows={3}\n      aria-label=\"ReadOnly with error\"\n    />\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

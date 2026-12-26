@@ -131,7 +131,7 @@ export const Backdrop = forwardRef<HTMLDivElement, BackdropProps>(function Backd
       {showPauseButton && state.live && !state.reducedMotion && (
         <div data-state={paused ? 'paused' : 'playing'}>
           <Button
-            variant="secondary"
+            variant="tertiary"
             size="sm"
             icon={paused ? Play : Pause}
             aria-label={

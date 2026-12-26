@@ -33,6 +33,26 @@ afterEach(() => {
   document.documentElement.removeAttribute('data-theme')
 })
 
+/** A computed colour as sRGB bytes, whatever syntax the browser returns it in. */
+function rgba(color: string): number[] {
+  const ctx = document.createElement('canvas').getContext('2d') as CanvasRenderingContext2D
+  ctx.fillStyle = color
+  ctx.fillRect(0, 0, 1, 1)
+  return [...ctx.getImageData(0, 0, 1, 1).data]
+}
+
+function contrast(a: number[], b: number[]): number {
+  const luminance = (color: number[]) => {
+    const [r, g, bl] = color.slice(0, 3).map((byte) => {
+      const v = byte / 255
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl
+  }
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x)
+  return (hi + 0.05) / (lo + 0.05)
+}
+
 function Box(props: BackdropProps) {
   return (
     <Backdrop {...props} style={{ width: 320, height: 200, ...props.style }}>
@@ -285,6 +305,36 @@ describe('Backdrop', () => {
       expect(parseFloat(getComputedStyle(surface).paddingTop)).toBeGreaterThanOrEqual(4)
       expect(getComputedStyle(surface).backgroundColor).not.toBe('rgba(0, 0, 0, 0)')
       unmount()
+    }
+  })
+
+  it('draws the button as one square surface with no inner border, in both variants and modes', async () => {
+    for (const dark of [false, true]) {
+      document.documentElement.classList.toggle('dark', dark)
+      for (const variant of ['soft', 'vivid'] as const) {
+        const { root, unmount } = await mount({ variant, paused: true })
+        await vi.waitFor(() => expect(root.querySelector('button')).not.toBeNull())
+        const button = root.querySelector('button') as HTMLButtonElement
+        const surface = button.parentElement as HTMLElement
+        const icon = button.querySelector('svg') as SVGElement
+        const style = getComputedStyle(button)
+        expect(rgba(style.borderTopColor)[3]).toBe(0)
+        expect(style.borderTopLeftRadius).toBe('0px')
+        expect(getComputedStyle(surface).borderTopLeftRadius).toBe('0px')
+        const { width, height } = button.getBoundingClientRect()
+        expect(Math.min(width, height)).toBeGreaterThanOrEqual(24)
+        const face = rgba(getComputedStyle(surface).backgroundColor)
+        expect(face[3]).toBe(255)
+        expect(contrast(rgba(getComputedStyle(icon).color), face)).toBeGreaterThanOrEqual(3)
+        await userEvent.hover(button)
+        await vi.waitFor(() => expect(rgba(getComputedStyle(button).backgroundColor)[3]).toBe(255))
+        await sleep(300)
+        const hovered = rgba(getComputedStyle(button).backgroundColor)
+        expect(hovered).not.toEqual(face)
+        expect(contrast(rgba(getComputedStyle(icon).color), hovered)).toBeGreaterThanOrEqual(3)
+        await userEvent.unhover(button)
+        unmount()
+      }
     }
   })
 })

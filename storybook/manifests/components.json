@@ -109,6 +109,17 @@
         "$ref": "../services/core/story-docs/components-lv1-checkbox.json#/components/components-lv1-checkbox"
       }
     },
+    "components-lv1-code": {
+      "id": "components-lv1-code",
+      "name": "Code",
+      "description": "An inline word in a monospace face, with a faint background and border.\nIt takes its colour from the text around it. It is not a code block.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-lv1-code.json#/components/components-lv1-code"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-lv1-code.json#/components/components-lv1-code"
+      }
+    },
     "components-lv1-combobox": {
       "id": "components-lv1-combobox",
       "name": "ComboboxTrigger",
@@ -352,7 +363,7 @@
     "components-lv1-tagsinput": {
       "id": "components-lv1-tagsinput",
       "name": "TagsInput",
-      "description": "TagsInput — one field that holds a list of tags and an input. Press Enter or\ntype a delimiter (`,` by default) to turn the typed word into a `Tag`. Remove a\ntag with its × button, or with Backspace in an empty input. The value is a\n`string[]`.\n\nEvery tag's remove button is in the Tab order. After a tag is removed, focus\nreturns to the input. Enter with an empty input does not stop the form from\nsubmitting.",
+      "description": "TagsInput — one field that holds a list of tags and an input. Press Enter or\ntype a delimiter (`,` by default) to turn the typed word into a `Tag`. Remove a\ntag with its × button, or with Backspace in an empty input. The value is a\n`string[]`.\n\nEvery tag's remove button is in the Tab order. After a tag is removed, focus\nreturns to the input. Enter with an empty input does not stop the form from\nsubmitting.\n\nA word that is not added (a duplicate, over `maxTags`, refused by `validate`)\nstays in the input.",
       "docgen": {
         "$ref": "../services/core/docgen/components-lv1-tagsinput.json#/components/components-lv1-tagsinput"
       },

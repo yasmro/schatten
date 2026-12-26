@@ -114,7 +114,7 @@
           "template": [
             "const Validation = () => {\n  const [value, setValue] = useState<string[]>(['design'])\n  const [note, setNote] = useState('')\n  return (\n    <div className=\"flex flex-col gap-2\">\n      <Field label=\"Keywords\" description=\"Up to 3 tags, 11 letters each.\">\n        <TagsInput\n          value={value}\n          onValueChange={(next) => {\n            setValue(next)\n            setNote('')\n          }}\n          maxTags={3}\n          validate={(tag) => tag.length <= 11}\n          onReject={(tag, reason) => setNote(`Not added: \"${tag}\" (${reason})`)}\n        />\n      </Field>\n      <Text color=\"muted\">{note || `Value: ${JSON.stringify(value)}`}</Text>\n    </div>\n  )\n};"
           ],
-          "description": "Controlled, with `maxTags`, `validate` and `onReject`. Try a duplicate, a 12-letter word, or a fourth tag."
+          "description": "Controlled, with `maxTags`, `validate` and `onReject`. Try a duplicate, a 12-letter word, or a fourth\ntag: the refused word stays in the input."
         },
         "components-lv1-tagsinput--in-form": {
           "id": "components-lv1-tagsinput--in-form",

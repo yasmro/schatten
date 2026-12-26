@@ -1,0 +1,98 @@
+{
+  "components": {
+    "components-lv1-progress": {
+      "id": "components-lv1-progress",
+      "name": "Progress",
+      "path": "./src/components/lv1/Progress/Progress.stories.tsx",
+      "stories": {
+        "components-lv1-progress--parity": {
+          "id": "components-lv1-progress--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Progress } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"flex w-[240px] flex-col gap-4\">\n      <p className=\"text-xs text-foreground-muted\">React</p>\n      <Progress aria-label=\"Small\" size=\"sm\" value={25} />\n      <Progress aria-label=\"Medium\" size=\"md\" value={60} />\n      <Progress aria-label=\"Large\" size=\"lg\" value={100} />\n      <Progress aria-label=\"Indeterminate\" />\n    </div>\n    <div className=\"flex w-[240px] flex-col gap-4\">\n      <p className=\"text-xs text-foreground-muted\">Vanilla HTML</p>\n      <progress className=\"st-progress st-progress--sm\" value={25} max={100} aria-label=\"Small\" />\n      <progress\n        className=\"st-progress st-progress--md\"\n        value={60}\n        max={100}\n        aria-label=\"Medium\"\n      />\n      <progress\n        className=\"st-progress st-progress--lg\"\n        value={100}\n        max={100}\n        aria-label=\"Large\"\n      />\n      <progress className=\"st-progress st-progress--md\" max={100} aria-label=\"Indeterminate\" />\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Progress } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"flex w-[240px] flex-col gap-4\">\n      <p className=\"text-xs text-foreground-muted\">React</p>\n      <Progress aria-label=\"Small\" size=\"sm\" value={25} />\n      <Progress aria-label=\"Medium\" size=\"md\" value={60} />\n      <Progress aria-label=\"Large\" size=\"lg\" value={100} />\n      <Progress aria-label=\"Indeterminate\" />\n    </div>\n    <div className=\"flex w-[240px] flex-col gap-4\">\n      <p className=\"text-xs text-foreground-muted\">Vanilla HTML</p>\n      <progress className=\"st-progress st-progress--sm\" value={25} max={100} aria-label=\"Small\" />\n      <progress\n        className=\"st-progress st-progress--md\"\n        value={60}\n        max={100}\n        aria-label=\"Medium\"\n      />\n      <progress\n        className=\"st-progress st-progress--lg\"\n        value={100}\n        max={100}\n        aria-label=\"Large\"\n      />\n      <progress className=\"st-progress st-progress--md\" max={100} aria-label=\"Indeterminate\" />\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-progress--playground": {
+          "id": "components-lv1-progress--playground",
+          "name": "Playground",
+          "snippet": "import { Progress, Text } from '@yasmro/schatten';\n\nconst Playground = () => <div className=\"w-[320px]\">\n  <Progress aria-label=\"Upload\" value={60} max={100} size=\"md\" />\n</div>;",
+          "template": [
+            "import { Progress, Text } from '@yasmro/schatten';\n\nconst Playground = () => <div className=\"w-[320px]\">\n  <Progress",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Upload\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={60}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "value",
+                "max",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</div>;"
+          ]
+        },
+        "components-lv1-progress--values": {
+          "id": "components-lv1-progress--values",
+          "name": "Values",
+          "snippet": "import { Progress, Text } from '@yasmro/schatten';\n\nconst Values = () => (\n  // Five values in one frame: the bar is small, so one image holds the whole\n  // range instead of five separate ones.\n  <div className=\"flex w-[320px] flex-col gap-4\">\n    {[0, 25, 50, 75, 100].map((v) => (\n      <Progress key={v} aria-label={`${v}%`} value={v} />\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Progress, Text } from '@yasmro/schatten';\n\nconst Values = () => (\n  // Five values in one frame: the bar is small, so one image holds the whole\n  // range instead of five separate ones.\n  <div className=\"flex w-[320px] flex-col gap-4\">\n    {[0, 25, 50, 75, 100].map((v) => (\n      <Progress key={v} aria-label={`${v}%`} value={v} />\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-lv1-progress--sizes": {
+          "id": "components-lv1-progress--sizes",
+          "name": "Sizes",
+          "snippet": "import { Progress, Text } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex w-[320px] flex-col gap-4\">\n    <Progress aria-label=\"Small\" size=\"sm\" value={60} />\n    <Progress aria-label=\"Medium\" size=\"md\" value={60} />\n    <Progress aria-label=\"Large\" size=\"lg\" value={60} />\n  </div>\n);",
+          "template": [
+            "import { Progress, Text } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex w-[320px] flex-col gap-4\">\n    <Progress aria-label=\"Small\" size=\"sm\" value={60} />\n    <Progress aria-label=\"Medium\" size=\"md\" value={60} />\n    <Progress aria-label=\"Large\" size=\"lg\" value={60} />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-progress--indeterminate": {
+          "id": "components-lv1-progress--indeterminate",
+          "name": "Indeterminate",
+          "snippet": "import { Progress, Text } from '@yasmro/schatten';\n\nconst Indeterminate = () => (\n  // Without `value` the amount is unknown. In use, the band slides (or pulses\n  // under reduced motion). The VRT screenshot cancels the animation, so it\n  // shows the band at its resting place (the left 40%), not a 40% value.\n  <div className=\"flex w-[320px] flex-col gap-4\">\n    <Progress aria-label=\"Loading, small\" size=\"sm\" />\n    <Progress aria-label=\"Loading, medium\" size=\"md\" />\n    <Progress aria-label=\"Loading, large\" size=\"lg\" />\n  </div>\n);",
+          "template": [
+            "import { Progress, Text } from '@yasmro/schatten';\n\nconst Indeterminate = () => (\n  // Without `value` the amount is unknown. In use, the band slides (or pulses\n  // under reduced motion). The VRT screenshot cancels the animation, so it\n  // shows the band at its resting place (the left 40%), not a 40% value.\n  <div className=\"flex w-[320px] flex-col gap-4\">\n    <Progress aria-label=\"Loading, small\" size=\"sm\" />\n    <Progress aria-label=\"Loading, medium\" size=\"md\" />\n    <Progress aria-label=\"Loading, large\" size=\"lg\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-progress--with-label": {
+          "id": "components-lv1-progress--with-label",
+          "name": "With label",
+          "snippet": "import { Progress, Text } from '@yasmro/schatten';\n\nconst WithLabel = () => (\n  // Progress shows no text. A <label for> names it and carries the visible\n  // text; `aria-valuetext` changes what a screen reader announces (steps\n  // instead of \"60%\").\n  <div className=\"flex w-[320px] flex-col gap-6\">\n    <div className=\"flex flex-col gap-2\">\n      <div className=\"flex justify-between\">\n        <label htmlFor=\"progress-upload\" className=\"text-sm font-medium text-foreground\">\n          Uploading report.pdf\n        </label>\n        <Text as=\"span\" size=\"sm\" color=\"muted\">\n          60%\n        </Text>\n      </div>\n      <Progress id=\"progress-upload\" value={60} />\n    </div>\n    <div className=\"flex flex-col gap-2\">\n      <div className=\"flex justify-between\">\n        <label htmlFor=\"progress-steps\" className=\"text-sm font-medium text-foreground\">\n          Setup\n        </label>\n        <Text as=\"span\" size=\"sm\" color=\"muted\">\n          Step 3 of 5\n        </Text>\n      </div>\n      <Progress id=\"progress-steps\" value={3} max={5} aria-valuetext=\"3 of 5 steps\" />\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Progress, Text } from '@yasmro/schatten';\n\nconst WithLabel = () => (\n  // Progress shows no text. A <label for> names it and carries the visible\n  // text; `aria-valuetext` changes what a screen reader announces (steps\n  // instead of \"60%\").\n  <div className=\"flex w-[320px] flex-col gap-6\">\n    <div className=\"flex flex-col gap-2\">\n      <div className=\"flex justify-between\">\n        <label htmlFor=\"progress-upload\" className=\"text-sm font-medium text-foreground\">\n          Uploading report.pdf\n        </label>\n        <Text as=\"span\" size=\"sm\" color=\"muted\">\n          60%\n        </Text>\n      </div>\n      <Progress id=\"progress-upload\" value={60} />\n    </div>\n    <div className=\"flex flex-col gap-2\">\n      <div className=\"flex justify-between\">\n        <label htmlFor=\"progress-steps\" className=\"text-sm font-medium text-foreground\">\n          Setup\n        </label>\n        <Text as=\"span\" size=\"sm\" color=\"muted\">\n          Step 3 of 5\n        </Text>\n      </div>\n      <Progress id=\"progress-steps\" value={3} max={5} aria-valuetext=\"3 of 5 steps\" />\n    </div>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

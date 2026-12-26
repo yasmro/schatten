@@ -68,6 +68,7 @@
     "rolldown": false
   },
   { "name": "css/checkbox", "path": "dist/css/checkbox.css", "limit": "1.5 KB", "rolldown": false },
+  { "name": "css/code", "path": "dist/css/code.css", "limit": "1.5 KB", "rolldown": false },
   { "name": "css/combobox", "path": "dist/css/combobox.css", "limit": "1.5 KB", "rolldown": false },
   {
     "name": "css/datecalendar",

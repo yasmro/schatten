@@ -112,7 +112,7 @@ className on `TooltipContent`, etc.
 ```
 
 Used by: `Button`, `Input`, `Badge`, `Callout`, `Spinner`, `Text`, `Textarea`,
-`Field`, `FieldSet`, `Checkbox`, `Switch`, `Tag`, `TagsInput`, `DateCalendar`, `DateRangeCalendar`.
+`Field`, `FieldSet`, `Checkbox`, `Switch`, `Code`, `Tag`, `TagsInput`, `DateCalendar`, `DateRangeCalendar`.
 
 **Tag or Badge.** Both are flat and look alike, so the line is by meaning, not
 by looks. `Badge` marks a state the system reports ("Active", "Failed") and has a

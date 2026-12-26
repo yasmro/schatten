@@ -395,6 +395,13 @@ export const vanillaHtml = `
   </button>
 </section>
 
+<section class="cssapi-fixture__sample" data-component="code">
+  <span class="cssapi-fixture__sample-label">Code — .st-code</span>
+  <p class="st-text st-text--body st-text--sans st-text--md st-text--default">
+    <code class="st-code">Provider</code> で、<code class="st-code">data-theme</code> を切り替える。
+  </p>
+</section>
+
 <section class="cssapi-fixture__sample" data-component="combobox">
   <span class="cssapi-fixture__sample-label">Combobox — .st-combobox__content (static, no portal)</span>
   <button type="button" class="st-combobox__trigger st-combobox__trigger--md" role="combobox"

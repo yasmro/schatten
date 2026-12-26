@@ -67,6 +67,7 @@ size**, exactly the chain the React layer emits.
 | `Card` | ✅ | ✅ |
 | `CellGroup` | ✅ | ✅ |
 | `Checkbox` | ✅ | ✅ |
+| `Code` | ✅ | ✅ |
 | `Combobox` | ✅ | ⚠️ |
 | `DateCalendar` | ✅ | ⚠️ |
 | `Dialog` | ✅ | ⚠️ |
@@ -919,12 +920,12 @@ Available components (one subpath per lv1, plus each lv2 that ships CSS of its o
 <!-- generated:lv1-components:start -->
 `accordion` · `avatar` · `avatargroup` · `badge` · `box` ·
 `breadcrumb` · `button` · `callout` · `card` · `cellgroup` ·
-`checkbox` · `combobox` · `datecalendar` · `datepicker` · `dialog` ·
-`dropdownmenu` · `emptystate` · `field` · `fieldset` · `flex` ·
-`grid` · `icon` · `input` · `multiselect` · `pageheader` · `popover` ·
-`progress` · `radio` · `select` · `separator` · `sidebar` ·
-`skeleton` · `spinner` · `switch` · `table` · `tabs` · `tag` ·
-`tagsinput` · `text` · `textarea` · `toast` · `tooltip`.
+`checkbox` · `code` · `combobox` · `datecalendar` · `datepicker` ·
+`dialog` · `dropdownmenu` · `emptystate` · `field` · `fieldset` ·
+`flex` · `grid` · `icon` · `input` · `multiselect` · `pageheader` ·
+`popover` · `progress` · `radio` · `select` · `separator` ·
+`sidebar` · `skeleton` · `spinner` · `switch` · `table` · `tabs` ·
+`tag` · `tagsinput` · `text` · `textarea` · `toast` · `tooltip`.
 <!-- generated:lv1-components:end -->
 
 `multiselect` and `tagsinput` draw their values with `Tag`, so import

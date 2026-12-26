@@ -669,6 +669,7 @@ fails otherwise, so a new lv1 cannot land without a row.
 | Card | A | Complete. |
 | CellGroup | A | Complete. On `ul` / `ol`, add `role="list"` yourself. |
 | Checkbox | B | Native `<input type="checkbox">`; the consumer wires `aria-*` and the checked-state hooks. |
+| Code | A | Complete. |
 | Combobox | D | Static shell only. Search, listbox and keyboard need JS. |
 | DateCalendar | D | Static grid only. Navigation and selection need JS. |
 | Dialog | D | Static overlay and content. Portal, focus trap and open / close need JS. |

@@ -227,6 +227,7 @@ export const ROLE_NAME_EXEMPT = new Set([
   'Callout',
   'Card',
   'CellGroup',
+  'Code',
   'DropdownMenu',
   'Field',
   'Flex',

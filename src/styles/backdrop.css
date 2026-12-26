@@ -360,14 +360,37 @@
     );
 
     background-color: var(--schatten-backdrop-base);
+    /* Close to the still frame of the moving layer, so that the change on load
+     * is not a change of picture. The first layer keeps the top flat. */
     background-image:
-      radial-gradient(55% 40% at 18% 82%, var(--schatten-backdrop-k3), transparent),
-      radial-gradient(55% 45% at 82% 92%, var(--schatten-backdrop-k4), transparent),
       linear-gradient(
         180deg,
-        transparent 40%,
-        var(--schatten-backdrop-k1) 60%,
-        var(--schatten-backdrop-k2) 100%
+        var(--schatten-backdrop-base) 42%,
+        color-mix(in oklab, var(--schatten-backdrop-base) 50%, transparent) 60%,
+        transparent 82%
+      ),
+      radial-gradient(
+        18% 60% at 97% 88%,
+        color-mix(in oklab, var(--schatten-backdrop-k4) 60%, transparent),
+        transparent
+      ),
+      linear-gradient(
+        45deg,
+        transparent 12%,
+        color-mix(in oklab, var(--schatten-backdrop-k3) 30%, transparent) 28%,
+        color-mix(in oklab, var(--schatten-backdrop-k2) 30%, transparent) 36%,
+        transparent 64%
+      ),
+      radial-gradient(
+        90% 55% at 0% 105%,
+        color-mix(in oklab, var(--schatten-backdrop-k2) 90%, transparent),
+        color-mix(in oklab, var(--schatten-backdrop-k2) 45%, transparent) 50%,
+        transparent
+      ),
+      radial-gradient(
+        80% 60% at 55% 100%,
+        color-mix(in oklab, var(--schatten-backdrop-k1) 70%, transparent),
+        transparent
       );
   }
 

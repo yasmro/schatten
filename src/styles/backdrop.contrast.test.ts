@@ -496,12 +496,10 @@ describe('.st-backdrop--soft — text contrast in the top 40% (AA 4.5:1)', () =>
   it('paints nothing over the base in the top 40% of the static form', () => {
     const body = blockBody(backdropCss, '\n  .st-backdrop--soft {\n    --schatten-backdrop-k1')
     const image = oneLine(body.match(/background-image:\s*([^;]+);/)?.[1] ?? '')
-    const layers = splitTop(image)
-    expect(layers).toHaveLength(3)
-    for (const layer of layers.slice(0, 2)) {
-      const [, ry, , cy] = layer.match(/([\d.]+)% ([\d.]+)% at ([\d.]+)% ([\d.]+)%/)?.slice(1) ?? []
-      expect(Number(cy) - Number(ry), layer).toBeGreaterThanOrEqual(SOFT_TOP * 100)
-    }
-    expect(layers[2]).toMatch(/^linear-gradient\( ?180deg, transparent 40%,/)
+    // The first layer is painted on top: opaque base down to past the top 40%
+    // hides whatever the layers under it paint there.
+    const [cover] = splitTop(image)
+    const stop = cover.match(/^linear-gradient\( ?180deg, var\(--schatten-backdrop-base\) (\d+)%,/)
+    expect(Number(stop?.[1]), cover).toBeGreaterThanOrEqual(SOFT_TOP * 100)
   })
 })

@@ -1,0 +1,99 @@
+{
+  "components": {
+    "components-lv1-tabs": {
+      "id": "components-lv1-tabs",
+      "name": "Tabs",
+      "path": "./src/components/lv1/Tabs/Tabs.stories.tsx",
+      "import": "import { Tabs, TabsContent, TabsList, TabsTrigger } from '@yasmro/schatten';",
+      "stories": {
+        "components-lv1-tabs--playground": {
+          "id": "components-lv1-tabs--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <Tabs\n  defaultValue=\"account\"\n  orientation=\"horizontal\"\n  activationMode=\"automatic\"\n  style={{ width: 360 }}\n>\n  <TabsList>\n    <TabsTrigger value=\"account\">Account</TabsTrigger>\n    <TabsTrigger value=\"password\">Password</TabsTrigger>\n    <TabsTrigger value=\"team\">Team</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"account\">Manage your account details and email.</TabsContent>\n  <TabsContent value=\"password\">Change your password here.</TabsContent>\n  <TabsContent value=\"team\">Invite and manage team members.</TabsContent>\n</Tabs>;",
+          "template": [
+            "const Playground = () => <Tabs",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n  defaultValue=\"account\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": "\n  orientation=\"horizontal\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "activationMode",
+              "text": "\n  activationMode=\"automatic\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "style",
+                "orientation",
+                "activationMode",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  style={{ width: 360 }}\n>\n  <TabsList>\n    <TabsTrigger value=\"account\">Account</TabsTrigger>\n    <TabsTrigger value=\"password\">Password</TabsTrigger>\n    <TabsTrigger value=\"team\">Team</TabsTrigger>\n  </TabsList>\n  <TabsContent value=\"account\">Manage your account details and email.</TabsContent>\n  <TabsContent value=\"password\">Change your password here.</TabsContent>\n  <TabsContent value=\"team\">Invite and manage team members.</TabsContent>\n</Tabs>;"
+          ]
+        },
+        "components-lv1-tabs--default": {
+          "id": "components-lv1-tabs--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Tabs defaultValue=\"account\" style={{ width: 360 }}>\n    <TabsList>\n      <TabsTrigger value=\"account\">Account</TabsTrigger>\n      <TabsTrigger value=\"password\">Password</TabsTrigger>\n      <TabsTrigger value=\"team\">Team</TabsTrigger>\n    </TabsList>\n    <TabsContent value=\"account\">Manage your account details and email.</TabsContent>\n    <TabsContent value=\"password\">Change your password here.</TabsContent>\n    <TabsContent value=\"team\">Invite and manage team members.</TabsContent>\n  </Tabs>\n);",
+          "template": [
+            "const Default = () => (\n  <Tabs defaultValue=\"account\" style={{ width: 360 }}>\n    <TabsList>\n      <TabsTrigger value=\"account\">Account</TabsTrigger>\n      <TabsTrigger value=\"password\">Password</TabsTrigger>\n      <TabsTrigger value=\"team\">Team</TabsTrigger>\n    </TabsList>\n    <TabsContent value=\"account\">Manage your account details and email.</TabsContent>\n    <TabsContent value=\"password\">Change your password here.</TabsContent>\n    <TabsContent value=\"team\">Invite and manage team members.</TabsContent>\n  </Tabs>\n);"
+          ],
+          "description": "The default horizontal \"line\" treatment — the active tab is underlined with\nthe foreground color, inactive tabs sit muted."
+        },
+        "components-lv1-tabs--with-icons": {
+          "id": "components-lv1-tabs--with-icons",
+          "name": "With Icons",
+          "snippet": "const WithIcons = () => (\n  <Tabs defaultValue=\"account\" style={{ width: 400 }}>\n    <TabsList>\n      <TabsTrigger value=\"account\" icon={User}>\n        Account\n      </TabsTrigger>\n      <TabsTrigger value=\"password\" icon={Lock}>\n        Password\n      </TabsTrigger>\n      <TabsTrigger value=\"team\" icon={Users}>\n        Team\n      </TabsTrigger>\n    </TabsList>\n    <TabsContent value=\"account\">Manage your account details and email.</TabsContent>\n    <TabsContent value=\"password\">Change your password here.</TabsContent>\n    <TabsContent value=\"team\">Invite and manage team members.</TabsContent>\n  </Tabs>\n);",
+          "template": [
+            "const WithIcons = () => (\n  <Tabs defaultValue=\"account\" style={{ width: 400 }}>\n    <TabsList>\n      <TabsTrigger value=\"account\" icon={User}>\n        Account\n      </TabsTrigger>\n      <TabsTrigger value=\"password\" icon={Lock}>\n        Password\n      </TabsTrigger>\n      <TabsTrigger value=\"team\" icon={Users}>\n        Team\n      </TabsTrigger>\n    </TabsList>\n    <TabsContent value=\"account\">Manage your account details and email.</TabsContent>\n    <TabsContent value=\"password\">Change your password here.</TabsContent>\n    <TabsContent value=\"team\">Invite and manage team members.</TabsContent>\n  </Tabs>\n);"
+          ],
+          "description": "A leading icon can be injected into each tab via the `icon` prop (a Lucide\ncomponent). The icon is `aria-hidden`, so the tab's accessible name stays the\nlabel text."
+        },
+        "components-lv1-tabs--vertical": {
+          "id": "components-lv1-tabs--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => (\n  <Tabs defaultValue=\"account\" orientation=\"vertical\" style={{ width: 420 }}>\n    <TabsList>\n      <TabsTrigger value=\"account\">Account</TabsTrigger>\n      <TabsTrigger value=\"password\">Password</TabsTrigger>\n      <TabsTrigger value=\"team\">Team</TabsTrigger>\n    </TabsList>\n    <TabsContent value=\"account\">Manage your account details and email.</TabsContent>\n    <TabsContent value=\"password\">Change your password here.</TabsContent>\n    <TabsContent value=\"team\">Invite and manage team members.</TabsContent>\n  </Tabs>\n);",
+          "template": [
+            "const Vertical = () => (\n  <Tabs defaultValue=\"account\" orientation=\"vertical\" style={{ width: 420 }}>\n    <TabsList>\n      <TabsTrigger value=\"account\">Account</TabsTrigger>\n      <TabsTrigger value=\"password\">Password</TabsTrigger>\n      <TabsTrigger value=\"team\">Team</TabsTrigger>\n    </TabsList>\n    <TabsContent value=\"account\">Manage your account details and email.</TabsContent>\n    <TabsContent value=\"password\">Change your password here.</TabsContent>\n    <TabsContent value=\"team\">Invite and manage team members.</TabsContent>\n  </Tabs>\n);"
+          ],
+          "description": "Vertical orientation places the tablist beside the panels; arrow keys move\nUp/Down. The active indicator shifts to the trailing edge of the list."
+        },
+        "components-lv1-tabs--many-tabs": {
+          "id": "components-lv1-tabs--many-tabs",
+          "name": "Many Tabs (scroll)",
+          "snippet": "const ManyTabs = () => (\n  <Tabs defaultValue=\"tab-1\" style={{ width: 320 }}>\n    <TabsList>\n      {Array.from({ length: 12 }, (_, i) => `tab-${i + 1}`).map((value, i) => (\n        <TabsTrigger key={value} value={value}>\n          Section {i + 1}\n        </TabsTrigger>\n      ))}\n    </TabsList>\n    {Array.from({ length: 12 }, (_, i) => `tab-${i + 1}`).map((value, i) => (\n      <TabsContent key={value} value={value}>\n        Content for section {i + 1}.\n      </TabsContent>\n    ))}\n  </Tabs>\n);",
+          "template": [
+            "const ManyTabs = () => (\n  <Tabs defaultValue=\"tab-1\" style={{ width: 320 }}>\n    <TabsList>\n      {Array.from({ length: 12 }, (_, i) => `tab-${i + 1}`).map((value, i) => (\n        <TabsTrigger key={value} value={value}>\n          Section {i + 1}\n        </TabsTrigger>\n      ))}\n    </TabsList>\n    {Array.from({ length: 12 }, (_, i) => `tab-${i + 1}`).map((value, i) => (\n      <TabsContent key={value} value={value}>\n        Content for section {i + 1}.\n      </TabsContent>\n    ))}\n  </Tabs>\n);"
+          ],
+          "description": "When the tabs exceed the container width they scroll horizontally (the\nscrollbar is hidden — scroll via trackpad / touch / Shift+wheel). Selecting a\ntab that is off-screen scrolls it into view. The active indicator tracks the\nselected tab as the list scrolls."
+        },
+        "components-lv1-tabs--disabled-tab": {
+          "id": "components-lv1-tabs--disabled-tab",
+          "name": "Disabled Tab",
+          "snippet": "const DisabledTab = () => (\n  <Tabs defaultValue=\"account\" style={{ width: 360 }}>\n    <TabsList>\n      <TabsTrigger value=\"account\">Account</TabsTrigger>\n      <TabsTrigger value=\"password\" disabled>\n        Password\n      </TabsTrigger>\n      <TabsTrigger value=\"team\">Team</TabsTrigger>\n    </TabsList>\n    <TabsContent value=\"account\">Manage your account details and email.</TabsContent>\n    <TabsContent value=\"password\">Change your password here.</TabsContent>\n    <TabsContent value=\"team\">Invite and manage team members.</TabsContent>\n  </Tabs>\n);",
+          "template": [
+            "const DisabledTab = () => (\n  <Tabs defaultValue=\"account\" style={{ width: 360 }}>\n    <TabsList>\n      <TabsTrigger value=\"account\">Account</TabsTrigger>\n      <TabsTrigger value=\"password\" disabled>\n        Password\n      </TabsTrigger>\n      <TabsTrigger value=\"team\">Team</TabsTrigger>\n    </TabsList>\n    <TabsContent value=\"account\">Manage your account details and email.</TabsContent>\n    <TabsContent value=\"password\">Change your password here.</TabsContent>\n    <TabsContent value=\"team\">Invite and manage team members.</TabsContent>\n  </Tabs>\n);"
+          ],
+          "description": "A disabled tab is skipped by keyboard navigation and cannot be activated."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

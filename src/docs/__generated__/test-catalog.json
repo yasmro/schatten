@@ -2871,6 +2871,11 @@
       {
         "file": "src/components/lv1/Code/Code.browser.test.tsx",
         "group": "",
+        "title": "is measured with the brand mono face"
+      },
+      {
+        "file": "src/components/lv1/Code/Code.browser.test.tsx",
+        "group": "",
         "title": "keeps the line height of body Text at every size"
       },
       {

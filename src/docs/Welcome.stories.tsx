@@ -462,16 +462,6 @@ export const Overview: Story = {
           </ComponentCard>
 
           <ComponentCard
-            name="Code"
-            description="Sets an inline word in a monospace face."
-            storyPath="components-lv1-code"
-          >
-            <Text size="sm">
-              <Code>ref</Code> と <Code>className</Code>
-            </Text>
-          </ComponentCard>
-
-          <ComponentCard
             name="CellGroup"
             description="Cells of equal weight, divided by hairlines."
             storyPath="components-lv1-cellgroup"
@@ -480,6 +470,16 @@ export const Overview: Story = {
               <CellGroupItem label="Visitors" value="530" />
               <CellGroupItem label="Likes" value="159" />
             </CellGroup>
+          </ComponentCard>
+
+          <ComponentCard
+            name="Code"
+            description="Sets an inline word in a monospace face."
+            storyPath="components-lv1-code"
+          >
+            <Text size="sm">
+              <Code>ref</Code> と <Code>className</Code>
+            </Text>
           </ComponentCard>
 
           <ComponentCard

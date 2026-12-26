@@ -88,6 +88,16 @@ describe('Backdrop', () => {
     expect(b).toBeGreaterThan(r)
   })
 
+  it('draws the colours of the new variant after the variant changes', async () => {
+    const expected = await mount({ paused: true, variant: 'vivid' })
+    const vivid = drawnPixel(expected.canvas, 0.5, 0.99).join()
+    cleanup()
+    const { canvas, rerender } = await mount({ paused: true })
+    expect(drawnPixel(canvas, 0.5, 0.99).join()).not.toBe(vivid)
+    rerender(<Box paused variant="vivid" />)
+    await vi.waitFor(() => expect(drawnPixel(canvas, 0.5, 0.99).join()).toBe(vivid))
+  })
+
   it('follows a switch to dark mode on the soft variant', async () => {
     const { canvas } = await mount({ paused: true })
     const top = () => drawnPixel(canvas, 0.5, 0.02)[0]

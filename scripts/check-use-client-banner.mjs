@@ -36,7 +36,7 @@ const errors = []
 // Must carry the directive — every emitted bundle under dist/components
 // AND dist/providers (Provider entry — same client-only constraints as
 // component bundles).
-const reactBundleDirs = ['dist/components', 'dist/providers']
+const reactBundleDirs = ['dist/components', 'dist/providers', 'dist/backdrop']
 const reactBundles = reactBundleDirs.flatMap((dir) =>
   existsSync(dir) ? collectBundles(dir) : [],
 )

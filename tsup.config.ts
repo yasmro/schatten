@@ -43,6 +43,12 @@ const providerEntries = {
   'providers/index': 'src/providers/index.ts',
 }
 
+// `<Backdrop>`, the moving background (#878). Its own entry
+// (`@yasmro/schatten/backdrop`), so the WebGL code is in no component barrel.
+const backdropEntries = {
+  'backdrop/index': 'src/backdrop/index.ts',
+}
+
 export default defineConfig([
   // Variants & tokens (no React, for Astro / non-React consumers)
   {
@@ -78,6 +84,7 @@ export default defineConfig([
       ...componentEntries('lv1'),
       ...componentEntries('lv2'),
       ...providerEntries,
+      ...backdropEntries,
     },
     format: ['esm'],
     dts: false,
@@ -94,7 +101,7 @@ export default defineConfig([
   // need `.d.ts`; the per-component ESM entries are an internal build detail
   // and are not part of `package.json#exports`.
   {
-    entry: { ...componentBarrelEntries, ...providerEntries },
+    entry: { ...componentBarrelEntries, ...providerEntries, ...backdropEntries },
     format: ['esm'],
     dts: { only: true },
     external: ['react', 'react-dom', 'lucide-react'],

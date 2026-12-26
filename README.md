@@ -182,6 +182,26 @@ screen or an empty area. Add `st-backdrop--deep` for a stronger mesh, with text
 on an opaque panel. It ships in `schatten.css` only. See
 [`Tokens/Backdrop` in Storybook](https://yasmro.github.io/schatten/storybook/?path=/story/tokens-backdrop--mesh)
 for examples, its `--st-backdrop-*` properties and the contrast guarantee. `st-backdrop--vivid` gives a stronger dark-to-light variant whose colors follow the seasonal theme; text on it is not covered by the guarantee.
+`st-backdrop--soft` uses the same four colors towards the bottom and keeps
+`--color-foreground` and `--color-foreground-muted` text AA in the top 40%, as
+long as the season's own colors are used.
+
+In React, `Backdrop` moves the folds of `--soft` or `--vivid` with WebGL:
+
+```tsx
+import '@yasmro/schatten/schatten.css'
+import { Backdrop } from '@yasmro/schatten/backdrop'
+
+<Backdrop className="hero">
+  <h1>Write it down, calmly</h1>
+</Backdrop>
+```
+
+It has a pause button (with `paused`, update the value in `onPausedChange`, or
+the button does nothing; `defaultPaused` only sets the start), shows one still frame under `prefers-reduced-motion`, and
+falls back to the CSS background without WebGL, in server output, under forced
+colors, more contrast, reduced transparency and print. It needs `schatten.css`;
+the per-component `css/<name>` files do not include it.
 
 Stable from **v1.0.0**: class names and CSS custom properties are
 part of the public API contract (see

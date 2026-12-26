@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Inbox } from 'lucide-react'
 import type { CSSProperties, ReactNode } from 'react'
+import { Backdrop } from '../backdrop'
 import { Button } from '../components/lv1/Button'
 import { Card, CardContent, CardHeader, CardTitle } from '../components/lv1/Card'
 import { Field } from '../components/lv1/Field'
@@ -44,7 +45,7 @@ const Region = ({
   children?: ReactNode
 }) => (
   <figure className="m-0">
-    <div className={`st-backdrop rounded-2xl ${className}`} style={style}>
+    <div className={`st-backdrop ${className}`} style={style}>
       {children}
     </div>
     <figcaption className="mt-2 text-xs font-mono text-foreground-muted">{label}</figcaption>
@@ -58,7 +59,8 @@ export const Mesh: Story = {
       <PageTitle>Backdrop</PageTitle>
       <Lead>
         <code>.st-backdrop</code> is a decorative background for large regions, made with CSS only.
-        It is opt-in; no component uses it. It is not the dimming layer behind a Dialog.
+        It is opt-in; no component uses it. It is not the dimming layer behind a Dialog. The React
+        component <code>{'<Backdrop>'}</code> adds motion on top of it.
       </Lead>
       <SiteLink path="foundations/backdrop/">Backdrop</SiteLink>
       <Note>
@@ -149,7 +151,7 @@ export const GrainAndSecondHue: Story = {
 
 const DeepRegion = ({ label, style }: { label: string; style?: Vars }) => (
   <figure className="m-0">
-    <div className="st-backdrop st-backdrop--deep rounded-2xl p-8 min-h-60" style={style}>
+    <div className="st-backdrop st-backdrop--deep p-8 min-h-60" style={style}>
       <Card className="max-w-sm">
         <CardHeader>
           <CardTitle>A quiet place to begin</CardTitle>
@@ -204,6 +206,14 @@ const VIVID_SCENES = [
   { theme: 'season--winter-deep', name: 'Snow light' },
 ] as const
 
+/** Keeps the scene without a Special on the default colors, whatever season the page is in. */
+const NO_SEASON = {
+  '--schatten-backdrop-season-1': 'initial',
+  '--schatten-backdrop-season-2': 'initial',
+  '--schatten-backdrop-season-3': 'initial',
+  '--schatten-backdrop-season-4': 'initial',
+} as CSSProperties
+
 export const Vivid: Story = {
   name: 'Vivid',
   render: () => (
@@ -222,8 +232,13 @@ export const Vivid: Story = {
 
       <div className="mt-8 grid grid-cols-3 gap-4">
         {VIVID_SCENES.map((scene) => (
-          <figure key={scene.name} className="m-0" data-theme={scene.theme}>
-            <div className="st-backdrop st-backdrop--vivid rounded-2xl aspect-[3/4]" />
+          <figure
+            key={scene.name}
+            className="m-0"
+            data-theme={scene.theme}
+            style={scene.theme ? undefined : NO_SEASON}
+          >
+            <div className="st-backdrop st-backdrop--vivid aspect-[3/4]" />
             <figcaption className="mt-2 text-xs text-foreground-muted">
               <span className="block font-semibold text-foreground">{scene.name}</span>
               <code>{scene.theme ?? 'no Special'}</code>
@@ -244,15 +259,168 @@ export const Vivid: Story = {
   ),
 }
 
+export const Soft: Story = {
+  name: 'Soft',
+  render: () => (
+    <div className="max-w-3xl mx-auto px-8 py-12">
+      <PageTitle>Soft backdrop</PageTitle>
+      <Lead>
+        <code>st-backdrop--soft</code> takes the season's four colors, faint, into the lower part of
+        the region. The top 40% stays the base color, so <code>--color-foreground</code> and{' '}
+        <code>--color-foreground-muted</code> text there keeps AA contrast.
+      </Lead>
+      <div className="mt-8 grid grid-cols-3 gap-4">
+        {VIVID_SCENES.map((scene) => (
+          <figure
+            key={scene.name}
+            className="m-0"
+            data-theme={scene.theme}
+            style={scene.theme ? undefined : NO_SEASON}
+          >
+            <div className="st-backdrop st-backdrop--soft aspect-[3/4] p-4">
+              <p className="m-0 text-sm font-semibold text-foreground">{scene.name}</p>
+              <p className="m-0 text-xs text-foreground-muted">Muted text</p>
+            </div>
+            <figcaption className="mt-2 text-xs text-foreground-muted">
+              <code>{scene.theme ?? 'no Special'}</code>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  ),
+}
+
+const MotionScenes = ({ variant }: { variant: 'soft' | 'vivid' }) => (
+  <div className="mt-8 grid grid-cols-3 gap-4">
+    {VIVID_SCENES.map((scene) => (
+      <figure
+        key={scene.name}
+        className="m-0"
+        data-theme={scene.theme}
+        style={scene.theme ? undefined : NO_SEASON}
+      >
+        <Backdrop variant={variant} defaultPaused className="aspect-[4/3] p-4">
+          {variant === 'soft' && (
+            <>
+              <p className="m-0 text-sm font-semibold text-foreground">{scene.name}</p>
+              <p className="m-0 text-xs text-foreground-muted">Muted text</p>
+            </>
+          )}
+        </Backdrop>
+        <figcaption className="mt-2 text-xs text-foreground-muted">
+          <code>{scene.theme ?? 'no Special'}</code>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+)
+
+export const MotionSoft: Story = {
+  name: 'Motion Soft',
+  render: () => (
+    <div className="max-w-3xl mx-auto px-8 py-12">
+      <PageTitle>Moving soft backdrop</PageTitle>
+      <Lead>
+        <code>{"<Backdrop variant='soft'>"}</code> draws folds that move over{' '}
+        <code>st-backdrop--soft</code>. These are paused, to show one frame. Put text in the top
+        40%.
+      </Lead>
+      <MotionScenes variant="soft" />
+    </div>
+  ),
+}
+
+export const MotionVivid: Story = {
+  name: 'Motion Vivid',
+  render: () => (
+    <div className="max-w-3xl mx-auto px-8 py-12">
+      <PageTitle>Moving vivid backdrop</PageTitle>
+      <Lead>
+        <code>{"<Backdrop variant='vivid'>"}</code> moves the four colors of a vivid region. No text
+        contrast is guaranteed; put text on a Card.
+      </Lead>
+      <MotionScenes variant="vivid" />
+    </div>
+  ),
+}
+
+const MOTION_PROPS = [
+  ['variant', "'soft'", "How the season's four colors are laid out: 'soft' or 'vivid'."],
+  ['duration', '20', 'Seconds for one loop. Values under 6 are treated as 6.'],
+  [
+    'paused',
+    '—',
+    'Stops the motion (controlled). Update it in onPausedChange, or the button does nothing.',
+  ],
+  ['defaultPaused', 'false', 'Whether the motion starts stopped (uncontrolled).'],
+  ['onPausedChange', '—', 'Called with the next value when the button is pressed.'],
+  [
+    'showPauseButton',
+    'true',
+    'Shows the button that stops and starts the motion. With false, provide a way to stop it yourself.',
+  ],
+  [
+    'labels',
+    "'Pause background animation' / 'Play background animation'",
+    'Accessible names of the button: { pause, play }.',
+  ],
+] as const
+
+export const MotionPlaying: Story = {
+  name: 'Motion Playing',
+  render: () => (
+    <div className="max-w-3xl mx-auto px-8 py-12">
+      <PageTitle>Moving backdrop</PageTitle>
+      <Lead>
+        The motion starts by itself, with a button to stop it. With reduced motion it shows one
+        still frame and no button.
+      </Lead>
+      <div className="grid gap-6">
+        <Backdrop className="p-8 min-h-80">
+          <RegionText />
+        </Backdrop>
+        <Backdrop variant="vivid" duration={32} className="p-8 min-h-80">
+          <Card className="max-w-sm">
+            <CardContent>
+              <p className="m-0 text-base text-foreground">Text sits on a Card.</p>
+            </CardContent>
+          </Card>
+        </Backdrop>
+      </div>
+      <SectionTitle>Props</SectionTitle>
+      <DocsTable
+        caption="Props of the Backdrop component, besides those of a div"
+        headers={['Prop', 'Default', 'Meaning']}
+        rows={MOTION_PROPS.map(([name, value, meaning]) => ({
+          key: name,
+          cells: [<code key="n">{name}</code>, <code key="d">{value}</code>, meaning],
+        }))}
+      />
+      <SectionTitle>Code</SectionTitle>
+      <CodeBlock>{`import { Backdrop } from '@yasmro/schatten/backdrop'
+import '@yasmro/schatten/schatten.css'
+
+<Backdrop className="hero">
+  <h1>Write it down, calmly</h1>
+</Backdrop>
+
+<Backdrop variant="vivid" duration={32}>
+  <Card>…</Card>
+</Backdrop>`}</CodeBlock>
+    </div>
+  ),
+}
+
 export const TokensAndUsage: Story = {
   name: 'Tokens and Usage',
   render: () => (
     <div className="max-w-3xl mx-auto px-8 py-12">
       <PageTitle>Backdrop tokens</PageTitle>
       <Lead>
-        The classes <code>st-backdrop</code>, <code>st-backdrop--deep</code> and{' '}
-        <code>st-backdrop--vivid</code> and these nine custom properties are the whole public
-        surface. How it is built is in{' '}
+        The classes <code>st-backdrop</code>, <code>st-backdrop--deep</code>,{' '}
+        <code>st-backdrop--vivid</code> and <code>st-backdrop--soft</code> and these nine custom
+        properties are the whole public surface. How it is built is in{' '}
         <code>.claude/rules/css-api.md §Non-component blocks — st-backdrop</code>.
       </Lead>
 

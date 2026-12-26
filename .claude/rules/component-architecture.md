@@ -464,6 +464,7 @@ importing from a higher one) are forbidden.
 | [`date/`](../../src/date) | nothing — no React, no dependency |
 | [`contexts/`](../../src/contexts), [`variants/`](../../src/variants) | external only (React, cva) |
 | [`components/lv1/`](../../src/components/lv1) | `lib/`, `date/`, `contexts/`, `variants/`, **other `lv1/`** |
+| [`backdrop/`](../../src/backdrop) (the animated `<Backdrop>`, its own entry) | `lib/`, `components/lv1/` |
 | [`components/lv2/`](../../src/components/lv2) | `lib/`, `date/`, `contexts/`, `variants/`, `lv1/`, other `lv2/` |
 
 ### Key rules

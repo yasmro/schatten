@@ -1,11 +1,22 @@
-import { expect, test } from '@playwright/test'
+import AxeBuilder from '@axe-core/playwright'
+import { expect, type Page, test } from '@playwright/test'
 
 const STORY_ID_PREFIX = 'tokens-backdrop'
 
 // 'tokens-and-usage' — a docs page of prose, a table and code that draws no
 // backdrop, so a screenshot would pin nothing (vrt-spec-guideline.md §docs /
 // token stories). Its values are pinned by Backdrop.drift.test.ts.
-const stories = ['mesh', 'grain-and-second-hue', 'deep', 'vivid'] as const
+// 'motion-playing' — moving frames, no stable picture; its frames are pinned by
+// the paused 'motion-soft' and 'motion-vivid'.
+const stories = [
+  'mesh',
+  'grain-and-second-hue',
+  'deep',
+  'vivid',
+  'soft',
+  'motion-soft',
+  'motion-vivid',
+] as const
 
 const themes = ['light', 'dark'] as const
 
@@ -13,9 +24,21 @@ function storyUrl(storyId: string, theme: string) {
   return `/iframe.html?id=${STORY_ID_PREFIX}--${storyId}&globals=theme:${theme}&viewMode=story`
 }
 
+/**
+ * A WebGL canvas is created only once its region is on screen, so a motion
+ * story needs a viewport that holds every region, and each must have drawn.
+ */
+async function waitForFrames(page: Page) {
+  await page.waitForFunction(() => {
+    const canvases = [...document.querySelectorAll('canvas[data-state]')]
+    return canvases.length > 0 && canvases.every((c) => c.getAttribute('data-state') !== 'pending')
+  })
+}
+
 for (const story of stories) {
   for (const theme of themes) {
     test(`Backdrop / ${story} / ${theme}`, async ({ page }) => {
+      if (story.startsWith('motion')) await page.setViewportSize({ width: 1280, height: 1400 })
       await page.goto(storyUrl(story, theme))
       await page.waitForLoadState('networkidle')
 
@@ -28,6 +51,8 @@ for (const story of stories) {
         },
         { timeout: 10_000 },
       )
+
+      if (story.startsWith('motion')) await waitForFrames(page)
 
       // The mesh and the grain are a few levels of color off the base: at the
       // default per-pixel threshold (0.2) the shot still passes with both gone.
@@ -173,3 +198,20 @@ test('Backdrop / vivid drops the layers under forced colors', async ({ page }) =
   })
   expect(state).toEqual({ image: 'none', grain: 'none' })
 })
+
+for (const story of ['motion-soft', 'motion-vivid'] as const) {
+  for (const theme of themes) {
+    test(`Backdrop / ${story} / ${theme} / a11y`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 1400 })
+      await page.goto(storyUrl(story, theme))
+      await waitForFrames(page)
+
+      const results = await new AxeBuilder({ page })
+        .include('#storybook-root')
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .analyze()
+
+      expect(results.violations).toEqual([])
+    })
+  }
+}

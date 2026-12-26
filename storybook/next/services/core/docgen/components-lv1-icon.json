@@ -82,16 +82,48 @@
             "defaultValue": null,
             "parent": {
               "name": "LucideProps",
-              "fileName": "node_modules/.pnpm/lucide-react@1.23.0_react@19.2.8/node_modules/lucide-react/dist/lucide-react.d.ts"
+              "fileName": "node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
             },
             "declarations": [
               {
                 "name": "LucideProps",
-                "fileName": "node_modules/.pnpm/lucide-react@1.23.0_react@19.2.8/node_modules/lucide-react/dist/lucide-react.d.ts"
+                "fileName": "node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
+              }
+            ]
+          },
+          "nonScalingStroke": {
+            "name": "nonScalingStroke",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "LucideProps",
+              "fileName": "node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
+            },
+            "declarations": [
+              {
+                "name": "LucideProps",
+                "fileName": "node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
               }
             ]
           }
-        }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "SVGAttributes",
+              "DOMAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 487
+          }
+        ]
       },
       "argTypes": {
         "icon": {
@@ -144,6 +176,19 @@
         },
         "absoluteStrokeWidth": {
           "name": "absoluteStrokeWidth",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "nonScalingStroke": {
+          "name": "nonScalingStroke",
           "description": "",
           "type": {
             "required": false,

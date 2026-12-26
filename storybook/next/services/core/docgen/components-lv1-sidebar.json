@@ -10,7 +10,20 @@
         "displayName": "Sidebar",
         "exportName": "Sidebar",
         "filePath": "src/components/lv1/Sidebar/Sidebar.tsx",
-        "props": {}
+        "props": {},
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
       },
       "argTypes": {}
     }

@@ -17,7 +17,7 @@
 // found that renders of the same commit still jitter by 1/255 on a few PNGs,
 // even on one machine, so only the 0.2 count decides a class and `--check`.
 // The 0.2 count is pixelmatch, the algorithm Playwright's default comparator
-// uses. `pixelmatch` is pinned to 7.1.1 on purpose: Playwright 1.65 vendors a
+// uses. `pixelmatch` is pinned to 7.1.1 on purpose: Playwright vendors a
 // pre-8 copy, and pixelmatch 8 counts differently — on 52 sampled pairs from
 // #633 it matched Playwright's count on none, while 7.1.1 matched on all 375
 // pairs that differed. A test pins the two counts together, so a Playwright

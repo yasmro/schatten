@@ -24,7 +24,7 @@ import {
 
 describe('imageFor', () => {
   it('names the noble image tagged with the installed version', () => {
-    expect(imageFor('1.65.1')).toBe('mcr.microsoft.com/playwright:v1.65.1-noble')
+    expect(imageFor('1.66.1')).toBe('mcr.microsoft.com/playwright:v1.66.1-noble')
   })
 })
 
@@ -70,8 +70,8 @@ describe('connectEnv', () => {
 
 describe('dockerRunArgs', () => {
   const args = dockerRunArgs({
-    image: 'mcr.microsoft.com/playwright:v1.65.1-noble',
-    version: '1.65.1',
+    image: 'mcr.microsoft.com/playwright:v1.66.1-noble',
+    version: '1.66.1',
     port: 3100,
     name: 'schatten-vrt-42',
   })
@@ -81,8 +81,8 @@ describe('dockerRunArgs', () => {
   })
 
   it('starts run-server with the same Playwright version as the image', () => {
-    expect(args.at(-1)).toBe('npx -y playwright@1.65.1 run-server --port 3100 --host 0.0.0.0')
-    expect(args).toContain('mcr.microsoft.com/playwright:v1.65.1-noble')
+    expect(args.at(-1)).toBe('npx -y playwright@1.66.1 run-server --port 3100 --host 0.0.0.0')
+    expect(args).toContain('mcr.microsoft.com/playwright:v1.66.1-noble')
   })
 
   it('leaves the platform to Docker so the image matches the host', () => {

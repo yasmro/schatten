@@ -25,7 +25,11 @@ export interface BackdropProps extends HTMLAttributes<HTMLDivElement> {
    * @default 20
    */
   duration?: number
-  /** Stops the motion (controlled). `prefers-reduced-motion` always stops it. */
+  /**
+   * Stops the motion (controlled). The button cannot change it by itself: update
+   * it in `onPausedChange`, or use `defaultPaused` to only set where it starts.
+   * `prefers-reduced-motion` always stops the motion.
+   */
   paused?: boolean
   /**
    * Whether the motion starts stopped (uncontrolled).

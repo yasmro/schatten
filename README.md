@@ -197,7 +197,8 @@ import { Backdrop } from '@yasmro/schatten/backdrop'
 </Backdrop>
 ```
 
-It has a pause button, shows one still frame under `prefers-reduced-motion`, and
+It has a pause button (with `paused`, update the value in `onPausedChange`, or
+the button does nothing; `defaultPaused` only sets the start), shows one still frame under `prefers-reduced-motion`, and
 falls back to the CSS background without WebGL, in server output, under forced
 colors, more contrast, reduced transparency and print. It needs `schatten.css`;
 the per-component `css/<name>` files do not include it.

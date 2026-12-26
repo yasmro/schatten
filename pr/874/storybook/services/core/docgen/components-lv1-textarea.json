@@ -1,0 +1,94 @@
+{
+  "components": {
+    "components-lv1-textarea": {
+      "id": "components-lv1-textarea",
+      "path": "./src/components/lv1/Textarea/Textarea.stories.tsx",
+      "name": "Textarea",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Textarea",
+        "exportName": "Textarea",
+        "filePath": "src/components/lv1/Textarea/Textarea.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the textarea.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/lv1/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextareaProps",
+                "fileName": "src/components/lv1/Textarea/Textarea.tsx"
+              }
+            ]
+          },
+          "isError": {
+            "name": "isError",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Displays the textarea in an error state with error border and ring.\nWhen used inside a `<Field>`, the field's error state takes precedence.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextareaProps",
+              "fileName": "src/components/lv1/Textarea/Textarea.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextareaProps",
+                "fileName": "src/components/lv1/Textarea/Textarea.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "Size of the textarea.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "isError": {
+          "name": "isError",
+          "description": "Displays the textarea in an error state with error border and ring.\nWhen used inside a `<Field>`, the field's error state takes precedence.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

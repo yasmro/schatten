@@ -1,0 +1,183 @@
+{
+  "components": {
+    "components-lv1-spinner": {
+      "id": "components-lv1-spinner",
+      "path": "./src/components/lv1/Spinner/Spinner.stories.tsx",
+      "name": "Spinner",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Spinner",
+        "exportName": "Spinner",
+        "filePath": "src/components/lv1/Spinner/Spinner.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "\"inverted\" | \"default\" | null | undefined"
+            },
+            "description": "Color variant. Use `inverted` when placing the spinner on top of a saturated surface.",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/lv1/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/lv1/Spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "description": "Size of the spinner.",
+            "defaultValue": {
+              "value": "'md'"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/lv1/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/lv1/Spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible label for screen readers (rendered via a visually-hidden span).",
+            "defaultValue": {
+              "value": "'Loading'"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/lv1/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/lv1/Spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "type": {
+            "name": "type",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"ripple\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"ripple\""
+                }
+              ]
+            },
+            "description": "Spinner animation type.\n- `default` — circular spinner that rotates\n- `ripple` — concentric pulsing rings",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/lv1/Spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/lv1/Spinner/Spinner.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "Color variant. Use `inverted` when placing the spinner on top of a saturated surface.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"inverted\" | \"default\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"inverted\" | \"default\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the spinner.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            },
+            "defaultValue": {
+              "summary": "'md'"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Accessible label for screen readers (rendered via a visually-hidden span).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Loading'"
+            }
+          }
+        },
+        "type": {
+          "name": "type",
+          "description": "Spinner animation type.\n- `default` — circular spinner that rotates\n- `ripple` — concentric pulsing rings",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"ripple\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "ripple"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"ripple\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

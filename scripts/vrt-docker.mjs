@@ -43,7 +43,7 @@ export const NO_DOCKER_MESSAGE = [
 /**
  * The image that ships the browsers for a given @playwright/test version.
  *
- * @param {string} version e.g. `1.65.1`
+ * @param {string} version e.g. `1.66.1`
  * @returns {string}
  */
 export function imageFor(version) {

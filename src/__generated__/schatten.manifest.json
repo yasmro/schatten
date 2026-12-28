@@ -20,6 +20,7 @@
     "st-avatar__status",
     "st-backdrop",
     "st-backdrop--deep",
+    "st-backdrop--soft",
     "st-backdrop--vivid",
     "st-badge",
     "st-badge--error",

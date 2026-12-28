@@ -63,14 +63,14 @@ export default defineConfig({
   },
   // WebKit is local-only (#567): CI runs Chromium only, in the Playwright Docker
   // image (#633), and WebKit is not wired into it. Only the interaction specs of the
-  // calendars, the date pickers, Combobox, ConfirmDialog and Tabs run here, because
+  // calendars, the date pickers, Backdrop, Combobox, ConfirmDialog and Tabs run here, because
   // focus handling and pseudo-element painting are where Safari differs. No screenshots.
   projects: process.env.PW_WEBKIT
     ? [
         {
           name: 'webkit',
           testMatch:
-            '**/{Combobox,ConfirmDialog,DateCalendar,DatePicker,MultiSelect,Tabs}.interaction.vrt.spec.ts',
+            '**/{Backdrop,Combobox,ConfirmDialog,DateCalendar,DatePicker,MultiSelect,Tabs}.interaction.vrt.spec.ts',
           use: { browserName: 'webkit' },
         },
       ]

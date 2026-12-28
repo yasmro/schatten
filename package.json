@@ -48,6 +48,10 @@
       "types": "./dist/components/lv2/index.d.ts",
       "import": "./dist/components/lv2/index.js"
     },
+    "./backdrop": {
+      "types": "./dist/backdrop/index.d.ts",
+      "import": "./dist/backdrop/index.js"
+    },
     "./providers": {
       "types": "./dist/providers/index.d.ts",
       "import": "./dist/providers/index.js"

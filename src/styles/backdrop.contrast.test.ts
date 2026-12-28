@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { SOFT_FADE_FULL, SOFT_FADE_NONE, SOFT_WEIGHT, SOFT_WOBBLE } from '../backdrop/shader'
 
 /*
  * `.st-backdrop` text contrast (#703).
@@ -411,4 +412,94 @@ describe('.st-backdrop--deep — focus ring contrast (3:1)', () => {
       }
     }
   }
+})
+
+/*
+ * `.st-backdrop--soft` and the soft `<Backdrop>` (#878): text in the top 40%
+ * keeps AA. The static background is the flat base there. The moving layer
+ * fades its colour out above `SOFT_FADE_NONE`; the most colour a pixel in the
+ * top 40% can get is computed from the shader's own constants, and the five
+ * colours from the CSS both of them share.
+ */
+const SOFT_TOP = 0.4
+
+const smoothstep = (a: number, b: number, x: number) => {
+  const t = clamp01((x - a) / (b - a))
+  return t * t * (3 - 2 * t)
+}
+
+describe('.st-backdrop--soft — text contrast in the top 40% (AA 4.5:1)', () => {
+  /** Lowest point of the top 40%, measured from the bottom as the shader does. */
+  const height = 1 - SOFT_TOP - SOFT_WOBBLE
+  const weight = SOFT_WEIGHT * (1 - smoothstep(SOFT_FADE_FULL, SOFT_FADE_NONE, height))
+  /** The shader's dither, at most this far from the colour (gamma sRGB). */
+  const DITHER = 0.75 / 255
+
+  const softLight = declarations(
+    blockBody(backdropCss, '\n  .st-backdrop--soft {\n    --schatten-backdrop-k1'),
+  )
+  const softDark = declarations(blockBody(backdropCss, ':where(.dark) .st-backdrop--soft,'))
+  const stops = declarations(blockBody(backdropCss, '\n  .st-backdrop--vivid,'))
+  const base = declarations(blockBody(backdropCss, '\n  .st-backdrop {'))
+
+  const seasons: Array<string | null> = [null, ...SPECIALS]
+
+  it('gives system dark the same soft colours as the .dark class', () => {
+    const system = declarations(
+      blockBody(backdropCss, ':where(:root:not(.light)) .st-backdrop--soft {'),
+    )
+    expect(system.size).toBe(softDark.size)
+    expect(system).toEqual(softDark)
+  })
+
+  for (const mode of ['light', 'dark'] as const) {
+    for (const special of seasons) {
+      it(`keeps foreground and muted text at AA — ${mode} / ${special ?? 'no season'}`, () => {
+        const scope = scopeFor(mode, special)
+        if (special) {
+          const season = declarations(blockBody(backdropCss, `[data-theme="${special}"] {`))
+          for (const [k, v] of season) scope.set(k, v)
+        }
+        for (const block of [base, stops, softLight, ...(mode === 'dark' ? [softDark] : [])]) {
+          for (const [k, v] of block) scope.set(k, v)
+        }
+        const k0 = evalColor('var(--schatten-backdrop-base)', scope)
+        const colours = [
+          k0,
+          ...[1, 2, 3, 4].map((n) => evalColor(`var(--schatten-backdrop-k${n})`, scope)),
+        ]
+        // The shader only mixes these five, so their pairwise mixes bound it.
+        const mixes = colours.flatMap((a) =>
+          colours.flatMap((b) =>
+            [0, 0.25, 0.5, 0.75, 1].map((p) => a.map((v, i) => v + (b[i] - v) * p) as Lab),
+          ),
+        )
+        for (const token of ['--color-foreground', '--color-foreground-muted']) {
+          const text = textLuminance(scope, token)
+          let lowest = Number.POSITIVE_INFINITY
+          for (const colour of mixes) {
+            const painted = oklabToLinear(k0.map((v, i) => v + (colour[i] - v) * weight) as Lab)
+            for (const speck of [0, 1] as const) {
+              const grained = withSpeck(painted, speck, GRAIN_CAP)
+              const dithered = grained.map((c) =>
+                toLinear(clamp01(toGamma(c) + (speck ? DITHER : -DITHER))),
+              ) as Rgb
+              lowest = Math.min(lowest, contrast(text, luminance(dithered)))
+            }
+          }
+          expect(lowest, token).toBeGreaterThanOrEqual(4.5)
+        }
+      })
+    }
+  }
+
+  it('paints nothing over the base in the top 40% of the static form', () => {
+    const body = blockBody(backdropCss, '\n  .st-backdrop--soft {\n    --schatten-backdrop-k1')
+    const image = oneLine(body.match(/background-image:\s*([^;]+);/)?.[1] ?? '')
+    // The first layer is painted on top: opaque base down to past the top 40%
+    // hides whatever the layers under it paint there.
+    const [cover] = splitTop(image)
+    const stop = cover.match(/^linear-gradient\( ?180deg, var\(--schatten-backdrop-base\) (\d+)%,/)
+    expect(Number(stop?.[1]), cover).toBeGreaterThanOrEqual(SOFT_TOP * 100)
+  })
 })

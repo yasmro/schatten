@@ -16,6 +16,11 @@
     "limit": "38 KB"
   },
   {
+    "name": "backdrop",
+    "path": "dist/backdrop/index.js",
+    "limit": "7 KB"
+  },
+  {
     "name": "date",
     "path": "dist/date/index.js",
     "limit": "1 KB"

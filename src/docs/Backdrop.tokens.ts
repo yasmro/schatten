@@ -42,21 +42,21 @@ export const BACKDROP_TOKENS = [
   {
     name: '--st-backdrop-stop-1',
     default: 'oklch(0.17 0.008 70)',
-    note: 'The darkest color of a vivid region, at the top. Vivid regions only. Unset, it follows the active season; the default shown is the color with no season.',
+    note: 'The darkest color of a vivid region, at the top. Vivid and soft regions only. Unset, it follows the active season; the default shown is the color with no season.',
   },
   {
     name: '--st-backdrop-stop-2',
     default: 'oklch(0.42 0.012 70)',
-    note: 'The second color, at about a third of the way down. Vivid regions only. Unset, it follows the active season; the default shown is the color with no season.',
+    note: 'The second color, at about a third of the way down. Vivid and soft regions only. Unset, it follows the active season; the default shown is the color with no season.',
   },
   {
     name: '--st-backdrop-stop-3',
     default: 'oklch(0.69 0.012 75)',
-    note: 'The third color, at about two thirds. Vivid regions only. Unset, it follows the active season; the default shown is the color with no season.',
+    note: 'The third color, at about two thirds. Vivid and soft regions only. Unset, it follows the active season; the default shown is the color with no season.',
   },
   {
     name: '--st-backdrop-stop-4',
     default: 'oklch(0.92 0.008 80)',
-    note: 'The lightest color, at the bottom. Vivid regions only. Unset, it follows the active season; the default shown is the color with no season.',
+    note: 'The lightest color, at the bottom. Vivid and soft regions only. Unset, it follows the active season; the default shown is the color with no season.',
   },
 ] as const

@@ -1,6 +1,6 @@
 import { cleanup, render, within } from '@testing-library/react'
 import { Toaster as SonnerToaster, toast as sonnerToast } from 'sonner'
-import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { userEvent } from 'vitest/browser'
 import { dismissAll, registeredCopyCount, toast } from './Toast'
 import { Toaster } from './Toaster'
@@ -9,9 +9,31 @@ import { Toaster } from './Toaster'
 // click (#747). `:focus-visible` and `:hover` come from real input, so this runs
 // in a real browser: jsdom never matches `:focus-visible` for programmatic
 // focus, and @testing-library/user-event never sets `:hover`.
+//
+// The auto-dismiss clock (`setInterval` and `Date`) is faked and `elapse()` moves
+// it. A `userEvent` command can take hundreds of milliseconds on a busy CI
+// runner, so a short real duration could dismiss the toast before the test had
+// hovered or focused it. `click` / `hover` / `unhover` also move a faked clock,
+// by the real time they take, so DURATION is far longer than any command.
 
-const DURATION = 300
+const DURATION = 60_000
 const wait = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms))
+/** Moves the auto-dismiss clock well past DURATION. */
+const elapse = () => vi.advanceTimersByTime(DURATION * 2)
+/** Waits until `count` auto-dismiss timers run: one per toast copy. */
+const timersRunning = (count: number) => vi.waitFor(() => expect(vi.getTimerCount()).toBe(count))
+
+/**
+ * Clicks a button outside every Toaster, so that a later script focus does not
+ * match `:focus-visible`. A click on the empty body is not enough: it focuses
+ * nothing, and Chromium keeps matching `:focus-visible`.
+ */
+async function clickElsewhere() {
+  const button = document.body.appendChild(document.createElement('button'))
+  button.dataset.elsewhere = ''
+  button.textContent = 'elsewhere'
+  await userEvent.click(button)
+}
 
 beforeAll(() => {
   // A toast that is still sliding in is not "stable" to the pointer.
@@ -21,9 +43,15 @@ beforeAll(() => {
   document.head.append(style)
 })
 
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval', 'Date'] })
+})
+
 afterEach(() => {
   dismissAll()
   cleanup()
+  for (const button of document.querySelectorAll('[data-elsewhere]')) button.remove()
+  vi.useRealTimers()
   vi.restoreAllMocks()
 })
 
@@ -42,9 +70,10 @@ describe('Toast auto-dismiss pause', () => {
     render(<Toaster />)
     toast({ title: 'kb-focus', duration: DURATION })
     await toastByTitle('kb-focus')
+    await timersRunning(1)
     await userEvent.tab()
     expect(document.activeElement?.closest('[data-sonner-toaster]')).not.toBeNull()
-    await wait(DURATION * 3)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
   })
 
@@ -53,21 +82,24 @@ describe('Toast auto-dismiss pause', () => {
     render(<Toaster />)
     toast({ title: 'kb-blur', duration: DURATION })
     await toastByTitle('kb-blur')
+    await timersRunning(1)
     await userEvent.tab()
-    await wait(DURATION * 2)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
     ;(document.activeElement as HTMLElement).blur()
-    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
+    elapse()
+    expect(dismissSpy).toHaveBeenCalled()
   })
 
   it('keeps the other toasts in the viewport while one has keyboard focus', async () => {
     const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
     render(<Toaster />)
-    toast({ title: 'kb-holder', duration: DURATION * 3 })
-    toast({ title: 'kb-sibling', duration: DURATION * 3 })
+    toast({ title: 'kb-holder', duration: DURATION })
+    toast({ title: 'kb-sibling', duration: DURATION })
     await toastByTitle('kb-sibling')
+    await timersRunning(2)
     await userEvent.tab()
-    await wait(DURATION * 6)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
   })
 
@@ -76,6 +108,7 @@ describe('Toast auto-dismiss pause', () => {
     render(<Toaster />)
     toast({ title: 'mouse-click', duration: DURATION })
     const el = await toastByTitle('mouse-click')
+    await timersRunning(1)
     // The `<li>` takes focus from the click, but not `:focus-visible`.
     await userEvent.click(within(el).getByText('mouse-click'))
     const li = el.closest('[data-sonner-toast]') as HTMLElement
@@ -83,7 +116,8 @@ describe('Toast auto-dismiss pause', () => {
     expect(li.matches(':focus-visible')).toBe(false)
     // The click leaves the pointer over the toast, so move it away: hover pauses.
     await userEvent.unhover(el)
-    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
+    elapse()
+    expect(dismissSpy).toHaveBeenCalled()
   })
 
   // Assistive technology moves focus with no key press. Chromium then does not
@@ -92,14 +126,15 @@ describe('Toast auto-dismiss pause', () => {
   it('keeps the toast past its duration while focus arrives without a key or a pointer', async () => {
     const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
     render(<Toaster />)
-    toast({ title: 'sr-focus', duration: DURATION * 2 })
+    toast({ title: 'sr-focus', duration: DURATION })
     const el = await toastByTitle('sr-focus')
-    await userEvent.click(document.body)
+    await timersRunning(1)
+    await clickElsewhere()
     const li = el.closest('[data-sonner-toast]') as HTMLElement
     li.focus()
     expect(li.matches(':focus')).toBe(true)
     expect(li.matches(':focus-visible')).toBe(false)
-    await wait(DURATION * 4)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
   })
 
@@ -108,31 +143,36 @@ describe('Toast auto-dismiss pause', () => {
     render(<Toaster />)
     toast({ title: 'mouse-then-sr', duration: DURATION })
     const el = await toastByTitle('mouse-then-sr')
+    await timersRunning(1)
     await userEvent.click(within(el).getByText('mouse-then-sr'))
     await userEvent.unhover(el)
-    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
+    elapse()
+    expect(dismissSpy).toHaveBeenCalled()
   })
 
   it('dismisses a mouse-clicked toast after update() once the pointer leaves', async () => {
     const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
     render(<Toaster />)
-    const handle = toast({ title: 'click-update', duration: DURATION * 2 })
+    const handle = toast({ title: 'click-update', duration: DURATION })
     const el = await toastByTitle('click-update')
+    await timersRunning(1)
     await userEvent.click(within(el).getByText('click-update'))
     handle.update({ title: 'click-updated' })
     const updated = await toastByTitle('click-updated')
     await userEvent.unhover(updated)
-    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 3000 })
+    elapse()
+    expect(dismissSpy).toHaveBeenCalled()
   })
 
   it('dismisses the toast when a touch tap focuses it after the finger lifts', async () => {
     const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
     render(<Toaster />)
-    toast({ title: 'touch-tap', duration: DURATION * 2 })
+    toast({ title: 'touch-tap', duration: DURATION })
     const el = await toastByTitle('touch-tap')
+    await timersRunning(1)
     const li = el.closest('[data-sonner-toast]') as HTMLElement
     // A page press first, so the script focus below does not match :focus-visible.
-    await userEvent.click(document.body)
+    await clickElsewhere()
     // Touch order: pointerdown, pointerup, then (later) the compat mousedown focuses.
     const fire = (type: string) =>
       // On the body: Sonner's own swipe handler on the toast would call
@@ -145,44 +185,51 @@ describe('Toast auto-dismiss pause', () => {
     await wait(80)
     li.focus()
     expect(li.matches(':focus-visible')).toBe(false)
-    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 3000 })
+    elapse()
+    expect(dismissSpy).toHaveBeenCalled()
   })
 
   it('pauses again for focus that arrives after a pointer focus has left', async () => {
     const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
     render(<Toaster />)
-    toast({ title: 'focusout-reset', duration: DURATION * 2 })
+    toast({ title: 'focusout-reset', duration: DURATION })
     const el = await toastByTitle('focusout-reset')
+    await timersRunning(1)
     const li = el.closest('[data-sonner-toast]') as HTMLElement
     await userEvent.click(within(el).getByText('focusout-reset'))
     expect(li.matches(':focus')).toBe(true)
     li.blur()
+    // The body on purpose: `clickElsewhere()` would overwrite the pointer record
+    // and hide a record that was not cleared on blur.
     await userEvent.click(document.body)
     li.focus()
     expect(li.matches(':focus-visible')).toBe(false)
     await userEvent.unhover(el)
-    await wait(DURATION * 4)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
   })
 
   it('pauses for focus that returns after the pointer record went stale while no timer ran', async () => {
     const dismissSpy = vi.spyOn(sonnerToast, 'dismiss')
     render(<Toaster />)
-    const handle = toast({ title: 'stale-record', duration: DURATION * 2 })
+    const handle = toast({ title: 'stale-record', duration: DURATION })
     const el = await toastByTitle('stale-record')
+    await timersRunning(1)
     const li = el.closest('[data-sonner-toast]') as HTMLElement
     await userEvent.click(within(el).getByText('stale-record'))
     // No auto-dismiss timer runs, so no document listeners either.
     handle.update({ title: 'stale-record', duration: Number.POSITIVE_INFINITY })
-    await wait(DURATION)
+    await timersRunning(0)
     li.blur()
+    // The body on purpose: `clickElsewhere()` would overwrite the pointer record
+    // and hide a record that was not cleared on blur.
     await userEvent.click(document.body)
-    handle.update({ title: 'stale-record', duration: DURATION * 2 })
-    await wait(50)
+    handle.update({ title: 'stale-record', duration: DURATION })
+    await timersRunning(1)
     li.focus()
     expect(li.matches(':focus-visible')).toBe(false)
     await userEvent.unhover(el)
-    await wait(DURATION * 4)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
   })
 
@@ -191,8 +238,9 @@ describe('Toast auto-dismiss pause', () => {
     render(<Toaster />)
     toast({ title: 'hover-hold', duration: DURATION })
     const el = await toastByTitle('hover-hold')
+    await timersRunning(1)
     await userEvent.hover(el)
-    await wait(DURATION * 3)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
   })
 
@@ -204,9 +252,10 @@ describe('Toast auto-dismiss pause', () => {
     try {
       toast({ title: 'kb-shadow', duration: DURATION })
       await vi.waitFor(() => expect(within(container).getByText('kb-shadow')).toBeTruthy())
+      await timersRunning(1)
       await userEvent.tab()
       expect(document.activeElement).toBe(host)
-      await wait(DURATION * 3)
+      elapse()
       expect(dismissSpy).not.toHaveBeenCalled()
     } finally {
       unmount()
@@ -230,8 +279,9 @@ describe('Toast auto-dismiss pause with two Toasters', () => {
     render(twin())
     toast({ title: 'twin-focus', duration: DURATION })
     await toastByTitle('twin-focus')
+    await timersRunning(2)
     await userEvent.tab()
-    await wait(DURATION * 3)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
   })
 
@@ -240,8 +290,9 @@ describe('Toast auto-dismiss pause with two Toasters', () => {
     render(twin(['top-right', 'bottom-left']))
     toast({ title: 'twin-position', duration: DURATION })
     await toastByTitle('twin-position')
+    await timersRunning(2)
     await userEvent.tab()
-    await wait(DURATION * 3)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
   })
 
@@ -251,8 +302,9 @@ describe('Toast auto-dismiss pause with two Toasters', () => {
     render(twin(['top-right', 'bottom-left']))
     toast({ title: 'twin-hover', duration: DURATION })
     const el = await toastByTitle('twin-hover')
+    await timersRunning(2)
     await userEvent.hover(el)
-    await wait(DURATION * 3)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
   })
 
@@ -261,11 +313,13 @@ describe('Toast auto-dismiss pause with two Toasters', () => {
     render(twin())
     toast({ title: 'twin-blur', duration: DURATION })
     await toastByTitle('twin-blur')
+    await timersRunning(2)
     await userEvent.tab()
-    await wait(DURATION * 2)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
     ;(document.activeElement as HTMLElement).blur()
-    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
+    elapse()
+    expect(dismissSpy).toHaveBeenCalled()
   })
 })
 
@@ -282,6 +336,7 @@ describe('Toast auto-dismiss pause across roots', () => {
     toast({ title, duration: DURATION })
     await vi.waitFor(() => expect(within(container).getByText(title)).toBeTruthy())
     await toastByTitle(title)
+    await timersRunning(2)
     return {
       container,
       cleanupRoots: () => {
@@ -297,7 +352,7 @@ describe('Toast auto-dismiss pause across roots', () => {
     const { cleanupRoots } = await renderMixed('mixed-focus')
     try {
       await userEvent.tab()
-      await wait(DURATION * 3)
+      elapse()
       expect(dismissSpy).not.toHaveBeenCalled()
     } finally {
       cleanupRoots()
@@ -309,12 +364,13 @@ describe('Toast auto-dismiss pause across roots', () => {
     const { cleanupRoots } = await renderMixed('mixed-blur')
     try {
       await userEvent.tab()
-      await wait(DURATION * 2)
+      elapse()
       expect(dismissSpy).not.toHaveBeenCalled()
       const inner = document.activeElement?.shadowRoot?.activeElement
       expect(inner).toBeTruthy()
       ;(inner as HTMLElement).blur()
-      await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalled(), { timeout: 2000 })
+      elapse()
+      expect(dismissSpy).toHaveBeenCalled()
     } finally {
       cleanupRoots()
     }
@@ -336,10 +392,12 @@ describe('Toast auto-dismiss pause scope', () => {
     await toastByTitleOrText('app-toast')
     const handle = toast({ title: 'scope-own', duration: DURATION })
     await toastByTitle('scope-own')
+    await timersRunning(1)
     await userEvent.hover(document.documentElement)
     await userEvent.tab()
     expect(document.activeElement?.textContent).toContain('app-toast')
-    await vi.waitFor(() => expect(dismissSpy).toHaveBeenCalledWith(handle.id), { timeout: 2000 })
+    elapse()
+    expect(dismissSpy).toHaveBeenCalledWith(handle.id)
   })
 
   it('drops the copies from the registry when the Toasters unmount', async () => {
@@ -349,9 +407,10 @@ describe('Toast auto-dismiss pause scope', () => {
     const handle = toast({ title: 'scope-unmount', duration: DURATION })
     await toastByTitle('scope-unmount')
     await vi.waitFor(() => expect(registeredCopyCount(handle.id)).toBe(2))
+    await timersRunning(2)
     await userEvent.hover(document.documentElement)
     await userEvent.tab()
-    await wait(DURATION * 2)
+    elapse()
     expect(dismissSpy).not.toHaveBeenCalled()
     first.unmount()
     second.unmount()

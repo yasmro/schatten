@@ -71,7 +71,19 @@
             "name": "variant",
             "required": false,
             "type": {
-              "name": "\"destructive\" | \"default\" | null | undefined"
+              "name": "enum",
+              "raw": "\"default\" | \"destructive\" | null",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"destructive\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Visual role of the item.\n- `default` — standard action\n- `destructive` — destructive intent (delete, remove); routes to `--color-destructive`",
             "defaultValue": {
@@ -168,12 +180,17 @@
           "description": "Visual role of the item.\n- `default` — standard action\n- `destructive` — destructive intent (delete, remove); routes to `--color-destructive`",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"destructive\" | \"default\" | null | undefined"
+            "raw": "\"default\" | \"destructive\" | null",
+            "name": "enum",
+            "value": [
+              "default",
+              "destructive",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"destructive\" | \"default\" | null | undefined"
+              "summary": "\"default\" | \"destructive\" | null"
             },
             "defaultValue": {
               "summary": "'default'"

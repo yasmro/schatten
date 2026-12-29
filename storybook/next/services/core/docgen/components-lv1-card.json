@@ -15,7 +15,19 @@
             "name": "variant",
             "required": false,
             "type": {
-              "name": "\"filled\" | \"plain\" | null | undefined"
+              "name": "enum",
+              "raw": "\"filled\" | \"plain\" | null",
+              "value": [
+                {
+                  "value": "\"filled\""
+                },
+                {
+                  "value": "\"plain\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Background treatment.\n- `filled` — `bg-surface` fill + border + `--shadow-card`; a raised card.\n- `plain` — transparent background, no shadow, border only; the page /\n  parent shows through (nested or low-emphasis grouping).",
             "defaultValue": {
@@ -53,12 +65,17 @@
           "description": "Background treatment.\n- `filled` — `bg-surface` fill + border + `--shadow-card`; a raised card.\n- `plain` — transparent background, no shadow, border only; the page /\n  parent shows through (nested or low-emphasis grouping).",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"filled\" | \"plain\" | null | undefined"
+            "raw": "\"filled\" | \"plain\" | null",
+            "name": "enum",
+            "value": [
+              "filled",
+              "plain",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"filled\" | \"plain\" | null | undefined"
+              "summary": "\"filled\" | \"plain\" | null"
             },
             "defaultValue": {
               "summary": "'filled'"

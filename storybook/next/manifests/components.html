@@ -1746,7 +1746,7 @@ fallback?: string
  * - `md` — 40px
  * - `lg` — 48px
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Image URL. When omitted — or when the image fails to load — the `fallback`
@@ -2014,7 +2014,7 @@ overflowLabel?: (count: number) =&gt; string = (count: number) =&gt; `${count} m
  * - `md` — 40px
  * - `lg` — 48px
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;</code></pre>
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;</code></pre>
           </div>
         </div>
     
@@ -2683,7 +2683,7 @@ brand-accent variant** — Pattern B keeps a single non-state surface
  * Value names align 1:1 with the underlying token suffix (`bg-{state}`,
  * `bg-{state}-subtle`).
  */
-appearance?: &quot;solid&quot; | &quot;subtle&quot; | &quot;outline&quot; | null | undefined = &#39;subtle&#39;
+appearance?: &quot;outline&quot; | &quot;solid&quot; | &quot;subtle&quot; | null = &#39;subtle&#39;
 
 /**
  * Lucide icon component to render alongside the label.
@@ -2702,7 +2702,7 @@ iconPosition?: &quot;start&quot; | &quot;end&quot; = &#39;start&#39;
 /**
  * Size of the badge.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Tone of the badge.
@@ -2711,7 +2711,7 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#3
  * 
  * For destructive *actions*, use `&lt;Button variant=&quot;destructive&quot;&gt;` instead of `&lt;Badge variant=&quot;error&quot;&gt;`.
  */
-variant?: &quot;neutral&quot; | &quot;success&quot; | &quot;error&quot; | &quot;warning&quot; | &quot;info&quot; | null | undefined = &#39;neutral&#39;</code></pre>
+variant?: &quot;error&quot; | &quot;info&quot; | &quot;neutral&quot; | &quot;success&quot; | &quot;warning&quot; | null = &#39;neutral&#39;</code></pre>
           </div>
         </div>
     
@@ -3618,7 +3618,7 @@ isLoading?: boolean = false
 /**
  * Size of the button.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Visual style of the button.
@@ -3629,7 +3629,7 @@ size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#3
  * - `destructive` — for delete/remove actions (red)
  * - `link` — inline text link with button semantics
  */
-variant?: &quot;link&quot; | &quot;primary&quot; | &quot;secondary&quot; | &quot;tertiary&quot; | &quot;inverted&quot; | &quot;destructive&quot; | null | undefined = &#39;primary&#39;</code></pre>
+variant?: &quot;destructive&quot; | &quot;inverted&quot; | &quot;link&quot; | &quot;primary&quot; | &quot;secondary&quot; | &quot;tertiary&quot; | null = &#39;primary&#39;</code></pre>
           </div>
         </div>
     
@@ -4146,7 +4146,7 @@ action?: ReactNode
  * Visual appearance — `subtle` for soft tinted background, `solid` for filled.
  * Value names align 1:1 with the underlying token suffix.
  */
-appearance?: &quot;solid&quot; | &quot;subtle&quot; | null | undefined = &#39;subtle&#39;
+appearance?: &quot;solid&quot; | &quot;subtle&quot; | null = &#39;subtle&#39;
 
 /**
  * Body content. Use this prop form when the body is plain text — it
@@ -4176,7 +4176,7 @@ title?: ReactNode
  * State variant. Drives the icon, color treatment, and accent.
  * Shares the state semantic tokens with `Toast` and `Badge`.
  */
-variant?: &quot;neutral&quot; | &quot;success&quot; | &quot;error&quot; | &quot;warning&quot; | &quot;info&quot; | null | undefined = &#39;neutral&#39;</code></pre>
+variant?: &quot;error&quot; | &quot;info&quot; | &quot;neutral&quot; | &quot;success&quot; | &quot;warning&quot; | null = &#39;neutral&#39;</code></pre>
           </div>
         </div>
     
@@ -4631,7 +4631,7 @@ To apply the surface styling to your own semantic element instead, use
  * - `plain` — transparent background, no shadow, border only; the page /
  *   parent shows through (nested or low-emphasis grouping).
  */
-variant?: &quot;filled&quot; | &quot;plain&quot; | null | undefined = &#39;filled&#39;</code></pre>
+variant?: &quot;filled&quot; | &quot;plain&quot; | null = &#39;filled&#39;</code></pre>
           </div>
         </div>
     
@@ -4916,13 +4916,13 @@ as?: &quot;div&quot; | &quot;ul&quot; | &quot;ol&quot; | &quot;dl&quot; = &#39;d
  * - `column` — stacked, divided by horizontal lines
  * - `row` — side by side, divided by vertical lines; wraps when narrow
  */
-direction?: &quot;row&quot; | &quot;column&quot; | null | undefined = &#39;column&#39;
+direction?: &quot;column&quot; | &quot;row&quot; | null = &#39;column&#39;
 
 /**
  * Where each item shows its `label`, relative to its `value`. Visual only:
  * the label always comes first in the DOM and is read first.
  */
-labelPosition?: &quot;top&quot; | &quot;bottom&quot; | null | undefined = &#39;top&#39;
+labelPosition?: &quot;bottom&quot; | &quot;top&quot; | null = &#39;top&#39;
 
 /**
  * The outer frame.
@@ -4931,7 +4931,7 @@ labelPosition?: &quot;top&quot; | &quot;bottom&quot; | null | undefined = &#39;t
  *   content of the outer cells meets the group&#39;s edges, so it lines up with a
  *   heading above
  */
-variant?: &quot;framed&quot; | &quot;unframed&quot; | null | undefined = &#39;framed&#39;</code></pre>
+variant?: &quot;framed&quot; | &quot;unframed&quot; | null = &#39;framed&#39;</code></pre>
           </div>
         </div>
     
@@ -5472,7 +5472,7 @@ required?: boolean
 /**
  * Size of the checkbox.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Value submitted with the form data when checked.
@@ -7597,7 +7597,7 @@ isError?: boolean = false
 /**
  * Size of the combobox trigger.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;</code></pre>
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;</code></pre>
           </div>
         </div>
     
@@ -8576,25 +8576,25 @@ interactive on its own — if you make rows clickable, put a real control
             <pre><code>/**
  * Draw a border around every cell. Orthogonal to `striped`.
  */
-bordered?: boolean | null | undefined = false
+bordered?: boolean | null = false
 
 /**
  * Tint body rows on hover. Presentational only — does NOT imply the rows are
  * interactive; add a real control (button / link) yourself if they are.
  */
-hoverable?: boolean | null | undefined = false
+hoverable?: boolean | null = false
 
 /**
  * Cell density (padding + font-size). Applied on the root and cascaded to
  * every cell via `.st-table--{size} .st-table__cell`.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Zebra-stripe the body rows (odd rows get a subtle surface tint).
  * Orthogonal to `bordered` — both may be set together.
  */
-striped?: boolean | null | undefined = false</code></pre>
+striped?: boolean | null = false</code></pre>
           </div>
         </div>
     
@@ -10344,7 +10344,7 @@ textValue?: string
  * - `default` — standard action
  * - `destructive` — destructive intent (delete, remove); routes to `--color-destructive`
  */
-variant?: &quot;destructive&quot; | &quot;default&quot; | null | undefined = &#39;default&#39;</code></pre>
+variant?: &quot;default&quot; | &quot;destructive&quot; | null = &#39;default&#39;</code></pre>
           </div>
         </div>
     
@@ -11032,7 +11032,7 @@ action?: ReactNode
  * - `center` — a centered column (the common empty state)
  * - `start` — aligned to the inline start, for left-aligned layouts
  */
-align?: &quot;center&quot; | &quot;start&quot; | null | undefined = &#39;center&#39;
+align?: &quot;center&quot; | &quot;start&quot; | null = &#39;center&#39;
 
 /**
  * Supporting copy below the title. Rendered inside a `&lt;p&gt;`, so pass inline
@@ -11059,7 +11059,7 @@ icon?: LucideIcon
  * - `md` — a panel or a section
  * - `lg` — a whole page (first run, zero data)
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Heading text. Rendered as a heading through `Text`; pick the level with
@@ -14315,7 +14315,7 @@ needed):
  * - Brand: `vermillion` (朱) / `indigo` (藍)
  * - Plus: `inherit` — takes the surrounding `currentColor`
  */
-color?: &quot;inherit&quot; | &quot;success&quot; | &quot;error&quot; | &quot;warning&quot; | &quot;info&quot; | &quot;subtle&quot; | &quot;inverted&quot; | &quot;default&quot; | &quot;muted&quot; | &quot;vermillion&quot; | &quot;indigo&quot; | &quot;inverted-muted&quot; | &quot;inverted-subtle&quot; | null | undefined = &#39;inherit&#39;
+color?: &quot;default&quot; | &quot;error&quot; | &quot;indigo&quot; | &quot;info&quot; | &quot;inherit&quot; | &quot;inverted&quot; | &quot;inverted-muted&quot; | &quot;inverted-subtle&quot; | &quot;muted&quot; | &quot;subtle&quot; | &quot;success&quot; | &quot;vermillion&quot; | &quot;warning&quot; | null = &#39;inherit&#39;
 
 /**
  * Lucide icon component to render. Import it from `lucide-react` and pass
@@ -14336,7 +14336,7 @@ nonScalingStroke?: boolean
  * For a one-off size outside this scale, pass a Tailwind sizing class via
  * `className` (e.g. `className=&quot;size-8&quot;`) instead.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;</code></pre>
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;</code></pre>
           </div>
         </div>
     
@@ -14582,7 +14582,7 @@ needed):
  * - Brand: `vermillion` (朱) / `indigo` (藍)
  * - Plus: `inherit` — takes the surrounding `currentColor`
  */
-color?: &quot;inherit&quot; | &quot;success&quot; | &quot;error&quot; | &quot;warning&quot; | &quot;info&quot; | &quot;subtle&quot; | &quot;inverted&quot; | &quot;default&quot; | &quot;muted&quot; | &quot;vermillion&quot; | &quot;indigo&quot; | &quot;inverted-muted&quot; | &quot;inverted-subtle&quot; | null | undefined = &#39;inherit&#39;
+color?: &quot;default&quot; | &quot;error&quot; | &quot;indigo&quot; | &quot;info&quot; | &quot;inherit&quot; | &quot;inverted&quot; | &quot;inverted-muted&quot; | &quot;inverted-subtle&quot; | &quot;muted&quot; | &quot;subtle&quot; | &quot;success&quot; | &quot;vermillion&quot; | &quot;warning&quot; | null = &#39;inherit&#39;
 
 /**
  * Lucide icon component to render. Import it from `lucide-react` and pass
@@ -14603,7 +14603,7 @@ nonScalingStroke?: boolean
  * For a one-off size outside this scale, pass a Tailwind sizing class via
  * `className` (e.g. `className=&quot;size-8&quot;`) instead.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;</code></pre>
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;</code></pre>
           </div>
         </div>
     
@@ -14824,7 +14824,7 @@ isError?: boolean = false
 /**
  * Size of the input.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Text displayed before the input. Takes priority over `iconLeft`.
@@ -16012,7 +16012,7 @@ searchable?: boolean = false
 /**
  * Size of the field.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;</code></pre>
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;</code></pre>
           </div>
         </div>
     
@@ -19421,7 +19421,7 @@ headingLevel?: 1 | 2 | 3 | 4 | 5 | 6 = 1
  * - `md` — an ordinary page
  * - `lg` — a landing or a top-level section page
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Heading text. Rendered as a heading through `Text`; pick the level with
@@ -19933,7 +19933,7 @@ max?: number = 100
  * - `md` — 8px
  * - `lg` — 12px
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Current value, from 0 to `max`. When omitted or `null`, the bar is
@@ -20187,7 +20187,7 @@ required?: boolean
 /**
  * Size of the radio button. Inherited from the parent `RadioGroup` if not set.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * The value submitted (and reported via `onValueChange`) when this radio is
@@ -21768,7 +21768,7 @@ isError?: boolean = false
 /**
  * Size of the select trigger.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;</code></pre>
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;</code></pre>
           </div>
         </div>
     
@@ -23664,7 +23664,7 @@ label?: string = &#39;Loading&#39;
 /**
  * Size of the spinner.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Spinner animation type.
@@ -23676,7 +23676,7 @@ type?: &quot;default&quot; | &quot;ripple&quot; = &#39;default&#39;
 /**
  * Color variant. Use `inverted` when placing the spinner on top of a saturated surface.
  */
-variant?: &quot;inverted&quot; | &quot;default&quot; | null | undefined = &#39;default&#39;</code></pre>
+variant?: &quot;default&quot; | &quot;inverted&quot; | null = &#39;default&#39;</code></pre>
           </div>
         </div>
     
@@ -23900,7 +23900,7 @@ required?: boolean
 /**
  * Size of the switch.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Value submitted with the form data when checked.
@@ -24243,25 +24243,25 @@ interactive on its own — if you make rows clickable, put a real control
             <pre><code>/**
  * Draw a border around every cell. Orthogonal to `striped`.
  */
-bordered?: boolean | null | undefined = false
+bordered?: boolean | null = false
 
 /**
  * Tint body rows on hover. Presentational only — does NOT imply the rows are
  * interactive; add a real control (button / link) yourself if they are.
  */
-hoverable?: boolean | null | undefined = false
+hoverable?: boolean | null = false
 
 /**
  * Cell density (padding + font-size). Applied on the root and cascaded to
  * every cell via `.st-table--{size} .st-table__cell`.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Zebra-stripe the body rows (odd rows get a subtle surface tint).
  * Orthogonal to `bordered` — both may be set together.
  */
-striped?: boolean | null | undefined = false</code></pre>
+striped?: boolean | null = false</code></pre>
           </div>
         </div>
     
@@ -24860,7 +24860,7 @@ removeLabel?: string = &quot;Remove&quot; + the tag label, e.g. &quot;Remove App
 /**
  * Size of the tag.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;</code></pre>
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;</code></pre>
           </div>
         </div>
     
@@ -25257,7 +25257,7 @@ onValueChange?: (value: string[]) =&gt; void
 /**
  * Size of the field.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;
 
 /**
  * Return `false` to keep a tag out. It gets the trimmed text (`onReject` with `&#39;invalid&#39;`).
@@ -26156,7 +26156,7 @@ to an arbitrary element (e.g. a framework `&lt;Link&gt;`), use
             <pre><code>/**
  * Text alignment.
  */
-align?: &quot;center&quot; | &quot;right&quot; | &quot;left&quot; | null | undefined
+align?: &quot;center&quot; | &quot;left&quot; | &quot;right&quot; | null
 
 /**
  * HTML element to render.
@@ -26176,7 +26176,7 @@ as?: &quot;p&quot; | &quot;span&quot; | &quot;h1&quot; | &quot;h2&quot; | &quot;
  * - Brand: `vermillion` (朱) / `indigo` (藍) — the brand colors for deliberate emphasis
  * - Plus: `inherit` (delegates to the parent)
  */
-color?: &quot;inherit&quot; | &quot;success&quot; | &quot;error&quot; | &quot;warning&quot; | &quot;info&quot; | &quot;subtle&quot; | &quot;inverted&quot; | &quot;default&quot; | &quot;muted&quot; | &quot;vermillion&quot; | &quot;indigo&quot; | &quot;inverted-muted&quot; | &quot;inverted-subtle&quot; | null | undefined = &#39;default&#39;
+color?: &quot;default&quot; | &quot;error&quot; | &quot;indigo&quot; | &quot;info&quot; | &quot;inherit&quot; | &quot;inverted&quot; | &quot;inverted-muted&quot; | &quot;inverted-subtle&quot; | &quot;muted&quot; | &quot;subtle&quot; | &quot;success&quot; | &quot;vermillion&quot; | &quot;warning&quot; | null = &#39;default&#39;
 
 /**
  * Font family.
@@ -26185,7 +26185,7 @@ color?: &quot;inherit&quot; | &quot;success&quot; | &quot;error&quot; | &quot;wa
  *   long-form or display copy. Consumers must load the serif webfonts
  *   themselves; otherwise it falls back to the system serif stack.
  */
-family?: &quot;sans&quot; | &quot;serif&quot; | null | undefined = &#39;sans&#39;
+family?: &quot;sans&quot; | &quot;serif&quot; | null = &#39;sans&#39;
 
 /**
  * Line-height override. When unset, the line-height baked into the
@@ -26193,17 +26193,17 @@ family?: &quot;sans&quot; | &quot;serif&quot; | null | undefined = &#39;sans&#39
  * token scale (`none` 1.0 … `loose` 2.0); `relaxed` (1.625) suits
  * serif long-form copy.
  */
-leading?: &quot;none&quot; | &quot;tight&quot; | &quot;snug&quot; | &quot;normal&quot; | &quot;relaxed&quot; | &quot;loose&quot; | null | undefined
+leading?: &quot;loose&quot; | &quot;none&quot; | &quot;normal&quot; | &quot;relaxed&quot; | &quot;snug&quot; | &quot;tight&quot; | null
 
 /**
  * Size of the text. Available sizes depend on the variant.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | &quot;xl&quot; | &quot;xs&quot; | &quot;2xl&quot; | null | undefined = &#39;md&#39;
+size?: &quot;2xl&quot; | &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | &quot;xl&quot; | &quot;xs&quot; | null = &#39;md&#39;
 
 /**
  * Truncate text with ellipsis on overflow.
  */
-truncate?: boolean | null | undefined = false
+truncate?: boolean | null = false
 
 /**
  * Semantic role of the text.
@@ -26211,7 +26211,7 @@ truncate?: boolean | null | undefined = false
  * - `label` — form labels and inline metadata
  * - `heading` — headings (use `as` to pick `h1`–`h6`)
  */
-variant?: &quot;body&quot; | &quot;label&quot; | &quot;heading&quot; | null | undefined = &#39;body&#39;</code></pre>
+variant?: &quot;body&quot; | &quot;heading&quot; | &quot;label&quot; | null = &#39;body&#39;</code></pre>
           </div>
         </div>
     
@@ -26640,7 +26640,7 @@ isError?: boolean = false
 /**
  * Size of the textarea.
  */
-size?: &quot;sm&quot; | &quot;md&quot; | &quot;lg&quot; | null | undefined = &#39;md&#39;</code></pre>
+size?: &quot;lg&quot; | &quot;md&quot; | &quot;sm&quot; | null = &#39;md&#39;</code></pre>
           </div>
         </div>
     
@@ -27527,7 +27527,7 @@ defaultMode?: &quot;light&quot; | &quot;dark&quot; | &quot;system&quot; = &#39;s
  * - `&#39;auto-seasonal&#39;` — resolve via `getCurrentSeason()` at mount.
  * - A `SpecialThemeId` — pin to that Special.
  */
-defaultSpecial?: ThemeProviderInitialSpecial | undefined = null
+defaultSpecial?: &quot;auto-seasonal&quot; | &quot;season--autumn-early&quot; | &quot;season--autumn-late&quot; | &quot;season--spring-early&quot; | &quot;season--spring-late&quot; | &quot;season--summer-early&quot; | &quot;season--summer-peak&quot; | &quot;season--winter-deep&quot; | &quot;season--winter-early&quot; | null = null
 
 /**
  * Temporarily strip CSS transitions while applying a mode/special

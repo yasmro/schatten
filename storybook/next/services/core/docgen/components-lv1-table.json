@@ -15,7 +15,22 @@
             "name": "size",
             "required": false,
             "type": {
-              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\" | null",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Cell density (padding + font-size). Applied on the root and cascaded to\nevery cell via `.st-table--{size} .st-table__cell`.",
             "defaultValue": {
@@ -36,7 +51,19 @@
             "name": "striped",
             "required": false,
             "type": {
-              "name": "boolean | null | undefined"
+              "name": "enum",
+              "raw": "boolean | null",
+              "value": [
+                {
+                  "value": "true"
+                },
+                {
+                  "value": "false"
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Zebra-stripe the body rows (odd rows get a subtle surface tint).\nOrthogonal to `bordered` — both may be set together.",
             "defaultValue": {
@@ -57,7 +84,19 @@
             "name": "bordered",
             "required": false,
             "type": {
-              "name": "boolean | null | undefined"
+              "name": "enum",
+              "raw": "boolean | null",
+              "value": [
+                {
+                  "value": "true"
+                },
+                {
+                  "value": "false"
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Draw a border around every cell. Orthogonal to `striped`.",
             "defaultValue": {
@@ -78,7 +117,19 @@
             "name": "hoverable",
             "required": false,
             "type": {
-              "name": "boolean | null | undefined"
+              "name": "enum",
+              "raw": "boolean | null",
+              "value": [
+                {
+                  "value": "true"
+                },
+                {
+                  "value": "false"
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Tint body rows on hover. Presentational only — does NOT imply the rows are\ninteractive; add a real control (button / link) yourself if they are.",
             "defaultValue": {
@@ -116,12 +167,18 @@
           "description": "Cell density (padding + font-size). Applied on the root and cascaded to\nevery cell via `.st-table--{size} .st-table__cell`.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            "raw": "\"lg\" | \"md\" | \"sm\" | null",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "summary": "\"lg\" | \"md\" | \"sm\" | null"
             },
             "defaultValue": {
               "summary": "'md'"
@@ -133,12 +190,17 @@
           "description": "Zebra-stripe the body rows (odd rows get a subtle surface tint).\nOrthogonal to `bordered` — both may be set together.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "boolean | null | undefined"
+            "raw": "boolean | null",
+            "name": "enum",
+            "value": [
+              true,
+              false,
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "boolean | null | undefined"
+              "summary": "boolean | null"
             },
             "defaultValue": {
               "summary": "false"
@@ -150,12 +212,17 @@
           "description": "Draw a border around every cell. Orthogonal to `striped`.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "boolean | null | undefined"
+            "raw": "boolean | null",
+            "name": "enum",
+            "value": [
+              true,
+              false,
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "boolean | null | undefined"
+              "summary": "boolean | null"
             },
             "defaultValue": {
               "summary": "false"
@@ -167,12 +234,17 @@
           "description": "Tint body rows on hover. Presentational only — does NOT imply the rows are\ninteractive; add a real control (button / link) yourself if they are.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "boolean | null | undefined"
+            "raw": "boolean | null",
+            "name": "enum",
+            "value": [
+              true,
+              false,
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "boolean | null | undefined"
+              "summary": "boolean | null"
             },
             "defaultValue": {
               "summary": "false"

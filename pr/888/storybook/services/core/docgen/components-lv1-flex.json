@@ -1,0 +1,419 @@
+{
+  "components": {
+    "components-lv1-flex": {
+      "id": "components-lv1-flex",
+      "path": "./src/components/lv1/Flex/Flex.stories.tsx",
+      "name": "Flex",
+      "description": "Flex — a flex container whose direction, gap, alignment and wrapping are\nprops. It has no role of its own; `as` picks the element.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Flex",
+        "exportName": "Flex",
+        "filePath": "src/components/lv1/Flex/Flex.tsx",
+        "props": {
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"row\" | \"column\"",
+              "value": [
+                {
+                  "value": "\"row\""
+                },
+                {
+                  "value": "\"column\""
+                }
+              ]
+            },
+            "description": "Main axis.\n- `row` — children side by side\n- `column` — children stacked\n\nThere is no reverse value: it would split the visual order from the DOM\nand focus order (WCAG 1.3.2, 2.4.3).",
+            "defaultValue": {
+              "value": "'row'"
+            },
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/lv1/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexProps",
+                "fileName": "src/components/lv1/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "wrap": {
+            "name": "wrap",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Let children wrap onto further lines.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/lv1/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexProps",
+                "fileName": "src/components/lv1/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "inline": {
+            "name": "inline",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Render as `inline-flex` instead of `flex`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/lv1/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexProps",
+                "fileName": "src/components/lv1/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "6"
+                },
+                {
+                  "value": "8"
+                },
+                {
+                  "value": "12"
+                },
+                {
+                  "value": "16"
+                }
+              ]
+            },
+            "description": "Space between children, as a spacing step (`--spacing-<step>`).",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/lv1/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexProps",
+                "fileName": "src/components/lv1/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"stretch\""
+                },
+                {
+                  "value": "\"baseline\""
+                }
+              ]
+            },
+            "description": "Cross-axis alignment — CSS `align-items`, not `text-align`.\n- `start` / `center` / `end` — pack to that edge\n- `stretch` — fill the cross axis\n- `baseline` — align text baselines",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/lv1/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexProps",
+                "fileName": "src/components/lv1/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "justify": {
+            "name": "justify",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"start\" | \"center\" | \"end\" | \"between\"",
+              "value": [
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"between\""
+                }
+              ]
+            },
+            "description": "Main-axis distribution — CSS `justify-content`.\n- `start` / `center` / `end` — pack to that edge\n- `between` — first and last at the edges, space between the rest",
+            "defaultValue": null,
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/lv1/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexProps",
+                "fileName": "src/components/lv1/Flex/Flex.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"div\" | \"span\" | \"section\" | \"article\" | \"aside\" | \"nav\" | \"ul\" | \"ol\"",
+              "value": [
+                {
+                  "value": "\"div\""
+                },
+                {
+                  "value": "\"span\""
+                },
+                {
+                  "value": "\"section\""
+                },
+                {
+                  "value": "\"article\""
+                },
+                {
+                  "value": "\"aside\""
+                },
+                {
+                  "value": "\"nav\""
+                },
+                {
+                  "value": "\"ul\""
+                },
+                {
+                  "value": "\"ol\""
+                }
+              ]
+            },
+            "description": "The element to render. A closed set — not `ElementType` (ADR-0009).\nTo put the Flex look on another element, apply `flexVariants()` to it.",
+            "defaultValue": {
+              "value": "'div'"
+            },
+            "parent": {
+              "name": "FlexProps",
+              "fileName": "src/components/lv1/Flex/Flex.tsx"
+            },
+            "declarations": [
+              {
+                "name": "FlexProps",
+                "fileName": "src/components/lv1/Flex/Flex.tsx"
+              }
+            ]
+          }
+        },
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {
+        "direction": {
+          "name": "direction",
+          "description": "Main axis.\n- `row` — children side by side\n- `column` — children stacked\n\nThere is no reverse value: it would split the visual order from the DOM\nand focus order (WCAG 1.3.2, 2.4.3).",
+          "type": {
+            "required": false,
+            "raw": "\"row\" | \"column\"",
+            "name": "enum",
+            "value": [
+              "row",
+              "column"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"row\" | \"column\""
+            },
+            "defaultValue": {
+              "summary": "'row'"
+            }
+          }
+        },
+        "wrap": {
+          "name": "wrap",
+          "description": "Let children wrap onto further lines.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "inline": {
+          "name": "inline",
+          "description": "Render as `inline-flex` instead of `flex`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Space between children, as a spacing step (`--spacing-<step>`).",
+          "type": {
+            "required": false,
+            "raw": "0 | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16",
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              8,
+              12,
+              16
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1 | 2 | 3 | 4 | 6 | 8 | 12 | 16"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "Cross-axis alignment — CSS `align-items`, not `text-align`.\n- `start` / `center` / `end` — pack to that edge\n- `stretch` — fill the cross axis\n- `baseline` — align text baselines",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "stretch",
+              "baseline"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"stretch\" | \"baseline\""
+            }
+          }
+        },
+        "justify": {
+          "name": "justify",
+          "description": "Main-axis distribution — CSS `justify-content`.\n- `start` / `center` / `end` — pack to that edge\n- `between` — first and last at the edges, space between the rest",
+          "type": {
+            "required": false,
+            "raw": "\"start\" | \"center\" | \"end\" | \"between\"",
+            "name": "enum",
+            "value": [
+              "start",
+              "center",
+              "end",
+              "between"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"start\" | \"center\" | \"end\" | \"between\""
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "The element to render. A closed set — not `ElementType` (ADR-0009).\nTo put the Flex look on another element, apply `flexVariants()` to it.",
+          "type": {
+            "required": false,
+            "raw": "\"div\" | \"span\" | \"section\" | \"article\" | \"aside\" | \"nav\" | \"ul\" | \"ol\"",
+            "name": "enum",
+            "value": [
+              "div",
+              "span",
+              "section",
+              "article",
+              "aside",
+              "nav",
+              "ul",
+              "ol"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"div\" | \"span\" | \"section\" | \"article\" | \"aside\" | \"nav\" | \"ul\" | \"ol\""
+            },
+            "defaultValue": {
+              "summary": "'div'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

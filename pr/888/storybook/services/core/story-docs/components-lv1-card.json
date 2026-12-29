@@ -1,0 +1,84 @@
+{
+  "components": {
+    "components-lv1-card": {
+      "id": "components-lv1-card",
+      "name": "Card",
+      "path": "./src/components/lv1/Card/Card.stories.tsx",
+      "stories": {
+        "components-lv1-card--parity": {
+          "id": "components-lv1-card--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">React</p>\n      <Card className=\"w-[280px]\">\n        <CardHeader>\n          <CardTitle>Card title</CardTitle>\n          <CardDescription>A short supporting description.</CardDescription>\n        </CardHeader>\n        <CardContent>Main content goes here.</CardContent>\n        <CardFooter>Footer</CardFooter>\n      </Card>\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"st-card st-card--filled w-[280px]\">\n        <div className=\"st-card__header\">\n          <div className=\"st-card__title\">Card title</div>\n          <div className=\"st-card__description\">A short supporting description.</div>\n        </div>\n        <div className=\"st-card__content\">Main content goes here.</div>\n        <div className=\"st-card__footer\">Footer</div>\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">React</p>\n      <Card className=\"w-[280px]\">\n        <CardHeader>\n          <CardTitle>Card title</CardTitle>\n          <CardDescription>A short supporting description.</CardDescription>\n        </CardHeader>\n        <CardContent>Main content goes here.</CardContent>\n        <CardFooter>Footer</CardFooter>\n      </Card>\n    </div>\n    <div>\n      <p className=\"mb-2 text-xs text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"st-card st-card--filled w-[280px]\">\n        <div className=\"st-card__header\">\n          <div className=\"st-card__title\">Card title</div>\n          <div className=\"st-card__description\">A short supporting description.</div>\n        </div>\n        <div className=\"st-card__content\">Main content goes here.</div>\n        <div className=\"st-card__footer\">Footer</div>\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-card--playground": {
+          "id": "components-lv1-card--playground",
+          "name": "Playground",
+          "snippet": "import {\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@yasmro/schatten';\n\nconst Playground = () => <Card variant=\"filled\" className=\"w-[320px]\">\n  <CardHeader>\n    <CardTitle>Notifications</CardTitle>\n    <CardDescription>You have 3 unread messages.</CardDescription>\n  </CardHeader>\n  <CardContent>Choose how you want to be notified about activity.</CardContent>\n  <CardFooter>\n    <Button variant=\"primary\">Save</Button>\n    <Button variant=\"tertiary\">Cancel</Button>\n  </CardFooter>\n</Card>;",
+          "template": [
+            "import {\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@yasmro/schatten';\n\nconst Playground = () => <Card",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"filled\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "className",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " className=\"w-[320px]\">\n  <CardHeader>\n    <CardTitle>Notifications</CardTitle>\n    <CardDescription>You have 3 unread messages.</CardDescription>\n  </CardHeader>\n  <CardContent>Choose how you want to be notified about activity.</CardContent>\n  <CardFooter>\n    <Button variant=\"primary\">Save</Button>\n    <Button variant=\"tertiary\">Cancel</Button>\n  </CardFooter>\n</Card>;"
+          ],
+          "description": "Interactive single instance — toggle `variant` (filled / plain) in the\nControls panel."
+        },
+        "components-lv1-card--composition": {
+          "id": "components-lv1-card--composition",
+          "name": "Composition",
+          "snippet": "import {\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@yasmro/schatten';\n\nconst Composition = () => (\n  <Card className=\"w-[320px]\">\n    <CardHeader>\n      <CardTitle>Project settings</CardTitle>\n      <CardDescription>Manage your project name and visibility.</CardDescription>\n    </CardHeader>\n    <CardContent>Updating these values affects every collaborator on the project.</CardContent>\n    <CardFooter>\n      <Button variant=\"primary\">Save changes</Button>\n      <Button variant=\"tertiary\">Discard</Button>\n    </CardFooter>\n  </Card>\n);",
+          "template": [
+            "import {\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@yasmro/schatten';\n\nconst Composition = () => (\n  <Card className=\"w-[320px]\">\n    <CardHeader>\n      <CardTitle>Project settings</CardTitle>\n      <CardDescription>Manage your project name and visibility.</CardDescription>\n    </CardHeader>\n    <CardContent>Updating these values affects every collaborator on the project.</CardContent>\n    <CardFooter>\n      <Button variant=\"primary\">Save changes</Button>\n      <Button variant=\"tertiary\">Discard</Button>\n    </CardFooter>\n  </Card>\n);"
+          ],
+          "description": "Full composition — header (title + description), content, and footer actions."
+        },
+        "components-lv1-card--content-only": {
+          "id": "components-lv1-card--content-only",
+          "name": "Content Only",
+          "snippet": "import {\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@yasmro/schatten';\n\nconst ContentOnly = () => (\n  <Card className=\"w-[320px]\">\n    <CardContent>\n      A bare card with a single content region — useful as a plain panel or widget shell.\n    </CardContent>\n  </Card>\n);",
+          "template": [
+            "import {\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@yasmro/schatten';\n\nconst ContentOnly = () => (\n  <Card className=\"w-[320px]\">\n    <CardContent>\n      A bare card with a single content region — useful as a plain panel or widget shell.\n    </CardContent>\n  </Card>\n);"
+          ],
+          "description": "Content-only card — no header / footer. Exercises the `:first-child` padding\nrule so the single region keeps its top padding."
+        },
+        "components-lv1-card--variants": {
+          "id": "components-lv1-card--variants",
+          "name": "Variants",
+          "snippet": "import {\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@yasmro/schatten';\n\nconst Variants = () => (\n  <div className=\"flex gap-6\">\n    <Card variant=\"filled\" className=\"w-[260px]\">\n      <CardHeader>\n        <CardTitle>Filled</CardTitle>\n        <CardDescription>Surface fill with shadow.</CardDescription>\n      </CardHeader>\n      <CardContent>The default treatment — a raised card.</CardContent>\n    </Card>\n    <Card variant=\"plain\" className=\"w-[260px]\">\n      <CardHeader>\n        <CardTitle>Plain</CardTitle>\n        <CardDescription>Transparent, border only.</CardDescription>\n      </CardHeader>\n      <CardContent>No fill or shadow — the page shows through.</CardContent>\n    </Card>\n  </div>\n);",
+          "template": [
+            "import {\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@yasmro/schatten';\n\nconst Variants = () => (\n  <div className=\"flex gap-6\">\n    <Card variant=\"filled\" className=\"w-[260px]\">\n      <CardHeader>\n        <CardTitle>Filled</CardTitle>\n        <CardDescription>Surface fill with shadow.</CardDescription>\n      </CardHeader>\n      <CardContent>The default treatment — a raised card.</CardContent>\n    </Card>\n    <Card variant=\"plain\" className=\"w-[260px]\">\n      <CardHeader>\n        <CardTitle>Plain</CardTitle>\n        <CardDescription>Transparent, border only.</CardDescription>\n      </CardHeader>\n      <CardContent>No fill or shadow — the page shows through.</CardContent>\n    </Card>\n  </div>\n);"
+          ],
+          "description": "Background treatments side by side — `filled` (default) vs `plain`."
+        },
+        "components-lv1-card--on-surface": {
+          "id": "components-lv1-card--on-surface",
+          "name": "On a tinted surface",
+          "snippet": "import {\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@yasmro/schatten';\n\nconst OnSurface = () => (\n  <div className=\"flex gap-6 rounded-lg bg-surface-hover p-8\">\n    <Card variant=\"filled\" className=\"w-[220px]\">\n      <CardHeader>\n        <CardTitle>Filled</CardTitle>\n      </CardHeader>\n      <CardContent>Own white fill — sits on top of the surface.</CardContent>\n    </Card>\n    <Card variant=\"plain\" className=\"w-[220px]\">\n      <CardHeader>\n        <CardTitle>Plain</CardTitle>\n      </CardHeader>\n      <CardContent>Transparent — the surface shows through.</CardContent>\n    </Card>\n  </div>\n);",
+          "template": [
+            "import {\n  Button,\n  Card,\n  CardContent,\n  CardDescription,\n  CardFooter,\n  CardHeader,\n  CardTitle,\n} from '@yasmro/schatten';\n\nconst OnSurface = () => (\n  <div className=\"flex gap-6 rounded-lg bg-surface-hover p-8\">\n    <Card variant=\"filled\" className=\"w-[220px]\">\n      <CardHeader>\n        <CardTitle>Filled</CardTitle>\n      </CardHeader>\n      <CardContent>Own white fill — sits on top of the surface.</CardContent>\n    </Card>\n    <Card variant=\"plain\" className=\"w-[220px]\">\n      <CardHeader>\n        <CardTitle>Plain</CardTitle>\n      </CardHeader>\n      <CardContent>Transparent — the surface shows through.</CardContent>\n    </Card>\n  </div>\n);"
+          ],
+          "description": "`plain` reads best on a non-default surface. On a tinted panel, `filled` keeps\nits own white fill and stands out, while `plain` lets the surface show through\n— useful for nested or low-emphasis grouping."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

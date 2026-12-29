@@ -1,0 +1,140 @@
+{
+  "components": {
+    "components-lv1-text": {
+      "id": "components-lv1-text",
+      "name": "Text",
+      "path": "./src/components/lv1/Text/Text.stories.tsx",
+      "stories": {
+        "components-lv1-text--parity": {
+          "id": "components-lv1-text--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"space-y-3 w-64\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <Text variant=\"heading\" size=\"lg\" as=\"h2\">\n        Heading lg\n      </Text>\n      <Text>Default body md.</Text>\n      <Text color=\"muted\">Muted body md.</Text>\n      <Text color=\"error\" size=\"sm\">\n        Error sm\n      </Text>\n      <Text variant=\"label\" size=\"sm\">\n        Label sm\n      </Text>\n      <Text color=\"vermillion\">Vermillion brand</Text>\n      <Text align=\"right\">Right-aligned</Text>\n      <Text truncate>\n        A very long line that should be truncated when it overflows the container width.\n      </Text>\n      <Text family=\"serif\">Serif 明朝 Hamburg</Text>\n      <Text family=\"serif\" leading=\"relaxed\">\n        Serif relaxed 行間。Hamburg.\n      </Text>\n    </div>\n    <div className=\"space-y-3 w-64\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <h2 className=\"st-text st-text--heading st-text--sans st-text--lg st-text--default\">\n        Heading lg\n      </h2>\n      <p className=\"st-text st-text--body st-text--sans st-text--md st-text--default\">\n        Default body md.\n      </p>\n      <p className=\"st-text st-text--body st-text--sans st-text--md st-text--muted\">\n        Muted body md.\n      </p>\n      <p className=\"st-text st-text--body st-text--sans st-text--sm st-text--error\">Error sm</p>\n      {/* biome-ignore lint/a11y/noLabelWithoutControl: parity story — visually demonstrates `.st-text--label` typography against the React side, not a real form label */}\n      <label className=\"st-text st-text--label st-text--sans st-text--sm st-text--default\">\n        Label sm\n      </label>\n      <p className=\"st-text st-text--body st-text--sans st-text--md st-text--vermillion\">\n        Vermillion brand\n      </p>\n      <p className=\"st-text st-text--body st-text--sans st-text--md st-text--default st-text--align-right\">\n        Right-aligned\n      </p>\n      <p className=\"st-text st-text--body st-text--sans st-text--md st-text--default st-text--truncate\">\n        A very long line that should be truncated when it overflows the container width.\n      </p>\n      <p className=\"st-text st-text--body st-text--serif st-text--md st-text--default\">\n        Serif 明朝 Hamburg\n      </p>\n      <p className=\"st-text st-text--body st-text--serif st-text--leading-relaxed st-text--md st-text--default\">\n        Serif relaxed 行間。Hamburg.\n      </p>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"space-y-3 w-64\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <Text variant=\"heading\" size=\"lg\" as=\"h2\">\n        Heading lg\n      </Text>\n      <Text>Default body md.</Text>\n      <Text color=\"muted\">Muted body md.</Text>\n      <Text color=\"error\" size=\"sm\">\n        Error sm\n      </Text>\n      <Text variant=\"label\" size=\"sm\">\n        Label sm\n      </Text>\n      <Text color=\"vermillion\">Vermillion brand</Text>\n      <Text align=\"right\">Right-aligned</Text>\n      <Text truncate>\n        A very long line that should be truncated when it overflows the container width.\n      </Text>\n      <Text family=\"serif\">Serif 明朝 Hamburg</Text>\n      <Text family=\"serif\" leading=\"relaxed\">\n        Serif relaxed 行間。Hamburg.\n      </Text>\n    </div>\n    <div className=\"space-y-3 w-64\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <h2 className=\"st-text st-text--heading st-text--sans st-text--lg st-text--default\">\n        Heading lg\n      </h2>\n      <p className=\"st-text st-text--body st-text--sans st-text--md st-text--default\">\n        Default body md.\n      </p>\n      <p className=\"st-text st-text--body st-text--sans st-text--md st-text--muted\">\n        Muted body md.\n      </p>\n      <p className=\"st-text st-text--body st-text--sans st-text--sm st-text--error\">Error sm</p>\n      {/* biome-ignore lint/a11y/noLabelWithoutControl: parity story — visually demonstrates `.st-text--label` typography against the React side, not a real form label */}\n      <label className=\"st-text st-text--label st-text--sans st-text--sm st-text--default\">\n        Label sm\n      </label>\n      <p className=\"st-text st-text--body st-text--sans st-text--md st-text--vermillion\">\n        Vermillion brand\n      </p>\n      <p className=\"st-text st-text--body st-text--sans st-text--md st-text--default st-text--align-right\">\n        Right-aligned\n      </p>\n      <p className=\"st-text st-text--body st-text--sans st-text--md st-text--default st-text--truncate\">\n        A very long line that should be truncated when it overflows the container width.\n      </p>\n      <p className=\"st-text st-text--body st-text--serif st-text--md st-text--default\">\n        Serif 明朝 Hamburg\n      </p>\n      <p className=\"st-text st-text--body st-text--serif st-text--leading-relaxed st-text--md st-text--default\">\n        Serif relaxed 行間。Hamburg.\n      </p>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-text--playground": {
+          "id": "components-lv1-text--playground",
+          "name": "Playground",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Text variant=\"body\" size=\"md\">\n    The quick brown fox jumps over the lazy dog.\n  </Text>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Text",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"body\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    The quick brown fox jumps over the lazy dog.",
+              "space": "\n    "
+            },
+            "\n  </Text>\n);"
+          ]
+        },
+        "components-lv1-text--body-sizes": {
+          "id": "components-lv1-text--body-sizes",
+          "name": "Body Sizes",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst BodySizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Text variant=\"body\" size=\"xs\">\n      Body XS — The quick brown fox jumps over the lazy dog.\n    </Text>\n    <Text variant=\"body\" size=\"sm\">\n      Body SM — The quick brown fox jumps over the lazy dog.\n    </Text>\n    <Text variant=\"body\" size=\"md\">\n      Body MD — The quick brown fox jumps over the lazy dog.\n    </Text>\n    <Text variant=\"body\" size=\"lg\">\n      Body LG — The quick brown fox jumps over the lazy dog.\n    </Text>\n  </div>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst BodySizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Text variant=\"body\" size=\"xs\">\n      Body XS — The quick brown fox jumps over the lazy dog.\n    </Text>\n    <Text variant=\"body\" size=\"sm\">\n      Body SM — The quick brown fox jumps over the lazy dog.\n    </Text>\n    <Text variant=\"body\" size=\"md\">\n      Body MD — The quick brown fox jumps over the lazy dog.\n    </Text>\n    <Text variant=\"body\" size=\"lg\">\n      Body LG — The quick brown fox jumps over the lazy dog.\n    </Text>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-text--label-sizes": {
+          "id": "components-lv1-text--label-sizes",
+          "name": "Label Sizes",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst LabelSizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Text variant=\"label\" size=\"xs\">\n      Label XS\n    </Text>\n    <Text variant=\"label\" size=\"sm\">\n      Label SM\n    </Text>\n    <Text variant=\"label\" size=\"md\">\n      Label MD\n    </Text>\n    <Text variant=\"label\" size=\"lg\">\n      Label LG\n    </Text>\n  </div>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst LabelSizes = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Text variant=\"label\" size=\"xs\">\n      Label XS\n    </Text>\n    <Text variant=\"label\" size=\"sm\">\n      Label SM\n    </Text>\n    <Text variant=\"label\" size=\"md\">\n      Label MD\n    </Text>\n    <Text variant=\"label\" size=\"lg\">\n      Label LG\n    </Text>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-text--heading-sizes": {
+          "id": "components-lv1-text--heading-sizes",
+          "name": "Heading Sizes",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst HeadingSizes = () => (\n  <div className=\"flex flex-col gap-4\">\n    <Text variant=\"heading\" size=\"sm\">\n      Heading SM\n    </Text>\n    <Text variant=\"heading\" size=\"md\">\n      Heading MD\n    </Text>\n    <Text variant=\"heading\" size=\"lg\">\n      Heading LG\n    </Text>\n    <Text variant=\"heading\" size=\"xl\">\n      Heading XL\n    </Text>\n    <Text variant=\"heading\" size=\"2xl\">\n      Heading 2XL\n    </Text>\n  </div>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst HeadingSizes = () => (\n  <div className=\"flex flex-col gap-4\">\n    <Text variant=\"heading\" size=\"sm\">\n      Heading SM\n    </Text>\n    <Text variant=\"heading\" size=\"md\">\n      Heading MD\n    </Text>\n    <Text variant=\"heading\" size=\"lg\">\n      Heading LG\n    </Text>\n    <Text variant=\"heading\" size=\"xl\">\n      Heading XL\n    </Text>\n    <Text variant=\"heading\" size=\"2xl\">\n      Heading 2XL\n    </Text>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-text--font-families": {
+          "id": "components-lv1-text--font-families",
+          "name": "Font Families",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst FontFamilies = () => (\n  <div className=\"flex flex-col gap-6\">\n    <div className=\"flex flex-col gap-2\">\n      <Text variant=\"label\" size=\"sm\">\n        Sans (default)\n      </Text>\n      <Text family=\"sans\" variant=\"heading\" size=\"lg\" as=\"h3\">\n        Schatten の Typography — Hamburg 1234\n      </Text>\n      <Text family=\"sans\">\n        落ち着いた UI の本文。The quick brown fox jumps over the lazy dog. 1234567890\n      </Text>\n    </div>\n    <div className=\"flex flex-col gap-2\">\n      <Text variant=\"label\" size=\"sm\">\n        Serif (EB Garamond / Noto Serif JP)\n      </Text>\n      <Text family=\"serif\" variant=\"heading\" size=\"lg\" as=\"h3\">\n        Schatten の Typography — Hamburg 1234\n      </Text>\n      <Text family=\"serif\">\n        序文にふさわしい editorial な本文。The quick brown fox jumps over the lazy dog. 1234567890\n      </Text>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst FontFamilies = () => (\n  <div className=\"flex flex-col gap-6\">\n    <div className=\"flex flex-col gap-2\">\n      <Text variant=\"label\" size=\"sm\">\n        Sans (default)\n      </Text>\n      <Text family=\"sans\" variant=\"heading\" size=\"lg\" as=\"h3\">\n        Schatten の Typography — Hamburg 1234\n      </Text>\n      <Text family=\"sans\">\n        落ち着いた UI の本文。The quick brown fox jumps over the lazy dog. 1234567890\n      </Text>\n    </div>\n    <div className=\"flex flex-col gap-2\">\n      <Text variant=\"label\" size=\"sm\">\n        Serif (EB Garamond / Noto Serif JP)\n      </Text>\n      <Text family=\"serif\" variant=\"heading\" size=\"lg\" as=\"h3\">\n        Schatten の Typography — Hamburg 1234\n      </Text>\n      <Text family=\"serif\">\n        序文にふさわしい editorial な本文。The quick brown fox jumps over the lazy dog. 1234567890\n      </Text>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-text--leading": {
+          "id": "components-lv1-text--leading",
+          "name": "Leading",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst Leading = () => (\n  <div className=\"flex max-w-md flex-col gap-6\">\n    {(['none', 'normal', 'relaxed', 'loose'] as const).map((leading) => (\n      <div key={leading} className=\"flex flex-col gap-1\">\n        <Text variant=\"label\" size=\"sm\">\n          leading=&quot;{leading}&quot;\n        </Text>\n        <Text family=\"serif\" leading={leading}>\n          行間の違いを確認するための本文サンプル。The quick brown fox jumps over the lazy dog,\n          then comes back around again.\n        </Text>\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst Leading = () => (\n  <div className=\"flex max-w-md flex-col gap-6\">\n    {(['none', 'normal', 'relaxed', 'loose'] as const).map((leading) => (\n      <div key={leading} className=\"flex flex-col gap-1\">\n        <Text variant=\"label\" size=\"sm\">\n          leading=&quot;{leading}&quot;\n        </Text>\n        <Text family=\"serif\" leading={leading}>\n          行間の違いを確認するための本文サンプル。The quick brown fox jumps over the lazy dog,\n          then comes back around again.\n        </Text>\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-lv1-text--colors": {
+          "id": "components-lv1-text--colors",
+          "name": "Colors",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst Colors = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Text color=\"default\">Default — primary text</Text>\n    <Text color=\"muted\">Muted — secondary / helper text</Text>\n    <Text color=\"subtle\">Subtle — tertiary text, faintest of the three</Text>\n    <div className=\"text-blue-500\">\n      <Text color=\"inherit\">Inherit color (from parent)</Text>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst Colors = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Text color=\"default\">Default — primary text</Text>\n    <Text color=\"muted\">Muted — secondary / helper text</Text>\n    <Text color=\"subtle\">Subtle — tertiary text, faintest of the three</Text>\n    <div className=\"text-blue-500\">\n      <Text color=\"inherit\">Inherit color (from parent)</Text>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-text--state-colors": {
+          "id": "components-lv1-text--state-colors",
+          "name": "State Colors",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst StateColors = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Text color=\"error\">Error — Could not save your changes.</Text>\n    <Text color=\"success\">Success — Your changes were saved.</Text>\n    <Text color=\"warning\">Warning — 3 items were skipped.</Text>\n    <Text color=\"info\">Info — Beta features may change.</Text>\n  </div>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst StateColors = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Text color=\"error\">Error — Could not save your changes.</Text>\n    <Text color=\"success\">Success — Your changes were saved.</Text>\n    <Text color=\"warning\">Warning — 3 items were skipped.</Text>\n    <Text color=\"info\">Info — Beta features may change.</Text>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-text--brand-colors": {
+          "id": "components-lv1-text--brand-colors",
+          "name": "Brand Colors",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst BrandColors = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Text color=\"vermillion\">Vermillion — 朱, the primary brand color</Text>\n    <Text color=\"indigo\">Indigo — 藍, the second brand color</Text>\n  </div>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst BrandColors = () => (\n  <div className=\"flex flex-col gap-3\">\n    <Text color=\"vermillion\">Vermillion — 朱, the primary brand color</Text>\n    <Text color=\"indigo\">Indigo — 藍, the second brand color</Text>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-text--inverted-color": {
+          "id": "components-lv1-text--inverted-color",
+          "name": "Inverted Color",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst InvertedColor = () => (\n  <div className=\"flex flex-col gap-3\">\n    <div className=\"flex flex-col gap-1 rounded-md bg-solid p-4\">\n      <Text color=\"inverted\">Inverted — primary text on a primary surface</Text>\n      <Text color=\"inverted-muted\" size=\"sm\">\n        Inverted muted — secondary / helper text\n      </Text>\n      <Text color=\"inverted-subtle\" size=\"sm\">\n        Inverted subtle — tertiary text, faintest of the three\n      </Text>\n    </div>\n    <div className=\"flex flex-col gap-1 rounded-md bg-success p-4\">\n      <Text color=\"inverted\">Inverted on a success surface</Text>\n      <Text color=\"inverted-muted\" size=\"sm\">\n        Secondary on the same surface\n      </Text>\n    </div>\n    <div className=\"flex flex-col gap-1 rounded-md bg-error p-4\">\n      <Text color=\"inverted\">Inverted on an error surface</Text>\n      <Text color=\"inverted-subtle\" size=\"sm\">\n        Tertiary on the same surface\n      </Text>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst InvertedColor = () => (\n  <div className=\"flex flex-col gap-3\">\n    <div className=\"flex flex-col gap-1 rounded-md bg-solid p-4\">\n      <Text color=\"inverted\">Inverted — primary text on a primary surface</Text>\n      <Text color=\"inverted-muted\" size=\"sm\">\n        Inverted muted — secondary / helper text\n      </Text>\n      <Text color=\"inverted-subtle\" size=\"sm\">\n        Inverted subtle — tertiary text, faintest of the three\n      </Text>\n    </div>\n    <div className=\"flex flex-col gap-1 rounded-md bg-success p-4\">\n      <Text color=\"inverted\">Inverted on a success surface</Text>\n      <Text color=\"inverted-muted\" size=\"sm\">\n        Secondary on the same surface\n      </Text>\n    </div>\n    <div className=\"flex flex-col gap-1 rounded-md bg-error p-4\">\n      <Text color=\"inverted\">Inverted on an error surface</Text>\n      <Text color=\"inverted-subtle\" size=\"sm\">\n        Tertiary on the same surface\n      </Text>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-text--truncated": {
+          "id": "components-lv1-text--truncated",
+          "name": "Truncated",
+          "snippet": "import { Text } from '@yasmro/schatten';\n\nconst Truncated = () => (\n  <div className=\"w-64\">\n    <Text truncate>\n      This is a very long text that should be truncated with an ellipsis when it overflows the\n      container.\n    </Text>\n  </div>\n);",
+          "template": [
+            "import { Text } from '@yasmro/schatten';\n\nconst Truncated = () => (\n  <div className=\"w-64\">\n    <Text truncate>\n      This is a very long text that should be truncated with an ellipsis when it overflows the\n      container.\n    </Text>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

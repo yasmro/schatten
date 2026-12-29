@@ -199,6 +199,8 @@ describe('Toast auto-dismiss pause', () => {
     await userEvent.click(within(el).getByText('focusout-reset'))
     expect(li.matches(':focus')).toBe(true)
     li.blur()
+    // The body on purpose: `clickElsewhere()` would overwrite the pointer record
+    // and hide a record that was not cleared on blur.
     await userEvent.click(document.body)
     li.focus()
     expect(li.matches(':focus-visible')).toBe(false)
@@ -219,6 +221,8 @@ describe('Toast auto-dismiss pause', () => {
     handle.update({ title: 'stale-record', duration: Number.POSITIVE_INFINITY })
     await timersRunning(0)
     li.blur()
+    // The body on purpose: `clickElsewhere()` would overwrite the pointer record
+    // and hide a record that was not cleared on blur.
     await userEvent.click(document.body)
     handle.update({ title: 'stale-record', duration: DURATION })
     await timersRunning(1)

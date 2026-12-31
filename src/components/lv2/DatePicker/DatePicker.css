@@ -146,11 +146,24 @@
     background-color: var(--color-surface-disabled);
   }
 
-  /* Two months side by side. Below 38rem of screen they would not fit, so the
-   * panel keeps Popover's width and the months stack (DateRangeCalendar wraps). */
+  /* The calendar sets the panel's width. It keeps Popover's 20rem unless a
+   * larger `--st-date-calendar-cell-size` needs more, and never leaves the
+   * screen. 2rem + 2px is Popover's padding and border. */
+  .st-popover__content.st-date-picker-panel {
+    max-width: min(
+      max(20rem, 7 * var(--st-date-calendar-cell-size, 2.25rem) + 2rem + 2px),
+      var(--radix-popover-content-available-width, 100vw)
+    );
+  }
+
+  /* Two months side by side, 1.5rem apart. Below 38rem of screen they would not
+   * fit, so the panel stays one month wide and the months stack. */
   @media (min-width: 38rem) {
     .st-popover__content.st-date-picker-panel--range {
-      max-width: min(38rem, var(--radix-popover-content-available-width, 100vw));
+      max-width: min(
+        max(38rem, 14 * var(--st-date-calendar-cell-size, 2.25rem) + 3.5rem + 2px),
+        var(--radix-popover-content-available-width, 100vw)
+      );
     }
   }
 

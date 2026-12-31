@@ -3,6 +3,7 @@ import {
   type ComponentPropsWithoutRef,
   forwardRef,
   type KeyboardEvent,
+  type ReactNode,
   useEffect,
   useId,
   useMemo,
@@ -89,6 +90,31 @@ const DEFAULT_LABELS: Required<DateCalendarLabels> = {
   rangeEnd: 'range end',
 }
 
+/** What `getDayInfo` adds to one day of `DateCalendar` / `DateRangeCalendar`. */
+export interface DateCalendarDayInfo {
+  /**
+   * Read after the date in the day's accessible name, e.g. a holiday name or a
+   * price. Required, because `content` is not read out and a color says nothing
+   * to a screen reader. Pass `''` when there is nothing to say.
+   */
+  description: string
+  /**
+   * Shown under the day number, in a box of one line that cuts off what does not
+   * fit. Hidden from assistive technology, so put the same facts in
+   * `description`. It is drawn over the day's button and takes no pointer
+   * events: text or inline elements only, nothing interactive. `''` keeps the line free, so the numbers do not
+   * move when the real content arrives.
+   */
+  content?: ReactNode
+  /**
+   * `data-*` attributes set on the day's cell, to style it from your CSS. An
+   * attribute whose value is `false` or `undefined` is not set.
+   * `data-range-start` / `-end` / `-middle` and `data-outside` belong to the
+   * calendar and are ignored here.
+   */
+  attributes?: Record<`data-${string}`, string | boolean | undefined>
+}
+
 /** Props shared by `DateCalendar` and `DateRangeCalendar`. */
 export interface CalendarCommonProps
   extends Omit<ComponentPropsWithoutRef<'div'>, 'defaultValue' | 'onChange'> {
@@ -121,6 +147,24 @@ export interface CalendarCommonProps
    * can pass through them, but cannot be selected.
    */
   isDateDisabled?: (date: DateValue) => boolean
+  /**
+   * Adds a description, content under the number and `data-*` attributes to
+   * single days. Called for the days of the months on screen, unavailable ones
+   * included, on every render: return from data you already hold. Fetch in
+   * `onVisibleMonthsChange`.
+   *
+   * To color days, write the rule outside `@layer` and leave out
+   * `[aria-selected="true"]` and `[aria-disabled="true"]` cells, or your color
+   * wins over theirs. Add a mark that is not color, too.
+   */
+  getDayInfo?: (date: DateValue) => DateCalendarDayInfo | undefined
+  /**
+   * Fired with the first day (`YYYY-MM-01`) of every month on screen: when the
+   * calendar mounts and whenever the months change. The same months can be
+   * reported more than once (React Strict Mode, a remount), so cache what you
+   * fetch.
+   */
+  onVisibleMonthsChange?: (months: DateValue[]) => void
   /**
    * BCP 47 language tag passed to `Intl.DateTimeFormat`. The listed values are
    * suggestions; any tag `Intl` supports works. Use `ja`, not `jp`, for
@@ -187,7 +231,7 @@ export interface CalendarSelection {
   /** The date Tab lands on, and the month shown first. */
   anchor?: DateValue
   isSelected: (date: DateValue) => boolean
-  onSelect: (date: DateValue) => void
+  onSelect: (date: DateValue, isBaseDisabled: (date: DateValue) => boolean) => void
   /** Rejects a date that `min` / `max` / `isDateDisabled` allow. */
   isUnavailable?: (date: DateValue, isBaseDisabled: (date: DateValue) => boolean) => boolean
   getRangePosition?: (date: DateValue) => RangePosition | undefined
@@ -197,6 +241,18 @@ export interface CalendarSelection {
 interface CalendarViewProps extends CalendarCommonProps {
   selection: CalendarSelection
   numberOfMonths?: number
+}
+
+/**
+ * `false` would otherwise render as `data-x="false"`, which `[data-x]` matches.
+ * Only `data-*` keys pass: TypeScript does not reject an extra key returned from
+ * a callback without a return type.
+ */
+function givenAttributes(info: DateCalendarDayInfo | undefined) {
+  const entries = Object.entries(info?.attributes ?? {})
+  return Object.fromEntries(
+    entries.filter(([key, value]) => key.startsWith('data-') && value !== false),
+  )
 }
 
 /** A date prop if it is valid. Invalid and empty values count as unset. */
@@ -265,6 +321,8 @@ export const CalendarView = forwardRef<HTMLDivElement, CalendarViewProps>(
       min: minProp,
       max: maxProp,
       isDateDisabled,
+      getDayInfo,
+      onVisibleMonthsChange,
       locale: localeProp = DEFAULT_LOCALE,
       weekStartsOn = 0,
       today: todayProp,
@@ -339,6 +397,13 @@ export const CalendarView = forwardRef<HTMLDivElement, CalendarViewProps>(
       addMonths(firstMonth, index),
     )
     const lastMonth = months[months.length - 1]
+    const monthsKey = months.join()
+    // Held in a ref so that a new callback each render does not report again.
+    const visibleMonthsRef = useRef(onVisibleMonthsChange)
+    visibleMonthsRef.current = onVisibleMonthsChange
+    useEffect(() => {
+      visibleMonthsRef.current?.(monthsKey.split(',') as DateValue[])
+    }, [monthsKey])
     const isVisible = (date: DateValue) =>
       compareDates(startOfMonth(date), firstMonth) >= 0 &&
       compareDates(startOfMonth(date), lastMonth) <= 0
@@ -393,7 +458,7 @@ export const CalendarView = forwardRef<HTMLDivElement, CalendarViewProps>(
 
     function select(date: DateValue) {
       if (readOnly || isUnavailable(date)) return
-      selection.onSelect(date)
+      selection.onSelect(date, isBaseDisabled)
       // Safari does not focus a button on click.
       moveFocus(date)
     }
@@ -499,6 +564,7 @@ export const CalendarView = forwardRef<HTMLDivElement, CalendarViewProps>(
         position?.start && labels.rangeStart,
         position?.end && labels.rangeEnd,
       ].filter(Boolean)
+      const info = getDayInfo?.(date)
 
       return (
         // biome-ignore lint/a11y/useFocusableInteractive: focus lives on the inner day <button> (roving tabindex), not the cell
@@ -506,6 +572,8 @@ export const CalendarView = forwardRef<HTMLDivElement, CalendarViewProps>(
           key={date}
           // biome-ignore lint/a11y/noNoninteractiveElementToInteractiveRole: gridcell of the APG date-picker grid
           role="gridcell"
+          {...givenAttributes(info)}
+          data-outside={undefined}
           className="st-date-calendar__cell"
           aria-selected={selection.isSelected(date) || undefined}
           aria-disabled={unavailable || undefined}
@@ -519,7 +587,9 @@ export const CalendarView = forwardRef<HTMLDivElement, CalendarViewProps>(
             data-date={date}
             tabIndex={date === tabStop ? 0 : -1}
             disabled={disabled}
-            aria-label={[format.dayLabel(date), ...rangeLabels].join(', ')}
+            aria-label={[format.dayLabel(date), ...rangeLabels, info?.description]
+              .filter(Boolean)
+              .join(', ')}
             aria-current={date === today ? 'date' : undefined}
             aria-disabled={unavailable || undefined}
             onClick={() => select(date)}
@@ -527,6 +597,13 @@ export const CalendarView = forwardRef<HTMLDivElement, CalendarViewProps>(
           >
             {format.dayNumber(date)}
           </button>
+          {/* Outside the button: its visible text must stay part of its name
+              (WCAG 2.5.3), and `aria-label` carries `description`, not this. */}
+          {info?.content != null && (
+            <span className="st-date-calendar__content" aria-hidden="true">
+              {info.content}
+            </span>
+          )}
         </td>
       )
     }

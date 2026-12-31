@@ -205,5 +205,6 @@
     --st-backdrop-stop-2: var(--st-backdrop-stop-2);
     --st-backdrop-stop-3: var(--st-backdrop-stop-3);
     --st-backdrop-stop-4: var(--st-backdrop-stop-4);
+    --st-date-calendar-cell-size: var(--st-date-calendar-cell-size);
   }
 }

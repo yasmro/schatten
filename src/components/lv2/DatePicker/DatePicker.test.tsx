@@ -1779,3 +1779,59 @@ describe('value types', () => {
     expect(typed).toHaveLength(3)
   })
 })
+
+describe('day info', () => {
+  const getDayInfo = () => ({ description: 'Sold out soon' })
+
+  it('passes getDayInfo to the calendar', async () => {
+    const user = userEvent.setup()
+    render(<DatePicker aria-label="Birthday" today="2026-10-20" getDayInfo={getDayInfo} />)
+
+    await user.click(calendarButton())
+
+    expect(screen.getAllByRole('button', { name: /, Sold out soon$/ }).length).toBeGreaterThan(0)
+  })
+
+  it('reports the month each time the panel opens and when a typed date moves it', async () => {
+    const user = userEvent.setup()
+    const onVisibleMonthsChange = vi.fn()
+    render(
+      <DatePicker
+        granularity="minute"
+        aria-label="Birthday"
+        today="2026-10-20"
+        onVisibleMonthsChange={onVisibleMonthsChange}
+      />,
+    )
+    expect(onVisibleMonthsChange).not.toHaveBeenCalled()
+
+    await user.click(calendarButton())
+    await user.type(panelInput('Date'), '2027-03-05')
+    await user.keyboard('{Escape}')
+    await user.click(calendarButton())
+
+    expect(onVisibleMonthsChange.mock.calls.map(([months]) => months)).toEqual([
+      ['2026-10-01'],
+      ['2027-03-01'],
+      ['2027-03-01'],
+    ])
+  })
+
+  it('reports both months of a range', async () => {
+    const user = userEvent.setup()
+    const onVisibleMonthsChange = vi.fn()
+    render(
+      <DateRangePicker
+        aria-label="Stay"
+        today="2026-10-20"
+        getDayInfo={getDayInfo}
+        onVisibleMonthsChange={onVisibleMonthsChange}
+      />,
+    )
+
+    await user.click(rangeButton())
+
+    expect(onVisibleMonthsChange).toHaveBeenLastCalledWith(['2026-10-01', '2026-11-01'])
+    expect(screen.getAllByRole('button', { name: /, Sold out soon$/ }).length).toBeGreaterThan(0)
+  })
+})

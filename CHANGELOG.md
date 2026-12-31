@@ -1,5 +1,25 @@
 # @yasmro/schatten
 
+## 1.10.0
+
+### Minor Changes
+
+- [#881](https://github.com/yasmro/schatten/pull/881) [`89d1241`](https://github.com/yasmro/schatten/commit/89d1241c5edf2fb17a988d4ba3c1f91962dd7e68) Thanks [@yasmro](https://github.com/yasmro)! - feat(Backdrop): 布の折り目のようなグラデーションがゆっくり動く背景 `Backdrop` を、`@yasmro/schatten/backdrop` に追加した。WebGL がない環境やサーバー描画では CSS の背景が出て、停止ボタンと `prefers-reduced-motion` で動きを止められる。使うには `schatten.css` が必要である。
+  
+  CSS API: 静止の背景に使う修飾クラス `.st-backdrop--soft` を追加した。上から40%の範囲では、`--color-foreground` と `--color-foreground-muted` の文字が AA を満たす。`--st-backdrop-stop-1`〜`-4` は、`--vivid` に加えて `--soft` の色も変える。
+  
+  既知の制約: `Backdrop` と `.st-backdrop--soft` で文字のコントラストを保証するのは、`soft` の上から40%だけである。`--st-backdrop-base` か `--st-backdrop-stop-*` を上書きした場合はこの40%も保証せず、`vivid` も保証しない。修飾クラスのない `.st-backdrop` の保証は変わらない。`css/<component>` の個別の CSS には背景のスタイルが入っていない。`Backdrop` は1ページに1〜2個の使い方を想定しており、性能の低い端末の描画の負荷と電池の消費は測っていない。
+
+- [#890](https://github.com/yasmro/schatten/pull/890) [`4e6fe9e`](https://github.com/yasmro/schatten/commit/4e6fe9ebf4c3e62452bdabb8df9128f298306fae) Thanks [@yasmro](https://github.com/yasmro)! - feat(DateCalendar / DatePicker): 日ごとの情報を足す `getDayInfo` と、表示中の月を知らせる `onVisibleMonthsChange` を追加した。`DateRangeCalendar` と `DateRangePicker` でも使える。祝日の見た目の指定や、日付の下の価格表示に使う。
+  
+  CSS API: セルの大きさを変える `--st-date-calendar-cell-size` と、日付の下の内容を表す `.st-date-calendar__content` を追加した。
+  
+  既知の制約: `content` は1行で、入りきらない分は切れ、読み上げられないため、同じ内容を `description` にも書く。`onVisibleMonthsChange` は同じ月を2回以上知らせることがある。`DatePicker` と `DateRangePicker` のパネルは `body` の直下に出るため、`--st-date-calendar-cell-size` は `:root` か `.st-date-picker-panel` に指定する。`isDateDisabled` を取得したデータから答える場合は、月が画面から消えても答えを保持する。期間を確定するには開始日の答えが必要で、`allowDisabledInRange` を付けない場合は開始日と終了日の間の日の答えも必要である。
+
+### Patch Changes
+
+- [#890](https://github.com/yasmro/schatten/pull/890) [`4e6fe9e`](https://github.com/yasmro/schatten/commit/4e6fe9ebf4c3e62452bdabb8df9128f298306fae) Thanks [@yasmro](https://github.com/yasmro)! - fix(DateRangeCalendar): 選んだ開始日が後から選べなくなっても、その開始日のまま期間が確定する不具合を直した。次に選んだ日が、新しい開始日になる。`DateRangePicker` でも直る。
+
 ## 1.9.0
 
 ### Minor Changes

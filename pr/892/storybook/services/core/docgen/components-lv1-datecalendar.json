@@ -207,7 +207,7 @@
             "type": {
               "name": "(months: `${number}-${number}-${number}`[]) => void"
             },
-            "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.\n\nIf `isDateDisabled` answers from that data, keep answering for a range's\npicked start after its month leaves the screen. A start that reads as\nunavailable is replaced by the next pick instead of completing the range.",
+            "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.\n\nIf `isDateDisabled` answers from that data, keep what you fetched after its\nmonth leaves the screen. Completing a range needs a real answer for the\npicked start, and without `allowDisabledInRange` for every day between the\ntwo ends too. A start that reads as unavailable is replaced by the next\npick, and an unavailable day in between blocks the end.",
             "defaultValue": null,
             "parent": {
               "name": "CalendarCommonProps",
@@ -741,7 +741,7 @@
                 "type": {
                   "name": "(months: `${number}-${number}-${number}`[]) => void"
                 },
-                "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.\n\nIf `isDateDisabled` answers from that data, keep answering for a range's\npicked start after its month leaves the screen. A start that reads as\nunavailable is replaced by the next pick instead of completing the range.",
+                "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.\n\nIf `isDateDisabled` answers from that data, keep what you fetched after its\nmonth leaves the screen. Completing a range needs a real answer for the\npicked start, and without `allowDisabledInRange` for every day between the\ntwo ends too. A start that reads as unavailable is replaced by the next\npick, and an unavailable day in between blocks the end.",
                 "defaultValue": null,
                 "parent": {
                   "name": "CalendarCommonProps",
@@ -1189,7 +1189,7 @@
             },
             "onVisibleMonthsChange": {
               "name": "onVisibleMonthsChange",
-              "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.\n\nIf `isDateDisabled` answers from that data, keep answering for a range's\npicked start after its month leaves the screen. A start that reads as\nunavailable is replaced by the next pick instead of completing the range.",
+              "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.\n\nIf `isDateDisabled` answers from that data, keep what you fetched after its\nmonth leaves the screen. Completing a range needs a real answer for the\npicked start, and without `allowDisabledInRange` for every day between the\ntwo ends too. A start that reads as unavailable is replaced by the next\npick, and an unavailable day in between blocks the end.",
               "type": {
                 "required": false,
                 "name": "function",
@@ -1500,7 +1500,7 @@
         },
         "onVisibleMonthsChange": {
           "name": "onVisibleMonthsChange",
-          "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.\n\nIf `isDateDisabled` answers from that data, keep answering for a range's\npicked start after its month leaves the screen. A start that reads as\nunavailable is replaced by the next pick instead of completing the range.",
+          "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.\n\nIf `isDateDisabled` answers from that data, keep what you fetched after its\nmonth leaves the screen. Completing a range needs a real answer for the\npicked start, and without `allowDisabledInRange` for every day between the\ntwo ends too. A start that reads as unavailable is replaced by the next\npick, and an unavailable day in between blocks the end.",
           "type": {
             "required": false,
             "name": "function",

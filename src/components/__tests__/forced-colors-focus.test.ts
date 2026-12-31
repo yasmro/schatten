@@ -61,7 +61,9 @@ const NO_RING_OF_THEIR_OWN = [/st-popover__content/, /aria-invalid/, /st-btn--li
 // `item` is the one rule that paints it; `inherit` lists the rules that keep
 // the muted children readable on that background (`forced-color-adjust: none`
 // is inherited, so a child with its own colour stays grey on `Highlight`).
-const HIGHLIGHT_ITEMS: Record<string, { item: RegExp; inherit?: RegExp[] }> = {
+// `overlay` lists the rules for an element drawn over the item from outside it:
+// it cannot inherit the item's colour, so it names `HighlightText` itself.
+const HIGHLIGHT_ITEMS: Record<string, { item: RegExp; inherit?: RegExp[]; overlay?: RegExp[] }> = {
   'lv1/Select/Select.css': { item: /^\.st-select__item\[data-highlighted\],/ },
   'lv1/Combobox/Combobox.css': { item: /^\.st-combobox__item\[data-highlighted\]$/ },
   'lv1/MultiSelect/MultiSelect.css': { item: /^\.st-multi-select__item\[data-highlighted\]$/ },
@@ -71,6 +73,7 @@ const HIGHLIGHT_ITEMS: Record<string, { item: RegExp; inherit?: RegExp[] }> = {
   },
   'lv1/DateCalendar/DateCalendar.css': {
     item: /^\.st-date-calendar__cell\[aria-selected="true"\]:not\(\[data-range-middle\]\) \.st-date-calendar__day$/,
+    overlay: [/\.st-date-calendar__content$/],
   },
 }
 
@@ -104,7 +107,7 @@ function forcedColorsRules(css: string): Rule[] {
 }
 
 describe('forced-colors highlight', () => {
-  for (const [file, { item, inherit = [] }] of Object.entries(HIGHLIGHT_ITEMS)) {
+  for (const [file, { item, inherit = [], overlay = [] }] of Object.entries(HIGHLIGHT_ITEMS)) {
     describe(file, () => {
       const rules = forcedColorsRules(readFileSync(join(root, file), 'utf8'))
 
@@ -120,10 +123,22 @@ describe('forced-colors highlight', () => {
       it('uses a highlight colour in no other forced-colors rule', () => {
         const others = rules
           .filter((r) => HIGHLIGHT_COLOR.test(r.body))
-          .filter((r) => !item.test(r.selector))
+          .filter((r) => ![item, ...overlay].some((re) => re.test(r.selector)))
           .map((r) => r.selector)
         expect(others).toEqual([])
       })
+
+      for (const element of overlay) {
+        it(`draws ${element} over the item in HighlightText`, () => {
+          const matches = rules.filter((r) => element.test(r.selector))
+          expect(matches.length).toBeGreaterThan(0)
+          for (const r of matches) {
+            expect(r.body).toMatch(/\bcolor:\s*HighlightText\s*(?:;|$)/)
+            expect(r.body).toMatch(/forced-color-adjust:\s*none/)
+            expect(r.body).not.toMatch(/background/)
+          }
+        })
+      }
 
       for (const child of inherit) {
         it(`keeps ${child} readable with color: inherit`, () => {

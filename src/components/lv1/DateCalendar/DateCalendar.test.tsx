@@ -9,6 +9,7 @@ import type { DateValue } from '../../../date'
 import { Field } from '../Field/Field'
 import {
   DateCalendar,
+  type DateCalendarDayInfo,
   type DateCalendarProps,
   type DateRange,
   DateRangeCalendar,
@@ -949,6 +950,183 @@ describe('DateRangeCalendar', () => {
     })
   })
 
+  describe('a picked start that becomes unavailable', () => {
+    const blocked = (date: string) => date === start
+
+    function renderThenBlock(onValueChange = vi.fn()) {
+      const props = { today: TODAY, defaultMonth: '2026-10-01' as const, onValueChange }
+      const view = render(<DateRangeCalendar {...props} defaultValue={{ from: start }} />)
+      view.rerender(
+        <DateRangeCalendar {...props} defaultValue={{ from: start }} isDateDisabled={blocked} />,
+      )
+      return onValueChange
+    }
+
+    it('starts a new range at the next pick instead of finishing the old one', async () => {
+      const user = userEvent.setup()
+      const onValueChange = renderThenBlock()
+
+      await user.click(day('2026-10-24'))
+
+      expect(onValueChange).toHaveBeenLastCalledWith({ from: '2026-10-24' })
+    })
+
+    it('does not block days measured from that start', () => {
+      render(
+        <DateRangeCalendar
+          today={TODAY}
+          value={{ from: start }}
+          minDays={5}
+          isDateDisabled={blocked}
+        />,
+      )
+
+      expect(cell('2026-10-21')).not.toHaveAttribute('aria-disabled')
+    })
+
+    it('treats a start outside min / max the same way', async () => {
+      const user = userEvent.setup()
+      const onValueChange = vi.fn()
+      render(
+        <DateRangeCalendar
+          today={TODAY}
+          defaultValue={{ from: start }}
+          min="2026-10-22"
+          onValueChange={onValueChange}
+        />,
+      )
+
+      await user.click(day('2026-10-24'))
+
+      expect(onValueChange).toHaveBeenLastCalledWith({ from: '2026-10-24' })
+    })
+  })
+
+  describe('getDayInfo', () => {
+    it('sets no attribute other than data-*', () => {
+      const extra = { id: 'x', 'data-kind': 'a' }
+      render(
+        <DateCalendar
+          month="2026-10-01"
+          getDayInfo={() => ({ description: '', attributes: extra })}
+        />,
+      )
+      const cell = document.querySelector('td[data-kind="a"]')
+      expect(cell).not.toBeNull()
+      expect(cell).not.toHaveAttribute('id')
+    })
+
+    const getDayInfo = (date: DateValue) =>
+      date === '2026-10-12'
+        ? {
+            description: 'Sports Day',
+            content: '9.0k',
+            attributes: { 'data-holiday': true, 'data-full': false, 'data-outside': true },
+          }
+        : undefined
+
+    it('adds the description after the date and the range position', () => {
+      renderRange({ getDayInfo, value: { from: '2026-10-12' } })
+      expect(
+        screen.getByRole('button', { name: `${dayName('2026-10-12')}, range start, Sports Day` }),
+      ).toBeInTheDocument()
+    })
+
+    it('adds nothing to the name for an empty description', () => {
+      renderRange({ getDayInfo: () => ({ description: '' }) })
+      expect(screen.getByRole('button', { name: dayName('2026-10-12') })).toBeInTheDocument()
+    })
+
+    it('hides the content from assistive technology', () => {
+      renderRange({ getDayInfo })
+      const content = cell('2026-10-12').querySelector('.st-date-calendar__content')
+      expect(content).toHaveTextContent('9.0k')
+      expect(content).toHaveAttribute('aria-hidden', 'true')
+    })
+
+    it('renders no content box for days without content', () => {
+      renderRange({ getDayInfo })
+      expect(cell('2026-10-13').querySelector('.st-date-calendar__content')).toBeNull()
+    })
+
+    // `content: price !== undefined && format(price)` gives `false` with no price.
+    it.each([true, false])('treats %s as no content', (content) => {
+      renderRange({ getDayInfo: () => ({ description: '', content }) })
+      expect(document.querySelector('.st-date-calendar__content')).toBeNull()
+    })
+
+    it.each([
+      ['{ArrowRight}', '2026-10-21'],
+      ['{ArrowDown}', '2026-10-27'],
+      ['{End}', '2026-10-24'],
+      ['{Home}', '2026-10-18'],
+      ['{PageDown}', '2026-11-20'],
+      ['{PageUp}', '2026-09-20'],
+    ] as const)('moves on %s when a day carries data-date', async (key, target) => {
+      const user = userEvent.setup()
+      render(
+        <DateCalendar
+          today={TODAY}
+          defaultValue="2026-10-20"
+          getDayInfo={(date) => ({ description: '', attributes: { 'data-date': date } })}
+        />,
+      )
+      day('2026-10-20').focus()
+
+      await user.keyboard(key)
+
+      expect(day(target)).toHaveFocus()
+    })
+
+    it('keeps the content box for an empty string', () => {
+      renderRange({ getDayInfo: () => ({ description: '', content: '' }) })
+      expect(cell('2026-10-13').querySelector('.st-date-calendar__content')).not.toBeNull()
+    })
+
+    it('sets the data attributes on the cell, leaving out false and its own', () => {
+      renderRange({ getDayInfo })
+      expect(cell('2026-10-12')).toHaveAttribute('data-holiday', 'true')
+      expect(cell('2026-10-12')).not.toHaveAttribute('data-full')
+      expect(cell('2026-10-12')).not.toHaveAttribute('data-outside')
+    })
+
+    it('is not called for the days of the neighbouring months', () => {
+      const spy = vi.fn()
+      render(<DateCalendar today={TODAY} getDayInfo={spy} />)
+      const months = new Set(spy.mock.calls.map(([date]) => date.slice(0, 7)))
+      expect([...months]).toEqual(['2026-10'])
+    })
+
+    it('shows data that arrives later without losing focus', () => {
+      const { rerender } = render(<DateCalendar today={TODAY} getDayInfo={() => undefined} />)
+      day('2026-10-12').focus()
+
+      rerender(<DateCalendar today={TODAY} getDayInfo={getDayInfo} />)
+
+      expect(day('2026-10-12')).toHaveFocus()
+      expect(day('2026-10-12')).toHaveAccessibleName(`${dayName('2026-10-12')}, Sports Day`)
+    })
+  })
+
+  describe('onVisibleMonthsChange', () => {
+    it('reports every month on screen at mount', () => {
+      const onVisibleMonthsChange = vi.fn()
+      renderRange({ numberOfMonths: 2, onVisibleMonthsChange })
+      expect(onVisibleMonthsChange.mock.calls).toEqual([[['2026-10-01', '2026-11-01']]])
+    })
+
+    it('reports again when the month changes, and not on other renders', async () => {
+      const user = userEvent.setup()
+      const onVisibleMonthsChange = vi.fn()
+      renderRange({ onVisibleMonthsChange })
+
+      await user.click(day('2026-10-12'))
+      await user.click(screen.getByRole('button', { name: 'Next month' }))
+
+      expect(onVisibleMonthsChange.mock.calls).toEqual([[['2026-10-01']], [['2026-11-01']]])
+    })
+  })
+
   describe('inside <Field>', () => {
     it('does not put aria-required on a role that forbids it', () => {
       render(
@@ -1024,6 +1202,21 @@ describe('DateRangeCalendar', () => {
 })
 
 describe('value types', () => {
+  it('requires a description for a day', () => {
+    const typed = [
+      <DateCalendar key="ok" getDayInfo={() => ({ description: '' })} />,
+      <DateCalendar key="none" getDayInfo={() => undefined} />,
+      // @ts-expect-error content is not read out, so a description is required
+      <DateCalendar key="a" getDayInfo={() => ({ content: '9.0k' })} />,
+      // @ts-expect-error a color says nothing to a screen reader
+      <DateRangeCalendar key="b" getDayInfo={() => ({ attributes: { 'data-holiday': true } })} />,
+    ]
+    // @ts-expect-error only data-* attributes
+    const extra: DateCalendarDayInfo = { description: '', attributes: { id: 'x' } }
+    expect(typed).toHaveLength(4)
+    expect(extra.description).toBe('')
+  })
+
   it('takes a date, never a date and time', () => {
     const typed = [
       <DateCalendar key="date" value="2026-10-24" min="2026-01-01" month="2026-10-01" />,

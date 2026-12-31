@@ -15,7 +15,7 @@ import { addDays, compareDates, diffDays } from './date-math'
 import './DateCalendar.css'
 
 export type { DateTimeValue, DateValue } from '../../../date'
-export type { DateCalendarLabels } from './CalendarView'
+export type { DateCalendarDayInfo, DateCalendarLabels } from './CalendarView'
 export type { DateCalendarLocale, WeekDay } from './date-math'
 
 /* ----- DateCalendar ----- */
@@ -190,7 +190,8 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
       isSelected: (date) => getRangePosition(date) !== undefined,
       getRangePosition,
       isUnavailable: (date, isBaseDisabled) => {
-        if (!start || date === start) return false
+        // A start that became unavailable after it was picked limits nothing.
+        if (!start || date === start || isBaseDisabled(start)) return false
         const length = Math.abs(diffDays(start, date)) + 1
         if (minDays !== undefined && length < minDays) return true
         if (maxDays !== undefined && length > maxDays) return true
@@ -198,8 +199,9 @@ export const DateRangeCalendar = forwardRef<HTMLDivElement, DateRangeCalendarPro
         spansBlockedDay ??= createSpanChecker(start, isBaseDisabled)
         return spansBlockedDay(date)
       },
-      onSelect: (date) => {
-        if (!start) setValue({ from: date })
+      onSelect: (date, isBaseDisabled) => {
+        // ...and the next pick replaces it rather than finishing its range.
+        if (!start || isBaseDisabled(start)) setValue({ from: date })
         else if (date === start && (minDays ?? 1) > 1) setValue({})
         else if (compareDates(date, start) < 0) setValue({ from: date, to: start })
         else setValue({ from: start, to: date })

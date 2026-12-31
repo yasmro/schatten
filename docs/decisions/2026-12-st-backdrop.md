@@ -39,6 +39,9 @@
 ### 作り方
 
 8. CSS だけで作る。画像・動画・JS・canvas・WebGL は使わない。
+
+   > 注記（2026-12-26）: この決定は静止の背景について有効である。動く層だけは例外にし、React の `<Backdrop>` が WebGL で描く（[2026-12-backdrop-motion.md](2026-12-backdrop-motion.md)）。
+
 9. ノイズは、SVG の `feTurbulence`（`stitchTiles="stitch"`）を data URI にして、背面の疑似要素に 200〜300px 程度のタイルで並べる。data URI は、`#`・`<`・`>` を符号化する。CSS の `filter` は付けず、強さは `opacity` で調整する。
 10. 疑似要素は、`position: absolute; inset: 0; z-index: -1; pointer-events: none` とする。包含ブロックのために、背景を載せる要素に `position: relative` を付ける。`isolation: isolate` は包含ブロックを作らないので、`position: relative` と両方付ける。利用者が別の `position` を使うときは、`utilities` の層から上書きする。
 11. CSP で `img-src data:` が禁止されている環境では、グラデーションだけを表示する。
@@ -55,6 +58,9 @@
     - `--st-backdrop-grain-size`: ノイズのタイルの一辺。既定は 240px。
 15. 既定値は、`:root` の宣言ではなく、CSS の `var()` のフォールバックに持つ。`:root` に置くと `<html>` で値が確定し、その下に付けた `data-theme` や `.dark` に従えなくなるため。
 16. 利用者が使う形は、CSS のクラスとカスタムプロパティだけにする。React コンポーネントは、要望が出てから足す。
+
+    > 注記（2026-12-26）: 動く背景の要望が出たので、React の `<Backdrop>` を足す（[2026-12-backdrop-motion.md](2026-12-backdrop-motion.md)）。クラスとカスタムプロパティは、これまでどおり JS なしで使える。
+
 17. `schatten.css` にだけ入れる。`css/backdrop` の単独配布は作らない。
 18. `.st-*` は `@layer components` に置く。5 つのトークンは、`src/styles/public-tokens.css` の `@layer theme` のレジストラに足す。足さないと manifest の `cssVariables` に出ず、`pnpm check:registrar` も失敗する。manifest は `pnpm update:manifest` で更新し、changeset は `CSS API:` 接頭辞の `minor` で書く。
 
@@ -86,6 +92,8 @@
 
 30. 設計の議論で参考にした外部の画像、その名前、配色は、ライブラリに入れない。素材は原作する。
 31. 動く背景（ループする動き）は、別の issue にする。決める項目は、`prefers-reduced-motion` の扱い、自動再生を止める方法（WCAG 2.2.2）、動く背景の VRT の撮り方。
+
+    > 注記（2026-12-26）: [#878](https://github.com/yasmro/schatten/issues/878) で扱い、[2026-12-backdrop-motion.md](2026-12-backdrop-motion.md) で決めた。
 
 ### 濃い背景
 
@@ -136,6 +144,8 @@ ADR-0010 は、`.st-stack` や `<Box>` のような、何でも敷ける汎用�
 | すりガラス（`backdrop-filter`） | 上記のとおり。今回は入れない。 |
 | `css/backdrop` の単独配布 | 単独配布には `lv1-slugs`、`build-component-css`、`.size-limit.json` の拡張が要る。要望が出てから足す。 |
 | React コンポーネント（`<Backdrop>`） | クラスだけで使え、コンポーネントが決める挙動（フォーカス、ARIA、状態）がない。コンポーネントにしても、クラスを呼ぶ薄いラッパーになる。lv1 として足す必要がなく、要望が出てから足す。 |
+
+> 注記（2026-12-26）: 表の「JS・canvas・WebGL で描く」と「React コンポーネント（`<Backdrop>`）」の理由は、静止の背景について有効である。動く背景では、どちらも採用した（[2026-12-backdrop-motion.md](2026-12-backdrop-motion.md)）。
 
 ### 描画の根拠
 

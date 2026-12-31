@@ -123,6 +123,17 @@ jobs:
       - name: biome.json $schema matches @biomejs/biome
         run: pnpm check:biome-schema
 
+      # `changeset version` only runs at release time, so a dependency bump can
+      # break it unnoticed (#875 did, through the CHANGELOG formatter). Run it
+      # once on a dummy changeset. Pending changesets are removed first, so no
+      # GitHub token or git history is needed. It rewrites package.json and
+      # CHANGELOG.md in the runner, so keep it the last step of this job.
+      - name: changeset version runs
+        run: |
+          find .changeset -name '*.md' -delete
+          printf -- "---\n'@yasmro/schatten': patch\n---\n\nsmoke\n" > .changeset/smoke.md
+          pnpm changeset version
+
   typecheck:
     runs-on: ubuntu-latest
     steps:

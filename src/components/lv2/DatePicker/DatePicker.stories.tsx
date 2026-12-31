@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { DateTimeValue } from '../../../date'
 import { Button } from '../../lv1/Button'
 import type { DateRange } from '../../lv1/DateCalendar'
+import { HOLIDAYS, holidayRecipe } from '../../lv1/DateCalendar/day-info.fixture'
 import { Dialog } from '../../lv1/Dialog'
 import { Field } from '../../lv1/Field'
 import { DatePicker, DateRangePicker } from './DatePicker'
@@ -31,6 +32,15 @@ const meta: Meta<typeof DatePicker> = {
       description: 'The initial value (uncontrolled), in the format of `granularity`.',
       control: 'text',
       table: { type: { summary: 'DateValue | "", or DateTimeValue | "" at minute' } },
+    },
+    getDayInfo: {
+      description:
+        'Adds a description, content under the number and `data-*` attributes to single days. For larger cells, set `--st-date-calendar-cell-size` on `:root` or `.st-date-picker-panel`.',
+      table: { type: { summary: '(date: DateValue) => DateCalendarDayInfo | undefined' } },
+    },
+    onVisibleMonthsChange: {
+      description: 'Fired with the months the panel shows, each time it opens and on change.',
+      table: { type: { summary: '(months: DateValue[]) => void' } },
     },
     onValueChange: {
       description: 'Fired when the value changes. `""` while the inputs hold no valid value.',
@@ -440,6 +450,59 @@ export const OpenRangeWithTime: Story = {
           defaultValue={{ from: '2026-10-24T09:00' }}
           today="2026-10-20"
           aria-label="Stay"
+        />
+      </OpenOnMount>
+    </div>
+  ),
+}
+
+/** A price under each day, with the holiday recipe of the `DateCalendar` page. */
+const priceInfo = (date: string) => ({
+  description: [HOLIDAYS[date], `¥${(8000 + Number(date.slice(8)) * 150).toLocaleString('en-US')}`]
+    .filter(Boolean)
+    .join(', '),
+  content: `¥${(8000 + Number(date.slice(8)) * 150).toLocaleString('en-US')}`,
+  attributes: { 'data-holiday': date in HOLIDAYS, 'data-price': true },
+})
+
+// The panel is portaled, so the cell size is set on the panel itself. `min()`
+// shrinks the cells on a narrow screen: seven 2.75rem cells do not fit 320px.
+const priceRecipe = `${holidayRecipe}
+  .st-date-picker-panel:has([data-price]) {
+    --st-date-calendar-cell-size: min(2.75rem, (100vw - 2rem - 2px) / 7);
+  }
+`
+
+export const OpenWithDayInfo: Story = {
+  name: 'Open With Day Info',
+  parameters: openLayout,
+  render: () => (
+    <div className="h-[28rem]">
+      <style>{priceRecipe}</style>
+      <OpenOnMount>
+        <DatePicker
+          defaultValue="2026-10-12"
+          today="2026-10-24"
+          aria-label="Date"
+          getDayInfo={priceInfo}
+        />
+      </OpenOnMount>
+    </div>
+  ),
+}
+
+export const OpenRangeWithDayInfo: Story = {
+  name: 'Open Range With Day Info',
+  parameters: openLayout,
+  render: () => (
+    <div className="h-[28rem]">
+      <style>{priceRecipe}</style>
+      <OpenOnMount>
+        <DateRangePicker
+          defaultValue={{ from: '2026-10-12', to: '2026-10-24' }}
+          today="2026-10-24"
+          aria-label="Stay"
+          getDayInfo={priceInfo}
         />
       </OpenOnMount>
     </div>

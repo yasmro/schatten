@@ -1779,3 +1779,77 @@ describe('value types', () => {
     expect(typed).toHaveLength(3)
   })
 })
+
+describe('day info', () => {
+  const getDayInfo = () => ({ description: 'Sold out soon' })
+
+  it('passes getDayInfo to the calendar', async () => {
+    const user = userEvent.setup()
+    render(<DatePicker aria-label="Birthday" today="2026-10-20" getDayInfo={getDayInfo} />)
+
+    await user.click(calendarButton())
+
+    expect(screen.getAllByRole('button', { name: /, Sold out soon$/ }).length).toBeGreaterThan(0)
+  })
+
+  it('reports the month each time the panel opens and when a typed date moves it', async () => {
+    const user = userEvent.setup()
+    const onVisibleMonthsChange = vi.fn()
+    render(
+      <DatePicker
+        granularity="minute"
+        aria-label="Birthday"
+        today="2026-10-20"
+        onVisibleMonthsChange={onVisibleMonthsChange}
+      />,
+    )
+    expect(onVisibleMonthsChange).not.toHaveBeenCalled()
+
+    await user.click(calendarButton())
+    await user.type(panelInput('Date'), '2027-03-05')
+    await user.keyboard('{Escape}')
+    await user.click(calendarButton())
+
+    expect(onVisibleMonthsChange.mock.calls.map(([months]) => months)).toEqual([
+      ['2026-10-01'],
+      ['2027-03-01'],
+      ['2027-03-01'],
+    ])
+  })
+
+  it('reports both months of a range', async () => {
+    const user = userEvent.setup()
+    const onVisibleMonthsChange = vi.fn()
+    render(
+      <DateRangePicker
+        aria-label="Stay"
+        today="2026-10-20"
+        getDayInfo={getDayInfo}
+        onVisibleMonthsChange={onVisibleMonthsChange}
+      />,
+    )
+
+    await user.click(rangeButton())
+
+    expect(onVisibleMonthsChange).toHaveBeenLastCalledWith(['2026-10-01', '2026-11-01'])
+    expect(screen.getAllByRole('button', { name: /, Sold out soon$/ }).length).toBeGreaterThan(0)
+  })
+})
+
+describe('a picked range start that becomes unavailable', () => {
+  it('starts a new range at the next pick instead of finishing the old one', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    const props = { 'aria-label': 'Stay', today: '2026-10-20' as const, onValueChange }
+    const { rerender } = render(<DateRangePicker {...props} />)
+    await user.click(rangeButton())
+    await user.click(day('2026-10-22') as HTMLElement)
+
+    rerender(<DateRangePicker {...props} isDateDisabled={(date) => date === '2026-10-22'} />)
+    await user.click(day('2026-10-24') as HTMLElement)
+
+    expect(onValueChange).not.toHaveBeenCalledWith({ from: '2026-10-22', to: '2026-10-24' })
+    expect(startInput()).toHaveValue('2026-10-24')
+    expect(endInput()).toHaveValue('')
+  })
+})

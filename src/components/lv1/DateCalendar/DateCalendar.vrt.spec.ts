@@ -5,6 +5,8 @@ const STORY_ID_PREFIX = 'components-lv1-datecalendar'
 
 // Skipped from the roster:
 //   - 'playground'     — Playground / interactive only
+//   - 'fetched-day-content' — timer-driven; behaviour in the interaction spec,
+//                        visual covered by 'day-content'
 //   - 'returned-value' — test harness for the interaction spec; its visual is
 //                        covered by 'single' and 'range'
 const stories = [
@@ -19,6 +21,8 @@ const stories = [
   'locale-ja',
   'states',
   'in-field',
+  'holidays',
+  'day-content',
 ] as const
 
 const themes = ['light', 'dark'] as const
@@ -66,7 +70,7 @@ for (const story of stories) {
 // Forced colors removes backgrounds and gradients, so these frames prove that
 // selection and the unavailable-day slash survive without them. Light only: the
 // system palette replaces both modes.
-for (const story of ['single', 'range', 'disabled-dates'] as const) {
+for (const story of ['single', 'range', 'disabled-dates', 'holidays', 'day-content'] as const) {
   test(`DateCalendar / ${story} / forced-colors`, async ({ page }) => {
     await page.emulateMedia({ forcedColors: 'active' })
     await page.goto(storyUrl(story, 'light'))

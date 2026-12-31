@@ -54,9 +54,9 @@ import { describe, expect, it } from 'vitest'
 
 const here = dirname(fileURLToPath(import.meta.url))
 
-const componentPaths = Object.keys(import.meta.glob(['../lv1/**/*.tsx', '../lv2/**/*.tsx'])).filter(
-  (path) => !/\.(stories|test)\.tsx$/.test(path),
-)
+const componentPaths = Object.keys(
+  import.meta.glob(['../lv1/**/*.tsx', '../lv2/**/*.tsx', '../../backdrop/**/*.tsx']),
+).filter((path) => !/\.(stories|test)\.tsx$/.test(path))
 
 const variantPaths = Object.keys(import.meta.glob('../../variants/*.ts')).filter(
   (path) => !path.endsWith('/index.ts'),

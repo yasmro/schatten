@@ -4389,6 +4389,86 @@
       },
       {
         "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "a picked start that becomes unavailable",
+        "title": "starts a new range at the next pick instead of finishing the old one"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "a picked start that becomes unavailable",
+        "title": "does not block days measured from that start"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "a picked start that becomes unavailable",
+        "title": "treats a start outside min / max the same way"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "sets no attribute other than data-*"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "adds the description after the date and the range position"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "adds nothing to the name for an empty description"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "hides the content from assistive technology"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "renders no content box for days without content"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "treats %s as no content"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "moves on %s when a day carries data-date"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "keeps the content box for an empty string"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "sets the data attributes on the cell, leaving out false and its own"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "is not called for the days of the neighbouring months"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "shows data that arrives later without losing focus"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "onVisibleMonthsChange",
+        "title": "reports every month on screen at mount"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "onVisibleMonthsChange",
+        "title": "reports again when the month changes, and not on other renders"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
         "group": "inside <Field>",
         "title": "does not put aria-required on a role that forbids it"
       },
@@ -4426,6 +4506,11 @@
         "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
         "group": "",
         "title": "warns about an invalid bound"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "",
+        "title": "requires a description for a day"
       },
       {
         "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
@@ -4565,6 +4650,30 @@
           "light",
           "dark"
         ]
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.vrt.spec.ts",
+        "story": "holidays",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.vrt.spec.ts",
+        "story": "day-content",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
       }
     ],
     "interactions": [
@@ -4630,6 +4739,10 @@
       },
       {
         "file": "src/components/lv1/DateCalendar/DateCalendar.interaction.vrt.spec.ts",
+        "title": "DateCalendar / content that arrives later keeps the size and the focus"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.interaction.vrt.spec.ts",
         "title": "returns the date that was clicked"
       },
       {
@@ -4671,6 +4784,14 @@
       {
         "file": "src/components/lv1/DateCalendar/DateCalendar.vrt.spec.ts",
         "title": "DateCalendar / disabled-dates / forced-colors"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.vrt.spec.ts",
+        "title": "DateCalendar / holidays / forced-colors"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.vrt.spec.ts",
+        "title": "DateCalendar / day-content / forced-colors"
       }
     ],
     "aspects": {
@@ -4698,6 +4819,10 @@
           {
             "story": "playground",
             "skip": "by rule"
+          },
+          {
+            "story": "fetched-day-content",
+            "skip": "documented"
           },
           {
             "story": "returned-value",
@@ -5466,6 +5591,26 @@
         "title": "keeps a wrapper typed through the union"
       },
       {
+        "file": "src/components/lv2/DatePicker/DatePicker.test.tsx",
+        "group": "",
+        "title": "passes getDayInfo to the calendar"
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.test.tsx",
+        "group": "",
+        "title": "reports the month each time the panel opens and when a typed date moves it"
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.test.tsx",
+        "group": "",
+        "title": "reports both months of a range"
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.test.tsx",
+        "group": "",
+        "title": "starts a new range at the next pick instead of finishing the old one"
+      },
+      {
         "file": "src/components/lv2/DatePicker/use-date-input.test.ts",
         "group": "",
         "title": "takes the 24-hour clock"
@@ -5757,6 +5902,30 @@
       },
       {
         "file": "src/components/lv2/DatePicker/DatePicker.vrt.spec.ts",
+        "story": "open-with-day-info",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.vrt.spec.ts",
+        "story": "open-range-with-day-info",
+        "screenshot": [
+          "light",
+          "dark"
+        ],
+        "a11y": [
+          "light",
+          "dark"
+        ]
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.vrt.spec.ts",
         "story": "narrow",
         "screenshot": [
           "light",
@@ -5873,6 +6042,18 @@
       {
         "file": "src/components/lv2/DatePicker/DatePicker.interaction.vrt.spec.ts",
         "title": "DateRangePicker / two months sit side by side, and stack on a phone"
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.interaction.vrt.spec.ts",
+        "title": "DatePicker / the panel widens for larger cells and stays on screen"
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.interaction.vrt.spec.ts",
+        "title": "DatePicker / larger cells keep two months side by side"
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.interaction.vrt.spec.ts",
+        "title": "DatePicker / the panel keeps its width at the default cell size"
       },
       {
         "file": "src/components/lv2/DatePicker/DatePicker.vrt.spec.ts",

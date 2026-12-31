@@ -308,3 +308,42 @@ test('DateRangePicker / two months sit side by side, and stack on a phone', asyn
   const dialog = await page.getByRole('dialog').boundingBox()
   expect((dialog?.x ?? 0) + (dialog?.width ?? 0)).toBeLessThanOrEqual(375)
 })
+
+const panelWidth = (page: Page) =>
+  panel(page).evaluate((element) => ({
+    width: element.getBoundingClientRect().width,
+    scrolls: element.scrollWidth > element.clientWidth,
+  }))
+
+test('DatePicker / the panel widens for larger cells and stays on screen', async ({ page }) => {
+  for (const [story, width] of [
+    ['open-with-day-info', 375],
+    ['open-with-day-info', 320],
+    ['open-range-with-day-info', 320],
+    ['open-range-with-day-info', 375],
+    ['open-range-with-day-info', 1280],
+  ] as const) {
+    await page.setViewportSize({ width, height: 900 })
+    await open(page, story)
+    expect(await panelWidth(page), `${story} at ${width}px`).toMatchObject({ scrolls: false })
+  }
+})
+
+test('DatePicker / larger cells keep two months side by side', async ({ page }) => {
+  // No horizontal scroll is not enough: a panel that does not widen stacks them.
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await open(page, 'open-range-with-day-info')
+  const grids = panel(page).getByRole('grid')
+  const [first, second] = [await grids.nth(0).boundingBox(), await grids.nth(1).boundingBox()]
+  expect(second?.y).toBe(first?.y)
+})
+
+test('DatePicker / the panel keeps its width at the default cell size', async ({ page }) => {
+  await open(page, 'open')
+  expect((await panelWidth(page)).width).toBeLessThanOrEqual(320)
+
+  // Between the two months' own width (562px) and 38rem, they stay stacked.
+  await page.setViewportSize({ width: 600, height: 900 })
+  await open(page, 'open-range')
+  expect((await panelWidth(page)).width).toBeLessThanOrEqual(320)
+})

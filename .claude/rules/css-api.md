@@ -1273,11 +1273,11 @@ Its stylesheet is [`src/styles/backdrop.css`](../../src/styles/backdrop.css), im
 by `entry.css`, and the rules above apply to it as to any block, with these
 differences:
 
-- **It ships in `dist/schatten.css` only.** It has no `.tsx`, no `lv1-slugs` entry, no
-  `css/backdrop` subpath and no `.size-limit.json` row of its own. Giving it a subpath
+- **Its CSS ships in `dist/schatten.css` only.** It has no `lv1-slugs` entry and no
+  `css/backdrop` subpath. Giving it a subpath
   means extending `lv1-slugs.mjs`, `build-component-css.mjs` and `.size-limit.json`; do
   that when a consumer asks.
-- **Its public surface is the block, the `--deep` and `--vivid` modifiers and nine `--st-backdrop-*` variables** (layer 4 of
+- **Its public surface is the block, the `--deep`, `--vivid` and `--soft` modifiers and nine `--st-backdrop-*` variables** (layer 4 of
   the [four-layer model](api-stability.md#css-variable-naming--the-four-layer-model)),
   registered in `public-tokens.css`. Defaults are `var()` fallbacks inside the rule, not
   `:root` declarations, so a `data-theme` or `.dark` set below `<html>` still applies.
@@ -1293,8 +1293,10 @@ differences:
 - **`--deep` is outside the text contrast guarantee.** It mixes the accent in at 40%; text
   and forms go on an opaque panel. What the test does pin on it is the default focus ring
   at 3:1 (the error focus ring does not reach 3:1 there).
-- **Vivid is outside the contrast guarantee**; text goes on a panel. Its four stops follow
-  the seasonal Special: `backdrop.css` declares private stop colors on each
+- **Soft keeps `--color-foreground` and `-muted` AA in the top 40%**, for the default ramp
+  and every season, unless the base or a stop is overridden.
+- **Vivid is outside the contrast guarantee**; text goes on a panel. The four stops of
+  vivid and soft follow the seasonal Special: `backdrop.css` declares private stop colors on each
   `[data-theme="season--…"]`, and a new season needs a palette there
   ([`backdrop.vivid.test.ts`](../../src/styles/backdrop.vivid.test.ts) compares the two lists).
   The Special's own file still writes only `--color-theme-*`.
@@ -1303,6 +1305,14 @@ differences:
 - **Put it on an outer element, not a scrolling one**: the grain covers the visible box only.
 - **Reduced fidelity** (`forced-colors`, `prefers-contrast: more`,
   `prefers-reduced-transparency`, print) drops the gradient and the grain.
+- **The motion is React only.** [`<Backdrop>`](../../src/backdrop/Backdrop.tsx)
+  (`@yasmro/schatten/backdrop`, its own `.size-limit.json` row) draws the folds on a
+  `<canvas>` child of `--soft` / `--vivid`
+  ([decision](../../docs/decisions/2026-12-backdrop-motion.md)). The canvas and the pause
+  button are internal DOM, selected by their `data-state`, with no public class. The CSS
+  derives the colors and the script reads them back from the registered
+  `--schatten-backdrop-live-*` properties. The 600ms fade from the still background to
+  the canvas is a literal time, because no `--motion-*` token is that long.
 
 ## Quick reference
 

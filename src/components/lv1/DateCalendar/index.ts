@@ -1,5 +1,6 @@
 export {
   DateCalendar,
+  type DateCalendarDayInfo,
   type DateCalendarLabels,
   type DateCalendarLocale,
   type DateCalendarProps,

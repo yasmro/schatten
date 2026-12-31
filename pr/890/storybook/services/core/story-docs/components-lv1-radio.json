@@ -1,0 +1,107 @@
+{
+  "components": {
+    "components-lv1-radio": {
+      "id": "components-lv1-radio",
+      "name": "Radio",
+      "path": "./src/components/lv1/Radio/Radio.stories.tsx",
+      "stories": {
+        "components-lv1-radio--parity": {
+          "id": "components-lv1-radio--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-6\">\n      <p className=\"text-xs text-foreground-muted\">React</p>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Sizes</p>\n        <RadioGroup defaultValue=\"sm\" size=\"sm\">\n          <Radio value=\"sm\" label=\"Small\" />\n        </RadioGroup>\n        <RadioGroup defaultValue=\"md\" size=\"md\" className=\"mt-2\">\n          <Radio value=\"md\" label=\"Medium\" />\n        </RadioGroup>\n        <RadioGroup defaultValue=\"lg\" size=\"lg\" className=\"mt-2\">\n          <Radio value=\"lg\" label=\"Large\" />\n        </RadioGroup>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Group with selection</p>\n        <RadioGroup defaultValue=\"b\">\n          <Radio value=\"a\" label=\"Option A\" />\n          <Radio value=\"b\" label=\"Option B (selected)\" />\n          <Radio value=\"c\" label=\"Option C\" />\n        </RadioGroup>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">isError</p>\n        <RadioGroup defaultValue=\"b\" isError>\n          <Radio value=\"a\" label=\"Unselected error\" />\n          <Radio value=\"b\" label=\"Selected error\" />\n        </RadioGroup>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Disabled</p>\n        <RadioGroup defaultValue=\"b\" disabled>\n          <Radio value=\"a\" label=\"Disabled unselected\" />\n          <Radio value=\"b\" label=\"Disabled selected\" />\n        </RadioGroup>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Disabled + error</p>\n        <RadioGroup defaultValue=\"b\" disabled isError>\n          <Radio value=\"a\" label=\"Disabled + error, unselected\" />\n          <Radio value=\"b\" label=\"Disabled + error, selected\" />\n        </RadioGroup>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Horizontal</p>\n        <RadioGroup defaultValue=\"one\" className=\"flex flex-row gap-4\">\n          <Radio value=\"one\" label=\"One\" />\n          <Radio value=\"two\" label=\"Two\" />\n          <Radio value=\"three\" label=\"Three\" />\n        </RadioGroup>\n      </div>\n    </div>\n\n    <div className=\"space-y-6\">\n      <p className=\"text-xs text-foreground-muted\">Vanilla HTML</p>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Sizes</p>\n        <VanillaRadioGroup\n          size=\"sm\"\n          selectedValue=\"sm\"\n          items={[{ value: 'sm', label: 'Small' }]}\n          idPrefix=\"v-rg-sm\"\n        />\n        <div className=\"mt-2\">\n          <VanillaRadioGroup\n            size=\"md\"\n            selectedValue=\"md\"\n            items={[{ value: 'md', label: 'Medium' }]}\n            idPrefix=\"v-rg-md\"\n          />\n        </div>\n        <div className=\"mt-2\">\n          <VanillaRadioGroup\n            size=\"lg\"\n            selectedValue=\"lg\"\n            items={[{ value: 'lg', label: 'Large' }]}\n            idPrefix=\"v-rg-lg\"\n          />\n        </div>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Group with selection</p>\n        <VanillaRadioGroup\n          size=\"md\"\n          selectedValue=\"b\"\n          items={[\n            { value: 'a', label: 'Option A' },\n            { value: 'b', label: 'Option B (selected)' },\n            { value: 'c', label: 'Option C' },\n          ]}\n          idPrefix=\"v-rg-sel\"\n        />\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">isError</p>\n        <VanillaRadioGroup\n          size=\"md\"\n          selectedValue=\"b\"\n          isError\n          items={[\n            { value: 'a', label: 'Unselected error' },\n            { value: 'b', label: 'Selected error' },\n          ]}\n          idPrefix=\"v-rg-err\"\n        />\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Disabled</p>\n        <VanillaRadioGroup\n          size=\"md\"\n          selectedValue=\"b\"\n          disabled\n          items={[\n            { value: 'a', label: 'Disabled unselected' },\n            { value: 'b', label: 'Disabled selected' },\n          ]}\n          idPrefix=\"v-rg-dis\"\n        />\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Disabled + error</p>\n        <VanillaRadioGroup\n          size=\"md\"\n          selectedValue=\"b\"\n          disabled\n          isError\n          items={[\n            { value: 'a', label: 'Disabled + error, unselected' },\n            { value: 'b', label: 'Disabled + error, selected' },\n          ]}\n          idPrefix=\"v-rg-de\"\n        />\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Horizontal</p>\n        <VanillaRadioGroup\n          size=\"md\"\n          selectedValue=\"one\"\n          horizontal\n          items={[\n            { value: 'one', label: 'One' },\n            { value: 'two', label: 'Two' },\n            { value: 'three', label: 'Three' },\n          ]}\n          idPrefix=\"v-rg-h\"\n        />\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-6\">\n      <p className=\"text-xs text-foreground-muted\">React</p>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Sizes</p>\n        <RadioGroup defaultValue=\"sm\" size=\"sm\">\n          <Radio value=\"sm\" label=\"Small\" />\n        </RadioGroup>\n        <RadioGroup defaultValue=\"md\" size=\"md\" className=\"mt-2\">\n          <Radio value=\"md\" label=\"Medium\" />\n        </RadioGroup>\n        <RadioGroup defaultValue=\"lg\" size=\"lg\" className=\"mt-2\">\n          <Radio value=\"lg\" label=\"Large\" />\n        </RadioGroup>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Group with selection</p>\n        <RadioGroup defaultValue=\"b\">\n          <Radio value=\"a\" label=\"Option A\" />\n          <Radio value=\"b\" label=\"Option B (selected)\" />\n          <Radio value=\"c\" label=\"Option C\" />\n        </RadioGroup>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">isError</p>\n        <RadioGroup defaultValue=\"b\" isError>\n          <Radio value=\"a\" label=\"Unselected error\" />\n          <Radio value=\"b\" label=\"Selected error\" />\n        </RadioGroup>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Disabled</p>\n        <RadioGroup defaultValue=\"b\" disabled>\n          <Radio value=\"a\" label=\"Disabled unselected\" />\n          <Radio value=\"b\" label=\"Disabled selected\" />\n        </RadioGroup>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Disabled + error</p>\n        <RadioGroup defaultValue=\"b\" disabled isError>\n          <Radio value=\"a\" label=\"Disabled + error, unselected\" />\n          <Radio value=\"b\" label=\"Disabled + error, selected\" />\n        </RadioGroup>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Horizontal</p>\n        <RadioGroup defaultValue=\"one\" className=\"flex flex-row gap-4\">\n          <Radio value=\"one\" label=\"One\" />\n          <Radio value=\"two\" label=\"Two\" />\n          <Radio value=\"three\" label=\"Three\" />\n        </RadioGroup>\n      </div>\n    </div>\n\n    <div className=\"space-y-6\">\n      <p className=\"text-xs text-foreground-muted\">Vanilla HTML</p>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Sizes</p>\n        <VanillaRadioGroup\n          size=\"sm\"\n          selectedValue=\"sm\"\n          items={[{ value: 'sm', label: 'Small' }]}\n          idPrefix=\"v-rg-sm\"\n        />\n        <div className=\"mt-2\">\n          <VanillaRadioGroup\n            size=\"md\"\n            selectedValue=\"md\"\n            items={[{ value: 'md', label: 'Medium' }]}\n            idPrefix=\"v-rg-md\"\n          />\n        </div>\n        <div className=\"mt-2\">\n          <VanillaRadioGroup\n            size=\"lg\"\n            selectedValue=\"lg\"\n            items={[{ value: 'lg', label: 'Large' }]}\n            idPrefix=\"v-rg-lg\"\n          />\n        </div>\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Group with selection</p>\n        <VanillaRadioGroup\n          size=\"md\"\n          selectedValue=\"b\"\n          items={[\n            { value: 'a', label: 'Option A' },\n            { value: 'b', label: 'Option B (selected)' },\n            { value: 'c', label: 'Option C' },\n          ]}\n          idPrefix=\"v-rg-sel\"\n        />\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">isError</p>\n        <VanillaRadioGroup\n          size=\"md\"\n          selectedValue=\"b\"\n          isError\n          items={[\n            { value: 'a', label: 'Unselected error' },\n            { value: 'b', label: 'Selected error' },\n          ]}\n          idPrefix=\"v-rg-err\"\n        />\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Disabled</p>\n        <VanillaRadioGroup\n          size=\"md\"\n          selectedValue=\"b\"\n          disabled\n          items={[\n            { value: 'a', label: 'Disabled unselected' },\n            { value: 'b', label: 'Disabled selected' },\n          ]}\n          idPrefix=\"v-rg-dis\"\n        />\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Disabled + error</p>\n        <VanillaRadioGroup\n          size=\"md\"\n          selectedValue=\"b\"\n          disabled\n          isError\n          items={[\n            { value: 'a', label: 'Disabled + error, unselected' },\n            { value: 'b', label: 'Disabled + error, selected' },\n          ]}\n          idPrefix=\"v-rg-de\"\n        />\n      </div>\n\n      <div>\n        <p className=\"text-xs text-foreground-muted mb-2\">Horizontal</p>\n        <VanillaRadioGroup\n          size=\"md\"\n          selectedValue=\"one\"\n          horizontal\n          items={[\n            { value: 'one', label: 'One' },\n            { value: 'two', label: 'Two' },\n            { value: 'three', label: 'Three' },\n          ]}\n          idPrefix=\"v-rg-h\"\n        />\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-radio--playground": {
+          "id": "components-lv1-radio--playground",
+          "name": "Playground",
+          "snippet": "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst Playground = () => <Radio size=\"md\" label=\"Option A\" value=\"a\" />;",
+          "template": [
+            "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst Playground = () => <Radio",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Option A\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value=\"a\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "value"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-lv1-radio--sizes": {
+          "id": "components-lv1-radio--sizes",
+          "name": "Sizes",
+          "snippet": "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-4\">\n    <RadioGroup defaultValue=\"sm\">\n      <Radio size=\"sm\" value=\"sm\" label=\"Small\" />\n    </RadioGroup>\n    <RadioGroup defaultValue=\"md\">\n      <Radio size=\"md\" value=\"md\" label=\"Medium\" />\n    </RadioGroup>\n    <RadioGroup defaultValue=\"lg\">\n      <Radio size=\"lg\" value=\"lg\" label=\"Large\" />\n    </RadioGroup>\n  </div>\n);",
+          "template": [
+            "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst Sizes = () => (\n  <div className=\"flex flex-col gap-4\">\n    <RadioGroup defaultValue=\"sm\">\n      <Radio size=\"sm\" value=\"sm\" label=\"Small\" />\n    </RadioGroup>\n    <RadioGroup defaultValue=\"md\">\n      <Radio size=\"md\" value=\"md\" label=\"Medium\" />\n    </RadioGroup>\n    <RadioGroup defaultValue=\"lg\">\n      <Radio size=\"lg\" value=\"lg\" label=\"Large\" />\n    </RadioGroup>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-radio--with-labels": {
+          "id": "components-lv1-radio--with-labels",
+          "name": "With Labels",
+          "snippet": "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst WithLabels = () => (\n  <RadioGroup defaultValue=\"comfortable\">\n    <Radio value=\"default\" label=\"Default\" />\n    <Radio value=\"comfortable\" label=\"Comfortable\" />\n    <Radio value=\"compact\" label=\"Compact\" />\n  </RadioGroup>\n);",
+          "template": [
+            "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst WithLabels = () => (\n  <RadioGroup defaultValue=\"comfortable\">\n    <Radio value=\"default\" label=\"Default\" />\n    <Radio value=\"comfortable\" label=\"Comfortable\" />\n    <Radio value=\"compact\" label=\"Compact\" />\n  </RadioGroup>\n);"
+          ]
+        },
+        "components-lv1-radio--horizontal": {
+          "id": "components-lv1-radio--horizontal",
+          "name": "Horizontal",
+          "snippet": "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst Horizontal = () => (\n  <RadioGroup defaultValue=\"option-1\" className=\"flex flex-row gap-4\">\n    <Radio value=\"option-1\" label=\"Option 1\" />\n    <Radio value=\"option-2\" label=\"Option 2\" />\n    <Radio value=\"option-3\" label=\"Option 3\" />\n  </RadioGroup>\n);",
+          "template": [
+            "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst Horizontal = () => (\n  <RadioGroup defaultValue=\"option-1\" className=\"flex flex-row gap-4\">\n    <Radio value=\"option-1\" label=\"Option 1\" />\n    <Radio value=\"option-2\" label=\"Option 2\" />\n    <Radio value=\"option-3\" label=\"Option 3\" />\n  </RadioGroup>\n);"
+          ]
+        },
+        "components-lv1-radio--error-state": {
+          "id": "components-lv1-radio--error-state",
+          "name": "Error",
+          "snippet": "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <RadioGroup defaultValue=\"error-selected\" isError>\n    <Radio value=\"error-unselected\" label=\"Unselected error\" />\n    <Radio value=\"error-selected\" label=\"Selected error\" />\n  </RadioGroup>\n);",
+          "template": [
+            "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst ErrorState = () => (\n  <RadioGroup defaultValue=\"error-selected\" isError>\n    <Radio value=\"error-unselected\" label=\"Unselected error\" />\n    <Radio value=\"error-selected\" label=\"Selected error\" />\n  </RadioGroup>\n);"
+          ]
+        },
+        "components-lv1-radio--disabled": {
+          "id": "components-lv1-radio--disabled",
+          "name": "Disabled",
+          "snippet": "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <RadioGroup defaultValue=\"disabled-selected\">\n    <Radio value=\"disabled-unselected\" label=\"Disabled unselected\" disabled />\n    <Radio value=\"disabled-selected\" label=\"Disabled selected\" disabled />\n  </RadioGroup>\n);",
+          "template": [
+            "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst Disabled = () => (\n  <RadioGroup defaultValue=\"disabled-selected\">\n    <Radio value=\"disabled-unselected\" label=\"Disabled unselected\" disabled />\n    <Radio value=\"disabled-selected\" label=\"Disabled selected\" disabled />\n  </RadioGroup>\n);"
+          ]
+        },
+        "components-lv1-radio--disabled-with-error": {
+          "id": "components-lv1-radio--disabled-with-error",
+          "name": "Disabled with error",
+          "snippet": "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst DisabledWithError = () => (\n  <RadioGroup defaultValue=\"disabled-error-selected\" isError disabled>\n    <Radio value=\"disabled-error-unselected\" label=\"Disabled + error, unselected\" />\n    <Radio value=\"disabled-error-selected\" label=\"Disabled + error, selected\" />\n  </RadioGroup>\n);",
+          "template": [
+            "import { Radio, RadioGroup } from '@yasmro/schatten';\n\nconst DisabledWithError = () => (\n  <RadioGroup defaultValue=\"disabled-error-selected\" isError disabled>\n    <Radio value=\"disabled-error-unselected\" label=\"Disabled + error, unselected\" />\n    <Radio value=\"disabled-error-selected\" label=\"Disabled + error, selected\" />\n  </RadioGroup>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

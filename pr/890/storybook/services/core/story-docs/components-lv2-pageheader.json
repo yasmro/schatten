@@ -1,0 +1,87 @@
+{
+  "components": {
+    "components-lv2-pageheader": {
+      "id": "components-lv2-pageheader",
+      "name": "PageHeader",
+      "path": "./src/components/lv2/PageHeader/PageHeader.stories.tsx",
+      "import": "import {\n  Breadcrumb,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  Button,\n  PageHeader,\n} from '@yasmro/schatten';\nimport { Plus } from 'lucide-react';",
+      "stories": {
+        "components-lv2-pageheader--playground": {
+          "id": "components-lv2-pageheader--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <div className=\"w-[720px]\">\n  <PageHeader\n    title=\"Members\"\n    description=\"Manage the people who can access this workspace.\"\n    actions={<>\n      <Button variant=\"secondary\">Export</Button>\n      <Button variant=\"primary\" icon={Plus}>\n        Add member\n      </Button>\n    </>}\n    size=\"md\"\n  />\n</div>;",
+          "template": [
+            "const Playground = () => <div className=\"w-[720px]\">\n  <PageHeader",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Members\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "description",
+              "text": "\n    description=\"Manage the people who can access this workspace.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "actions",
+              "text": "\n    actions={<>\n      <Button variant=\"secondary\">Export</Button>\n      <Button variant=\"primary\" icon={Plus}>\n        Add member\n      </Button>\n    </>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"md\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "description",
+                "actions",
+                "size"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n</div>;"
+          ],
+          "description": "Interactive single instance — adjust the props in the Controls panel."
+        },
+        "components-lv2-pageheader--sizes": {
+          "id": "components-lv2-pageheader--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n  <div className=\"flex w-[720px] flex-col gap-8\">\n    {(['sm', 'md', 'lg'] as const).map((size) => (\n      <PageHeader\n        key={size}\n        size={size}\n        title=\"Members\"\n        description=\"Manage the people who can access this workspace.\"\n        actions={actions}\n      />\n    ))}\n  </div>\n);",
+          "template": [
+            "const Sizes = () => (\n  <div className=\"flex w-[720px] flex-col gap-8\">\n    {(['sm', 'md', 'lg'] as const).map((size) => (\n      <PageHeader\n        key={size}\n        size={size}\n        title=\"Members\"\n        description=\"Manage the people who can access this workspace.\"\n        actions={actions}\n      />\n    ))}\n  </div>\n);"
+          ],
+          "description": "`sm` for a panel, `md` for a page, `lg` for a top-level section page."
+        },
+        "components-lv2-pageheader--compositions": {
+          "id": "components-lv2-pageheader--compositions",
+          "name": "Compositions",
+          "snippet": "const Compositions = () => (\n  <div className=\"flex w-[720px] flex-col gap-8\">\n    <PageHeader title=\"Members\" />\n    <PageHeader title=\"Members\" description=\"Manage the people who can access this workspace.\" />\n    <PageHeader title=\"Members\" actions={actions} />\n    <PageHeader\n      breadcrumb={breadcrumb}\n      title=\"Members\"\n      description=\"Manage the people who can access this workspace.\"\n      actions={actions}\n    />\n    <PageHeader title=\"Billing\" headingLevel={2} description=\"Shown as an h2 inside a page.\" />\n  </div>\n);",
+          "template": [
+            "const Compositions = () => (\n  <div className=\"flex w-[720px] flex-col gap-8\">\n    <PageHeader title=\"Members\" />\n    <PageHeader title=\"Members\" description=\"Manage the people who can access this workspace.\" />\n    <PageHeader title=\"Members\" actions={actions} />\n    <PageHeader\n      breadcrumb={breadcrumb}\n      title=\"Members\"\n      description=\"Manage the people who can access this workspace.\"\n      actions={actions}\n    />\n    <PageHeader title=\"Billing\" headingLevel={2} description=\"Shown as an h2 inside a page.\" />\n  </div>\n);"
+          ],
+          "description": "Every part but `title` is optional."
+        },
+        "components-lv2-pageheader--narrow": {
+          "id": "components-lv2-pageheader--narrow",
+          "name": "Narrow",
+          "snippet": "const Narrow = () => (\n  <div className=\"w-full max-w-[640px]\">\n    <PageHeader\n      breadcrumb={breadcrumb}\n      title=\"Members\"\n      description=\"Manage the people who can access this workspace.\"\n      actions={actions}\n    />\n  </div>\n);",
+          "template": [
+            "const Narrow = () => (\n  <div className=\"w-full max-w-[640px]\">\n    <PageHeader\n      breadcrumb={breadcrumb}\n      title=\"Members\"\n      description=\"Manage the people who can access this workspace.\"\n      actions={actions}\n    />\n  </div>\n);"
+          ],
+          "description": "At a viewport of 40rem (640px) or narrower, the actions move under the title.\nThe media query follows the viewport, not this box, so the VRT spec loads this\nstory at 375px."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -61,7 +61,7 @@ const meta: Meta<CalendarArgs> = {
     },
     getDayInfo: {
       description:
-        'Adds a description, content under the number and `data-*` attributes to single days.',
+        'Adds a description, content under the number and `data-*` attributes to single days. For larger cells, set `--st-date-calendar-cell-size` on the calendar or an ancestor.',
       table: { type: { summary: '(date: DateValue) => DateCalendarDayInfo | undefined' } },
     },
     onVisibleMonthsChange: {

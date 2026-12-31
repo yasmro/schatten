@@ -1049,6 +1049,35 @@ describe('DateRangeCalendar', () => {
       expect(cell('2026-10-13').querySelector('.st-date-calendar__content')).toBeNull()
     })
 
+    // `content: price !== undefined && format(price)` gives `false` with no price.
+    it.each([true, false])('treats %s as no content', (content) => {
+      renderRange({ getDayInfo: () => ({ description: '', content }) })
+      expect(document.querySelector('.st-date-calendar__content')).toBeNull()
+    })
+
+    it.each([
+      ['{ArrowRight}', '2026-10-21'],
+      ['{ArrowDown}', '2026-10-27'],
+      ['{End}', '2026-10-24'],
+      ['{Home}', '2026-10-18'],
+      ['{PageDown}', '2026-11-20'],
+      ['{PageUp}', '2026-09-20'],
+    ] as const)('moves on %s when a day carries data-date', async (key, target) => {
+      const user = userEvent.setup()
+      render(
+        <DateCalendar
+          today={TODAY}
+          defaultValue="2026-10-20"
+          getDayInfo={(date) => ({ description: '', attributes: { 'data-date': date } })}
+        />,
+      )
+      day('2026-10-20').focus()
+
+      await user.keyboard(key)
+
+      expect(day(target)).toHaveFocus()
+    })
+
     it('keeps the content box for an empty string', () => {
       renderRange({ getDayInfo: () => ({ description: '', content: '' }) })
       expect(cell('2026-10-13').querySelector('.st-date-calendar__content')).not.toBeNull()

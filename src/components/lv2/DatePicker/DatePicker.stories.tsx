@@ -35,7 +35,7 @@ const meta: Meta<typeof DatePicker> = {
     },
     getDayInfo: {
       description:
-        'Adds a description, content under the number and `data-*` attributes to single days.',
+        'Adds a description, content under the number and `data-*` attributes to single days. For larger cells, set `--st-date-calendar-cell-size` on `:root` or `.st-date-picker-panel`.',
       table: { type: { summary: '(date: DateValue) => DateCalendarDayInfo | undefined' } },
     },
     onVisibleMonthsChange: {

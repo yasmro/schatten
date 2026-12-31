@@ -329,6 +329,15 @@ test('DatePicker / the panel widens for larger cells and stays on screen', async
   }
 })
 
+test('DatePicker / larger cells keep two months side by side', async ({ page }) => {
+  // No horizontal scroll is not enough: a panel that does not widen stacks them.
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await open(page, 'open-range-with-day-info')
+  const grids = panel(page).getByRole('grid')
+  const [first, second] = [await grids.nth(0).boundingBox(), await grids.nth(1).boundingBox()]
+  expect(second?.y).toBe(first?.y)
+})
+
 test('DatePicker / the panel keeps its width at the default cell size', async ({ page }) => {
   await open(page, 'open')
   expect((await panelWidth(page)).width).toBeLessThanOrEqual(320)

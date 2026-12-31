@@ -143,7 +143,7 @@
           "template": [
             "const DayContent = () => (\n  <div className=\"flex flex-wrap items-start gap-8\">\n    <style>{holidayRecipe}</style>\n    <DateCalendar today={TODAY} getDayInfo={shortPrice} isDateDisabled={isSoldOut} />\n    <DateCalendar today={TODAY} getDayInfo={shortPrice} defaultValue=\"2026-10-12\" />\n    <div style={{ '--st-date-calendar-cell-size': '2.75rem' } as CSSProperties}>\n      <DateRangeCalendar\n        today={TODAY}\n        getDayInfo={fullPrice}\n        isDateDisabled={isSoldOut}\n        allowDisabledInRange\n        defaultValue={{ from: '2026-10-12', to: '2026-10-30' }}\n      />\n    </div>\n  </div>\n);"
           ],
-          "description": "Content under the number. The default 2.25rem cell holds a few characters;\na longer price needs `--st-date-calendar-cell-size`. The dot moves above the\nnumber."
+          "description": "Content under the number. The default 2.25rem cell holds a few characters;\na longer price needs `--st-date-calendar-cell-size`. The dot moves to the\nupper right of the number."
         },
         "components-lv1-datecalendar--fetched-day-content": {
           "id": "components-lv1-datecalendar--fetched-day-content",

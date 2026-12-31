@@ -620,7 +620,7 @@
 <header>
   <div class="wrap">
     <h1>Manifest Debugger</h1>
-    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">17/66 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">50/66 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">4/66 without API description</a><span class="filter-pill ok" aria-disabled="true">421 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/421 incomplete snippets</a></div>
+    <div class="summary"><a class="filter-pill all" data-k="all" href="#filter-all">All</a><a class="filter-pill err" data-k="errors" href="#filter-errors">17/66 API errors</a><a class="filter-pill info" data-k="infos" href="#filter-infos">50/66 infos</a><a class="filter-pill" data-k="no-api" href="#filter-no-api">4/66 without API description</a><span class="filter-pill ok" aria-disabled="true">426 stories ok</span><a class="filter-pill info" data-k="story-warnings" href="#filter-story-warnings">3/426 incomplete snippets</a></div>
   </div>
 </header>
 <main>
@@ -8691,9 +8691,9 @@ a real &lt;button&gt; inside the &lt;th&gt;, and `aria-sort` is forwarded onto t
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DateCalendar as ComponentType&lt;CalendarArgs&gt;</h2>
       <div class="badges">
-        <label for="c-19-components-lv1-datecalendar-props" class="badge ok as-toggle">18 prop types</label>
+        <label for="c-19-components-lv1-datecalendar-props" class="badge ok as-toggle">20 prop types</label>
         
-        <label for="c-19-components-lv1-datecalendar-stories" class="badge ok as-toggle">13 stories</label>
+        <label for="c-19-components-lv1-datecalendar-stories" class="badge ok as-toggle">16 stories</label>
         
         <label for="c-19-components-lv1-datecalendar-subcomponents" class="badge ok as-toggle">1 subcomponent</label>
       </div>
@@ -8722,7 +8722,7 @@ a time zone can never shift a date by one day.</div>
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">18 prop types</span>
+              <span class="badge ok">20 prop types</span>
             </div>
             <pre><code>Component: src/components/lv1/DateCalendar/DateCalendar.tsx::DateCalendar</code></pre>
             <pre><code>Props:</code></pre>
@@ -8745,6 +8745,18 @@ defaultMonth?: `${number}-${number}-${number}`
 defaultValue?: &quot;&quot; | `${number}-${number}-${number}` | undefined
 
 disabled?: boolean
+
+/**
+ * Adds a description, content under the number and `data-*` attributes to
+ * single days. Called for the days of the months on screen, unavailable ones
+ * included, on every render: return from data you already hold. Fetch in
+ * `onVisibleMonthsChange`.
+ * 
+ * To color days, write the rule outside `@layer` and leave out
+ * `[aria-selected=&quot;true&quot;]` and `[aria-disabled=&quot;true&quot;]` cells, or your color
+ * wins over theirs. Add a mark that is not color, too.
+ */
+getDayInfo?: (date: `${number}-${number}-${number}`) =&gt; DateCalendarDayInfo | undefined
 
 /**
  * Marks individual dates unavailable. They stay focusable so keyboard users
@@ -8799,6 +8811,14 @@ onMonthChange?: (month: `${number}-${number}-${number}`) =&gt; void
  * Fired with the selected date as `YYYY-MM-DD`.
  */
 onValueChange?: (value: `${number}-${number}-${number}`) =&gt; void
+
+/**
+ * Fired with the first day (`YYYY-MM-01`) of every month on screen: when the
+ * calendar mounts and whenever the months change. The same months can be
+ * reported more than once (React Strict Mode, a remount), so cache what you
+ * fetch.
+ */
+onVisibleMonthsChange?: (months: `${number}-${number}-${number}`[]) =&gt; void
 
 /**
  * Keeps the calendar navigable but blocks selection.
@@ -9020,6 +9040,67 @@ weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 0</code></pre>
             </div>
             <div class="note ok">
               <div class="row">
+                <span class="ex-name">Holidays: color and dot</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Holidays as a color and a dot. `getDayInfo` sets `data-holiday` on the cell and
+names the holiday for screen readers; the look is your CSS. The dark color here
+follows the `.dark` class.</div>
+              <pre><code>const Holidays = () =&gt; (
+  &lt;div className=&quot;flex flex-wrap items-start gap-8&quot;&gt;
+    &lt;style&gt;{holidayRecipe}&lt;/style&gt;
+    &lt;DateCalendar today={TODAY} getDayInfo={holidayInfo} isDateDisabled={isSoldOut} /&gt;
+    &lt;DateCalendar today={TODAY} getDayInfo={holidayInfo} defaultValue=&quot;2026-10-12&quot; /&gt;
+    &lt;DateRangeCalendar
+      today={TODAY}
+      getDayInfo={holidayInfo}
+      defaultValue={{ from: &#39;2026-10-08&#39;, to: &#39;2026-10-26&#39; }}
+    /&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Content under the number</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Content under the number. The default 2.25rem cell holds a few characters;
+a longer price needs `--st-date-calendar-cell-size`. The dot moves to the
+upper right of the number.</div>
+              <pre><code>const DayContent = () =&gt; (
+  &lt;div className=&quot;flex flex-wrap items-start gap-8&quot;&gt;
+    &lt;style&gt;{holidayRecipe}&lt;/style&gt;
+    &lt;DateCalendar today={TODAY} getDayInfo={shortPrice} isDateDisabled={isSoldOut} /&gt;
+    &lt;DateCalendar today={TODAY} getDayInfo={shortPrice} defaultValue=&quot;2026-10-12&quot; /&gt;
+    &lt;div style={{ &#39;--st-date-calendar-cell-size&#39;: &#39;2.75rem&#39; } as CSSProperties}&gt;
+      &lt;DateRangeCalendar
+        today={TODAY}
+        getDayInfo={fullPrice}
+        isDateDisabled={isSoldOut}
+        allowDisabledInRange
+        defaultValue={{ from: &#39;2026-10-12&#39;, to: &#39;2026-10-30&#39; }}
+      /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Content fetched per month</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              <div class="hint">Data fetched after the month is shown. `onVisibleMonthsChange` reports the
+months on screen, the first one included.</div>
+              <pre><code>const FetchedDayContent = () =&gt; &lt;FetchedPrices /&gt;;</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
                 <span class="ex-name">Returned value</span>
                 <span class="badge ok">story ok</span>
               </div>
@@ -9037,7 +9118,7 @@ weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 0</code></pre>
       <div class="row">
         <span class="ex-name">DateRangeCalendar</span>
         <span class="badge ok">
-          22 prop types
+          24 prop types
         </span>
       </div>
       <div class="hint">./src/components/lv1/DateCalendar/DateCalendar.tsx</div>
@@ -9078,6 +9159,18 @@ defaultMonth?: `${number}-${number}-${number}`
 defaultValue?: DateRange&lt;`${number}-${number}-${number}`&gt; = {}
 
 disabled?: boolean
+
+/**
+ * Adds a description, content under the number and `data-*` attributes to
+ * single days. Called for the days of the months on screen, unavailable ones
+ * included, on every render: return from data you already hold. Fetch in
+ * `onVisibleMonthsChange`.
+ * 
+ * To color days, write the rule outside `@layer` and leave out
+ * `[aria-selected=&quot;true&quot;]` and `[aria-disabled=&quot;true&quot;]` cells, or your color
+ * wins over theirs. Add a mark that is not color, too.
+ */
+getDayInfo?: (date: `${number}-${number}-${number}`) =&gt; DateCalendarDayInfo | undefined
 
 /**
  * Marks individual dates unavailable. They stay focusable so keyboard users
@@ -9153,6 +9246,14 @@ onMonthChange?: (month: `${number}-${number}-${number}`) =&gt; void
 onValueChange?: (value: DateRange&lt;`${number}-${number}-${number}`&gt;) =&gt; void
 
 /**
+ * Fired with the first day (`YYYY-MM-01`) of every month on screen: when the
+ * calendar mounts and whenever the months change. The same months can be
+ * reported more than once (React Strict Mode, a remount), so cache what you
+ * fetch.
+ */
+onVisibleMonthsChange?: (months: `${number}-${number}-${number}`[]) =&gt; void
+
+/**
  * Keeps the calendar navigable but blocks selection.
  */
 readOnly?: boolean = false
@@ -9201,9 +9302,9 @@ weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 0</code></pre>
     <div class="title">
       <h2><span class="status-dot dot-ok"></span> DatePicker</h2>
       <div class="badges">
-        <label for="c-20-components-lv2-datepicker-props" class="badge ok as-toggle">19 prop types</label>
+        <label for="c-20-components-lv2-datepicker-props" class="badge ok as-toggle">21 prop types</label>
         
-        <label for="c-20-components-lv2-datepicker-stories" class="badge ok as-toggle">14 stories</label>
+        <label for="c-20-components-lv2-datepicker-stories" class="badge ok as-toggle">16 stories</label>
         
         
       </div>
@@ -9250,7 +9351,7 @@ lv2 — React only. Without React, use `&lt;input type=&quot;date&quot;&gt;`, or
           <div class="note ok">
             <div class="row">
               <span class="ex-name">Prop types <small>(react-component-meta)</small></span>
-              <span class="badge ok">19 prop types</span>
+              <span class="badge ok">21 prop types</span>
             </div>
             <pre><code>Component: src/components/lv2/DatePicker/DatePicker.tsx::DatePicker</code></pre>
             <pre><code>Props:</code></pre>
@@ -9261,6 +9362,13 @@ lv2 — React only. Without React, use `&lt;input type=&quot;date&quot;&gt;`, or
 defaultValue?: &quot;&quot; | `${number}-${number}-${number}` | `${number}-${number}-${number}T${number}:${number}` | undefined = &#39;&#39;
 
 disabled?: boolean
+
+/**
+ * Adds a description, content under the number and `data-*` attributes to
+ * single days of the calendar, as on `DateCalendar`. The panel is portaled, so
+ * style it from a selector that does not start at the picker.
+ */
+getDayInfo?: (date: `${number}-${number}-${number}`) =&gt; DateCalendarDayInfo | undefined
 
 /**
  * What the value holds: a date, `YYYY-MM-DD`.
@@ -9323,6 +9431,13 @@ name?: string
  * With `granularity=&quot;minute&quot;`, that includes a date without a time.
  */
 onValueChange?: ((value: &quot;&quot; | `${number}-${number}-${number}`) =&gt; void) | ((value: &quot;&quot; | `${number}-${number}-${number}T${number}:${number}`) =&gt; void) | undefined
+
+/**
+ * Fired with the first day of every month the panel shows: each time it opens,
+ * when the month changes, and when a date typed in the panel moves it. The
+ * same months can be reported more than once, so cache what you fetch.
+ */
+onVisibleMonthsChange?: (months: `${number}-${number}-${number}`[]) =&gt; void
 
 /**
  * Text shown while the input is empty.
@@ -9709,6 +9824,50 @@ weekStartsOn?: 0 | 1 | 2 | 3 | 4 | 5 | 6 = 0</code></pre>
         defaultValue={{ from: &#39;2026-10-24T09:00&#39; }}
         today=&quot;2026-10-20&quot;
         aria-label=&quot;Stay&quot;
+      /&gt;
+    &lt;/OpenOnMount&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Open With Day Info</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const OpenWithDayInfo = () =&gt; (
+  &lt;div className=&quot;h-[28rem]&quot;&gt;
+    &lt;style&gt;{priceRecipe}&lt;/style&gt;
+    &lt;OpenOnMount&gt;
+      &lt;DatePicker
+        defaultValue=&quot;2026-10-12&quot;
+        today=&quot;2026-10-24&quot;
+        aria-label=&quot;Date&quot;
+        getDayInfo={priceInfo}
+      /&gt;
+    &lt;/OpenOnMount&gt;
+  &lt;/div&gt;
+);</code></pre>
+              
+            </div>
+            <div class="note ok">
+              <div class="row">
+                <span class="ex-name">Open Range With Day Info</span>
+                <span class="badge ok">story ok</span>
+              </div>
+              
+              
+              <pre><code>const OpenRangeWithDayInfo = () =&gt; (
+  &lt;div className=&quot;h-[28rem]&quot;&gt;
+    &lt;style&gt;{priceRecipe}&lt;/style&gt;
+    &lt;OpenOnMount&gt;
+      &lt;DateRangePicker
+        defaultValue={{ from: &#39;2026-10-12&#39;, to: &#39;2026-10-24&#39; }}
+        today=&quot;2026-10-24&quot;
+        aria-label=&quot;Stay&quot;
+        getDayInfo={priceInfo}
       /&gt;
     &lt;/OpenOnMount&gt;
   &lt;/div&gt;

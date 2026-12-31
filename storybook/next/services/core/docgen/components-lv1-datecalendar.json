@@ -182,6 +182,44 @@
               }
             ]
           },
+          "getDayInfo": {
+            "name": "getDayInfo",
+            "required": false,
+            "type": {
+              "name": "(date: `${number}-${number}-${number}`) => DateCalendarDayInfo | undefined"
+            },
+            "description": "Adds a description, content under the number and `data-*` attributes to\nsingle days. Called for the days of the months on screen, unavailable ones\nincluded, on every render: return from data you already hold. Fetch in\n`onVisibleMonthsChange`.\n\nTo color days, write the rule outside `@layer` and leave out\n`[aria-selected=\"true\"]` and `[aria-disabled=\"true\"]` cells, or your color\nwins over theirs. Add a mark that is not color, too.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
+          "onVisibleMonthsChange": {
+            "name": "onVisibleMonthsChange",
+            "required": false,
+            "type": {
+              "name": "(months: `${number}-${number}-${number}`[]) => void"
+            },
+            "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CalendarCommonProps",
+              "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CalendarCommonProps",
+                "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+              }
+            ]
+          },
           "locale": {
             "name": "locale",
             "required": false,
@@ -678,6 +716,44 @@
                   }
                 ]
               },
+              "getDayInfo": {
+                "name": "getDayInfo",
+                "required": false,
+                "type": {
+                  "name": "(date: `${number}-${number}-${number}`) => DateCalendarDayInfo | undefined"
+                },
+                "description": "Adds a description, content under the number and `data-*` attributes to\nsingle days. Called for the days of the months on screen, unavailable ones\nincluded, on every render: return from data you already hold. Fetch in\n`onVisibleMonthsChange`.\n\nTo color days, write the rule outside `@layer` and leave out\n`[aria-selected=\"true\"]` and `[aria-disabled=\"true\"]` cells, or your color\nwins over theirs. Add a mark that is not color, too.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
+              "onVisibleMonthsChange": {
+                "name": "onVisibleMonthsChange",
+                "required": false,
+                "type": {
+                  "name": "(months: `${number}-${number}-${number}`[]) => void"
+                },
+                "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "CalendarCommonProps",
+                  "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "CalendarCommonProps",
+                    "fileName": "src/components/lv1/DateCalendar/CalendarView.tsx"
+                  }
+                ]
+              },
               "locale": {
                 "name": "locale",
                 "required": false,
@@ -1097,6 +1173,34 @@
                 }
               }
             },
+            "getDayInfo": {
+              "name": "getDayInfo",
+              "description": "Adds a description, content under the number and `data-*` attributes to\nsingle days. Called for the days of the months on screen, unavailable ones\nincluded, on every render: return from data you already hold. Fetch in\n`onVisibleMonthsChange`.\n\nTo color days, write the rule outside `@layer` and leave out\n`[aria-selected=\"true\"]` and `[aria-disabled=\"true\"]` cells, or your color\nwins over theirs. Add a mark that is not color, too.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(date: `${number}-${number}-${number}`) => DateCalendarDayInfo | undefined"
+              },
+              "table": {
+                "type": {
+                  "summary": "(date: `${number}-${number}-${number}`) => DateCalendarDayInfo | undefined"
+                }
+              }
+            },
+            "onVisibleMonthsChange": {
+              "name": "onVisibleMonthsChange",
+              "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(months: `${number}-${number}-${number}`[]) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(months: `${number}-${number}-${number}`[]) => void"
+                }
+              }
+            },
             "locale": {
               "name": "locale",
               "description": "BCP 47 language tag passed to `Intl.DateTimeFormat`. The listed values are\nsuggestions; any tag `Intl` supports works. Use `ja`, not `jp`, for\nJapanese. An unsupported tag warns in development and falls back to\n`'en-US'`. Dates are always Gregorian, even for `th-TH`.",
@@ -1377,6 +1481,34 @@
           "table": {
             "type": {
               "summary": "(date: `${number}-${number}-${number}`) => boolean"
+            }
+          }
+        },
+        "getDayInfo": {
+          "name": "getDayInfo",
+          "description": "Adds a description, content under the number and `data-*` attributes to\nsingle days. Called for the days of the months on screen, unavailable ones\nincluded, on every render: return from data you already hold. Fetch in\n`onVisibleMonthsChange`.\n\nTo color days, write the rule outside `@layer` and leave out\n`[aria-selected=\"true\"]` and `[aria-disabled=\"true\"]` cells, or your color\nwins over theirs. Add a mark that is not color, too.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: `${number}-${number}-${number}`) => DateCalendarDayInfo | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: `${number}-${number}-${number}`) => DateCalendarDayInfo | undefined"
+            }
+          }
+        },
+        "onVisibleMonthsChange": {
+          "name": "onVisibleMonthsChange",
+          "description": "Fired with the first day (`YYYY-MM-01`) of every month on screen: when the\ncalendar mounts and whenever the months change. The same months can be\nreported more than once (React Strict Mode, a remount), so cache what you\nfetch.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(months: `${number}-${number}-${number}`[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(months: `${number}-${number}-${number}`[]) => void"
             }
           }
         },

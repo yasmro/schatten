@@ -141,6 +141,22 @@
           "template": [
             "const OpenRangeWithTime = () => (\n  <div className=\"h-[28rem]\">\n    <OpenOnMount>\n      <DateRangePicker\n        granularity=\"minute\"\n        defaultValue={{ from: '2026-10-24T09:00' }}\n        today=\"2026-10-20\"\n        aria-label=\"Stay\"\n      />\n    </OpenOnMount>\n  </div>\n);"
           ]
+        },
+        "components-lv2-datepicker--open-with-day-info": {
+          "id": "components-lv2-datepicker--open-with-day-info",
+          "name": "Open With Day Info",
+          "snippet": "const OpenWithDayInfo = () => (\n  <div className=\"h-[28rem]\">\n    <style>{priceRecipe}</style>\n    <OpenOnMount>\n      <DatePicker\n        defaultValue=\"2026-10-12\"\n        today=\"2026-10-24\"\n        aria-label=\"Date\"\n        getDayInfo={priceInfo}\n      />\n    </OpenOnMount>\n  </div>\n);",
+          "template": [
+            "const OpenWithDayInfo = () => (\n  <div className=\"h-[28rem]\">\n    <style>{priceRecipe}</style>\n    <OpenOnMount>\n      <DatePicker\n        defaultValue=\"2026-10-12\"\n        today=\"2026-10-24\"\n        aria-label=\"Date\"\n        getDayInfo={priceInfo}\n      />\n    </OpenOnMount>\n  </div>\n);"
+          ]
+        },
+        "components-lv2-datepicker--open-range-with-day-info": {
+          "id": "components-lv2-datepicker--open-range-with-day-info",
+          "name": "Open Range With Day Info",
+          "snippet": "const OpenRangeWithDayInfo = () => (\n  <div className=\"h-[28rem]\">\n    <style>{priceRecipe}</style>\n    <OpenOnMount>\n      <DateRangePicker\n        defaultValue={{ from: '2026-10-12', to: '2026-10-24' }}\n        today=\"2026-10-24\"\n        aria-label=\"Stay\"\n        getDayInfo={priceInfo}\n      />\n    </OpenOnMount>\n  </div>\n);",
+          "template": [
+            "const OpenRangeWithDayInfo = () => (\n  <div className=\"h-[28rem]\">\n    <style>{priceRecipe}</style>\n    <OpenOnMount>\n      <DateRangePicker\n        defaultValue={{ from: '2026-10-12', to: '2026-10-24' }}\n        today=\"2026-10-24\"\n        aria-label=\"Stay\"\n        getDayInfo={priceInfo}\n      />\n    </OpenOnMount>\n  </div>\n);"
+          ]
         }
       }
     }

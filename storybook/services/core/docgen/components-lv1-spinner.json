@@ -14,7 +14,19 @@
             "name": "variant",
             "required": false,
             "type": {
-              "name": "\"inverted\" | \"default\" | null | undefined"
+              "name": "enum",
+              "raw": "\"default\" | \"inverted\" | null",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"inverted\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Color variant. Use `inverted` when placing the spinner on top of a saturated surface.",
             "defaultValue": {
@@ -35,7 +47,22 @@
             "name": "size",
             "required": false,
             "type": {
-              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\" | null",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Size of the spinner.",
             "defaultValue": {
@@ -124,12 +151,17 @@
           "description": "Color variant. Use `inverted` when placing the spinner on top of a saturated surface.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"inverted\" | \"default\" | null | undefined"
+            "raw": "\"default\" | \"inverted\" | null",
+            "name": "enum",
+            "value": [
+              "default",
+              "inverted",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"inverted\" | \"default\" | null | undefined"
+              "summary": "\"default\" | \"inverted\" | null"
             },
             "defaultValue": {
               "summary": "'default'"
@@ -141,12 +173,18 @@
           "description": "Size of the spinner.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            "raw": "\"lg\" | \"md\" | \"sm\" | null",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "summary": "\"lg\" | \"md\" | \"sm\" | null"
             },
             "defaultValue": {
               "summary": "'md'"

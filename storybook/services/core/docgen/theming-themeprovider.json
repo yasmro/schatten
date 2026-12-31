@@ -52,7 +52,40 @@
             "name": "defaultSpecial",
             "required": false,
             "type": {
-              "name": "ThemeProviderInitialSpecial | undefined"
+              "name": "enum",
+              "raw": "\"auto-seasonal\" | \"season--autumn-early\" | \"season--autumn-late\" | \"season--spring-early\" | \"season--spring-late\" | \"season--summer-early\" | \"season--summer-peak\" | \"season--winter-deep\" | \"season--winter-early\" | null",
+              "value": [
+                {
+                  "value": "\"auto-seasonal\""
+                },
+                {
+                  "value": "\"season--autumn-early\""
+                },
+                {
+                  "value": "\"season--autumn-late\""
+                },
+                {
+                  "value": "\"season--spring-early\""
+                },
+                {
+                  "value": "\"season--spring-late\""
+                },
+                {
+                  "value": "\"season--summer-early\""
+                },
+                {
+                  "value": "\"season--summer-peak\""
+                },
+                {
+                  "value": "\"season--winter-deep\""
+                },
+                {
+                  "value": "\"season--winter-early\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Initial Special theme.\n- `null` / `undefined` — no Special applied (default).\n- `'auto-seasonal'` — resolve via `getCurrentSeason()` at mount.\n- A `SpecialThemeId` — pin to that Special.",
             "defaultValue": {
@@ -160,12 +193,24 @@
           "description": "Initial Special theme.\n- `null` / `undefined` — no Special applied (default).\n- `'auto-seasonal'` — resolve via `getCurrentSeason()` at mount.\n- A `SpecialThemeId` — pin to that Special.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "ThemeProviderInitialSpecial | undefined"
+            "raw": "\"auto-seasonal\" | \"season--autumn-early\" | \"season--autumn-late\" | \"season--spring-early\" | \"season--spring-late\" | \"season--summer-early\" | \"season--summer-peak\" | \"season--winter-deep\" | \"season--winter-early\" | null",
+            "name": "enum",
+            "value": [
+              "auto-seasonal",
+              "season--autumn-early",
+              "season--autumn-late",
+              "season--spring-early",
+              "season--spring-late",
+              "season--summer-early",
+              "season--summer-peak",
+              "season--winter-deep",
+              "season--winter-early",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "ThemeProviderInitialSpecial | undefined"
+              "summary": "\"auto-seasonal\" | \"season--autumn-early\" | \"season--autumn-late\" | \"season--spring-early\" | \"season--spring-late\" | \"season--summer-early\" | \"season--summer-peak\" | \"season--winter-deep\" | \"season--winter-early\" | null"
             }
           }
         },

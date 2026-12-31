@@ -15,7 +15,22 @@
             "name": "variant",
             "required": false,
             "type": {
-              "name": "\"body\" | \"label\" | \"heading\" | null | undefined"
+              "name": "enum",
+              "raw": "\"body\" | \"heading\" | \"label\" | null",
+              "value": [
+                {
+                  "value": "\"body\""
+                },
+                {
+                  "value": "\"heading\""
+                },
+                {
+                  "value": "\"label\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Semantic role of the text.\n- `body` — paragraph copy\n- `label` — form labels and inline metadata\n- `heading` — headings (use `as` to pick `h1`–`h6`)",
             "defaultValue": {
@@ -36,7 +51,19 @@
             "name": "family",
             "required": false,
             "type": {
-              "name": "\"sans\" | \"serif\" | null | undefined"
+              "name": "enum",
+              "raw": "\"sans\" | \"serif\" | null",
+              "value": [
+                {
+                  "value": "\"sans\""
+                },
+                {
+                  "value": "\"serif\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Font family.\n- `sans` — UI default (Hanken Grotesk / LINE Seed JP stack)\n- `serif` — editorial serif (EB Garamond / Noto Serif JP stack), for\n  long-form or display copy. Consumers must load the serif webfonts\n  themselves; otherwise it falls back to the system serif stack.",
             "defaultValue": {
@@ -57,7 +84,31 @@
             "name": "leading",
             "required": false,
             "type": {
-              "name": "\"none\" | \"tight\" | \"snug\" | \"normal\" | \"relaxed\" | \"loose\" | null | undefined"
+              "name": "enum",
+              "raw": "\"loose\" | \"none\" | \"normal\" | \"relaxed\" | \"snug\" | \"tight\" | null",
+              "value": [
+                {
+                  "value": "\"loose\""
+                },
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"normal\""
+                },
+                {
+                  "value": "\"relaxed\""
+                },
+                {
+                  "value": "\"snug\""
+                },
+                {
+                  "value": "\"tight\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Line-height override. When unset, the line-height baked into the\n`variant × size` pairing applies. Values mirror the `--leading-*`\ntoken scale (`none` 1.0 … `loose` 2.0); `relaxed` (1.625) suits\nserif long-form copy.",
             "defaultValue": null,
@@ -76,7 +127,31 @@
             "name": "size",
             "required": false,
             "type": {
-              "name": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\" | \"2xl\" | null | undefined"
+              "name": "enum",
+              "raw": "\"2xl\" | \"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\" | null",
+              "value": [
+                {
+                  "value": "\"2xl\""
+                },
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "\"xl\""
+                },
+                {
+                  "value": "\"xs\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Size of the text. Available sizes depend on the variant.",
             "defaultValue": {
@@ -97,7 +172,52 @@
             "name": "color",
             "required": false,
             "type": {
-              "name": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+              "name": "enum",
+              "raw": "\"default\" | \"error\" | \"indigo\" | \"info\" | \"inherit\" | \"inverted\" | \"inverted-muted\" | \"inverted-subtle\" | \"muted\" | \"subtle\" | \"success\" | \"vermillion\" | \"warning\" | null",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"indigo\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"inverted\""
+                },
+                {
+                  "value": "\"inverted-muted\""
+                },
+                {
+                  "value": "\"inverted-subtle\""
+                },
+                {
+                  "value": "\"muted\""
+                },
+                {
+                  "value": "\"subtle\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"vermillion\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Color of the text. Three parallel hierarchies plus state colors:\n- Foreground: `default` / `muted` / `subtle` (most → least prominent)\n- State: `error` / `success` / `warning` / `info` (inline status text)\n- Inverted: `inverted` / `inverted-muted` / `inverted-subtle` (for saturated surfaces)\n- Brand: `vermillion` (朱) / `indigo` (藍) — the brand colors for deliberate emphasis\n- Plus: `inherit` (delegates to the parent)",
             "defaultValue": {
@@ -118,7 +238,22 @@
             "name": "align",
             "required": false,
             "type": {
-              "name": "\"center\" | \"right\" | \"left\" | null | undefined"
+              "name": "enum",
+              "raw": "\"center\" | \"left\" | \"right\" | null",
+              "value": [
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Text alignment.",
             "defaultValue": null,
@@ -137,7 +272,19 @@
             "name": "truncate",
             "required": false,
             "type": {
-              "name": "boolean | null | undefined"
+              "name": "enum",
+              "raw": "boolean | null",
+              "value": [
+                {
+                  "value": "true"
+                },
+                {
+                  "value": "false"
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Truncate text with ellipsis on overflow.",
             "defaultValue": {
@@ -221,12 +368,18 @@
           "description": "Semantic role of the text.\n- `body` — paragraph copy\n- `label` — form labels and inline metadata\n- `heading` — headings (use `as` to pick `h1`–`h6`)",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"body\" | \"label\" | \"heading\" | null | undefined"
+            "raw": "\"body\" | \"heading\" | \"label\" | null",
+            "name": "enum",
+            "value": [
+              "body",
+              "heading",
+              "label",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"body\" | \"label\" | \"heading\" | null | undefined"
+              "summary": "\"body\" | \"heading\" | \"label\" | null"
             },
             "defaultValue": {
               "summary": "'body'"
@@ -238,12 +391,17 @@
           "description": "Font family.\n- `sans` — UI default (Hanken Grotesk / LINE Seed JP stack)\n- `serif` — editorial serif (EB Garamond / Noto Serif JP stack), for\n  long-form or display copy. Consumers must load the serif webfonts\n  themselves; otherwise it falls back to the system serif stack.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"sans\" | \"serif\" | null | undefined"
+            "raw": "\"sans\" | \"serif\" | null",
+            "name": "enum",
+            "value": [
+              "sans",
+              "serif",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"sans\" | \"serif\" | null | undefined"
+              "summary": "\"sans\" | \"serif\" | null"
             },
             "defaultValue": {
               "summary": "'sans'"
@@ -255,12 +413,21 @@
           "description": "Line-height override. When unset, the line-height baked into the\n`variant × size` pairing applies. Values mirror the `--leading-*`\ntoken scale (`none` 1.0 … `loose` 2.0); `relaxed` (1.625) suits\nserif long-form copy.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"none\" | \"tight\" | \"snug\" | \"normal\" | \"relaxed\" | \"loose\" | null | undefined"
+            "raw": "\"loose\" | \"none\" | \"normal\" | \"relaxed\" | \"snug\" | \"tight\" | null",
+            "name": "enum",
+            "value": [
+              "loose",
+              "none",
+              "normal",
+              "relaxed",
+              "snug",
+              "tight",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"none\" | \"tight\" | \"snug\" | \"normal\" | \"relaxed\" | \"loose\" | null | undefined"
+              "summary": "\"loose\" | \"none\" | \"normal\" | \"relaxed\" | \"snug\" | \"tight\" | null"
             }
           }
         },
@@ -269,12 +436,21 @@
           "description": "Size of the text. Available sizes depend on the variant.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\" | \"2xl\" | null | undefined"
+            "raw": "\"2xl\" | \"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\" | null",
+            "name": "enum",
+            "value": [
+              "2xl",
+              "lg",
+              "md",
+              "sm",
+              "xl",
+              "xs",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"sm\" | \"md\" | \"lg\" | \"xl\" | \"xs\" | \"2xl\" | null | undefined"
+              "summary": "\"2xl\" | \"lg\" | \"md\" | \"sm\" | \"xl\" | \"xs\" | null"
             },
             "defaultValue": {
               "summary": "'md'"
@@ -286,12 +462,28 @@
           "description": "Color of the text. Three parallel hierarchies plus state colors:\n- Foreground: `default` / `muted` / `subtle` (most → least prominent)\n- State: `error` / `success` / `warning` / `info` (inline status text)\n- Inverted: `inverted` / `inverted-muted` / `inverted-subtle` (for saturated surfaces)\n- Brand: `vermillion` (朱) / `indigo` (藍) — the brand colors for deliberate emphasis\n- Plus: `inherit` (delegates to the parent)",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+            "raw": "\"default\" | \"error\" | \"indigo\" | \"info\" | \"inherit\" | \"inverted\" | \"inverted-muted\" | \"inverted-subtle\" | \"muted\" | \"subtle\" | \"success\" | \"vermillion\" | \"warning\" | null",
+            "name": "enum",
+            "value": [
+              "default",
+              "error",
+              "indigo",
+              "info",
+              "inherit",
+              "inverted",
+              "inverted-muted",
+              "inverted-subtle",
+              "muted",
+              "subtle",
+              "success",
+              "vermillion",
+              "warning",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+              "summary": "\"default\" | \"error\" | \"indigo\" | \"info\" | \"inherit\" | \"inverted\" | \"inverted-muted\" | \"inverted-subtle\" | \"muted\" | \"subtle\" | \"success\" | \"vermillion\" | \"warning\" | null"
             },
             "defaultValue": {
               "summary": "'default'"
@@ -303,12 +495,18 @@
           "description": "Text alignment.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"center\" | \"right\" | \"left\" | null | undefined"
+            "raw": "\"center\" | \"left\" | \"right\" | null",
+            "name": "enum",
+            "value": [
+              "center",
+              "left",
+              "right",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"center\" | \"right\" | \"left\" | null | undefined"
+              "summary": "\"center\" | \"left\" | \"right\" | null"
             }
           }
         },
@@ -317,12 +515,17 @@
           "description": "Truncate text with ellipsis on overflow.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "boolean | null | undefined"
+            "raw": "boolean | null",
+            "name": "enum",
+            "value": [
+              true,
+              false,
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "boolean | null | undefined"
+              "summary": "boolean | null"
             },
             "defaultValue": {
               "summary": "false"

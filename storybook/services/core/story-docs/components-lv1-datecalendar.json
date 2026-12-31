@@ -127,6 +127,33 @@
             "const InField = () => (\n  <Field label=\"Check-in\" description=\"Earliest is today.\" error=\"Pick a date\">\n    <DateCalendar today={TODAY} min={TODAY} />\n  </Field>\n);"
           ]
         },
+        "components-lv1-datecalendar--holidays": {
+          "id": "components-lv1-datecalendar--holidays",
+          "name": "Holidays: color and dot",
+          "snippet": "const Holidays = () => (\n  <div className=\"flex flex-wrap items-start gap-8\">\n    <style>{holidayRecipe}</style>\n    <DateCalendar today={TODAY} getDayInfo={holidayInfo} isDateDisabled={isSoldOut} />\n    <DateCalendar today={TODAY} getDayInfo={holidayInfo} defaultValue=\"2026-10-12\" />\n    <DateRangeCalendar\n      today={TODAY}\n      getDayInfo={holidayInfo}\n      defaultValue={{ from: '2026-10-08', to: '2026-10-26' }}\n    />\n  </div>\n);",
+          "template": [
+            "const Holidays = () => (\n  <div className=\"flex flex-wrap items-start gap-8\">\n    <style>{holidayRecipe}</style>\n    <DateCalendar today={TODAY} getDayInfo={holidayInfo} isDateDisabled={isSoldOut} />\n    <DateCalendar today={TODAY} getDayInfo={holidayInfo} defaultValue=\"2026-10-12\" />\n    <DateRangeCalendar\n      today={TODAY}\n      getDayInfo={holidayInfo}\n      defaultValue={{ from: '2026-10-08', to: '2026-10-26' }}\n    />\n  </div>\n);"
+          ],
+          "description": "Holidays as a color and a dot. `getDayInfo` sets `data-holiday` on the cell and\nnames the holiday for screen readers; the look is your CSS. The dark color here\nfollows the `.dark` class."
+        },
+        "components-lv1-datecalendar--day-content": {
+          "id": "components-lv1-datecalendar--day-content",
+          "name": "Content under the number",
+          "snippet": "const DayContent = () => (\n  <div className=\"flex flex-wrap items-start gap-8\">\n    <style>{holidayRecipe}</style>\n    <DateCalendar today={TODAY} getDayInfo={shortPrice} isDateDisabled={isSoldOut} />\n    <DateCalendar today={TODAY} getDayInfo={shortPrice} defaultValue=\"2026-10-12\" />\n    <div style={{ '--st-date-calendar-cell-size': '2.75rem' } as CSSProperties}>\n      <DateRangeCalendar\n        today={TODAY}\n        getDayInfo={fullPrice}\n        isDateDisabled={isSoldOut}\n        allowDisabledInRange\n        defaultValue={{ from: '2026-10-12', to: '2026-10-30' }}\n      />\n    </div>\n  </div>\n);",
+          "template": [
+            "const DayContent = () => (\n  <div className=\"flex flex-wrap items-start gap-8\">\n    <style>{holidayRecipe}</style>\n    <DateCalendar today={TODAY} getDayInfo={shortPrice} isDateDisabled={isSoldOut} />\n    <DateCalendar today={TODAY} getDayInfo={shortPrice} defaultValue=\"2026-10-12\" />\n    <div style={{ '--st-date-calendar-cell-size': '2.75rem' } as CSSProperties}>\n      <DateRangeCalendar\n        today={TODAY}\n        getDayInfo={fullPrice}\n        isDateDisabled={isSoldOut}\n        allowDisabledInRange\n        defaultValue={{ from: '2026-10-12', to: '2026-10-30' }}\n      />\n    </div>\n  </div>\n);"
+          ],
+          "description": "Content under the number. The default 2.25rem cell holds a few characters;\na longer price needs `--st-date-calendar-cell-size`. The dot moves to the\nupper right of the number."
+        },
+        "components-lv1-datecalendar--fetched-day-content": {
+          "id": "components-lv1-datecalendar--fetched-day-content",
+          "name": "Content fetched per month",
+          "snippet": "const FetchedDayContent = () => <FetchedPrices />;",
+          "template": [
+            "const FetchedDayContent = () => <FetchedPrices />;"
+          ],
+          "description": "Data fetched after the month is shown. `onVisibleMonthsChange` reports the\nmonths on screen, the first one included."
+        },
         "components-lv1-datecalendar--returned-value": {
           "id": "components-lv1-datecalendar--returned-value",
           "name": "Returned value",

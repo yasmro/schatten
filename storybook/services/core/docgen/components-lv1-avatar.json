@@ -72,7 +72,22 @@
             "name": "size",
             "required": false,
             "type": {
-              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\" | null",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Size of the avatar.\n- `sm` — 32px\n- `md` — 40px\n- `lg` — 48px",
             "defaultValue": {
@@ -221,12 +236,18 @@
           "description": "Size of the avatar.\n- `sm` — 32px\n- `md` — 40px\n- `lg` — 48px",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            "raw": "\"lg\" | \"md\" | \"sm\" | null",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "summary": "\"lg\" | \"md\" | \"sm\" | null"
             },
             "defaultValue": {
               "summary": "'md'"

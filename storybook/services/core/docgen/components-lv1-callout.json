@@ -15,7 +15,28 @@
             "name": "variant",
             "required": false,
             "type": {
-              "name": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+              "name": "enum",
+              "raw": "\"error\" | \"info\" | \"neutral\" | \"success\" | \"warning\" | null",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "State variant. Drives the icon, color treatment, and accent.\nShares the state semantic tokens with `Toast` and `Badge`.",
             "defaultValue": {
@@ -36,7 +57,19 @@
             "name": "appearance",
             "required": false,
             "type": {
-              "name": "\"solid\" | \"subtle\" | null | undefined"
+              "name": "enum",
+              "raw": "\"solid\" | \"subtle\" | null",
+              "value": [
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"subtle\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Visual appearance — `subtle` for soft tinted background, `solid` for filled.\nValue names align 1:1 with the underlying token suffix.",
             "defaultValue": {
@@ -150,12 +183,20 @@
           "description": "State variant. Drives the icon, color treatment, and accent.\nShares the state semantic tokens with `Toast` and `Badge`.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+            "raw": "\"error\" | \"info\" | \"neutral\" | \"success\" | \"warning\" | null",
+            "name": "enum",
+            "value": [
+              "error",
+              "info",
+              "neutral",
+              "success",
+              "warning",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+              "summary": "\"error\" | \"info\" | \"neutral\" | \"success\" | \"warning\" | null"
             },
             "defaultValue": {
               "summary": "'neutral'"
@@ -167,12 +208,17 @@
           "description": "Visual appearance — `subtle` for soft tinted background, `solid` for filled.\nValue names align 1:1 with the underlying token suffix.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"solid\" | \"subtle\" | null | undefined"
+            "raw": "\"solid\" | \"subtle\" | null",
+            "name": "enum",
+            "value": [
+              "solid",
+              "subtle",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"solid\" | \"subtle\" | null | undefined"
+              "summary": "\"solid\" | \"subtle\" | null"
             },
             "defaultValue": {
               "summary": "'subtle'"

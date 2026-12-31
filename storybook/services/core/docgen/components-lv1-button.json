@@ -14,7 +14,31 @@
             "name": "variant",
             "required": false,
             "type": {
-              "name": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"inverted\" | \"destructive\" | null | undefined"
+              "name": "enum",
+              "raw": "\"destructive\" | \"inverted\" | \"link\" | \"primary\" | \"secondary\" | \"tertiary\" | null",
+              "value": [
+                {
+                  "value": "\"destructive\""
+                },
+                {
+                  "value": "\"inverted\""
+                },
+                {
+                  "value": "\"link\""
+                },
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"tertiary\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Visual style of the button.\n- `primary` — solid fill, main CTA\n- `secondary` — outlined, secondary actions\n- `tertiary` — text only, low-priority actions\n- `inverted` — ghost button intended for saturated surfaces (e.g. on top of a solid Toast or banner)\n- `destructive` — for delete/remove actions (red)\n- `link` — inline text link with button semantics",
             "defaultValue": {
@@ -35,7 +59,22 @@
             "name": "size",
             "required": false,
             "type": {
-              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\" | null",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Size of the button.",
             "defaultValue": {
@@ -165,12 +204,21 @@
           "description": "Visual style of the button.\n- `primary` — solid fill, main CTA\n- `secondary` — outlined, secondary actions\n- `tertiary` — text only, low-priority actions\n- `inverted` — ghost button intended for saturated surfaces (e.g. on top of a solid Toast or banner)\n- `destructive` — for delete/remove actions (red)\n- `link` — inline text link with button semantics",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"inverted\" | \"destructive\" | null | undefined"
+            "raw": "\"destructive\" | \"inverted\" | \"link\" | \"primary\" | \"secondary\" | \"tertiary\" | null",
+            "name": "enum",
+            "value": [
+              "destructive",
+              "inverted",
+              "link",
+              "primary",
+              "secondary",
+              "tertiary",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"link\" | \"primary\" | \"secondary\" | \"tertiary\" | \"inverted\" | \"destructive\" | null | undefined"
+              "summary": "\"destructive\" | \"inverted\" | \"link\" | \"primary\" | \"secondary\" | \"tertiary\" | null"
             },
             "defaultValue": {
               "summary": "'primary'"
@@ -182,12 +230,18 @@
           "description": "Size of the button.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            "raw": "\"lg\" | \"md\" | \"sm\" | null",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "summary": "\"lg\" | \"md\" | \"sm\" | null"
             },
             "defaultValue": {
               "summary": "'md'"

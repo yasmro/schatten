@@ -481,6 +481,7 @@
     "tokens-backdrop": {
       "id": "tokens-backdrop",
       "name": "Backdrop",
+      "description": "A decorative background whose gradient folds and moves like cloth, drawn with\nWebGL over the CSS background `st-backdrop--soft` or `--vivid`. Where WebGL\nis missing, in server output, and under forced colors, more contrast, reduced\ntransparency and print, only the CSS background shows. Colours follow\n`data-theme` and `--st-backdrop-stop-1` to `-4`. Needs `schatten.css`.\n\nThis is not the dimming layer behind a Dialog.",
       "docgen": {
         "$ref": "../services/core/docgen/tokens-backdrop.json#/components/tokens-backdrop"
       },

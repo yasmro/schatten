@@ -34,7 +34,22 @@
             "name": "size",
             "required": false,
             "type": {
-              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\" | null",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Size of the icon.\n- `sm` — 16px\n- `md` — 20px\n- `lg` — 24px\n\nFor a one-off size outside this scale, pass a Tailwind sizing class via\n`className` (e.g. `className=\"size-8\"`) instead.",
             "defaultValue": {
@@ -55,7 +70,52 @@
             "name": "color",
             "required": false,
             "type": {
-              "name": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+              "name": "enum",
+              "raw": "\"default\" | \"error\" | \"indigo\" | \"info\" | \"inherit\" | \"inverted\" | \"inverted-muted\" | \"inverted-subtle\" | \"muted\" | \"subtle\" | \"success\" | \"vermillion\" | \"warning\" | null",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"indigo\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"inverted\""
+                },
+                {
+                  "value": "\"inverted-muted\""
+                },
+                {
+                  "value": "\"inverted-subtle\""
+                },
+                {
+                  "value": "\"muted\""
+                },
+                {
+                  "value": "\"subtle\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"vermillion\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Color of the icon. The vocabulary mirrors `Text`'s `color` so an icon and\nits adjacent label share one token:\n- Foreground: `default` / `muted` / `subtle` (most → least prominent)\n- State: `error` / `success` / `warning` / `info`\n- Inverted: `inverted` / `inverted-muted` / `inverted-subtle` (for saturated surfaces)\n- Brand: `vermillion` (朱) / `indigo` (藍)\n- Plus: `inherit` — takes the surrounding `currentColor`",
             "defaultValue": {
@@ -82,12 +142,12 @@
             "defaultValue": null,
             "parent": {
               "name": "LucideProps",
-              "fileName": "node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
+              "fileName": "node_modules/.pnpm/lucide-react@1.96.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
             },
             "declarations": [
               {
                 "name": "LucideProps",
-                "fileName": "node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
+                "fileName": "node_modules/.pnpm/lucide-react@1.96.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
               }
             ]
           },
@@ -101,12 +161,12 @@
             "defaultValue": null,
             "parent": {
               "name": "LucideProps",
-              "fileName": "node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
+              "fileName": "node_modules/.pnpm/lucide-react@1.96.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
             },
             "declarations": [
               {
                 "name": "LucideProps",
-                "fileName": "node_modules/.pnpm/lucide-react@1.94.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
+                "fileName": "node_modules/.pnpm/lucide-react@1.96.0_@types+react@19.3.4_react@19.3.1/node_modules/lucide-react/dist/lucide-react.d.ts"
               }
             ]
           }
@@ -145,12 +205,18 @@
           "description": "Size of the icon.\n- `sm` — 16px\n- `md` — 20px\n- `lg` — 24px\n\nFor a one-off size outside this scale, pass a Tailwind sizing class via\n`className` (e.g. `className=\"size-8\"`) instead.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            "raw": "\"lg\" | \"md\" | \"sm\" | null",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "summary": "\"lg\" | \"md\" | \"sm\" | null"
             },
             "defaultValue": {
               "summary": "'md'"
@@ -162,12 +228,28 @@
           "description": "Color of the icon. The vocabulary mirrors `Text`'s `color` so an icon and\nits adjacent label share one token:\n- Foreground: `default` / `muted` / `subtle` (most → least prominent)\n- State: `error` / `success` / `warning` / `info`\n- Inverted: `inverted` / `inverted-muted` / `inverted-subtle` (for saturated surfaces)\n- Brand: `vermillion` (朱) / `indigo` (藍)\n- Plus: `inherit` — takes the surrounding `currentColor`",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+            "raw": "\"default\" | \"error\" | \"indigo\" | \"info\" | \"inherit\" | \"inverted\" | \"inverted-muted\" | \"inverted-subtle\" | \"muted\" | \"subtle\" | \"success\" | \"vermillion\" | \"warning\" | null",
+            "name": "enum",
+            "value": [
+              "default",
+              "error",
+              "indigo",
+              "info",
+              "inherit",
+              "inverted",
+              "inverted-muted",
+              "inverted-subtle",
+              "muted",
+              "subtle",
+              "success",
+              "vermillion",
+              "warning",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"inherit\" | \"success\" | \"error\" | \"warning\" | \"info\" | \"subtle\" | \"inverted\" | \"default\" | \"muted\" | \"vermillion\" | \"indigo\" | \"inverted-muted\" | \"inverted-subtle\" | null | undefined"
+              "summary": "\"default\" | \"error\" | \"indigo\" | \"info\" | \"inherit\" | \"inverted\" | \"inverted-muted\" | \"inverted-subtle\" | \"muted\" | \"subtle\" | \"success\" | \"vermillion\" | \"warning\" | null"
             },
             "defaultValue": {
               "summary": "'inherit'"

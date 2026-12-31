@@ -133,7 +133,22 @@
             "name": "size",
             "required": false,
             "type": {
-              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\" | null",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Overall scale — icon size, type size and spacing.\n- `sm` — inside a card or a table body\n- `md` — a panel or a section\n- `lg` — a whole page (first run, zero data)",
             "defaultValue": {
@@ -154,7 +169,19 @@
             "name": "align",
             "required": false,
             "type": {
-              "name": "\"center\" | \"start\" | null | undefined"
+              "name": "enum",
+              "raw": "\"center\" | \"start\" | null",
+              "value": [
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Horizontal placement of the content.\n- `center` — a centered column (the common empty state)\n- `start` — aligned to the inline start, for left-aligned layouts",
             "defaultValue": {
@@ -273,12 +300,18 @@
           "description": "Overall scale — icon size, type size and spacing.\n- `sm` — inside a card or a table body\n- `md` — a panel or a section\n- `lg` — a whole page (first run, zero data)",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            "raw": "\"lg\" | \"md\" | \"sm\" | null",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "summary": "\"lg\" | \"md\" | \"sm\" | null"
             },
             "defaultValue": {
               "summary": "'md'"
@@ -290,12 +323,17 @@
           "description": "Horizontal placement of the content.\n- `center` — a centered column (the common empty state)\n- `start` — aligned to the inline start, for left-aligned layouts",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"center\" | \"start\" | null | undefined"
+            "raw": "\"center\" | \"start\" | null",
+            "name": "enum",
+            "value": [
+              "center",
+              "start",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"center\" | \"start\" | null | undefined"
+              "summary": "\"center\" | \"start\" | null"
             },
             "defaultValue": {
               "summary": "'center'"

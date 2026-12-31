@@ -15,7 +15,28 @@
             "name": "variant",
             "required": false,
             "type": {
-              "name": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+              "name": "enum",
+              "raw": "\"error\" | \"info\" | \"neutral\" | \"success\" | \"warning\" | null",
+              "value": [
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"info\""
+                },
+                {
+                  "value": "\"neutral\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Tone of the badge.\n- `neutral` — no semantic meaning, ambient list rows / status tags (all three appearances supported; `solid` is the \"muted-but-emphatic\" treatment)\n- `success` / `error` / `warning` / `info` — state semantics; shares tokens with `Toast` and `Callout`\n\nFor destructive *actions*, use `<Button variant=\"destructive\">` instead of `<Badge variant=\"error\">`.",
             "defaultValue": {
@@ -36,7 +57,22 @@
             "name": "appearance",
             "required": false,
             "type": {
-              "name": "\"solid\" | \"subtle\" | \"outline\" | null | undefined"
+              "name": "enum",
+              "raw": "\"outline\" | \"solid\" | \"subtle\" | null",
+              "value": [
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"solid\""
+                },
+                {
+                  "value": "\"subtle\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Visual appearance / weight.\n- `subtle` (default) — soft tinted background, suited for ambient list rows and status tags\n- `solid` — filled emphasis (uses `*-foreground` text on a saturated background)\n- `outline` — lightest, border-only style\n\nValue names align 1:1 with the underlying token suffix (`bg-{state}`,\n`bg-{state}-subtle`).",
             "defaultValue": {
@@ -57,7 +93,22 @@
             "name": "size",
             "required": false,
             "type": {
-              "name": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "name": "enum",
+              "raw": "\"lg\" | \"md\" | \"sm\" | null",
+              "value": [
+                {
+                  "value": "\"lg\""
+                },
+                {
+                  "value": "\"md\""
+                },
+                {
+                  "value": "\"sm\""
+                },
+                {
+                  "value": "null"
+                }
+              ]
             },
             "description": "Size of the badge.",
             "defaultValue": {
@@ -144,12 +195,20 @@
           "description": "Tone of the badge.\n- `neutral` — no semantic meaning, ambient list rows / status tags (all three appearances supported; `solid` is the \"muted-but-emphatic\" treatment)\n- `success` / `error` / `warning` / `info` — state semantics; shares tokens with `Toast` and `Callout`\n\nFor destructive *actions*, use `<Button variant=\"destructive\">` instead of `<Badge variant=\"error\">`.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+            "raw": "\"error\" | \"info\" | \"neutral\" | \"success\" | \"warning\" | null",
+            "name": "enum",
+            "value": [
+              "error",
+              "info",
+              "neutral",
+              "success",
+              "warning",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"neutral\" | \"success\" | \"error\" | \"warning\" | \"info\" | null | undefined"
+              "summary": "\"error\" | \"info\" | \"neutral\" | \"success\" | \"warning\" | null"
             },
             "defaultValue": {
               "summary": "'neutral'"
@@ -161,12 +220,18 @@
           "description": "Visual appearance / weight.\n- `subtle` (default) — soft tinted background, suited for ambient list rows and status tags\n- `solid` — filled emphasis (uses `*-foreground` text on a saturated background)\n- `outline` — lightest, border-only style\n\nValue names align 1:1 with the underlying token suffix (`bg-{state}`,\n`bg-{state}-subtle`).",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"solid\" | \"subtle\" | \"outline\" | null | undefined"
+            "raw": "\"outline\" | \"solid\" | \"subtle\" | null",
+            "name": "enum",
+            "value": [
+              "outline",
+              "solid",
+              "subtle",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"solid\" | \"subtle\" | \"outline\" | null | undefined"
+              "summary": "\"outline\" | \"solid\" | \"subtle\" | null"
             },
             "defaultValue": {
               "summary": "'subtle'"
@@ -178,12 +243,18 @@
           "description": "Size of the badge.",
           "type": {
             "required": false,
-            "name": "other",
-            "value": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+            "raw": "\"lg\" | \"md\" | \"sm\" | null",
+            "name": "enum",
+            "value": [
+              "lg",
+              "md",
+              "sm",
+              null
+            ]
           },
           "table": {
             "type": {
-              "summary": "\"sm\" | \"md\" | \"lg\" | null | undefined"
+              "summary": "\"lg\" | \"md\" | \"sm\" | null"
             },
             "defaultValue": {
               "summary": "'md'"

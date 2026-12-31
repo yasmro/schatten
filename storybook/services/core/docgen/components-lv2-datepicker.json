@@ -120,6 +120,44 @@
               }
             ]
           },
+          "getDayInfo": {
+            "name": "getDayInfo",
+            "required": false,
+            "type": {
+              "name": "(date: `${number}-${number}-${number}`) => DateCalendarDayInfo | undefined"
+            },
+            "description": "Adds a description, content under the number and `data-*` attributes to\nsingle days of the calendar, as on `DateCalendar`. The panel is portaled, so\nstyle it from a selector that does not start at the picker. Likewise set\n`--st-date-calendar-cell-size` on `:root` or `.st-date-picker-panel`: on a\nwrapper of the picker it does not reach the panel, and on the calendar\ninside the panel the panel does not widen with it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "onVisibleMonthsChange": {
+            "name": "onVisibleMonthsChange",
+            "required": false,
+            "type": {
+              "name": "(months: `${number}-${number}-${number}`[]) => void"
+            },
+            "description": "Fired with the first day of every month the panel shows: each time it opens,\nwhen the month changes, and when a date typed in the panel moves it. The\nsame months can be reported more than once, so cache what you fetch.\n\nIf `isDateDisabled` answers from that data, keep what you fetched after its\nmonth leaves the panel. Completing a range needs a real answer for the\npicked start, and without `allowDisabledInRange` for every day between the\ntwo ends too. A start that reads as unavailable is replaced by the next\npick, and an unavailable day in between blocks the end.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PickerCommonProps",
+              "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PickerCommonProps",
+                "fileName": "src/components/lv2/DatePicker/DatePicker.tsx"
+              }
+            ]
+          },
           "locale": {
             "name": "locale",
             "required": false,
@@ -523,6 +561,34 @@
           "table": {
             "type": {
               "summary": "(date: `${number}-${number}-${number}`) => boolean"
+            }
+          }
+        },
+        "getDayInfo": {
+          "name": "getDayInfo",
+          "description": "Adds a description, content under the number and `data-*` attributes to\nsingle days of the calendar, as on `DateCalendar`. The panel is portaled, so\nstyle it from a selector that does not start at the picker. Likewise set\n`--st-date-calendar-cell-size` on `:root` or `.st-date-picker-panel`: on a\nwrapper of the picker it does not reach the panel, and on the calendar\ninside the panel the panel does not widen with it.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: `${number}-${number}-${number}`) => DateCalendarDayInfo | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: `${number}-${number}-${number}`) => DateCalendarDayInfo | undefined"
+            }
+          }
+        },
+        "onVisibleMonthsChange": {
+          "name": "onVisibleMonthsChange",
+          "description": "Fired with the first day of every month the panel shows: each time it opens,\nwhen the month changes, and when a date typed in the panel moves it. The\nsame months can be reported more than once, so cache what you fetch.\n\nIf `isDateDisabled` answers from that data, keep what you fetched after its\nmonth leaves the panel. Completing a range needs a real answer for the\npicked start, and without `allowDisabledInRange` for every day between the\ntwo ends too. A start that reads as unavailable is replaced by the next\npick, and an unavailable day in between blocks the end.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(months: `${number}-${number}-${number}`[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(months: `${number}-${number}-${number}`[]) => void"
             }
           }
         },

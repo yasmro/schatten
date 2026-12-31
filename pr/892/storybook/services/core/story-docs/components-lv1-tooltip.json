@@ -1,0 +1,86 @@
+{
+  "components": {
+    "components-lv1-tooltip": {
+      "id": "components-lv1-tooltip",
+      "name": "TooltipContent",
+      "path": "./src/components/lv1/Tooltip/Tooltip.stories.tsx",
+      "import": "import { Button, Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@yasmro/schatten';",
+      "stories": {
+        "components-lv1-tooltip--playground": {
+          "id": "components-lv1-tooltip--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <Tooltip>\n  <TooltipTrigger>\n    <Button variant=\"secondary\">Hover me</Button>\n  </TooltipTrigger>\n  <TooltipContent side=\"top\">This is helpful information.</TooltipContent>\n</Tooltip>;",
+          "template": [
+            "const Playground = () => <Tooltip>\n  <TooltipTrigger>\n    <Button variant=\"secondary\">Hover me</Button>\n  </TooltipTrigger>\n  <TooltipContent",
+            {
+              "kind": "attr",
+              "arg": "side",
+              "text": " side=\"top\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "side",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "This is helpful information."
+            },
+            "</TooltipContent>\n</Tooltip>;"
+          ]
+        },
+        "components-lv1-tooltip--sides": {
+          "id": "components-lv1-tooltip--sides",
+          "name": "Sides",
+          "snippet": "const Sides = () => (\n  <div className=\"grid grid-cols-2 gap-24 p-24 place-items-center\">\n    <Tooltip open>\n      <TooltipTrigger>\n        <Button variant=\"secondary\">Top</Button>\n      </TooltipTrigger>\n      <TooltipContent side=\"top\">Tooltip on top</TooltipContent>\n    </Tooltip>\n\n    <Tooltip open>\n      <TooltipTrigger>\n        <Button variant=\"secondary\">Right</Button>\n      </TooltipTrigger>\n      <TooltipContent side=\"right\">Tooltip on right</TooltipContent>\n    </Tooltip>\n\n    <Tooltip open>\n      <TooltipTrigger>\n        <Button variant=\"secondary\">Bottom</Button>\n      </TooltipTrigger>\n      <TooltipContent side=\"bottom\">Tooltip on bottom</TooltipContent>\n    </Tooltip>\n\n    <Tooltip open>\n      <TooltipTrigger>\n        <Button variant=\"secondary\">Left</Button>\n      </TooltipTrigger>\n      <TooltipContent side=\"left\">Tooltip on left</TooltipContent>\n    </Tooltip>\n  </div>\n);",
+          "template": [
+            "const Sides = () => (\n  <div className=\"grid grid-cols-2 gap-24 p-24 place-items-center\">\n    <Tooltip open>\n      <TooltipTrigger>\n        <Button variant=\"secondary\">Top</Button>\n      </TooltipTrigger>\n      <TooltipContent side=\"top\">Tooltip on top</TooltipContent>\n    </Tooltip>\n\n    <Tooltip open>\n      <TooltipTrigger>\n        <Button variant=\"secondary\">Right</Button>\n      </TooltipTrigger>\n      <TooltipContent side=\"right\">Tooltip on right</TooltipContent>\n    </Tooltip>\n\n    <Tooltip open>\n      <TooltipTrigger>\n        <Button variant=\"secondary\">Bottom</Button>\n      </TooltipTrigger>\n      <TooltipContent side=\"bottom\">Tooltip on bottom</TooltipContent>\n    </Tooltip>\n\n    <Tooltip open>\n      <TooltipTrigger>\n        <Button variant=\"secondary\">Left</Button>\n      </TooltipTrigger>\n      <TooltipContent side=\"left\">Tooltip on left</TooltipContent>\n    </Tooltip>\n  </div>\n);"
+          ],
+          "description": "Sides demonstrates all four placement options. `open` is pinned so the\npopover is visible without hovering — both as a static visual reference\nand as a deterministic VRT target. Use the Playground story to test\nhover / focus behavior interactively."
+        },
+        "components-lv1-tooltip--with-icon-button": {
+          "id": "components-lv1-tooltip--with-icon-button",
+          "name": "With Icon Button",
+          "snippet": "const WithIconButton = () => (\n  <div className=\"flex gap-4\">\n    <Tooltip>\n      <TooltipTrigger>\n        <Button icon={Info} aria-label=\"Information\" />\n      </TooltipTrigger>\n      <TooltipContent>View more information</TooltipContent>\n    </Tooltip>\n\n    <Tooltip>\n      <TooltipTrigger>\n        <Button icon={Settings} aria-label=\"Settings\" />\n      </TooltipTrigger>\n      <TooltipContent>Open settings</TooltipContent>\n    </Tooltip>\n\n    <Tooltip>\n      <TooltipTrigger>\n        <Button icon={Trash2} variant=\"destructive\" aria-label=\"Delete\" />\n      </TooltipTrigger>\n      <TooltipContent>Delete item</TooltipContent>\n    </Tooltip>\n  </div>\n);",
+          "template": [
+            "const WithIconButton = () => (\n  <div className=\"flex gap-4\">\n    <Tooltip>\n      <TooltipTrigger>\n        <Button icon={Info} aria-label=\"Information\" />\n      </TooltipTrigger>\n      <TooltipContent>View more information</TooltipContent>\n    </Tooltip>\n\n    <Tooltip>\n      <TooltipTrigger>\n        <Button icon={Settings} aria-label=\"Settings\" />\n      </TooltipTrigger>\n      <TooltipContent>Open settings</TooltipContent>\n    </Tooltip>\n\n    <Tooltip>\n      <TooltipTrigger>\n        <Button icon={Trash2} variant=\"destructive\" aria-label=\"Delete\" />\n      </TooltipTrigger>\n      <TooltipContent>Delete item</TooltipContent>\n    </Tooltip>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-tooltip--with-disabled-button": {
+          "id": "components-lv1-tooltip--with-disabled-button",
+          "name": "With Disabled Button",
+          "snippet": "const WithDisabledButton = () => (\n  <Tooltip>\n    <TooltipTrigger>\n      {/* biome-ignore lint/a11y/useSemanticElements: Wrapper for disabled button tooltip */}\n      <span role=\"button\" tabIndex={0}>\n        <Button disabled style={{ pointerEvents: 'none' }}>\n          Disabled Button\n        </Button>\n      </span>\n    </TooltipTrigger>\n    <TooltipContent>This action is currently unavailable</TooltipContent>\n  </Tooltip>\n);",
+          "template": [
+            "const WithDisabledButton = () => (\n  <Tooltip>\n    <TooltipTrigger>\n      {/* biome-ignore lint/a11y/useSemanticElements: Wrapper for disabled button tooltip */}\n      <span role=\"button\" tabIndex={0}>\n        <Button disabled style={{ pointerEvents: 'none' }}>\n          Disabled Button\n        </Button>\n      </span>\n    </TooltipTrigger>\n    <TooltipContent>This action is currently unavailable</TooltipContent>\n  </Tooltip>\n);"
+          ]
+        },
+        "components-lv1-tooltip--long-content": {
+          "id": "components-lv1-tooltip--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = () => (\n  <Tooltip open>\n    <TooltipTrigger>\n      <Button variant=\"secondary\">Hover me</Button>\n    </TooltipTrigger>\n    <TooltipContent side=\"bottom\" className=\"max-w-xs\">\n      This is a longer tooltip that wraps onto multiple lines so the layout and `max-w-*`\n      constraints stay covered by visual regression tests.\n    </TooltipContent>\n  </Tooltip>\n);",
+          "template": [
+            "const LongContent = () => (\n  <Tooltip open>\n    <TooltipTrigger>\n      <Button variant=\"secondary\">Hover me</Button>\n    </TooltipTrigger>\n    <TooltipContent side=\"bottom\" className=\"max-w-xs\">\n      This is a longer tooltip that wraps onto multiple lines so the layout and `max-w-*`\n      constraints stay covered by visual regression tests.\n    </TooltipContent>\n  </Tooltip>\n);"
+          ]
+        },
+        "components-lv1-tooltip--rich-content": {
+          "id": "components-lv1-tooltip--rich-content",
+          "name": "Rich Content",
+          "snippet": "const RichContent = () => (\n  <Tooltip open>\n    <TooltipTrigger>\n      <Button variant=\"secondary\">Hover for details</Button>\n    </TooltipTrigger>\n    <TooltipContent side=\"bottom\" className=\"max-w-xs\">\n      <p className=\"font-bold\">Keyboard Shortcut</p>\n      <p className=\"opacity-80\">\n        Press <kbd className=\"px-1 bg-background/20 rounded\">Ctrl</kbd> +{' '}\n        <kbd className=\"px-1 bg-background/20 rounded\">S</kbd> to save\n      </p>\n    </TooltipContent>\n  </Tooltip>\n);",
+          "template": [
+            "const RichContent = () => (\n  <Tooltip open>\n    <TooltipTrigger>\n      <Button variant=\"secondary\">Hover for details</Button>\n    </TooltipTrigger>\n    <TooltipContent side=\"bottom\" className=\"max-w-xs\">\n      <p className=\"font-bold\">Keyboard Shortcut</p>\n      <p className=\"opacity-80\">\n        Press <kbd className=\"px-1 bg-background/20 rounded\">Ctrl</kbd> +{' '}\n        <kbd className=\"px-1 bg-background/20 rounded\">S</kbd> to save\n      </p>\n    </TooltipContent>\n  </Tooltip>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

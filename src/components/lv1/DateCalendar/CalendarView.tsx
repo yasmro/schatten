@@ -102,8 +102,9 @@ export interface DateCalendarDayInfo {
    * Shown under the day number, in a box of one line that cuts off what does not
    * fit. Hidden from assistive technology, so put the same facts in
    * `description`. It is drawn over the day's button and takes no pointer
-   * events: text or inline elements only, nothing interactive. `''` keeps the line free, so the numbers do not
-   * move when the real content arrives.
+   * events: text or inline elements only, nothing interactive. `''` keeps the line
+   * free, so the numbers do not move when the real content arrives. `null`,
+   * `undefined`, `true` and `false` add no box, so `price && format(price)` works.
    */
   content?: ReactNode
   /**
@@ -156,6 +157,9 @@ export interface CalendarCommonProps
    * To color days, write the rule outside `@layer` and leave out
    * `[aria-selected="true"]` and `[aria-disabled="true"]` cells, or your color
    * wins over theirs. Add a mark that is not color, too.
+   *
+   * The cell size is 2.25rem; a longer `content` needs a larger
+   * `--st-date-calendar-cell-size`. Set it on the calendar or an ancestor.
    */
   getDayInfo?: (date: DateValue) => DateCalendarDayInfo | undefined
   /**
@@ -163,6 +167,10 @@ export interface CalendarCommonProps
    * calendar mounts and whenever the months change. The same months can be
    * reported more than once (React Strict Mode, a remount), so cache what you
    * fetch.
+   *
+   * If `isDateDisabled` answers from that data, keep answering for a range's
+   * picked start after its month leaves the screen. A start that reads as
+   * unavailable is replaced by the next pick instead of completing the range.
    */
   onVisibleMonthsChange?: (months: DateValue[]) => void
   /**
@@ -422,7 +430,8 @@ export const CalendarView = forwardRef<HTMLDivElement, CalendarViewProps>(
     const baseId = useId()
 
     const findDay = (date: DateValue) =>
-      rootRef.current?.querySelector<HTMLElement>(`[data-date="${date}"]`)
+      // `button`: a consumer's `data-date` attribute puts the same one on the cell.
+      rootRef.current?.querySelector<HTMLElement>(`button[data-date="${date}"]`)
 
     // Clears the request whether or not the day appeared, so a month the parent
     // refused cannot move focus later, on some unrelated render.
@@ -599,7 +608,7 @@ export const CalendarView = forwardRef<HTMLDivElement, CalendarViewProps>(
           </button>
           {/* Outside the button: its visible text must stay part of its name
               (WCAG 2.5.3), and `aria-label` carries `description`, not this. */}
-          {info?.content != null && (
+          {info?.content != null && typeof info.content !== 'boolean' && (
             <span className="st-date-calendar__content" aria-hidden="true">
               {info.content}
             </span>

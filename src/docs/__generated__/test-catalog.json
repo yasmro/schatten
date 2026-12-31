@@ -4430,6 +4430,16 @@
       {
         "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
         "group": "getDayInfo",
+        "title": "treats %s as no content"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
+        "title": "moves on %s when a day carries data-date"
+      },
+      {
+        "file": "src/components/lv1/DateCalendar/DateCalendar.test.tsx",
+        "group": "getDayInfo",
         "title": "keeps the content box for an empty string"
       },
       {
@@ -5596,6 +5606,11 @@
         "title": "reports both months of a range"
       },
       {
+        "file": "src/components/lv2/DatePicker/DatePicker.test.tsx",
+        "group": "",
+        "title": "starts a new range at the next pick instead of finishing the old one"
+      },
+      {
         "file": "src/components/lv2/DatePicker/use-date-input.test.ts",
         "group": "",
         "title": "takes the 24-hour clock"
@@ -6031,6 +6046,10 @@
       {
         "file": "src/components/lv2/DatePicker/DatePicker.interaction.vrt.spec.ts",
         "title": "DatePicker / the panel widens for larger cells and stays on screen"
+      },
+      {
+        "file": "src/components/lv2/DatePicker/DatePicker.interaction.vrt.spec.ts",
+        "title": "DatePicker / larger cells keep two months side by side"
       },
       {
         "file": "src/components/lv2/DatePicker/DatePicker.interaction.vrt.spec.ts",

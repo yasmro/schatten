@@ -1835,3 +1835,21 @@ describe('day info', () => {
     expect(screen.getAllByRole('button', { name: /, Sold out soon$/ }).length).toBeGreaterThan(0)
   })
 })
+
+describe('a picked range start that becomes unavailable', () => {
+  it('starts a new range at the next pick instead of finishing the old one', async () => {
+    const user = userEvent.setup()
+    const onValueChange = vi.fn()
+    const props = { 'aria-label': 'Stay', today: '2026-10-20' as const, onValueChange }
+    const { rerender } = render(<DateRangePicker {...props} />)
+    await user.click(rangeButton())
+    await user.click(day('2026-10-22') as HTMLElement)
+
+    rerender(<DateRangePicker {...props} isDateDisabled={(date) => date === '2026-10-22'} />)
+    await user.click(day('2026-10-24') as HTMLElement)
+
+    expect(onValueChange).not.toHaveBeenCalledWith({ from: '2026-10-22', to: '2026-10-24' })
+    expect(startInput()).toHaveValue('2026-10-24')
+    expect(endInput()).toHaveValue('')
+  })
+})

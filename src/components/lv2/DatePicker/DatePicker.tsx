@@ -139,13 +139,20 @@ interface PickerCommonProps
   /**
    * Adds a description, content under the number and `data-*` attributes to
    * single days of the calendar, as on `DateCalendar`. The panel is portaled, so
-   * style it from a selector that does not start at the picker.
+   * style it from a selector that does not start at the picker. Likewise set
+   * `--st-date-calendar-cell-size` on `:root` or `.st-date-picker-panel`: on a
+   * wrapper of the picker it does not reach the panel, and on the calendar
+   * inside the panel the panel does not widen with it.
    */
   getDayInfo?: (date: DateValue) => DateCalendarDayInfo | undefined
   /**
    * Fired with the first day of every month the panel shows: each time it opens,
    * when the month changes, and when a date typed in the panel moves it. The
    * same months can be reported more than once, so cache what you fetch.
+   *
+   * If `isDateDisabled` answers from that data, keep answering for a range's
+   * picked start after its month leaves the panel. A start that reads as
+   * unavailable is replaced by the next pick instead of completing the range.
    */
   onVisibleMonthsChange?: (months: DateValue[]) => void
   /**

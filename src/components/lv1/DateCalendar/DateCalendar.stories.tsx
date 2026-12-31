@@ -338,8 +338,8 @@ export const Holidays: Story = {
 
 /**
  * Content under the number. The default 2.25rem cell holds a few characters;
- * a longer price needs `--st-date-calendar-cell-size`. The dot moves above the
- * number.
+ * a longer price needs `--st-date-calendar-cell-size`. The dot moves to the
+ * upper right of the number.
  */
 export const DayContent: Story = {
   name: 'Content under the number',

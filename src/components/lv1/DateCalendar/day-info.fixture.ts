@@ -21,8 +21,10 @@ export const holidayRecipe = `
   ${color('', '#b3261e')}
   ${color('.dark ', '#ff8a80')}
 
-  /* The dot: under the number, or above it when days carry content. A border,
-   * not a background, so forced colors keeps it. */
+  /* The dot: under the number. When days carry content there is no room there,
+   * so it goes to the number's upper right, placed from the number's center (6px
+   * above the button's) to sit the same way in any cell size. A border, not a
+   * background, so forced colors keeps it. */
   ${holiday} .st-date-calendar__day {
     position: relative;
   }
@@ -34,6 +36,6 @@ export const holidayRecipe = `
     border-radius: 50%;
   }
   .st-date-calendar:has(.st-date-calendar__content) ${holiday} .st-date-calendar__day::before {
-    inset-block: 2px auto;
+    inset: calc(50% - 13px) auto auto calc(50% + 10px);
   }
 `

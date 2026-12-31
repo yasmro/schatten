@@ -1,0 +1,93 @@
+{
+  "components": {
+    "theming-themeprovider": {
+      "id": "theming-themeprovider",
+      "name": "ThemeProvider",
+      "path": "./src/providers/ThemeProvider/ThemeProvider.stories.tsx",
+      "import": "import { Badge, Button, Text, ThemeProvider } from '@yasmro/schatten';",
+      "stories": {
+        "theming-themeprovider--playground": {
+          "id": "theming-themeprovider--playground",
+          "name": "Playground",
+          "snippet": "const Playground = () => <ThemeProvider\n  defaultMode=\"system\"\n  defaultSpecial={null}\n  storageKey=\"schatten-theme-storybook\"\n  disableTransitionOnChange={false}\n>\n  <ThemePanel />\n</ThemeProvider>;",
+          "template": [
+            "const Playground = () => <ThemeProvider",
+            {
+              "kind": "attr",
+              "arg": "defaultMode",
+              "text": "\n  defaultMode=\"system\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSpecial",
+              "text": "\n  defaultSpecial={null}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "storageKey",
+              "text": "\n  storageKey=\"schatten-theme-storybook\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disableTransitionOnChange",
+              "text": "\n  disableTransitionOnChange={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultMode",
+                "defaultSpecial",
+                "storageKey",
+                "disableTransitionOnChange",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n  <ThemePanel />\n</ThemeProvider>;"
+          ]
+        },
+        "theming-themeprovider--with-controls": {
+          "id": "theming-themeprovider--with-controls",
+          "name": "With Controls",
+          "snippet": "const WithControls = () => (\n  <ThemeProvider defaultMode=\"light\" storageKey=\"schatten-theme-storybook-controls\">\n    <ThemePanel />\n  </ThemeProvider>\n);",
+          "template": [
+            "const WithControls = () => (\n  <ThemeProvider defaultMode=\"light\" storageKey=\"schatten-theme-storybook-controls\">\n    <ThemePanel />\n  </ThemeProvider>\n);"
+          ]
+        },
+        "theming-themeprovider--system-mode-follows": {
+          "id": "theming-themeprovider--system-mode-follows",
+          "name": "System Mode Follows",
+          "snippet": "const SystemModeFollows = () => (\n  <ThemeProvider defaultMode=\"system\" storageKey={null}>\n    <ThemePanel />\n  </ThemeProvider>\n);",
+          "template": [
+            "const SystemModeFollows = () => (\n  <ThemeProvider defaultMode=\"system\" storageKey={null}>\n    <ThemePanel />\n  </ThemeProvider>\n);"
+          ]
+        },
+        "theming-themeprovider--auto-seasonal": {
+          "id": "theming-themeprovider--auto-seasonal",
+          "name": "Auto Seasonal",
+          "snippet": "const AutoSeasonal = () => (\n  <ThemeProvider defaultSpecial=\"auto-seasonal\" storageKey={null}>\n    <ThemePanel />\n  </ThemeProvider>\n);",
+          "template": [
+            "const AutoSeasonal = () => (\n  <ThemeProvider defaultSpecial=\"auto-seasonal\" storageKey={null}>\n    <ThemePanel />\n  </ThemeProvider>\n);"
+          ]
+        },
+        "theming-themeprovider--paint-without-react-re-render": {
+          "id": "theming-themeprovider--paint-without-react-re-render",
+          "name": "Paint Without Re-Render",
+          "snippet": "const PaintWithoutReactReRender = () => {\n  return (\n    <ThemeProvider defaultMode=\"light\" storageKey={null}>\n      <div className=\"flex flex-col gap-4\">\n        <ThemePanel />\n        <PaintInner />\n      </div>\n    </ThemeProvider>\n  )\n};",
+          "template": [
+            "const PaintWithoutReactReRender = () => {\n  return (\n    <ThemeProvider defaultMode=\"light\" storageKey={null}>\n      <div className=\"flex flex-col gap-4\">\n        <ThemePanel />\n        <PaintInner />\n      </div>\n    </ThemeProvider>\n  )\n};"
+          ],
+          "description": "Demonstrates that `useTheme()` updates do NOT trigger Schatten lv1\ncomponents to re-render in JSX — they re-paint via CSS cascade only.\nUse the `setMode` buttons; the static Button / Badge below redraws\nwith the new tokens with no React reconciliation."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

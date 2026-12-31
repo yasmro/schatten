@@ -1,0 +1,76 @@
+{
+  "components": {
+    "patterns-testing": {
+      "id": "patterns-testing",
+      "name": "Testing",
+      "path": "./src/docs/Testing.stories.tsx",
+      "import": "import {\n  Button,\n  Dialog,\n  Field,\n  Input,\n  Lead,\n  Note,\n  PageTitle,\n  SectionTitle,\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n  SiteLink,\n  SubsectionTitle,\n  Toaster,\n  Tooltip,\n  TooltipContent,\n  TooltipProvider,\n  TooltipTrigger,\n} from '@yasmro/schatten';",
+      "stories": {
+        "patterns-testing--overview": {
+          "id": "patterns-testing--overview",
+          "name": "Overview",
+          "snippet": "const Overview = () => (\n  <Page>\n    <PageTitle>Testing</PageTitle>\n    <Lead>\n      Live demos of where a <Code>data-testid</Code> lands on Schatten components. Open DevTools\n      and inspect each one.\n    </Lead>\n    <SiteLink path=\"guides/testing/\">Testing</SiteLink>\n\n    <SectionTitle>Contributor contract</SectionTitle>\n    <Note>\n      The implementer-facing source of truth is{' '}\n      <Code>.claude/rules/component-testid-guideline.md</Code>: forward{' '}\n      <Code>{'{...props}'}</Code> to the root element, and never emit a <Code>data-testid</Code>{' '}\n      from inside the library. These demos follow it; when the two disagree, the rule wins.\n    </Note>\n  </Page>\n);",
+          "template": [
+            "const Overview = () => (\n  <Page>\n    <PageTitle>Testing</PageTitle>\n    <Lead>\n      Live demos of where a <Code>data-testid</Code> lands on Schatten components. Open DevTools\n      and inspect each one.\n    </Lead>\n    <SiteLink path=\"guides/testing/\">Testing</SiteLink>\n\n    <SectionTitle>Contributor contract</SectionTitle>\n    <Note>\n      The implementer-facing source of truth is{' '}\n      <Code>.claude/rules/component-testid-guideline.md</Code>: forward{' '}\n      <Code>{'{...props}'}</Code> to the root element, and never emit a <Code>data-testid</Code>{' '}\n      from inside the library. These demos follow it; when the two disagree, the rule wins.\n    </Note>\n  </Page>\n);"
+          ],
+          "description": "Entry page: the site link and the contributor contract."
+        },
+        "patterns-testing--root-pass-through": {
+          "id": "patterns-testing--root-pass-through",
+          "name": "1. data-testid on the root",
+          "snippet": "const RootPassThrough = () => (\n  <Page>\n    <PageTitle>1. data-testid on the root</PageTitle>\n    <Lead>\n      The component spreads <Code>{'{...props}'}</Code> onto its root, so the attribute is on the\n      native <Code>&lt;button&gt;</Code>. <Code>data-cy</Code> and any other attribute work the\n      same way.\n    </Lead>\n\n    <Demo label=\"A button with a testid\">\n      <Button data-testid=\"submit-btn\">Save</Button>\n    </Demo>\n  </Page>\n);",
+          "template": [
+            "const RootPassThrough = () => (\n  <Page>\n    <PageTitle>1. data-testid on the root</PageTitle>\n    <Lead>\n      The component spreads <Code>{'{...props}'}</Code> onto its root, so the attribute is on the\n      native <Code>&lt;button&gt;</Code>. <Code>data-cy</Code> and any other attribute work the\n      same way.\n    </Lead>\n\n    <Demo label=\"A button with a testid\">\n      <Button data-testid=\"submit-btn\">Save</Button>\n    </Demo>\n  </Page>\n);"
+          ],
+          "description": "§1 — Root pass-through. Every component spreads `...props` onto its root, so\n`data-testid` (and `data-cy`, `data-test`, …) ride straight through."
+        },
+        "patterns-testing--compound-components": {
+          "id": "patterns-testing--compound-components",
+          "name": "2. Compound components",
+          "snippet": "const CompoundComponents = () => (\n  <Page>\n    <PageTitle>2. Compound components</PageTitle>\n    <Lead>Each part forwards its own props, so every part takes its own testid.</Lead>\n\n    <Demo label=\"Select with a testid on every part (open it)\">\n      <Select>\n        <SelectTrigger aria-label=\"Country\" data-testid=\"country-trigger\" className=\"w-56\">\n          <SelectValue placeholder=\"Country\" />\n        </SelectTrigger>\n        <SelectContent data-testid=\"country-content\">\n          <SelectItem value=\"jp\" data-testid=\"country-item-jp\">\n            Japan\n          </SelectItem>\n          <SelectItem value=\"us\" data-testid=\"country-item-us\">\n            United States\n          </SelectItem>\n        </SelectContent>\n      </Select>\n    </Demo>\n  </Page>\n);",
+          "template": [
+            "const CompoundComponents = () => (\n  <Page>\n    <PageTitle>2. Compound components</PageTitle>\n    <Lead>Each part forwards its own props, so every part takes its own testid.</Lead>\n\n    <Demo label=\"Select with a testid on every part (open it)\">\n      <Select>\n        <SelectTrigger aria-label=\"Country\" data-testid=\"country-trigger\" className=\"w-56\">\n          <SelectValue placeholder=\"Country\" />\n        </SelectTrigger>\n        <SelectContent data-testid=\"country-content\">\n          <SelectItem value=\"jp\" data-testid=\"country-item-jp\">\n            Japan\n          </SelectItem>\n          <SelectItem value=\"us\" data-testid=\"country-item-us\">\n            United States\n          </SelectItem>\n        </SelectContent>\n      </Select>\n    </Demo>\n  </Page>\n);"
+          ],
+          "description": "§2 — Compound components. Each named sub-component forwards its own props, so\nevery part can carry an independent testid. Select is the canonical example."
+        },
+        "patterns-testing--as-child-caveat": {
+          "id": "patterns-testing--as-child-caveat",
+          "name": "3. asChild trigger caveat",
+          "snippet": "const AsChildCaveat = () => (\n  <Page>\n    <PageTitle>3. asChild trigger caveat</PageTitle>\n    <Lead>\n      When the child of <Code>TooltipTrigger</Code> is an element, the trigger merges its props\n      onto that child, so the testid lands on <em>your</em> element. When the child is text, the\n      trigger renders a <Code>&lt;button&gt;</Code> and the testid is on it.\n    </Lead>\n\n    <Demo label=\"Text child → Schatten renders the button → testid on it (hover)\">\n      <TooltipProvider delayDuration={100}>\n        <Tooltip>\n          <TooltipTrigger data-testid=\"help-text\">Hover for help</TooltipTrigger>\n          <TooltipContent>Saved drafts stay for 30 days.</TooltipContent>\n        </Tooltip>\n      </TooltipProvider>\n    </Demo>\n\n    <Demo label=\"Element child → asChild merges testid onto your Button (hover)\">\n      <TooltipProvider delayDuration={100}>\n        <Tooltip>\n          <TooltipTrigger data-testid=\"help-element\">\n            <Button variant=\"secondary\">Help</Button>\n          </TooltipTrigger>\n          <TooltipContent>Saved drafts stay for 30 days.</TooltipContent>\n        </Tooltip>\n      </TooltipProvider>\n    </Demo>\n  </Page>\n);",
+          "template": [
+            "const AsChildCaveat = () => (\n  <Page>\n    <PageTitle>3. asChild trigger caveat</PageTitle>\n    <Lead>\n      When the child of <Code>TooltipTrigger</Code> is an element, the trigger merges its props\n      onto that child, so the testid lands on <em>your</em> element. When the child is text, the\n      trigger renders a <Code>&lt;button&gt;</Code> and the testid is on it.\n    </Lead>\n\n    <Demo label=\"Text child → Schatten renders the button → testid on it (hover)\">\n      <TooltipProvider delayDuration={100}>\n        <Tooltip>\n          <TooltipTrigger data-testid=\"help-text\">Hover for help</TooltipTrigger>\n          <TooltipContent>Saved drafts stay for 30 days.</TooltipContent>\n        </Tooltip>\n      </TooltipProvider>\n    </Demo>\n\n    <Demo label=\"Element child → asChild merges testid onto your Button (hover)\">\n      <TooltipProvider delayDuration={100}>\n        <Tooltip>\n          <TooltipTrigger data-testid=\"help-element\">\n            <Button variant=\"secondary\">Help</Button>\n          </TooltipTrigger>\n          <TooltipContent>Saved drafts stay for 30 days.</TooltipContent>\n        </Tooltip>\n      </TooltipProvider>\n    </Demo>\n  </Page>\n);"
+          ],
+          "description": "§3 — asChild caveat. A Trigger whose child is an element merges its props onto\nthat child (Radix Slot), so the testid lands on the child, not on a wrapper."
+        },
+        "patterns-testing--portal-content": {
+          "id": "patterns-testing--portal-content",
+          "name": "4. Portal-rendered content",
+          "snippet": "const PortalContent = () => (\n  <Page>\n    <PageTitle>4. Portal-rendered content</PageTitle>\n    <Lead>\n      The listbox is added to the end of <Code>document.body</Code>, outside the trigger and\n      outside <Code>#storybook-root</Code>. Its testid goes on <Code>SelectContent</Code>, and a\n      query has to start from the page.\n    </Lead>\n\n    <Demo label=\"Open the select — the listbox is portaled to body\">\n      <Select>\n        <SelectTrigger aria-label=\"Fruit\" data-testid=\"fruit-trigger\" className=\"w-56\">\n          <SelectValue placeholder=\"Pick a fruit\" />\n        </SelectTrigger>\n        <SelectContent data-testid=\"fruit-content\">\n          <SelectItem value=\"apple\">Apple</SelectItem>\n          <SelectItem value=\"banana\">Banana</SelectItem>\n          <SelectItem value=\"cherry\">Cherry</SelectItem>\n        </SelectContent>\n      </Select>\n    </Demo>\n  </Page>\n);",
+          "template": [
+            "const PortalContent = () => (\n  <Page>\n    <PageTitle>4. Portal-rendered content</PageTitle>\n    <Lead>\n      The listbox is added to the end of <Code>document.body</Code>, outside the trigger and\n      outside <Code>#storybook-root</Code>. Its testid goes on <Code>SelectContent</Code>, and a\n      query has to start from the page.\n    </Lead>\n\n    <Demo label=\"Open the select — the listbox is portaled to body\">\n      <Select>\n        <SelectTrigger aria-label=\"Fruit\" data-testid=\"fruit-trigger\" className=\"w-56\">\n          <SelectValue placeholder=\"Pick a fruit\" />\n        </SelectTrigger>\n        <SelectContent data-testid=\"fruit-content\">\n          <SelectItem value=\"apple\">Apple</SelectItem>\n          <SelectItem value=\"banana\">Banana</SelectItem>\n          <SelectItem value=\"cherry\">Cherry</SelectItem>\n        </SelectContent>\n      </Select>\n    </Demo>\n  </Page>\n);"
+          ],
+          "description": "§4 — Portal content. SelectContent / TooltipContent render into document.body,\noutside the component subtree. Put the testid on the Content, scope from page."
+        },
+        "patterns-testing--curated-props-exceptions": {
+          "id": "patterns-testing--curated-props-exceptions",
+          "name": "5. Curated-props components",
+          "snippet": "const CuratedPropsExceptions = () => (\n  <Page>\n    <PageTitle>5. Curated-props components</PageTitle>\n    <Lead>\n      Dialog and Toast do <strong>not</strong> forward unknown attributes, and neither do Field\n      and FieldSet.\n    </Lead>\n\n    <SubsectionTitle>Dialog — put the testid on your children</SubsectionTitle>\n    <Note>\n      The testid is on the paragraph passed as <Code>children</Code>. The frame is found with{' '}\n      <Code>{\"getByRole('dialog', { name })\"}</Code>.\n    </Note>\n    <Demo label=\"Open the dialog (rendered into a Portal)\">\n      <DialogTestidDemo />\n    </Demo>\n\n    <SubsectionTitle>Toast — imperative, so query by text</SubsectionTitle>\n    <Note>\n      <Code>{'toast({ … })'}</Code> takes no JSX, so there is no element to put a testid on, and\n      the toast element has <strong>no role</strong>: Sonner announces its content through a\n      separate live region. Query by the text, or by <Code>li[data-sonner-toast]</Code> for the\n      element itself.\n    </Note>\n    <Demo label=\"Fire a toast\">\n      <ToastTestidDemo />\n    </Demo>\n  </Page>\n);",
+          "template": [
+            "const CuratedPropsExceptions = () => (\n  <Page>\n    <PageTitle>5. Curated-props components</PageTitle>\n    <Lead>\n      Dialog and Toast do <strong>not</strong> forward unknown attributes, and neither do Field\n      and FieldSet.\n    </Lead>\n\n    <SubsectionTitle>Dialog — put the testid on your children</SubsectionTitle>\n    <Note>\n      The testid is on the paragraph passed as <Code>children</Code>. The frame is found with{' '}\n      <Code>{\"getByRole('dialog', { name })\"}</Code>.\n    </Note>\n    <Demo label=\"Open the dialog (rendered into a Portal)\">\n      <DialogTestidDemo />\n    </Demo>\n\n    <SubsectionTitle>Toast — imperative, so query by text</SubsectionTitle>\n    <Note>\n      <Code>{'toast({ … })'}</Code> takes no JSX, so there is no element to put a testid on, and\n      the toast element has <strong>no role</strong>: Sonner announces its content through a\n      separate live region. Query by the text, or by <Code>li[data-sonner-toast]</Code> for the\n      element itself.\n    </Note>\n    <Demo label=\"Fire a toast\">\n      <ToastTestidDemo />\n    </Demo>\n  </Page>\n);"
+          ],
+          "description": "§5 — Curated-props exceptions. Dialog and Toast expose a curated prop surface\n(no `...rest` pass-through). Address their children / their role instead."
+        },
+        "patterns-testing--form-fields": {
+          "id": "patterns-testing--form-fields",
+          "name": "6. Form fields",
+          "snippet": "const FormFields = () => (\n  <Page>\n    <PageTitle>6. Form fields</PageTitle>\n    <Lead>Field does not forward a testid, so it goes on the input passed as a child.</Lead>\n\n    <Demo label=\"Field + Input with a testid\">\n      <Field label=\"Email\" error=\"Enter a valid email address.\" className=\"w-72\">\n        <Input type=\"email\" data-testid=\"email-input\" defaultValue=\"not-an-email\" />\n      </Field>\n    </Demo>\n  </Page>\n);",
+          "template": [
+            "const FormFields = () => (\n  <Page>\n    <PageTitle>6. Form fields</PageTitle>\n    <Lead>Field does not forward a testid, so it goes on the input passed as a child.</Lead>\n\n    <Demo label=\"Field + Input with a testid\">\n      <Field label=\"Email\" error=\"Enter a valid email address.\" className=\"w-72\">\n        <Input type=\"email\" data-testid=\"email-input\" defaultValue=\"not-an-email\" />\n      </Field>\n    </Demo>\n  </Page>\n);"
+          ],
+          "description": "§6 — Form fields. The testid goes on the input passed as a child."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,83 @@
+{
+  "components": {
+    "components-lv1-icon": {
+      "id": "components-lv1-icon",
+      "name": "Icon",
+      "path": "./src/components/lv1/Icon/Icon.stories.tsx",
+      "stories": {
+        "components-lv1-icon--parity": {
+          "id": "components-lv1-icon--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Icon } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"w-64 space-y-6\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <div className=\"flex items-center gap-3\">\n        <Icon icon={Search} size=\"sm\" />\n        <Icon icon={Search} size=\"md\" />\n        <Icon icon={Search} size=\"lg\" />\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <Icon icon={Search} color=\"default\" />\n        <Icon icon={Search} color=\"muted\" />\n        <Icon icon={Search} color=\"subtle\" />\n        <Icon icon={Search} color=\"error\" />\n        <Icon icon={Search} color=\"success\" />\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <Icon icon={Search} color=\"warning\" />\n        <Icon icon={Search} color=\"info\" />\n        <Icon icon={Search} color=\"vermillion\" />\n        <Icon icon={Search} color=\"indigo\" />\n      </div>\n      <div className=\"text-error\">\n        <Icon icon={Search} />\n        <span className=\"ml-2 align-middle text-sm\">inherit on red parent</span>\n      </div>\n    </div>\n    <div className=\"w-64 space-y-6\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"flex items-center gap-3\">\n        <VanillaSvg className=\"st-icon st-icon--sm st-icon--inherit\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--inherit\" />\n        <VanillaSvg className=\"st-icon st-icon--lg st-icon--inherit\" />\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--default\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--muted\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--subtle\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--error\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--success\" />\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--warning\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--info\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--vermillion\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--indigo\" />\n      </div>\n      <div className=\"text-error\">\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--inherit\" />\n        <span className=\"ml-2 align-middle text-sm\">inherit on red parent</span>\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Icon } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12\">\n    <div className=\"w-64 space-y-6\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <div className=\"flex items-center gap-3\">\n        <Icon icon={Search} size=\"sm\" />\n        <Icon icon={Search} size=\"md\" />\n        <Icon icon={Search} size=\"lg\" />\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <Icon icon={Search} color=\"default\" />\n        <Icon icon={Search} color=\"muted\" />\n        <Icon icon={Search} color=\"subtle\" />\n        <Icon icon={Search} color=\"error\" />\n        <Icon icon={Search} color=\"success\" />\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <Icon icon={Search} color=\"warning\" />\n        <Icon icon={Search} color=\"info\" />\n        <Icon icon={Search} color=\"vermillion\" />\n        <Icon icon={Search} color=\"indigo\" />\n      </div>\n      <div className=\"text-error\">\n        <Icon icon={Search} />\n        <span className=\"ml-2 align-middle text-sm\">inherit on red parent</span>\n      </div>\n    </div>\n    <div className=\"w-64 space-y-6\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"flex items-center gap-3\">\n        <VanillaSvg className=\"st-icon st-icon--sm st-icon--inherit\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--inherit\" />\n        <VanillaSvg className=\"st-icon st-icon--lg st-icon--inherit\" />\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--default\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--muted\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--subtle\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--error\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--success\" />\n      </div>\n      <div className=\"flex items-center gap-3\">\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--warning\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--info\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--vermillion\" />\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--indigo\" />\n      </div>\n      <div className=\"text-error\">\n        <VanillaSvg className=\"st-icon st-icon--md st-icon--inherit\" />\n        <span className=\"ml-2 align-middle text-sm\">inherit on red parent</span>\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-icon--playground": {
+          "id": "components-lv1-icon--playground",
+          "name": "Playground",
+          "snippet": "import { Icon } from '@yasmro/schatten';\nimport { Search } from 'lucide-react';\n\nconst Playground = () => <Icon icon={Search} size=\"md\" color=\"inherit\" />;",
+          "template": [
+            "import { Icon } from '@yasmro/schatten';\nimport { Search } from 'lucide-react';\n\nconst Playground = () => <Icon",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={Search}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"md\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"inherit\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "size",
+                "color"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-lv1-icon--sizes": {
+          "id": "components-lv1-icon--sizes",
+          "name": "Sizes",
+          "snippet": "import { Icon } from '@yasmro/schatten';\nimport { Search } from 'lucide-react';\n\nconst Sizes = () => (\n  <div className=\"flex items-end gap-4\">\n    <Icon icon={Search} size=\"sm\" />\n    <Icon icon={Search} size=\"md\" />\n    <Icon icon={Search} size=\"lg\" />\n  </div>\n);",
+          "template": [
+            "import { Icon } from '@yasmro/schatten';\nimport { Search } from 'lucide-react';\n\nconst Sizes = () => (\n  <div className=\"flex items-end gap-4\">\n    <Icon icon={Search} size=\"sm\" />\n    <Icon icon={Search} size=\"md\" />\n    <Icon icon={Search} size=\"lg\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-icon--colors": {
+          "id": "components-lv1-icon--colors",
+          "name": "Colors",
+          "snippet": "import { Icon } from '@yasmro/schatten';\nimport { Search } from 'lucide-react';\n\nconst Colors = () => (\n  <div className=\"flex flex-col gap-4\">\n    <div className=\"flex flex-wrap items-center gap-4\">\n      {(['default', 'muted', 'subtle', 'vermillion', 'indigo'] as const).map((color) => (\n        <div key={color} className=\"flex flex-col items-center gap-1\">\n          <Icon icon={Star} size=\"lg\" color={color} />\n          <span className=\"text-xs text-foreground-muted\">{color}</span>\n        </div>\n      ))}\n    </div>\n    <div className=\"flex flex-wrap items-center gap-4\">\n      {(['error', 'success', 'warning', 'info'] as const).map((color) => (\n        <div key={color} className=\"flex flex-col items-center gap-1\">\n          <Icon icon={CircleAlert} size=\"lg\" color={color} />\n          <span className=\"text-xs text-foreground-muted\">{color}</span>\n        </div>\n      ))}\n    </div>\n    <div className=\"flex flex-wrap items-center gap-4 rounded-md bg-foreground p-4\">\n      {(['inverted', 'inverted-muted', 'inverted-subtle'] as const).map((color) => (\n        <div key={color} className=\"flex flex-col items-center gap-1\">\n          <Icon icon={Star} size=\"lg\" color={color} />\n          <span className=\"text-xs text-inverted-foreground-muted\">{color}</span>\n        </div>\n      ))}\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Icon } from '@yasmro/schatten';\nimport { Search } from 'lucide-react';\n\nconst Colors = () => (\n  <div className=\"flex flex-col gap-4\">\n    <div className=\"flex flex-wrap items-center gap-4\">\n      {(['default', 'muted', 'subtle', 'vermillion', 'indigo'] as const).map((color) => (\n        <div key={color} className=\"flex flex-col items-center gap-1\">\n          <Icon icon={Star} size=\"lg\" color={color} />\n          <span className=\"text-xs text-foreground-muted\">{color}</span>\n        </div>\n      ))}\n    </div>\n    <div className=\"flex flex-wrap items-center gap-4\">\n      {(['error', 'success', 'warning', 'info'] as const).map((color) => (\n        <div key={color} className=\"flex flex-col items-center gap-1\">\n          <Icon icon={CircleAlert} size=\"lg\" color={color} />\n          <span className=\"text-xs text-foreground-muted\">{color}</span>\n        </div>\n      ))}\n    </div>\n    <div className=\"flex flex-wrap items-center gap-4 rounded-md bg-foreground p-4\">\n      {(['inverted', 'inverted-muted', 'inverted-subtle'] as const).map((color) => (\n        <div key={color} className=\"flex flex-col items-center gap-1\">\n          <Icon icon={Star} size=\"lg\" color={color} />\n          <span className=\"text-xs text-inverted-foreground-muted\">{color}</span>\n        </div>\n      ))}\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-icon--gallery": {
+          "id": "components-lv1-icon--gallery",
+          "name": "Gallery",
+          "snippet": "import { Icon } from '@yasmro/schatten';\nimport { Search } from 'lucide-react';\n\nconst Gallery = () => (\n  <div className=\"grid grid-cols-6 gap-6\">\n    {GALLERY_ICONS.map(({ name, icon }) => (\n      <div key={name} className=\"flex flex-col items-center gap-2\">\n        <Icon icon={icon} size=\"lg\" color=\"default\" />\n        <span className=\"text-xs text-foreground-muted\">{name}</span>\n      </div>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Icon } from '@yasmro/schatten';\nimport { Search } from 'lucide-react';\n\nconst Gallery = () => (\n  <div className=\"grid grid-cols-6 gap-6\">\n    {GALLERY_ICONS.map(({ name, icon }) => (\n      <div key={name} className=\"flex flex-col items-center gap-2\">\n        <Icon icon={icon} size=\"lg\" color=\"default\" />\n        <span className=\"text-xs text-foreground-muted\">{name}</span>\n      </div>\n    ))}\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

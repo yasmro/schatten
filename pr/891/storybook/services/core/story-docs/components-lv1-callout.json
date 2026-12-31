@@ -1,0 +1,147 @@
+{
+  "components": {
+    "components-lv1-callout": {
+      "id": "components-lv1-callout",
+      "name": "Callout",
+      "path": "./src/components/lv1/Callout/Callout.stories.tsx",
+      "stories": {
+        "components-lv1-callout--parity": {
+          "id": "components-lv1-callout--parity",
+          "name": "React vs Vanilla HTML",
+          "snippet": "import { Callout } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <Callout variant=\"neutral\" title=\"Neutral subtle\">\n        The quick brown fox jumps over the lazy dog.\n      </Callout>\n      <Callout variant=\"success\" title=\"Saved\">\n        Changes have been persisted.\n      </Callout>\n      <Callout variant=\"error\" appearance=\"solid\" title=\"Failed\">\n        Could not connect to the upstream.\n      </Callout>\n      <Callout variant=\"info\">Title-less body — runs centered alongside the icon.</Callout>\n    </div>\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"st-callout st-callout--neutral st-callout--subtle\">\n        <InfoSvg />\n        <div className=\"st-callout__content\">\n          <div className=\"st-callout__title\">Neutral subtle</div>\n          <div className=\"st-callout__body\">The quick brown fox jumps over the lazy dog.</div>\n        </div>\n      </div>\n      <div className=\"st-callout st-callout--success st-callout--subtle\">\n        <CheckSvg />\n        <div className=\"st-callout__content\">\n          <div className=\"st-callout__title\">Saved</div>\n          <div className=\"st-callout__body\">Changes have been persisted.</div>\n        </div>\n      </div>\n      <div className=\"st-callout st-callout--error st-callout--solid\">\n        <AlertSvg />\n        <div className=\"st-callout__content\">\n          <div className=\"st-callout__title\">Failed</div>\n          <div className=\"st-callout__body\">Could not connect to the upstream.</div>\n        </div>\n      </div>\n      <div className=\"st-callout st-callout--info st-callout--subtle\">\n        <InfoSvg />\n        <div className=\"st-callout__content\">\n          <div className=\"st-callout__body\">\n            Title-less body — runs centered alongside the icon.\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n);",
+          "template": [
+            "import { Callout } from '@yasmro/schatten';\n\nconst Parity = () => (\n  <div className=\"grid grid-cols-2 gap-12 max-w-5xl\">\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">React</p>\n      <Callout variant=\"neutral\" title=\"Neutral subtle\">\n        The quick brown fox jumps over the lazy dog.\n      </Callout>\n      <Callout variant=\"success\" title=\"Saved\">\n        Changes have been persisted.\n      </Callout>\n      <Callout variant=\"error\" appearance=\"solid\" title=\"Failed\">\n        Could not connect to the upstream.\n      </Callout>\n      <Callout variant=\"info\">Title-less body — runs centered alongside the icon.</Callout>\n    </div>\n    <div className=\"space-y-3\">\n      <p className=\"text-xs mb-2 text-foreground-muted\">Vanilla HTML</p>\n      <div className=\"st-callout st-callout--neutral st-callout--subtle\">\n        <InfoSvg />\n        <div className=\"st-callout__content\">\n          <div className=\"st-callout__title\">Neutral subtle</div>\n          <div className=\"st-callout__body\">The quick brown fox jumps over the lazy dog.</div>\n        </div>\n      </div>\n      <div className=\"st-callout st-callout--success st-callout--subtle\">\n        <CheckSvg />\n        <div className=\"st-callout__content\">\n          <div className=\"st-callout__title\">Saved</div>\n          <div className=\"st-callout__body\">Changes have been persisted.</div>\n        </div>\n      </div>\n      <div className=\"st-callout st-callout--error st-callout--solid\">\n        <AlertSvg />\n        <div className=\"st-callout__content\">\n          <div className=\"st-callout__title\">Failed</div>\n          <div className=\"st-callout__body\">Could not connect to the upstream.</div>\n        </div>\n      </div>\n      <div className=\"st-callout st-callout--info st-callout--subtle\">\n        <InfoSvg />\n        <div className=\"st-callout__content\">\n          <div className=\"st-callout__body\">\n            Title-less body — runs centered alongside the icon.\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-callout--playground": {
+          "id": "components-lv1-callout--playground",
+          "name": "Playground",
+          "snippet": "import { Button, Callout } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Callout variant=\"info\" appearance=\"subtle\" title=\"Heads up\">\n    This is a beta feature. Behavior may change.\n  </Callout>\n);",
+          "template": [
+            "import { Button, Callout } from '@yasmro/schatten';\n\nconst Playground = () => (\n  <Callout",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"info\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "appearance",
+              "text": " appearance=\"subtle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Heads up\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "appearance",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    This is a beta feature. Behavior may change.",
+              "space": "\n    "
+            },
+            "\n  </Callout>\n);"
+          ]
+        },
+        "components-lv1-callout--subtle-treatments": {
+          "id": "components-lv1-callout--subtle-treatments",
+          "name": "Subtle Treatments",
+          "snippet": "import { Button, Callout } from '@yasmro/schatten';\n\nconst SubtleTreatments = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    {VARIANTS.map((variant) => (\n      <Callout key={variant} variant={variant} appearance=\"subtle\" title={variant.toUpperCase()}>\n        The quick brown fox jumps over the lazy dog.\n      </Callout>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Button, Callout } from '@yasmro/schatten';\n\nconst SubtleTreatments = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    {VARIANTS.map((variant) => (\n      <Callout key={variant} variant={variant} appearance=\"subtle\" title={variant.toUpperCase()}>\n        The quick brown fox jumps over the lazy dog.\n      </Callout>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-lv1-callout--solid-treatments": {
+          "id": "components-lv1-callout--solid-treatments",
+          "name": "Solid Treatments",
+          "snippet": "import { Button, Callout } from '@yasmro/schatten';\n\nconst SolidTreatments = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    {VARIANTS.map((variant) => (\n      <Callout key={variant} variant={variant} appearance=\"solid\" title={variant.toUpperCase()}>\n        The quick brown fox jumps over the lazy dog.\n      </Callout>\n    ))}\n  </div>\n);",
+          "template": [
+            "import { Button, Callout } from '@yasmro/schatten';\n\nconst SolidTreatments = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    {VARIANTS.map((variant) => (\n      <Callout key={variant} variant={variant} appearance=\"solid\" title={variant.toUpperCase()}>\n        The quick brown fox jumps over the lazy dog.\n      </Callout>\n    ))}\n  </div>\n);"
+          ]
+        },
+        "components-lv1-callout--title-only": {
+          "id": "components-lv1-callout--title-only",
+          "name": "Title Only",
+          "snippet": "import { Button, Callout } from '@yasmro/schatten';\n\nconst TitleOnly = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    <Callout variant=\"success\" title=\"Saved\" />\n    <Callout variant=\"error\" title=\"Could not connect\" />\n  </div>\n);",
+          "template": [
+            "import { Button, Callout } from '@yasmro/schatten';\n\nconst TitleOnly = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    <Callout variant=\"success\" title=\"Saved\" />\n    <Callout variant=\"error\" title=\"Could not connect\" />\n  </div>\n);"
+          ]
+        },
+        "components-lv1-callout--body-only": {
+          "id": "components-lv1-callout--body-only",
+          "name": "Body Only",
+          "snippet": "import { Button, Callout } from '@yasmro/schatten';\n\nconst BodyOnly = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    <Callout variant=\"info\">\n      This feature is in <strong>beta</strong>. Please share feedback.\n    </Callout>\n    <Callout variant=\"warning\">\n      Three records were skipped.{' '}\n      <a href=\"#x\" className=\"underline\">\n        View details\n      </a>\n    </Callout>\n  </div>\n);",
+          "template": [
+            "import { Button, Callout } from '@yasmro/schatten';\n\nconst BodyOnly = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    <Callout variant=\"info\">\n      This feature is in <strong>beta</strong>. Please share feedback.\n    </Callout>\n    <Callout variant=\"warning\">\n      Three records were skipped.{' '}\n      <a href=\"#x\" className=\"underline\">\n        View details\n      </a>\n    </Callout>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-callout--with-action": {
+          "id": "components-lv1-callout--with-action",
+          "name": "With Action",
+          "snippet": "import { Button, Callout } from '@yasmro/schatten';\n\nconst WithAction = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    <Callout\n      variant=\"warning\"\n      title=\"Unsaved changes\"\n      action={<Button size=\"sm\">Save now</Button>}\n    >\n      Your changes will be lost if you leave this page.\n    </Callout>\n    <Callout\n      variant=\"info\"\n      title=\"Update available\"\n      action={\n        <Button size=\"sm\" variant=\"secondary\">\n          Reload\n        </Button>\n      }\n    >\n      A newer version of this app is ready.\n    </Callout>\n  </div>\n);",
+          "template": [
+            "import { Button, Callout } from '@yasmro/schatten';\n\nconst WithAction = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    <Callout\n      variant=\"warning\"\n      title=\"Unsaved changes\"\n      action={<Button size=\"sm\">Save now</Button>}\n    >\n      Your changes will be lost if you leave this page.\n    </Callout>\n    <Callout\n      variant=\"info\"\n      title=\"Update available\"\n      action={\n        <Button size=\"sm\" variant=\"secondary\">\n          Reload\n        </Button>\n      }\n    >\n      A newer version of this app is ready.\n    </Callout>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-callout--solid-with-action": {
+          "id": "components-lv1-callout--solid-with-action",
+          "name": "Solid With Action",
+          "snippet": "import { Button, Callout } from '@yasmro/schatten';\n\nconst SolidWithAction = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    <Callout\n      variant=\"warning\"\n      appearance=\"solid\"\n      title=\"Unsaved changes\"\n      action={\n        <Button variant=\"inverted\" size=\"sm\">\n          Save now\n        </Button>\n      }\n    >\n      Your changes will be lost if you leave this page.\n    </Callout>\n    <Callout\n      variant=\"info\"\n      appearance=\"solid\"\n      title=\"Update available\"\n      action={\n        <Button variant=\"inverted\" size=\"sm\">\n          Reload\n        </Button>\n      }\n    >\n      A newer version of this app is ready.\n    </Callout>\n  </div>\n);",
+          "template": [
+            "import { Button, Callout } from '@yasmro/schatten';\n\nconst SolidWithAction = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    <Callout\n      variant=\"warning\"\n      appearance=\"solid\"\n      title=\"Unsaved changes\"\n      action={\n        <Button variant=\"inverted\" size=\"sm\">\n          Save now\n        </Button>\n      }\n    >\n      Your changes will be lost if you leave this page.\n    </Callout>\n    <Callout\n      variant=\"info\"\n      appearance=\"solid\"\n      title=\"Update available\"\n      action={\n        <Button variant=\"inverted\" size=\"sm\">\n          Reload\n        </Button>\n      }\n    >\n      A newer version of this app is ready.\n    </Callout>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-callout--solid-dismissible": {
+          "id": "components-lv1-callout--solid-dismissible",
+          "name": "Solid Dismissible",
+          "snippet": "import { Button, Callout } from '@yasmro/schatten';\n\nconst SolidDismissible = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    <Callout variant=\"error\" appearance=\"solid\" title=\"Failed\" onClose={() => {}}>\n      Could not connect to the upstream.\n    </Callout>\n    <Callout variant=\"success\" appearance=\"solid\" title=\"Saved\" onClose={() => {}}>\n      Your changes have been persisted.\n    </Callout>\n  </div>\n);",
+          "template": [
+            "import { Button, Callout } from '@yasmro/schatten';\n\nconst SolidDismissible = () => (\n  <div className=\"flex flex-col gap-3 max-w-xl\">\n    <Callout variant=\"error\" appearance=\"solid\" title=\"Failed\" onClose={() => {}}>\n      Could not connect to the upstream.\n    </Callout>\n    <Callout variant=\"success\" appearance=\"solid\" title=\"Saved\" onClose={() => {}}>\n      Your changes have been persisted.\n    </Callout>\n  </div>\n);"
+          ]
+        },
+        "components-lv1-callout--dismissible": {
+          "id": "components-lv1-callout--dismissible",
+          "name": "Dismissible",
+          "snippet": "import { Button, Callout } from '@yasmro/schatten';\n\nconst Dismissible = () => {\n  const [shown, setShown] = useState({ a: true, b: true })\n  return (\n    <div className=\"flex flex-col gap-3 max-w-xl\">\n      {shown.a && (\n        <Callout\n          variant=\"info\"\n          title=\"Heads up\"\n          onClose={() => setShown((s) => ({ ...s, a: false }))}\n        >\n          Click the close button to dismiss this callout.\n        </Callout>\n      )}\n      {shown.b && (\n        <Callout\n          variant=\"warning\"\n          title=\"With action and close\"\n          action={<Button size=\"sm\">Acknowledge</Button>}\n          onClose={() => setShown((s) => ({ ...s, b: false }))}\n        >\n          Both action and close can coexist.\n        </Callout>\n      )}\n      {!shown.a && !shown.b && (\n        <Button onClick={() => setShown({ a: true, b: true })}>Reset</Button>\n      )}\n    </div>\n  )\n};",
+          "template": [
+            "import { Button, Callout } from '@yasmro/schatten';\n\nconst Dismissible = () => {\n  const [shown, setShown] = useState({ a: true, b: true })\n  return (\n    <div className=\"flex flex-col gap-3 max-w-xl\">\n      {shown.a && (\n        <Callout\n          variant=\"info\"\n          title=\"Heads up\"\n          onClose={() => setShown((s) => ({ ...s, a: false }))}\n        >\n          Click the close button to dismiss this callout.\n        </Callout>\n      )}\n      {shown.b && (\n        <Callout\n          variant=\"warning\"\n          title=\"With action and close\"\n          action={<Button size=\"sm\">Acknowledge</Button>}\n          onClose={() => setShown((s) => ({ ...s, b: false }))}\n        >\n          Both action and close can coexist.\n        </Callout>\n      )}\n      {!shown.a && !shown.b && (\n        <Button onClick={() => setShown({ a: true, b: true })}>Reset</Button>\n      )}\n    </div>\n  )\n};"
+          ]
+        },
+        "components-lv1-callout--full-matrix": {
+          "id": "components-lv1-callout--full-matrix",
+          "name": "Full Matrix",
+          "snippet": "import { Button, Callout } from '@yasmro/schatten';\n\nconst FullMatrix = () => (\n  <div className=\"grid grid-cols-1 gap-3 max-w-2xl\">\n    {(['subtle', 'solid'] as const).map((appearance) =>\n      VARIANTS.map((variant) => (\n        <Callout\n          key={`${variant}-${appearance}`}\n          variant={variant}\n          appearance={appearance}\n          title={`${variant} / ${appearance}`}\n        >\n          The quick brown fox jumps over the lazy dog.\n        </Callout>\n      )),\n    )}\n  </div>\n);",
+          "template": [
+            "import { Button, Callout } from '@yasmro/schatten';\n\nconst FullMatrix = () => (\n  <div className=\"grid grid-cols-1 gap-3 max-w-2xl\">\n    {(['subtle', 'solid'] as const).map((appearance) =>\n      VARIANTS.map((variant) => (\n        <Callout\n          key={`${variant}-${appearance}`}\n          variant={variant}\n          appearance={appearance}\n          title={`${variant} / ${appearance}`}\n        >\n          The quick brown fox jumps over the lazy dog.\n        </Callout>\n      )),\n    )}\n  </div>\n);"
+          ]
+        },
+        "components-lv1-callout--long-content": {
+          "id": "components-lv1-callout--long-content",
+          "name": "Long Content",
+          "snippet": "import { Button, Callout } from '@yasmro/schatten';\n\nconst LongContent = () => (\n  <div className=\"max-w-xl\">\n    <Callout\n      variant=\"warning\"\n      title=\"Heads up: long-running operation completed with warnings\"\n      action={<Button size=\"sm\">View details</Button>}\n      onClose={() => {}}\n    >\n      Three records were skipped because they did not match the expected schema. You can retry the\n      import after correcting the source file, or proceed with the partial data that has already\n      been saved.\n    </Callout>\n  </div>\n);",
+          "template": [
+            "import { Button, Callout } from '@yasmro/schatten';\n\nconst LongContent = () => (\n  <div className=\"max-w-xl\">\n    <Callout\n      variant=\"warning\"\n      title=\"Heads up: long-running operation completed with warnings\"\n      action={<Button size=\"sm\">View details</Button>}\n      onClose={() => {}}\n    >\n      Three records were skipped because they did not match the expected schema. You can retry the\n      import after correcting the source file, or proceed with the partial data that has already\n      been saved.\n    </Callout>\n  </div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

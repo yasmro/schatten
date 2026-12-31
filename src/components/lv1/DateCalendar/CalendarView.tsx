@@ -101,8 +101,8 @@ export interface DateCalendarDayInfo {
   /**
    * Shown under the day number, in a box of one line that cuts off what does not
    * fit. Hidden from assistive technology, so put the same facts in
-   * `description`. It sits inside the day's `<button>`: text or inline elements
-   * only, nothing interactive. `''` keeps the line free, so the numbers do not
+   * `description`. It is drawn over the day's button and takes no pointer
+   * events: text or inline elements only, nothing interactive. `''` keeps the line free, so the numbers do not
    * move when the real content arrives.
    */
   content?: ReactNode

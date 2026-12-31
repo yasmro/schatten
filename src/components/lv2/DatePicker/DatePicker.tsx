@@ -15,6 +15,7 @@ import { useControllable } from '../../../lib/use-controllable'
 import { cn } from '../../../lib/utils'
 import {
   DateCalendar,
+  type DateCalendarDayInfo,
   type DateCalendarLabels,
   type DateCalendarLocale,
   type DateRange,
@@ -135,6 +136,18 @@ interface PickerCommonProps
    * calendar and to typed dates.
    */
   isDateDisabled?: (date: DateValue) => boolean
+  /**
+   * Adds a description, content under the number and `data-*` attributes to
+   * single days of the calendar, as on `DateCalendar`. The panel is portaled, so
+   * style it from a selector that does not start at the picker.
+   */
+  getDayInfo?: (date: DateValue) => DateCalendarDayInfo | undefined
+  /**
+   * Fired with the first day of every month the panel shows: each time it opens,
+   * when the month changes, and when a date typed in the panel moves it. The
+   * same months can be reported more than once, so cache what you fetch.
+   */
+  onVisibleMonthsChange?: (months: DateValue[]) => void
   /**
    * BCP 47 language tag for the calendar. Typed dates stay `YYYY-MM-DD`
    * whatever the locale.
@@ -280,6 +293,8 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
       min,
       max,
       isDateDisabled,
+      getDayInfo,
+      onVisibleMonthsChange,
       locale,
       weekStartsOn,
       today,
@@ -410,6 +425,8 @@ export const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
               min={bounds.dateMin}
               max={bounds.dateMax}
               isDateDisabled={isDateDisabled}
+              getDayInfo={getDayInfo}
+              onVisibleMonthsChange={onVisibleMonthsChange}
               locale={locale}
               weekStartsOn={weekStartsOn}
               today={today}
@@ -570,6 +587,8 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
       min,
       max,
       isDateDisabled,
+      getDayInfo,
+      onVisibleMonthsChange,
       locale,
       weekStartsOn,
       today,
@@ -792,6 +811,8 @@ export const DateRangePicker = forwardRef<HTMLDivElement, DateRangePickerProps>(
               min={bounds.dateMin}
               max={bounds.dateMax}
               isDateDisabled={isDateDisabled}
+              getDayInfo={getDayInfo}
+              onVisibleMonthsChange={onVisibleMonthsChange}
               locale={locale}
               weekStartsOn={weekStartsOn}
               today={today}

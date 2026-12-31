@@ -190,3 +190,15 @@ for (const timezoneId of [
     })
   })
 }
+
+test('DateCalendar / content that arrives later keeps the size and the focus', async ({ page }) => {
+  await open(page, 'fetched-day-content')
+  const content = day(page, '2026-10-15').locator('~ .st-date-calendar__content')
+  await day(page, '2026-10-15').focus()
+  const before = await page.locator('[role="grid"]').boundingBox()
+
+  await expect(content).toHaveText('8.0k')
+
+  await expect(day(page, '2026-10-15')).toBeFocused()
+  expect(await page.locator('[role="grid"]').boundingBox()).toEqual(before)
+})

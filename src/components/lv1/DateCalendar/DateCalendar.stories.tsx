@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { type ComponentType, useState } from 'react'
+import { type ComponentType, type CSSProperties, useState } from 'react'
 import type { DateValue } from '../../../date'
 import { Field } from '../Field'
 import {
@@ -9,6 +9,7 @@ import {
   DateRangeCalendar,
   type DateRangeCalendarProps,
 } from './DateCalendar'
+import { HOLIDAYS, holidayRecipe } from './day-info.fixture'
 
 /** The page documents both components, so the table lists the range-only props too. */
 type CalendarArgs = DateCalendarProps &
@@ -57,6 +58,15 @@ const meta: Meta<CalendarArgs> = {
     onMonthChange: {
       description: 'Fired when the displayed month changes, with its first day.',
       table: { type: { summary: '(month: DateValue) => void' } },
+    },
+    getDayInfo: {
+      description:
+        'Adds a description, content under the number and `data-*` attributes to single days.',
+      table: { type: { summary: '(date: DateValue) => DateCalendarDayInfo | undefined' } },
+    },
+    onVisibleMonthsChange: {
+      description: 'Fired with the first day of every month on screen, on mount and on change.',
+      table: { type: { summary: '(months: DateValue[]) => void' } },
     },
     min: {
       description: 'The earliest selectable date.',
@@ -287,6 +297,109 @@ function ValueReadout() {
       <output data-testid="range">{JSON.stringify(range)}</output>
     </div>
   )
+}
+
+const holidayInfo = (date: DateValue) =>
+  HOLIDAYS[date] ? { description: HOLIDAYS[date], attributes: { 'data-holiday': true } } : undefined
+
+const priceInfo = (format: (day: number) => string) => (date: DateValue) => {
+  const price = format(Number(date.slice(8)))
+  return {
+    description: [HOLIDAYS[date], price].filter(Boolean).join(', '),
+    content: price,
+    attributes: { 'data-holiday': date in HOLIDAYS },
+  }
+}
+
+const shortPrice = priceInfo((day) => `${(8 + (day % 7)).toFixed(1)}k`)
+const fullPrice = priceInfo((day) => `¥${(8000 + day * 150).toLocaleString('en-US')}`)
+const isSoldOut = (date: DateValue) => date === '2026-10-28'
+
+/**
+ * Holidays as a color and a dot. `getDayInfo` sets `data-holiday` on the cell and
+ * names the holiday for screen readers; the look is your CSS. The dark color here
+ * follows the `.dark` class.
+ */
+export const Holidays: Story = {
+  name: 'Holidays: color and dot',
+  render: () => (
+    <div className="flex flex-wrap items-start gap-8">
+      <style>{holidayRecipe}</style>
+      <DateCalendar today={TODAY} getDayInfo={holidayInfo} isDateDisabled={isSoldOut} />
+      <DateCalendar today={TODAY} getDayInfo={holidayInfo} defaultValue="2026-10-12" />
+      <DateRangeCalendar
+        today={TODAY}
+        getDayInfo={holidayInfo}
+        defaultValue={{ from: '2026-10-08', to: '2026-10-26' }}
+      />
+    </div>
+  ),
+}
+
+/**
+ * Content under the number. The default 2.25rem cell holds a few characters;
+ * a longer price needs `--st-date-calendar-cell-size`. The dot moves above the
+ * number.
+ */
+export const DayContent: Story = {
+  name: 'Content under the number',
+  render: () => (
+    <div className="flex flex-wrap items-start gap-8">
+      <style>{holidayRecipe}</style>
+      <DateCalendar today={TODAY} getDayInfo={shortPrice} isDateDisabled={isSoldOut} />
+      <DateCalendar today={TODAY} getDayInfo={shortPrice} defaultValue="2026-10-12" />
+      <div style={{ '--st-date-calendar-cell-size': '2.75rem' } as CSSProperties}>
+        <DateRangeCalendar
+          today={TODAY}
+          getDayInfo={fullPrice}
+          isDateDisabled={isSoldOut}
+          allowDisabledInRange
+          defaultValue={{ from: '2026-10-12', to: '2026-10-30' }}
+        />
+      </div>
+    </div>
+  ),
+}
+
+/** Stands in for an API. */
+const fetchPrices = (month: DateValue) =>
+  new Promise<Record<string, string>>((resolve) => {
+    const prices = Object.fromEntries(
+      Array.from({ length: 31 }, (_, index) => [
+        `${month.slice(0, 7)}-${String(index + 1).padStart(2, '0')}`,
+        `${(8 + (index % 7)).toFixed(1)}k`,
+      ]),
+    )
+    setTimeout(resolve, 300, prices)
+  })
+
+function FetchedPrices() {
+  const [prices, setPrices] = useState<Record<string, string>>({})
+  return (
+    <DateCalendar
+      today={TODAY}
+      onVisibleMonthsChange={async (months) => {
+        for (const month of months) {
+          const fetched = await fetchPrices(month)
+          setPrices((known) => ({ ...known, ...fetched }))
+        }
+      }}
+      // `''` while loading keeps the line free, so the numbers do not move.
+      getDayInfo={(date) => ({
+        description: prices[date] ?? '',
+        content: prices[date] ?? '',
+      })}
+    />
+  )
+}
+
+/**
+ * Data fetched after the month is shown. `onVisibleMonthsChange` reports the
+ * months on screen, the first one included.
+ */
+export const FetchedDayContent: Story = {
+  name: 'Content fetched per month',
+  render: () => <FetchedPrices />,
 }
 
 /** Prints what `onValueChange` returns, for the time zone interaction tests. */

@@ -1,0 +1,31 @@
+{
+  "components": {
+    "components-lv1-code": {
+      "id": "components-lv1-code",
+      "path": "./src/components/lv1/Code/Code.stories.tsx",
+      "name": "Code",
+      "description": "An inline word in a monospace face, with a faint background and border.\nIt takes its colour from the text around it. It is not a code block.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Code",
+        "exportName": "Code",
+        "filePath": "src/components/lv1/Code/Code.tsx",
+        "props": {},
+        "hiddenProps": [
+          {
+            "fileName": "node_modules/.pnpm/@types+react@19.3.4/node_modules/@types/react/index.d.ts",
+            "types": [
+              "DOMAttributes",
+              "HTMLAttributes",
+              "AriaAttributes",
+              "Attributes",
+              "RefAttributes"
+            ],
+            "count": 280
+          }
+        ]
+      },
+      "argTypes": {}
+    }
+  }
+}

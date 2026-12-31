@@ -104,7 +104,7 @@ export interface DateCalendarDayInfo {
    * `description`. It is drawn over the day's button and takes no pointer
    * events: text or inline elements only, nothing interactive. `''` keeps the line
    * free, so the numbers do not move when the real content arrives. `null`,
-   * `undefined`, `true` and `false` add no box, so `price && format(price)` works.
+   * `undefined`, `true` and `false` add no box, so `price != null && format(price)` works.
    */
   content?: ReactNode
   /**
@@ -168,9 +168,11 @@ export interface CalendarCommonProps
    * reported more than once (React Strict Mode, a remount), so cache what you
    * fetch.
    *
-   * If `isDateDisabled` answers from that data, keep answering for a range's
-   * picked start after its month leaves the screen. A start that reads as
-   * unavailable is replaced by the next pick instead of completing the range.
+   * If `isDateDisabled` answers from that data, keep what you fetched after its
+   * month leaves the screen. Completing a range needs a real answer for the
+   * picked start, and without `allowDisabledInRange` for every day between the
+   * two ends too. A start that reads as unavailable is replaced by the next
+   * pick, and an unavailable day in between blocks the end.
    */
   onVisibleMonthsChange?: (months: DateValue[]) => void
   /**

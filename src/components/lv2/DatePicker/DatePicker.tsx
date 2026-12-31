@@ -150,9 +150,11 @@ interface PickerCommonProps
    * when the month changes, and when a date typed in the panel moves it. The
    * same months can be reported more than once, so cache what you fetch.
    *
-   * If `isDateDisabled` answers from that data, keep answering for a range's
-   * picked start after its month leaves the panel. A start that reads as
-   * unavailable is replaced by the next pick instead of completing the range.
+   * If `isDateDisabled` answers from that data, keep what you fetched after its
+   * month leaves the panel. Completing a range needs a real answer for the
+   * picked start, and without `allowDisabledInRange` for every day between the
+   * two ends too. A start that reads as unavailable is replaced by the next
+   * pick, and an unavailable day in between blocks the end.
    */
   onVisibleMonthsChange?: (months: DateValue[]) => void
   /**
